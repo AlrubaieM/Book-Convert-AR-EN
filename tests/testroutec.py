@@ -318,6 +318,90 @@ class HeadingAndPageTests(unittest.TestCase):
         self.assertEqual(pages[1]["lines"][0]["source"], "supplied")
 
 
+def axt_word(text, x=200.0):
+    """Glyphs of one word, right to left, as the AXt text layer gives them (U+FFFD = unreadable glyph)."""
+    return [{"text": c, "font": "AXtManal", "gid": 1, "x0": x - 5 * n, "x1": x + 5 - 5 * n, "top": 100,
+             "bottom": 112} for n, c in enumerate(text)]
+
+
+class UnreadableWordTests(unittest.TestCase):
+    def test_constrained_fill_keeps_known_letters_and_puts_bowl_letter_after_kashida(self):
+        word = axt_word("بالرف�ـص")
+        self.assertEqual(pdfbook.constrained_fill(word, "بالرفض"), {5: "", 7: "ض"})
+        self.assertIsNone(pdfbook.constrained_fill(word, "بالرفضص"))  # one letter too many
+        self.assertIsNone(pdfbook.constrained_fill(word, "بالقبض"))  # a known letter differs
+
+    def test_vote_needs_two_readings_and_no_tie(self):
+        a, b = {1: "ض"}, {1: "ص"}
+        self.assertEqual(pdfbook.vote_fill([a, None, a, b]), (True, a))
+        self.assertEqual(pdfbook.vote_fill([a, b]), (False, a))
+        self.assertEqual(pdfbook.vote_fill([a, b, a, b]), (False, a))
+        self.assertEqual(pdfbook.vote_fill([None, None]), (False, None))
+
+    def test_word_crop_reading_verifies_a_word_the_page_readings_split_on(self):
+        glyphs = axt_word("بالرف�ـص")
+        line = {"text": "".join(g["text"] for g in glyphs), "glyphs": glyphs, "logical_glyphs": glyphs}
+        box = [160, 100, 205, 112]
+        page_ara = [{"text": "بالرفضص.ء", "conf": 60, "bbox": box, "line": [1, 1, 1]}]
+        page_script = [{"text": "بالرفض", "conf": 80, "bbox": box, "line": [1, 1, 1]}]
+        alone, n_ocr, _, _ = pdfbook.ocr_patch(line, page_ara, page_script)
+        self.assertEqual((alone["text"], n_ocr), ("⟦OCR⟧بالرفـض⟦/OCR⟧", 1))
+        calls = []
+        fixed, n_ocr, n_gap, log = pdfbook.ocr_patch(line, page_ara, page_script,
+                                                     reread=lambda b: calls.append(b) or ["بالرفض.", "ن بالرفض"])
+        self.assertEqual((fixed["text"], n_ocr, n_gap), ("بالرفـض", 0, 0))
+        self.assertTrue(log[0]["both_models_agree"])
+        self.assertEqual(len(calls), 1)
+
+    def test_corrections_ignore_kashida(self):
+        pages = [{"number": 15, "lines": [{"text": "ولا ⟦OCR⟧بالرفـــض،⟦/OCR⟧ ويستمر"}]}]
+        report = textfix.apply_corrections(pages, [{"page": 15, "find": "⟦OCR⟧بالرفض،⟦/OCR⟧", "replace": "بالرفض،",
+                                                    "file": "f"}])
+        self.assertEqual(report[0]["applied"], 1)
+        self.assertEqual(pages[0]["lines"][0]["text"], "ولا بالرفض، ويستمر")
+
+
+class ParagraphTests(unittest.TestCase):
+    def test_gap_ratio_is_learned_between_line_and_paragraph_spacing(self):
+        lines, top = [], 100.0
+        for n in range(30):
+            lines.append(text_line("سطر من النص", top, size=16.0))
+            top += 25.0 if n % 5 == 4 else 19.2
+        pages = [{"number": 1, "width": 480, "height": 1200, "lines": lines}]
+        self.assertAlmostEqual(pdfbook.paragraph_gap_ratio(pages, 16.0), 1.151, places=3)
+        even = [{"number": 1, "width": 480, "height": 1200,
+                 "lines": [text_line("سطر", 100 + 19.2 * n, size=16.0) for n in range(30)]}]
+        self.assertEqual(pdfbook.paragraph_gap_ratio(even, 16.0), 1.5)
+
+    def test_paragraph_overrides_merge_with_heading_decisions(self):
+        page = {"number": 8, "width": 480, "height": 680, "lines": [text_line("فالقرار الضمني لا يكون", 200),
+                                                                    text_line("بالرفـــض نستطيع", 220)]}
+        decisions = {"8:0": {"role": "body"}}
+        report = pdfbook.paragraph_overrides([page], [
+            {"page": 8, "text": "فالقرار الضمني", "action": "break", "file": "f"},
+            {"page": 8, "text": "بالرفض نستطيع", "action": "join", "file": "f"},
+            {"page": 8, "text": "غائب", "action": "join", "file": "f"}], decisions)
+        self.assertEqual(decisions, {"8:0": {"role": "body", "action": "break"}, "8:1": {"action": "join"}})
+        self.assertEqual([r["applied"] for r in report], [1, 1, 0])
+
+    def test_paragraph_entries_are_loaded_and_checked(self):
+        import correct
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            pdf = folder / "b.pdf"
+            pdf.write_bytes(b"%PDF-1.4 test")
+            from hashlib import sha256
+            digest = sha256(pdf.read_bytes()).hexdigest()
+            (folder / "b.yaml").write_text("\n".join([
+                f"source_sha256: {digest}", "paragraphs:",
+                "  - {page: 8, text: فالقرار, action: break, basis: b}",
+                "  - {page: 9, text: x, action: split}", ""]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                textfix.load_book_data(folder, digest)
+            self.assertEqual(correct.check(folder / "b.yaml", pdf), ["paragraph 2: needs page, text and action break|join"])
+
+
 class PageLabelTests(unittest.TestCase):
     def test_parse_assembler_ranges(self):
         self.assertEqual(pdfbook.parse_page_labels(["1-3 = 48-50", "5 = 52"]),

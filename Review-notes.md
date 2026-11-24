@@ -689,3 +689,19 @@ The workflow re-checked every claimed error against the page images with a secon
 **Still not handled automatically:**
 - A few paragraph boundaries that are not list items, e.g. three printed paragraphs merged on Types p8. They are rare and need a book-specific look.
 - OCR text for words whose text layer is unreadable and that hold no digits (always marked ⟦OCR⟧).
+
+### Follow-up: paragraph breaks and OCR words without digits
+
+- **Unreadable words without digits:**
+  - **Before:** OCR supplied the whole word, so OCR mistakes reached the text («سايعا», «الخامسس»), and every such word was marked ⟦OCR⟧ (35 in Types).
+  - **Fix:** the readable letters of the text layer are now kept, and OCR only fills the unreadable glyph (a «ص»-shaped bowl after it counts as that letter). Two models (`ara`, `script/Arabic`) read the page; when they differ, the word's own crop is read again by both. A fill that at least two readings give, with no other fill given as often, is verified and needs no marker; a fill only one reading gives stays ⟦OCR⟧; a glyph no reading fits becomes ⟦?⟧.
+  - **Result (Types):** 44 such words; 37 verified automatically, 7 checked on the page image and added to the correction file. No ⟦OCR⟧ word is left in Types (35 before). Five correction entries became unnecessary and were removed.
+  - Corrections now ignore kashida when matching («بالرفض» finds «بالرفـــض»).
+- **Paragraph breaks:**
+  - **Cause:** v17 starts a paragraph only after a gap of 1.5 lines, but many books space paragraphs 1.2-1.4 lines apart (Types: 19.2 pt inside a paragraph, 25 pt between paragraphs).
+  - **Fix:** each book's paragraph gap is learned from its own line spacing (Types 1.15, Judicial 1.16, Moral 1.18 lines; 1.5 when no separate paragraph spacing shows). The smaller gap breaks only where the line above ends a sentence or stops short. A full-width line that ends mid-sentence always runs on, also when a run-in label in a larger font changes the line's measured size.
+  - **Result:** Types p8 now has its three printed paragraphs; Types 188 → 196 paragraphs, Judicial 106 → 108, Moral unchanged; no new paragraph ends mid-sentence, and two old false breaks after run-in labels (Types pp. 15, 30) are joined.
+  - **Book-specific fixes:** a correction file can now hold `paragraphs` entries (`page`, `text` = line start, `action: break|join`). `correct.py paragraphs BUNDLE` drafts them from the converter's own boundary doubts (`_support/review.json → paragraph_candidates`) and from paragraphs that stop mid-sentence; `fix-pdf.py` writes this draft too, and `check` validates the entries.
+- **Checks:** all bundles validate, output is unchanged between two runs (except timings), and 166 tests pass.
+
+**Still not handled automatically:** a paragraph that starts on a full-width line after a sentence end with normal line spacing (Types p17 «من أمثلة القرار الإيجابي المستمر …»). The print gives no signal; `correct.py paragraphs` lists such lines for a book-specific decision.

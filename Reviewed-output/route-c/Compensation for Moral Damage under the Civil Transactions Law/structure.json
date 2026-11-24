@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "b8c545a473fa8b681b272ce4c087f41bda12bbd604b83e1d2f21042a62ee8e00",
+    "code_sha256": "bb62baeee70c2e29f4a8f1e7ec53f66b488f9f2d2b78d10ce3f8896045e5f8fd",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -3168,7 +3168,8 @@
     "corrections": [],
     "transcriptions": [],
     "layout": {},
-    "heading_overrides": []
+    "heading_overrides": [],
+    "paragraph_overrides": []
   },
   "furniture": {
     "lines_removed": 55,
@@ -3201,6 +3202,7 @@
         "footnote_size_ratio": 0.663,
         "heading_face_lines": 3,
         "heading_lines_merged": 0,
+        "paragraph_gap_ratio": 1.177,
         "contents_pages": [],
         "band_furniture_hidden": 42,
         "run_in_headings_split": 0,

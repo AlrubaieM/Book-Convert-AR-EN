@@ -7,19 +7,12 @@
 source_sha256: 7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513
 source_file: أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf
 corrections:
-  - {page: 5, find: "ال⟦?⟧ضكل", replace: "الشكل", basis: "printed «الشكل» (AXt glyph pair not learned)"}
   - {page: 8, find: "إالى", replace: "إلى", basis: "printed «إلى»: stray alef after hamza in the bold heading font"}
-  - {page: 8, find: "ال⟦?⟧صمني", replace: "الضمني", basis: "printed «القرار الضمني»"}
   - {page: 8, find: "وينق⟦?⟧صم", replace: "وينقسم", basis: "printed «وينقسم القرار»"}
   - {page: 11, find: "فاعتب", replace: "فاعتبر", basis: "printed «فاعتبر»; the ر is missing from the text layer"}
   - {page: 11, find: "الستجابة", replace: "الاستجابة", basis: "printed «الاستجابة»; lam-alef glyph mapped to ل"}
-  - {page: 14, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
   - {page: 16, find: "الستقالة", replace: "الاستقالة", basis: "printed «الاستقالة»; lam-alef glyph mapped to ل"}
   - {page: 20, find: "سنو⟦?⟧ضحها", replace: "سنوضحها", basis: "printed «سنوضحها»"}
-  - {page: 26, find: "الق⟦?⟧ضاء", replace: "القضاء", basis: "printed «إليه القضاء.»"}
-  - {page: 35, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
-  - {page: 36, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
-  - {page: 37, find: "رف⟦?⟧ضه", replace: "رفضه", basis: "printed «رفضه.»"}
   # Verification round 3 (page images): lam-alef and stray-letter defects no font rule can fix safely.
   - {find: "أولً:", replace: "أولاً:", basis: "printed «أولاً:» (9 run-in labels, pp. 14-35)"}
   - {page: 12, find: "العتراف", replace: "الاعتراف", basis: "printed «الاعتراف»"}
@@ -28,4 +21,9 @@ corrections:
   - {page: 25, find: "إحدثه", replace: "إحداثه", basis: "printed «إحداثه»"}
   - {find: "إلغاؤوه", replace: "إلغاؤه", basis: "printed «إلغاؤه» (pp. 27, 36)"}
   - {page: 36, find: "إل أنه", replace: "إلا أنه", basis: "printed «إلا أنه نظراً»"}
-  - {page: 34, find: "⟦OCR⟧الخامسس:⟦/OCR⟧", replace: "الخامس:", basis: "printed «الفرع الخامس:»; OCR doubled the sin"}
+  # Words both OCR readings (page and word crop) did not agree on; checked on the page image (2026-11-24).
+  - {page: 15, find: "⟦OCR⟧بالرفض،⟦/OCR⟧", replace: "بالرفض،", basis: "printed «بالقبول ولا بالرفض، ويستمر»"}
+  - {page: 30, find: "⟦OCR⟧المشروعية،⟦/OCR⟧", replace: "المشروعية،", basis: "printed «على مبدأ المشروعية، لذلك»"}
+  - {page: 32, find: "⟦?⟧سابعاً:", replace: "سابعاً:", basis: "printed run-in label «سابعاً:»"}
+  - {page: 34, find: "⟦OCR⟧الخامس:⟦/OCR⟧", replace: "الخامس:", basis: "printed «الفرع الخامس:»"}
+  - {page: 37, find: "⟦OCR⟧رفضه.⟦/OCR⟧", replace: "رفضه.", basis: "printed «بقبول طلبه أو رفضه.»"}

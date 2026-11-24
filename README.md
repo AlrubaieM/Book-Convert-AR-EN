@@ -34,9 +34,16 @@ How an AI should cite: find the passage through `structure.json` (section → bl
    readings learned for each glyph id from OCR votes across the book (see
    `structure.json` → `repairs.learned_glyphs`). Punctuation, digits and diacritics are
    never changed by learning.
-3. Replaces only a line that is still unreadable with OCR, marked `⟦OCR⟧`; pages
-   without a text layer are read by OCR.
-4. Finds headings, footnotes, running headers/footers, page numbers and printed folios
+3. Fills only the glyphs that are still unreadable, keeping every letter the text layer
+   gives. Two OCR models (`ara`, `script/Arabic`) read the page, and when they differ the
+   word's own crop is read again by both; a fill that at least two readings give (and no
+   other fill as often) is taken as verified, a fill only one reading gives is marked
+   `⟦OCR⟧`, and a glyph no reading fits becomes `⟦?⟧`. Words with digits keep the text
+   layer's digits. Pages without a text layer are read by OCR.
+4. Splits paragraphs by the book's own spacing: the gap between paragraphs is learned per
+   book (`structure.json → quality.summary.typography.paragraph_gap_ratio`; 1.5 lines when the book shows
+   no separate paragraph spacing). A full-width line that ends mid-sentence always runs on.
+5. Finds headings, footnotes, running headers/footers, page numbers and printed folios
    with the v17 structure scanner.
 
 Options: `--ocr auto|all|none` (auto: every page up to 120 pages, otherwise 40 sampled
@@ -58,7 +65,7 @@ uv run scripts/fix-pdf.py 'C:\Books\كتاب.pdf' --title-en 'My Book'
 ```
 
 It converts the book, finds or creates its correction file in `config/corrections/`, writes
-draft text and heading fixes to `output\My Book\_support\`, and lists the pages to look at.
+draft text, heading and paragraph fixes to `output\My Book\_support\`, and lists the pages to look at.
 Check the drafts against the page images, copy the right entries into the correction file, and
 run the same command again to rebuild with them. The steps it runs are also available one by
 one in `scripts/correct.py`:
@@ -69,7 +76,9 @@ Some PDFs keep a few mistakes that no automatic rule can safely fix: a letter mi
 text layer, `⟦?⟧` inside a printed word, a bold plan item taken for a heading, a calligraphic
 title page with no text. Each book gets one correction file in `config/corrections/`, bound to
 the PDF's SHA-256 and applied by `book.py` on every conversion, after all automatic repairs
-(never to `⟦OCR⟧` text). `correct.py` drafts it; you check every entry against the page image.
+(never to whole OCR lines; an `⟦OCR⟧` word is replaced by naming it with its markers). Kashida
+does not matter when matching (`بالرفض` finds `بالرفـــض`). `correct.py` drafts it; you check
+every entry against the page image.
 
 ```powershell
 uv run scripts/correct.py init 'output\My Book'
@@ -81,17 +90,22 @@ uv run scripts/correct.py suggest 'output\My Book'
 uv run scripts/correct.py headings 'output\My Book'
 ```
 ```powershell
+uv run scripts/correct.py paragraphs 'output\My Book'
+```
+```powershell
 uv run scripts/correct.py check 'config\corrections\my-book.yaml' --pdf 'C:\Books\كتاب.pdf'
 ```
 ```powershell
 uv run scripts/correct.py rebuild 'output\My Book'
 ```
 
-- `init` creates the correction file; `suggest` and `headings` write drafts to the bundle's
+- `init` creates the correction file; `suggest`, `headings` and `paragraphs` write drafts to the bundle's
   `_support/` (entries marked `review: true`); copy the checked entries into the correction file.
 - The file holds `corrections` (`page`, `find`, `replace`; `transcribed: true` marks a
   replacement read from the page image, e.g. a verse in a Quranic glyph font), `headings`
-  (`page`, `text` = the start of the line, `role: body | heading`, optional `level: 2-6`), `supplied` (text that is only drawn,
+  (`page`, `text` = the start of the line, `role: body | heading`, optional `level: 2-6`), `paragraphs` (`page`, `text` = the start of the line, `action: break`
+  when a new paragraph starts there or `join` when the line runs on from the one above; the
+  draft lists lines where spacing and punctuation disagree), `supplied` (text that is only drawn,
   transcribed from the page image: `page`, `lines`, `basis`, and `replace_page: true` or
   `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `title_ar`
   and `authors`. Examples: `config/corrections/types-of-administrative-decisions.yaml`,

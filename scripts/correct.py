@@ -11,6 +11,7 @@ conversion, after all automatic repairs. It can hold:
 
   corrections   exact find/replace in the text (a letter missing from the text layer, ⟦?⟧ in a word)
   headings      role body (not a heading) or role heading (+ level 2-6) for a line
+  paragraphs    action break (a new paragraph starts at a line) or join (the line goes on the paragraph above)
   supplied      lines transcribed from the page image for text that is only drawn (marked ⟦TRANSCRIBED⟧)
   title_ar, authors
 
@@ -19,17 +20,19 @@ Typical session (check every drafted entry against the page image before keeping
   uv run scripts/correct.py init     "output/My Book"        # creates config/corrections/my-book.yaml
   uv run scripts/correct.py suggest  "output/My Book"        # draft text corrections
   uv run scripts/correct.py headings "output/My Book"        # draft heading overrides
+  uv run scripts/correct.py paragraphs "output/My Book"      # draft paragraph breaks and joins
   (copy the checked entries into the correction file, delete 'review: true')
   uv run scripts/correct.py check    config/corrections/my-book.yaml --pdf "C:/Books/book.pdf"
   uv run scripts/correct.py rebuild  "output/My Book"        # convert again with the corrections
 
 Everything applied is reported in structure.json (repairs.corrections, repairs.transcriptions,
-repairs.heading_overrides) with how often it applied.
+repairs.heading_overrides, repairs.paragraph_overrides) with how often it applied.
 
 Commands:
   init BUNDLE                    create the book's correction file if it does not exist
   suggest BUNDLE [-o FILE]       draft text corrections (entries marked review: true)
   headings BUNDLE [-o FILE]      draft heading overrides for headings that look wrong
+  paragraphs BUNDLE [-o FILE]    draft paragraph breaks/joins where the spacing and punctuation disagree
   check FILE --pdf PDF           confirm the file is bound to that PDF and every entry is well formed
   rebuild BUNDLE [--input DIR]   convert the bundle's source PDF again (found by SHA-256), replacing it
 """
@@ -166,6 +169,60 @@ def headings(bundle: Path) -> dict:
             "headings": entries}
 
 
+SENTENCE_END = re.compile(r"[.:؛!؟…][\"»”\])]*(?:\[\^[^\]]+\])*\s*$")
+LIST_START = re.compile(r"^(?:\d{1,3}\s*[-–.)]|\(\d{1,3}\)|[أبجدهوزحطي]\s*[-–.)]|[-–•])\s")
+
+
+def paragraphs(bundle: Path) -> dict:
+    """Draft paragraph overrides: «break» where a paragraph probably starts inside a block, «join» where
+    a block probably goes on from the one above.
+
+    Signals: the converter's own boundary doubts (_support/review.json paragraph_candidates: a full
+    line ending a sentence that was joined; a break after a short line with no sentence end), and
+    two paragraphs in a row where the first stops mid-sentence.
+    """
+    data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
+    review_path = bundle / "_support" / "review.json"
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
+    md_path = bundle / data["markdown"]["file"]
+    lines = md_path.read_text(encoding="utf-8").split("\n") if md_path.is_file() else []
+
+    def text_of(block):
+        a, b = block["markdown_lines"]
+        return re.sub(r"\\(.)", r"\1", " ".join(lines[a - 1:b])).strip()
+
+    entries, seen = [], set()
+
+    def add(page, text, action, reason):
+        start = " ".join(text.replace("ـ", "").split()[:6])[:40].strip()
+        if page and re.search(f"[{LETTER}]", start) and (page, start) not in seen:
+            seen.add((page, start))
+            entries.append({"page": page, "text": start, "action": action, "review": True,
+                            "basis": "proposed by correct.py paragraphs: " + reason})
+
+    for item in review.get("paragraph_candidates", []):
+        if item["kind"] == "paragraph-boundary":
+            add(item["page"], item["text"], "break", "the line above fills the width and ends a sentence or changes size")
+        else:
+            add(item["page"], item["text"], "join", "the line above is short but does not end a sentence")
+    blocks = data["blocks"]
+    for before, after in zip(blocks, blocks[1:]):
+        if before["kind"] != "paragraph" or after["kind"] != "paragraph" or before["section_id"] != after["section_id"]:
+            continue
+        if after["pdf_pages"][0] - before["pdf_pages"][1] > 1:
+            continue
+        first, second = text_of(before), text_of(after)
+        if first and second and not SENTENCE_END.search(first) and not LIST_START.match(second):
+            add(after["pdf_pages"][0], second, "join", "the paragraph above stops mid-sentence")
+    entries.sort(key=lambda e: (e["page"], e["text"]))
+    return {"source_sha256": data["document"]["source"]["sha256"],
+            "source_file": data["document"]["source"]["file_name"],
+            "note": ("Draft. Look at each page image; keep only entries where the printed page really starts a "
+                     "paragraph at that line (action: break) or runs on (action: join); remove 'review: true'; "
+                     "copy the entries under 'paragraphs:' in the book's correction file."),
+            "paragraphs": entries}
+
+
 def init(bundle: Path, folder: Path) -> Path:
     """Create the book's correction file (config/corrections/<bundle folder>.yaml) if it does not exist."""
     data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
@@ -186,6 +243,7 @@ def init(bundle: Path, folder: Path) -> Path:
         "# title_ar: \n# authors: []\n\n"
         "corrections: []   # {page, find, replace, basis}      draft: correct.py suggest\n"
         "headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings\n"
+        "paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs\n"
         "supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text\n",
         encoding="utf-8", newline="\n")
     return path
@@ -229,6 +287,11 @@ def check(path: Path, pdf: Path) -> list[str]:
             problems.append(f"heading {n} ({item['text']}): still marked review: true")
         elif item.get("level") is not None and not 2 <= int(item["level"]) <= 6:
             problems.append(f"heading {n} ({item['text']}): level must be 2-6")
+    for n, item in enumerate(data.get("paragraphs") or [], 1):
+        if not isinstance(item, dict) or not item.get("page") or not item.get("text") or item.get("action") not in ("break", "join"):
+            problems.append(f"paragraph {n}: needs page, text and action break|join")
+        elif item.get("review"):
+            problems.append(f"paragraph {n} ({item['text']}): still marked review: true")
     for n, item in enumerate(data.get("supplied") or [], 1):
         if not isinstance(item, dict) or not item.get("page") or not isinstance(item.get("lines"), list) or not item.get("basis"):
             problems.append(f"supplied {n}: needs page, lines (a list) and basis")
@@ -245,6 +308,9 @@ def main(argv=None) -> int:
     h = sub.add_parser("headings")
     h.add_argument("bundle", type=Path)
     h.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/headings-draft.yaml)")
+    g = sub.add_parser("paragraphs")
+    g.add_argument("bundle", type=Path)
+    g.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/paragraphs-draft.yaml)")
     i = sub.add_parser("init")
     i.add_argument("bundle", type=Path)
     i.add_argument("--folder", type=Path, default=ROOT / "config" / "corrections")
@@ -257,14 +323,15 @@ def main(argv=None) -> int:
     c.add_argument("file", type=Path)
     c.add_argument("--pdf", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.command in ("suggest", "headings"):
-        draft = suggest(args.bundle) if args.command == "suggest" else headings(args.bundle)
-        name = "corrections-draft.yaml" if args.command == "suggest" else "headings-draft.yaml"
-        out = args.output or args.bundle / "_support" / name
+    drafters = {"suggest": (suggest, "corrections", "corrections"), "headings": (headings, "headings", "heading overrides"),
+                "paragraphs": (paragraphs, "paragraphs", "paragraph overrides")}
+    if args.command in drafters:
+        function, key, label = drafters[args.command]
+        draft = function(args.bundle)
+        out = args.output or args.bundle / "_support" / f"{key}-draft.yaml"
         out.write_text(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8",
                        newline="\n")
-        count = len(draft["corrections"] if args.command == "suggest" else draft["headings"])
-        print(f"{count} candidate {'corrections' if args.command == 'suggest' else 'heading overrides'} → {out}")
+        print(f"{len(draft[key])} candidate {label} → {out}")
         return 0
     if args.command == "init":
         print(init(args.bundle, args.folder))

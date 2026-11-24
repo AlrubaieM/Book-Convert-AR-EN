@@ -673,7 +673,14 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
             size_change=abs(previous['size']-r['size'])>.8
             terminal=bool(re.search(r'[.:؛!؟]["»”\])]*$',previous['text']))
             full=previous['x0']<=left+column_width*.05
-            join=not(short or indent or vertical>line_gap*1.5 or size_change or terminal and not full)
+            # A gap past the book's learned paragraph spacing (below the default 1.5) breaks only where the
+            # line above ends a sentence or stops short: a full line ending mid-sentence goes on.
+            ratio=config.get('paragraph_gap_ratio',1.5)
+            gap_break=vertical>line_gap*1.5 or (vertical>line_gap*ratio and (terminal or not full))
+            # A size change alone does not end a full line that stops mid-sentence (a run-in label
+            # in a larger font changes the size measured for its line) when the book opts in.
+            size_break=size_change and not (config.get('sentence_continuation') and full and not terminal)
+            join=not(short or indent or gap_break or size_break or terminal and not full)
             if (not join and config.get('list_continuation') and not terminal and not size_change
                     and vertical<=line_gap*1.5 and target[-1].get('list_item')):
                 # A list item that wraps: its second line is indented under the item's text (a hanging

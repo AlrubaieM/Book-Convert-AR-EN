@@ -100,9 +100,9 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
     """Everything a book's correction files (config/corrections/*.yaml) give for this exact source.
 
     Keys: corrections (find/replace), supplied (transcriptions of text that is only drawn, e.g. a
-    calligraphic title page), title_ar, authors. Files whose source_sha256 differs are ignored.
+    calligraphic title page), headings, paragraphs (break|join at a line), title_ar, authors. Files whose source_sha256 differs are ignored.
     """
-    result = {"corrections": [], "supplied": [], "headings": [], "title_ar": None, "authors": []}
+    result = {"corrections": [], "supplied": [], "headings": [], "paragraphs": [], "title_ar": None, "authors": []}
     for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
         if only and path.name != only:
             continue
@@ -118,6 +118,10 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
             if item.get("role") not in ("body", "heading") or not item.get("page") or not item.get("text"):
                 raise ValueError(f"{path.name}: each headings entry needs page, text and role body|heading")
             result["headings"].append({**item, "file": path.name})
+        for item in data.get("paragraphs", []):
+            if item.get("action") not in ("break", "join") or not item.get("page") or not item.get("text"):
+                raise ValueError(f"{path.name}: each paragraphs entry needs page, text and action break|join")
+            result["paragraphs"].append({**item, "file": path.name})
         result["title_ar"] = data.get("title_ar") or result["title_ar"]
         result["authors"] += [a for a in data.get("authors", []) if a not in result["authors"]]
     return result
@@ -185,20 +189,23 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
     report = []
     for item in corrections:
         count = 0
+        # Kashida (tatweel) only stretches a word: «بالرفـــض» is found by «بالرفض».
+        letters = item["find"].replace("ـ", "")
+        pattern = re.compile("ـ*".join(re.escape(c) for c in letters)) if letters else None
         for page in pages:
             if item.get("page") and page["number"] != item["page"]:
                 continue
             for i, line in enumerate(page["lines"]):
-                if line.get("hidden") or line.get("source") == "ocr" or item["find"] not in line["text"]:
+                if line.get("hidden") or line.get("source") == "ocr" or not pattern or not pattern.search(line["text"]):
                     continue
-                count += line["text"].count(item["find"])
                 replacement = item["replace"]
                 if item.get("transcribed"):  # read from the page image, not from the text layer: marked as such
                     replacement = f"⟦TRANSCRIBED⟧{replacement}⟦/TRANSCRIBED⟧"
-                page["lines"][i] = {**line, "text": line["text"].replace(item["find"], replacement),
-                                    "repaired": True, "corrected": True,
+                text, n = pattern.subn(lambda _m: replacement, line["text"])
+                count += n
+                page["lines"][i] = {**line, "text": text, "repaired": True, "corrected": True,
                                     "partial_transcribed": bool(item.get("transcribed")) or line.get("partial_transcribed", False),
-                                    "gap": "⟦?⟧" in line["text"].replace(item["find"], replacement)}
+                                    "gap": "⟦?⟧" in text}
         report.append({"find": item["find"], "replace": item["replace"], "page": item.get("page"),
                        "transcribed": bool(item.get("transcribed")), "basis": item.get("basis"),
                        "file": item["file"], "applied": count})

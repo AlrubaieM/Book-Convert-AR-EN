@@ -11,14 +11,15 @@
     uv run scripts/fix-pdf.py "C:/Books/كتاب.pdf" --title-en "My Book"
 
 Run 1 converts the book (route C), creates its correction file in config/corrections/ (bound to
-the PDF's SHA-256), and writes two drafts beside the bundle:
+the PDF's SHA-256), and writes three drafts beside the bundle:
 
     output/My Book/_support/corrections-draft.yaml   suspicious words (wrong ligatures, ⟦?⟧ in words)
     output/My Book/_support/headings-draft.yaml      headings that look wrong (plan items, contents …)
+    output/My Book/_support/paragraphs-draft.yaml    paragraph breaks or joins that look wrong
 
 It also lists the pages to look at (status review / ocr / transcribed). Check each drafted entry
 against the page image (output/My Book/_support/pages/), copy the ones that are right into the
-correction file (corrections:, headings:, supplied: for drawn-only text such as a calligraphic
+correction file (corrections:, headings:, paragraphs:, supplied: for drawn-only text such as a calligraphic
 title page), then run the same command again: run 2 converts with the corrections, checks the
 file, and drafts again, so you see what is still left. Nothing in a draft is applied until you copy it.
 
@@ -66,7 +67,8 @@ def main(argv=None) -> int:
     print("3/4 drafting fixes …")
     drafts = {}
     for name, function, key in (("corrections-draft.yaml", correct.suggest, "corrections"),
-                                ("headings-draft.yaml", correct.headings, "headings")):
+                                ("headings-draft.yaml", correct.headings, "headings"),
+                                ("paragraphs-draft.yaml", correct.paragraphs, "paragraphs")):
         draft = function(bundle)
         path = bundle / "_support" / name
         path.write_text(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8",
@@ -81,12 +83,14 @@ def main(argv=None) -> int:
     print(f"    sections {summary['sections']}, footnotes {summary['footnotes']}")
     print(f"    applied: {len(repairs.get('corrections', []))} corrections, "
           f"{len(repairs.get('heading_overrides', []))} heading overrides, "
+          f"{len(repairs.get('paragraph_overrides', []))} paragraph overrides, "
           f"{len(repairs.get('transcriptions', []))} transcriptions")
     print(f"    draft text corrections: {drafts['corrections'][0]} → {drafts['corrections'][1]}")
     print(f"    draft heading fixes:    {drafts['headings'][0]} → {drafts['headings'][1]}")
+    print(f"    draft paragraph fixes:  {drafts['paragraphs'][0]} → {drafts['paragraphs'][1]}")
     if to_check:
         print("    pages to look at: " + ", ".join(f"{p['pdf_page']} ({p['status']})" for p in to_check))
-    if not drafts["corrections"][0] and not drafts["headings"][0] and not to_check:
+    if not any(count for count, _ in drafts.values()) and not to_check:
         print("    nothing left to review")
     else:
         print(f"    next: check the drafts against the page images, copy the right entries into {corrections_file.name}, "

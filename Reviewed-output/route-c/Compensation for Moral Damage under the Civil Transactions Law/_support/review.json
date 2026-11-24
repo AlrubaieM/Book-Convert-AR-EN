@@ -122,7 +122,99 @@
   },
   "ocr_unavailable": false,
   "ocr_word_replacements": [],
+  "paragraph_candidates": [
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 22,
+      "text": "الفرع الأول: تعريف الضرر المعنوي لغةً"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 23,
+      "text": "الفرع الثاني: تعريف الضرر المعنوي اصطلاحًا"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 24,
+      "text": "الفرع الثالث: صور الضرر المعنوي"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 4,
+      "line": 3,
+      "text": "المطلب الثاني: التعويض وطرق تقديره وجبره"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 4,
+      "line": 4,
+      "text": "الفرع الأول: ماهية التعويض"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 4,
+      "line": 5,
+      "text": "الفرع الثاني: المبادئ التي تحكم الضرر في الفقه الإسلامي"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 4,
+      "line": 6,
+      "text": "الفرع الثالث: طرق تقدير الضرر المعنوي"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 10,
+      "line": 17,
+      "text": "ويُعرف التعويض اصطلاحًا بأنه:\" المال الذي يُحكم به على من أوقع ضررًا على غيره في نفس أو مال"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 12,
+      "line": 3,
+      "text": "وكما يزال الضرر بأخذ المتضرر نظير ماله، يزال كذلك بتغريم صاحب الفعل الضار قيمة المُتلَف"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 12,
+      "line": 6,
+      "text": "وإذا كان الضرر مما شأنه الاستمرار إذا لم يُزل عينًا، وقد نتجت عنه أضرارٌ قبل ذلك، فلا بد من"
+    },
+    {
+      "kind": "paragraph-boundary",
+      "page": 12,
+      "line": 13,
+      "text": "... ولا ضرار\"، فمعنى (لا ضرار) في هذا الحديث تعني عند جُلّ الفقهاء: عدم جواز مقابلة الضرر"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 12,
+      "line": 15,
+      "text": "وتطبيقًا لهذا المبدأ، فلا يجوز لإنسان محتاج أن يدفع الهلاك عن نفسه بأن يأخذ مالًا من محتاجٍ"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 12,
+      "line": 19,
+      "text": "ويستثنى من هذه المسألة حالتين، وهما:"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 13,
+      "line": 3,
+      "text": "الثانية: وهي توقّي الضرر العام؛ وذلك بالتضحية بالضرر الخاص؛ لأن الضرر الخاص لا يكون في"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 15,
+      "line": 10,
+      "text": "انتهى"
+    }
+  ],
   "diacritic_changes": [],
-  "seconds": 3.9,
+  "seconds": 4.0,
   "ocr_errors": {}
 }

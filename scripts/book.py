@@ -102,7 +102,7 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
                "ocr_words": sum(p["ocr_words_inserted"] for p in pages),
                "repaired_words": sum(p["repaired_words"] for p in pages),
                "corrections": model["corrections"], "transcriptions": model["supplied"], "layout": dict(model["layout_fixes"]),
-               "heading_overrides": model["heading_overrides"]}
+               "heading_overrides": model["heading_overrides"], "paragraph_overrides": model["paragraph_overrides"]}
     if model["ocr_unavailable"] and any(p["status"] == "review" and p["text_source"] in ("ocr", "empty") for p in pages):
         print("WARNING: Tesseract is not available, so scanned pages kept only the PDF's own OCR layer or no text; "
               "run `book.py doctor`.", file=sys.stderr)
@@ -144,6 +144,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
               "reader_provenance": model["provenance"],
               "ocr_unavailable": model["ocr_unavailable"],
               "ocr_word_replacements": model["ocr_word_log"][:500],
+              # every possible paragraph mistake, for `correct.py paragraphs` (structure_findings keeps 15 examples)
+              "paragraph_candidates": model.get("paragraph_candidates", []),
               "diacritic_changes": model["mark_log"][:500],
               "seconds": model["seconds"],
               "ocr_errors": {str(k): v["ocr_error"] for k, v in model["ocr_stats"].items() if v.get("ocr_error")}}
@@ -178,9 +180,10 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
             folder = ROOT / "config" / "corrections"
             if corrections_file.resolve().parent != folder.resolve():  # files in that folder are already loaded
                 extra_data = textfix.load_book_data(corrections_file.parent, info["sha256"], only=corrections_file.name)
-                if not (extra_data["corrections"] or extra_data["supplied"] or extra_data["headings"] or extra_data["title_ar"]):
+                if not (extra_data["corrections"] or extra_data["supplied"] or extra_data["headings"]
+                        or extra_data["paragraphs"] or extra_data["title_ar"]):
                     raise ValueError(f"{corrections_file.name}: its source_sha256 does not match {source.name}")
-                for key_name in ("corrections", "supplied", "headings", "authors"):
+                for key_name in ("corrections", "supplied", "headings", "paragraphs", "authors"):
                     book_data[key_name] += extra_data[key_name]
                 book_data["title_ar"] = extra_data["title_ar"] or book_data["title_ar"]
         title_ar = title_ar or book_data["title_ar"]
@@ -188,7 +191,7 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
         with TemporaryDirectory(prefix=".book-") as temp:
             model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar,
                                         corrections=book_data["corrections"], supplied=book_data["supplied"],
-                                        headings=book_data["headings"])
+                                        headings=book_data["headings"], paragraphs=book_data["paragraphs"])
         model["title_from_corrections"] = bool(book_data["title_ar"]) and title_ar == book_data["title_ar"]
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,
                                             markdown_name=markdown_name)

@@ -1,6 +1,6 @@
 {
   "schema": "book-bundle/catalog-v1",
-  "generated": "2026-11-24T17:19:27Z",
+  "generated": "2026-11-24T17:49:34Z",
   "books": [
     {
       "folder": "Compensation for Moral Damage under the Civil Transactions Law",
@@ -38,6 +38,7 @@
           "footnote_size_ratio": 0.663,
           "heading_face_lines": 3,
           "heading_lines_merged": 0,
+          "paragraph_gap_ratio": 1.177,
           "contents_pages": [],
           "band_furniture_hidden": 42,
           "run_in_headings_split": 0,
@@ -108,12 +109,13 @@
         "footnotes_without_reference": 1,
         "tables": 0,
         "second_reader_pages": 17,
-        "open_structure_findings": 61,
+        "open_structure_findings": 59,
         "typography": {
           "body_size": 15.5,
           "footnote_size_ratio": 0.879,
           "heading_face_lines": 11,
           "heading_lines_merged": 5,
+          "paragraph_gap_ratio": 1.161,
           "contents_pages": [
             5,
             6,
@@ -149,8 +151,8 @@
           "review": 1
         },
         "text_source": {
-          "native-repaired": 24,
-          "mixed": 14
+          "native-repaired": 34,
+          "mixed": 4
         },
         "ocr_word_agreement": 0.903,
         "ocr_checked_pages": 38,
@@ -160,12 +162,13 @@
         "footnotes_without_reference": 1,
         "tables": 0,
         "second_reader_pages": 0,
-        "open_structure_findings": 97,
+        "open_structure_findings": 88,
         "typography": {
           "body_size": 16.0,
           "footnote_size_ratio": 0.665,
           "heading_face_lines": 22,
           "heading_lines_merged": 0,
+          "paragraph_gap_ratio": 1.15,
           "contents_pages": [],
           "band_furniture_hidden": 76,
           "run_in_headings_split": 4,

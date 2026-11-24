@@ -216,16 +216,83 @@ def printed_order(line: dict) -> tuple[dict, dict]:
     return copy, counts
 
 
-def ocr_patch(line: dict, words: list[dict]) -> tuple[dict, int, int, list[dict]]:
-    """Replace only the unreadable words of a native line.
+PAIR_BOWL = set("سشصض")
 
-    Each word holding U+FFFD, (cid:N) or a private-use character becomes the OCR word(s)
-    in its box, wrapped in ⟦OCR⟧…⟦/OCR⟧, or ⟦?⟧ when OCR found nothing there. The other
-    native words, with their digits and diacritics, are kept.
+
+def _letters(text: str) -> str:
+    """Letters only, hamza seats folded: the form in which a native word and an OCR reading are compared."""
+    text = "".join(c for c in glyphvote.key(text) if c.isalpha())
+    return text.translate(str.maketrans("أإآٱ", "اااا"))
+
+
+def constrained_fill(word: list[dict], reading: str) -> dict[int, str] | None:
+    """The letters OCR gives for the unknown glyphs of a word, if the reading fits the known letters.
+
+    The text layer's readable glyphs are fixed and compared as letters only (punctuation, tatweel and
+    hamza seats are not compared; they stay as the text layer has them). An unreadable glyph followed,
+    past any tatweel, by a «ص»-shaped bowl (AXt-style fonts draw س ش ص ض that way) is one letter; a
+    lone unreadable glyph is up to two letters. The OCR reading must fit the whole pattern.
+    Returns {glyph index: new text} (bowl glyphs get ""), or None.
+    """
+    target = _letters(reading or "")
+    if not target:
+        return None
+    pattern, slots, n = "", [], 0
+    while n < len(word):
+        if glyphvote.unreadable(word[n]["text"]):
+            m = n + 1
+            while m < len(word) and not _letters(word[m]["text"]) and not glyphvote.unreadable(word[m]["text"]):
+                m += 1  # tatweel and marks between the glyph and its bowl
+            bowl = m < len(word) and _letters(word[m]["text"]) in PAIR_BOWL
+            slots.append((n, m if bowl else None))
+            pattern += "([ء-ي])" if bowl else "([ء-ي]{0,2})"
+            n = m + 1 if bowl else n + 1
+        else:
+            pattern += re.escape(_letters(word[n]["text"]))
+            n += 1
+    match = re.fullmatch(pattern, target)
+    if not match:
+        return None
+    result = {}
+    for (index, bowl), value in zip(slots, match.groups()):
+        if bowl is None:
+            result[index] = value
+        else:  # the letter is drawn by the bowl, after any kashida: put it there, so «ف ـــ ض» reads «فـــض»
+            result[index], result[bowl] = "", value
+    return result
+
+
+def vote_fill(fills: list) -> tuple[bool, dict | None]:
+    """(verified, fill) from the fills of several OCR readings (None = the reading does not fit).
+
+    Verified when one fill is given by at least two readings and no other fill is given as often;
+    otherwise the first fitting fill, unverified.
+    """
+    counts = Counter(tuple(sorted(f.items())) for f in fills if f is not None)
+    if not counts:
+        return False, None
+    ranked = counts.most_common()
+    if ranked[0][1] >= 2 and (len(ranked) == 1 or ranked[1][1] < ranked[0][1]):
+        return True, dict(ranked[0][0])
+    return False, next(f for f in fills if f is not None)
+
+
+def ocr_patch(line: dict, words: list[dict], words2: list[dict] | None = None,
+              reread=None) -> tuple[dict, int, int, list[dict]]:
+    """Replace only the unreadable glyphs of a native line.
+
+    For each word holding U+FFFD, (cid:N) or a private-use character, the readable glyphs are kept
+    and OCR only fills the unknown ones (constrained_fill). When the two OCR models (``words`` from
+    ara, ``words2`` from script/Arabic) give the same fill, the word is taken as verified; when only
+    one fits, the word is wrapped in ⟦OCR⟧…⟦/OCR⟧; when neither fits, only the unknown glyph becomes
+    ⟦?⟧. Words with digits keep their native digits (no OCR).
+    When the two page readings do not agree, ``reread(box)`` (if given) reads the word's own crop
+    again with both models; the fill is verified when at least two readings give it and no other
+    fill is given as often.
     """
     copy = deepcopy(line)
     glyphs = copy.get("logical_glyphs") or copy.get("glyphs") or []
-    n_ocr = n_gap = 0
+    n_ocr = n_gap = verified = 0
     log_items = []
     if not glyphs:
         copy["text"] = glyphvote.UNREADABLE.sub(GAP, copy["text"])
@@ -246,21 +313,44 @@ def ocr_patch(line: dict, words: list[dict]) -> tuple[dict, int, int, list[dict]
                     n_gap += 0 if after_ha else 1
             log_items.append({"native": native, "ocr": None, "kept_native_digits": True})
             continue
-        found = glyphvote.ocr_for(glyphvote.box(word), words) if words else []
-        text = normalize_ocr(" ".join(w["text"] for w in found)).strip() if found else ""
+        readings = []
+        for source in (words, words2 or []):
+            found = glyphvote.ocr_for(glyphvote.box(word), source) if source else []
+            if source and not found:  # OCR split the word differently: take words that overlap it
+                found = ocrwords.words_in_box(source, glyphvote.box(word), min_overlap=0.3)
+            readings.append(normalize_ocr(" ".join(w["text"] for w in found)).strip() if found else "")
+        fills = [constrained_fill(word, reading) for reading in readings]
+        crop_readings = []
+        if reread is not None and not (fills[0] is not None and fills[0] == fills[1]):
+            crop_readings = [normalize_ocr(r).strip() for r in reread(glyphvote.box(word))]
+            for reading in crop_readings:  # a crop may still catch a mark of a neighbour: try each token too
+                fits = [constrained_fill(word, r) for r in [reading, *reading.split()]]
+                fills.append(next((f for f in fits if f is not None), None))
         for g in word:
             g["repaired_from"] = g["text"]  # excluded from the page's OCR agreement score
-        if text:
-            word[0]["text"] = f"{OCR_OPEN}{text}{OCR_CLOSE}"
-            n_ocr += 1
+        agreed, fill = vote_fill(fills)
+        if fill is not None:
+            # OCR only supplies the unknown glyphs; every letter the text layer gives is kept
+            text = "".join(fill.get(n, g["repaired_from"]) for n, g in enumerate(word))
+            if agreed:
+                word[0]["text"] = text
+                verified += 1
+            else:
+                word[0]["text"] = f"{OCR_OPEN}{text}{OCR_CLOSE}"
+                n_ocr += 1
         else:
-            word[0]["text"] = glyphvote.UNREADABLE.sub(GAP, native)
+            word[0]["text"] = glyphvote.UNREADABLE.sub(GAP, native)  # only the unknown glyph is marked
             n_gap += 1
+            text = None
         for g in word[1:]:
             g["text"] = ""
-        log_items.append({"native": native, "ocr": text or None})
+        item = {"native": native, "ocr": readings[0] or None, "ocr_second_model": readings[1] or None,
+                "result": text, "both_models_agree": agreed}
+        if crop_readings:
+            item["word_crop_readings"] = crop_readings
+        log_items.append(item)
     kept = any(item.get("kept_native_digits") for item in log_items)
-    if not n_ocr and not n_gap and not kept:  # unreadable text outside any word (rare): mark it
+    if not n_ocr and not n_gap and not kept and not verified:  # unreadable text outside any word (rare)
         copy["text"] = glyphvote.UNREADABLE.sub(GAP, copy["text"])
         return {**copy, "gap": True}, 0, 1, [{"native": line["text"], "ocr": None}]
     copy["text"] = glyphvote.line_text(glyphs)
@@ -377,7 +467,33 @@ def typography_cues(pages: list[dict]) -> dict:
                 marked += 1
     merged = merge_heading_lines(pages)
     return {"body_size": body, "footnote_size_ratio": round(ratio, 3), "heading_face_lines": marked,
-            "heading_lines_merged": merged}
+            "heading_lines_merged": merged, "paragraph_gap_ratio": paragraph_gap_ratio(pages, body)}
+
+
+def paragraph_gap_ratio(pages: list[dict], body: float) -> float:
+    """The line distance, as a multiple of the normal line distance, above which a new paragraph starts.
+
+    v17 uses 1.5. Many books space paragraphs only 1.2-1.4 lines apart (Types: 19.2 pt within a
+    paragraph, 24.9-26.7 pt between paragraphs). When the book's body-line distances show that
+    second, wider group (at least 4 % of them between 1.18 and 1.7 times the usual distance), the
+    threshold is put between the two groups; otherwise 1.5 is kept.
+    """
+    from statistics import median
+
+    gaps = []
+    for page in pages:
+        lines = [l for l in visible(page) if abs(l.get("size", 0) - body) < 0.8
+                 and page["height"] * 0.08 < l["top"] < page["height"] * 0.9]
+        lines.sort(key=lambda l: l["top"])
+        gaps += [b["top"] - a["top"] for a, b in zip(lines, lines[1:]) if 0 < b["top"] - a["top"] < body * 3]
+    if len(gaps) < 20:
+        return 1.5
+    usual = median(gaps)
+    wide = [g for g in gaps if 1.18 * usual <= g <= 1.7 * usual]
+    tight = [g for g in gaps if g <= 1.12 * usual]
+    if len(wide) >= 0.04 * len(gaps) and len(tight) >= 0.5 * len(gaps):
+        return round(min(1.5, max(1.15, (max(tight) / usual + min(wide) / usual) / 2)), 3)
+    return 1.5
 
 
 def merge_heading_lines(pages: list[dict]) -> int:
@@ -599,6 +715,14 @@ def demote_plan_and_front_labels(pages: list[dict], body_size: float) -> dict:
     return {"plan_items_demoted": plan_items, "front_labels_demoted": labels}
 
 
+def line_matcher(item: dict):
+    """Test for the line an override names: its start (or any part with contains: true), kashida ignored."""
+    wanted = item["text"].replace("ـ", "").strip()
+    if item.get("contains"):
+        return lambda text: wanted in text.replace("ـ", "")
+    return lambda text: text.replace("ـ", "").strip().startswith(wanted)
+
+
 def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, list[dict]]:
     """Book-specific heading decisions from a correction file, as structure.assemble decisions (text = line start).
 
@@ -609,7 +733,7 @@ def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, l
     for item in overrides:
         page = next((p for p in pages if p["number"] == item["page"]), None)
         # the override names the start of the line (a heading's own words), unless contains: true
-        match = (lambda t: item["text"] in t) if item.get("contains") else (lambda t: t.strip().startswith(item["text"]))
+        match = line_matcher(item)
         hits = [n for n, l in enumerate(page["lines"]) if not l.get("hidden") and match(l["text"])] if page else []
         for n in hits:
             line = page["lines"][n]
@@ -624,6 +748,24 @@ def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, l
                     "kind": "division", "code": "h", "ordinal": False}}
         report.append({**{k: item.get(k) for k in ("page", "text", "role", "basis", "file")}, "applied": len(hits)})
     return decisions, report
+
+
+def paragraph_overrides(pages: list[dict], overrides: list[dict], decisions: dict) -> list[dict]:
+    """Book-specific paragraph decisions from a correction file, merged into structure.assemble decisions.
+
+    Each override names a page, the start of a line (or any text in it with contains: true) and
+    action «break» (the line starts a new paragraph) or «join» (the line continues the paragraph
+    above). Returns a report with how many lines each override matched.
+    """
+    report = []
+    for item in overrides:
+        page = next((p for p in pages if p["number"] == item["page"]), None)
+        match = line_matcher(item)
+        hits = [n for n, l in enumerate(page["lines"]) if not l.get("hidden") and match(l["text"])] if page else []
+        for n in hits:
+            decisions.setdefault(f"{item['page']}:{n}", {})["action"] = item["action"]
+        report.append({**{k: item.get(k) for k in ("page", "text", "action", "basis", "file")}, "applied": len(hits)})
+    return report
 
 
 def hide_contents_pages(pages: list[dict]) -> list[int]:
@@ -681,7 +823,8 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
                 title_ar: str | None = None, corrections: list[dict] | None = None,
-                supplied: list[dict] | None = None, headings: list[dict] | None = None) -> dict:
+                supplied: list[dict] | None = None, headings: list[dict] | None = None,
+                paragraphs: list[dict] | None = None) -> dict:
     """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
@@ -755,12 +898,26 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                     layout_fixes.update(counts)
         # 5. unreadable words → OCR words (marked) or ⟦?⟧; impossible diacritics; text only OCR sees
         stats, word_log, mark_log = {}, [], []
+
+        def word_reader(pdf_page, number):
+            def reread(box):  # the word alone, a little padded, as one word (psm 8) with both models
+                x0, y0, x1, y1 = box
+                pad = max(y1 - y0, 4) * 0.35  # room for dots and marks above and below, not for neighbours
+                clip = (x0 - 0.8, y0 - pad, x1 + 0.8, y1 + pad)
+                found = []
+                for model in ("ara", "script/Arabic"):
+                    result = ocrwords.read_words(pdf_page, tools, cache, identity=f"{_sha(source)}:{number}",
+                                                 model=model, psm=8, clip=clip, timeout=60)
+                    found.append(" ".join(w["text"] for w in result.get("words") or []))
+                return found
+            return reread
         for page in pages:
             number = page["number"]
             words = ocr.get(number, {}).get("words") or []
             check = glyphvote.GlyphVotes()
             agree = Counter()
             inserted = gaps = added = 0
+            words2 = None  # the second OCR model, read only for pages with unreadable non-number words
             if number in scanned or number in empty_pages:
                 if words:
                     lines = ocr_lines(words)
@@ -780,7 +937,13 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                     if line.get("hidden") or not line["text"].strip():
                         continue
                     if glyphvote.unreadable(line["text"]):
-                        line, n_ocr, n_gap, items = ocr_patch(line, words)
+                        if words2 is None and tools and any(
+                                glyphvote.unreadable(g["text"]) and not re.search(r"\d", "".join(x["text"] for x in w))
+                                for w in glyphvote.native_words(line) for g in w):
+                            words2 = ocrwords.read_words(doc[number - 1], tools, cache, identity=f"{_sha(source)}:{number}",
+                                                         model="script/Arabic").get("words") or []
+                        line, n_ocr, n_gap, items = ocr_patch(line, words, words2,
+                                                              reread=word_reader(doc[number - 1], number) if tools else None)
                         inserted += n_ocr
                         gaps += n_gap
                         word_log.extend({"pdf_page": number, **item} for item in items)
@@ -859,12 +1022,16 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         for item in heading_report:
             if not item["applied"]:
                 log(f"  heading override not applied (text not found): page {item['page']} {item['text']!r}")
+        paragraph_report = paragraph_overrides(enriched["pages"], paragraphs or [], decisions)
+        for item in paragraph_report:
+            if not item["applied"]:
+                log(f"  paragraph override not applied (text not found): page {item['page']} {item['text']!r}")
         # Only a title read from the pages drives the v17 title/cover detection: a supplied title can match a
         # later section title (e.g. «تعريف الحماية القضائية للمتضرر…» on p.17) and pull every earlier page
         # into the cover.
         config = {"title_ar": detected_title or "", "source_files": [], "articles_require_strong": True,
                   "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True,
-                  "list_continuation": True}
+                  "list_continuation": True, "sentence_continuation": True, "paragraph_gap_ratio": cues["paragraph_gap_ratio"]}
         assembled = assemble(config, enriched["pages"], decisions)
         for unit in assembled["units"]:  # levels fixed by a correction file
             first = (unit.get("heading_lines") or [None])[0]
@@ -899,6 +1066,9 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "corrections": correction_report,
         "supplied": supplied_report,
         "heading_overrides": heading_report,
+        "paragraph_overrides": paragraph_report,
+        "paragraph_candidates": [{k: i.get(k) for k in ("kind", "page", "line", "text")} for i in assembled["issues"]
+                                 if i["kind"] in ("paragraph-boundary", "short-line-paragraph-break")],
         "glyph_coded_lines": coded_lines,
         "layout_fixes": layout_fixes,
         "ocr_word_log": word_log,

@@ -157,18 +157,8 @@
       ]
     },
     "paragraph-boundary": {
-      "count": 4,
+      "count": 2,
       "examples": [
-        {
-          "pdf_page": 11,
-          "line": 8,
-          "text": "وبعد.."
-        },
-        {
-          "pdf_page": 12,
-          "line": 3,
-          "text": "وقد كان من أبرز صور هذه الحماية في النظام القضائي السعودي، ما"
-        },
         {
           "pdf_page": 12,
           "line": 12,
@@ -312,6 +302,182 @@
   },
   "ocr_unavailable": false,
   "ocr_word_replacements": [],
+  "paragraph_candidates": [
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 2,
+      "text": "الجمعية العلمية القضائية السعودية"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 3,
+      "text": "الدراسات القضائية (105)"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 4,
+      "text": "الحماية القضائية للمتضرر في القضاء الإداري السعودي"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 6,
+      "text": "دراسة تأصيلية متبعة بتطبيقات قضائية"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 7,
+      "text": "تأليف"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 1,
+      "line": 8,
+      "text": "أنس بن عايد الجمعة"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 0,
+      "text": "الطبعة الأولى"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 1,
+      "text": "1447هـ - 2026م"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 2,
+      "text": "جميع الحقوق محفوظة"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 3,
+      "text": "للنشر والتوزيع وطلبات النسخ:"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 5,
+      "text": "الجمعية العلمية القضائية السعودية"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 6,
+      "text": "مركز قضاء للبحوث والدراسات"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 7,
+      "text": "qadha.org.sa/ar/books @qdha"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 8,
+      "text": ""
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 10,
+      "text": ""
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 2,
+      "line": 12,
+      "text": ""
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 2,
+      "text": "الدراسات القضائية (105)"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 3,
+      "text": "الحماية القضائية للمتضرر في القضاء الإداري السعودي"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 5,
+      "text": "دراسة تأصيلية متبعة بتطبيقات قضائية"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 6,
+      "text": "تأليف"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 3,
+      "line": 7,
+      "text": "أنس بن عايد الجمعة"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 4,
+      "line": 0,
+      "text": "بسم الله الرحمن الرحيم"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 5,
+      "line": 3,
+      "text": ""
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 9,
+      "line": 4,
+      "text": "الحمد لله وحده، والصلاة والسلام على من لا نبي بعده، محمد بن"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 9,
+      "line": 6,
+      "text": "فتهدف الجمعية العلمية القضائية السعودية (قضاء) دومًا إلى المشاركة"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 10,
+      "line": 9,
+      "text": "m@qadha.org.sa"
+    },
+    {
+      "kind": "short-line-paragraph-break",
+      "page": 11,
+      "line": 4,
+      "text": "الحمد لله الذي وسِــع علمه كل شيء، وأحصى كل شيء عددًا، وأرسل"
+    },
+    {
+      "kind": "paragraph-boundary",
+      "page": 12,
+      "line": 12,
+      "text": "ويهدف البحث إلى تحليل هذه الدعوى من حيث التأصيل الفقهي والنظامي،"
+    },
+    {
+      "kind": "paragraph-boundary",
+      "page": 21,
+      "line": 7,
+      "text": "المضرة وهي خلاف المنفعة[^21-1]"
+    }
+  ],
   "diacritic_changes": [
     {
       "pdf_page": 5,
