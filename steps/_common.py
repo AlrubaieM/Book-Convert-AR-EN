@@ -300,7 +300,8 @@ def convert_books(inputs: list[Path], output: Path, *, everything: bool = False,
             results.append({"source": source.name, "action": "FAILED", "folder": None, "ok": False, "error": error})
             continue
         target = output / title
-        if (target / "structure.json").is_file() and target not in known.get(bundle.file_sha256(source), []):
+        current_bundles = {f for folders in known.values() for f in folders}
+        if target in current_bundles and target not in known.get(bundle.file_sha256(source), []):
             error = f"the folder «{title}» holds another book; choose another title"
             print(f"  FAILED       {source.name}: {error}")
             results.append({"source": source.name, "action": "FAILED", "folder": None, "ok": False, "error": error})
