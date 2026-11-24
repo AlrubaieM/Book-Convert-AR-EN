@@ -1,0 +1,4 @@
+  File "<string>", line 14
+    print('footer journal lines:', len(re.findall(r'<span dir=\
+                                                  ^
+SyntaxError: unterminated string literal (detected at line 14)

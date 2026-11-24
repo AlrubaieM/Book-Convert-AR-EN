@@ -1,0 +1,93 @@
+[
+  {
+    "order": 1,
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\qadeda.pdf",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Administrative Justice - The Board of Grievances in Saudi Arabia\\Administrative Justice - The Board of Grievances in Saudi Arabia.md",
+    "pages": 407,
+    "statuses": {
+      "review-needed": 407
+    },
+    "ocr_pages": 407,
+    "blank_without_text": [
+      4,
+      12,
+      76,
+      78,
+      200,
+      264,
+      282
+    ],
+    "nonblank_without_text": [],
+    "nul_count": 0,
+    "replacement_count": 0,
+    "fallback": null,
+    "title_ar": "القضاء الإداري: ديوان المظالم في المملكة العربية السعودية — قضاء الإلغاء - قضاء التعويض، دراسة مقارنة",
+    "title_en": "Administrative Justice - The Board of Grievances in Saudi Arabia",
+    "markdown_sha256": "00b8722034aa281e81f3a394319931cf89aabfd9e1c864bdae6abc6174415852"
+  },
+  {
+    "order": 2,
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\مبادئ-علم-القانون.pdf",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Principles of Legal Science\\Principles of Legal Science.md",
+    "pages": 123,
+    "statuses": {
+      "review-needed": 123
+    },
+    "ocr_pages": 50,
+    "blank_without_text": [],
+    "nonblank_without_text": [],
+    "nul_count": 0,
+    "replacement_count": 0,
+    "fallback": null,
+    "title_ar": "مبادئ علم القانون",
+    "title_en": "Principles of Legal Science",
+    "markdown_sha256": "6a4a147211fb95bb4a71241ed0f99c58c240bfc21a3e123b41baf4c5a9a78273"
+  },
+  {
+    "order": 3,
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\91444_text.pdf",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Administrative Justice and Its Applications in Saudi Arabia\\Administrative Justice and Its Applications in Saudi Arabia.md",
+    "pages": 239,
+    "statuses": {
+      "review-needed": 239
+    },
+    "ocr_pages": 239,
+    "blank_without_text": [],
+    "nonblank_without_text": [
+      4,
+      10,
+      36,
+      44,
+      68,
+      152,
+      154,
+      214,
+      225,
+      230,
+      238
+    ],
+    "nul_count": 0,
+    "replacement_count": 0,
+    "fallback": null,
+    "title_ar": "القضاء الإداري وتطبيقاته في المملكة العربية السعودية",
+    "title_en": "Administrative Justice and Its Applications in Saudi Arabia",
+    "markdown_sha256": "f5d4d68d8f314d66e783641a5722eee712f3ba5b84e868ae52bbb3a538bda33f",
+    "invisible_scan_text_pages": 228,
+    "textless_page_visual_check": {
+      "finding": "No visible text on the contact sheet. Nonwhite pixels are sparse scan marks.",
+      "ink_fraction_below_224": {
+        "4": 5.051836232648041e-05,
+        "10": 0.000270935960591133,
+        "36": 0.00030733394106200585,
+        "44": 0.0003797036126476815,
+        "68": 0.0002667943481233455,
+        "152": 0.00022627086978960646,
+        "154": 0.0003199568715669011,
+        "214": 0.0007856483110485574,
+        "225": 0.00017538265306122448,
+        "230": 0.0001862121698167101,
+        "238": 0.00020998136892581167
+      }
+    }
+  }
+]

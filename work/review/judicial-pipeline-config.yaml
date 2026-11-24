@@ -1,0 +1,16 @@
+doc_id: Judicial-apprenticeship-in-criminal-courts
+doc_type: guide
+title_ar: أسس الملازمة القضائية في المحاكم الجزائية
+title_en: Foundations of Judicial Apprenticeship in Criminal Courts
+title_en_basis: descriptive
+source_files:
+- original_name: أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf
+  sha256: 2afac4d15d6232df90d977d925b4e853655b716bcc3cb95ac05021c346fb3d24
+  source_path: أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf
+  role: part
+proposed:
+- title_ar
+- title_en
+- doc_id
+calibration: {}
+decisions: {}

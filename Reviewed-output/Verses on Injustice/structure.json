@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "ايات الظلم.md",
+    "sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131"
+  },
+  "markdown": {
+    "file": "Verses on Injustice.md",
+    "sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131"
+  },
+  "sections": [
+    {
+      "title": "الآيات والأحاديث مرتبة حسب الموضوعات",
+      "level": 1,
+      "markdown_line": 1
+    },
+    {
+      "title": "فهرس الموضوعات",
+      "level": 2,
+      "markdown_line": 5
+    },
+    {
+      "title": "الظلم",
+      "level": 2,
+      "markdown_line": 14
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 16
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 42
+    },
+    {
+      "title": "الزور",
+      "level": 2,
+      "markdown_line": 92
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 94
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 116
+    },
+    {
+      "title": "الاعتداء والأذى",
+      "level": 2,
+      "markdown_line": 172
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 174
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 196
+    },
+    {
+      "title": "العقد",
+      "level": 2,
+      "markdown_line": 258
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 260
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 286
+    },
+    {
+      "title": "الوفاء",
+      "level": 2,
+      "markdown_line": 328
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 330
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 362
+    },
+    {
+      "title": "الصدق",
+      "level": 2,
+      "markdown_line": 396
+    },
+    {
+      "title": "الآيات",
+      "level": 3,
+      "markdown_line": 398
+    },
+    {
+      "title": "الأحاديث",
+      "level": 3,
+      "markdown_line": 426
+    }
+  ]
+}

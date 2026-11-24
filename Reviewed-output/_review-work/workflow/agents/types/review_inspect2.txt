@@ -1,0 +1,51 @@
+p1: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=10
+p2: native=Y agree=False forced_ocr=False unread_bands=4 ocr_digit=43
+p3: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=25
+p4: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=23
+p5: native=- agree=True forced_ocr=False unread_bands=8 ocr_digit=11
+p6: native=Y agree=False forced_ocr=False unread_bands=2 ocr_digit=63
+p7: native=Y agree=False forced_ocr=False unread_bands=10 ocr_digit=32
+p8: native=Y agree=False forced_ocr=False unread_bands=2 ocr_digit=23
+p9: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=30
+p10: native=- agree=True forced_ocr=False unread_bands=4 ocr_digit=12
+p11: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=23
+p12: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=15
+p13: native=Y agree=False forced_ocr=False unread_bands=6 ocr_digit=19
+p14: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=22
+p15: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=15
+p16: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=15
+p17: native=Y agree=False forced_ocr=False unread_bands=2 ocr_digit=34
+p18: native=Y agree=False forced_ocr=False unread_bands=2 ocr_digit=83
+p19: native=Y agree=False forced_ocr=False unread_bands=2 ocr_digit=52
+p20: native=Y agree=False forced_ocr=False unread_bands=8 ocr_digit=29
+p21: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=17
+p22: native=- agree=True forced_ocr=False unread_bands=4 ocr_digit=17
+p23: native=Y agree=False forced_ocr=False unread_bands=4 ocr_digit=40
+p24: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=10
+p25: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=12
+p26: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=9
+p27: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=28
+p28: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=4
+p29: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=19
+p30: native=- agree=True forced_ocr=False unread_bands=4 ocr_digit=18
+p31: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=8
+p32: native=- agree=True forced_ocr=False unread_bands=0 ocr_digit=10
+p33: native=Y agree=False forced_ocr=False unread_bands=4 ocr_digit=30
+p34: native=- agree=True forced_ocr=False unread_bands=4 ocr_digit=14
+p35: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=37
+p36: native=Y agree=False forced_ocr=False unread_bands=4 ocr_digit=35
+p37: native=- agree=True forced_ocr=False unread_bands=2 ocr_digit=7
+p38: native=- agree=True forced_ocr=False unread_bands=4 ocr_digit=10
+pages with primary_native: 12/38
+
+=== p3 primary_native:
+None
+unread bands (ara): [[552.24, 553.44]]
+
+=== p10 primary_native:
+None
+unread bands (ara): [[300.24, 312.48], [561.36, 562.56]]
+
+=== p38 primary_native:
+None
+unread bands (ara): [[0.0, 176.64], [269.52, 278.88]]

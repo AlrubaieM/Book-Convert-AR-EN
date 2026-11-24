@@ -1,0 +1,9 @@
+page 2 rect=Rect(0.0, 0.0, 481.8900146484375, 680.3150024414062) rotation=0
+images=0 drawings=624
+(97.3, 534.7, 207.2, 552.1) [('AvenirLTStd-Heavy', 7.3), ('AvenirLTStd-Heavy', 8.7), ('FontAwesome', 17.5)] |  qadha.org.sa/ar/books
+(97.3, 560.7, 182.2, 578.1) [('AvenirLTStd-Heavy', 7.3), ('AvenirLTStd-Heavy', 8.7), ('FontAwesome', 17.5)] |  m@qadha.org.sa
+(97.3, 586.7, 176.5, 604.1) [('AvenirLTStd-Heavy', 7.3), ('AvenirLTStd-Heavy', 8.7), ('FontAwesome', 17.5)] |  966538999887
+(221.4, 534.7, 266.5, 552.1) [('AvenirLTStd-Heavy', 7.3), ('AvenirLTStd-Heavy', 8.7), ('FontAwesome6Brands-Regul', 17.5)] | SQUARE-X-TWITTER @qdha
+(221.4, 561.8, 284.2, 578.3) [('AvenirLTStd-Heavy', 8.7), ('FontAwesome', 16.4)] | /qadha_ksa
+(221.4, 587.0, 321.8, 604.4) [('AvenirLTStd-Heavy', 7.3), ('AvenirLTStd-Heavy', 8.7), ('FontAwesome', 17.5)] |    /qadha.ksa
+(176.8, 401.1, 305.1, 428.2) [('mylotus-Bold', 14.0)] | :للنرش والتوزيع وطلبات النسخ

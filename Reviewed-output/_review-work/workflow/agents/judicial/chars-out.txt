@@ -1,0 +1,14 @@
+   68.7 U+0020 ' ' mylotus 13.0
+   70.9 U+060C '،' mylotus 13.0
+   74.6 U+0029 ')' mylotus 13.0
+   78.9 U+0032 '2' mylotus 13.0
+   85.4 U+0037 '7' mylotus 13.0
+   91.9 U+0036 '6' mylotus 13.0
+   98.4 U+002F '/' mylotus 13.0
+  104.9 U+0032 '2' mylotus 13.0
+  111.4 U+0028 '(' mylotus 13.0
+  115.7 U+0020 ' ' mylotus 13.0
+  117.9 U+0628 'ب' mylotus 13.0
+  128.1 U+0627 'ا' mylotus 13.0
+  131.1 U+0647 'ه' mylotus 13.0
+  136.8 U+0648 'و' mylotus 13.0

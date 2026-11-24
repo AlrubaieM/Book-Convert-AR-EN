@@ -1,0 +1,13 @@
+doc_id: Civil-transactions-law
+doc_type: law
+title_ar: نظام المعاملات المدنية
+title_en: Civil Transactions Law
+title_en_basis: descriptive
+source_files:
+  - original_name: Civil-transactions-law-moj-export.pdf
+    sha256: 16b5abd952a9fb836a191a0ab6e0b415eca63225a5493d7fd06e9f45ffbcaf8a
+    role: part
+furniture_patterns:
+  - '^\.$'
+ordinal_headings:
+  - '^(?:اولا|ثانيا): التزامات (?:البائع|المشتري)$'

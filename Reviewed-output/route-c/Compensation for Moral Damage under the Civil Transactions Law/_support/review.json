@@ -1,0 +1,138 @@
+{
+  "pages_to_check": [
+    {
+      "pdf_page": 1,
+      "status": "review",
+      "ocr_agreement": 0.769,
+      "gaps": 0,
+      "ocr_lines": 0
+    }
+  ],
+  "structure_findings": {
+    "furniture-variant": {
+      "count": 1,
+      "examples": [
+        {
+          "pdf_page": 2,
+          "line": 24,
+          "text": "واتساب/ 0508909385 الإيميل/ Alrubaahmad@gmail.com القصيم/ بريدة"
+        }
+      ]
+    },
+    "short-line-paragraph-break": {
+      "count": 14,
+      "examples": [
+        {
+          "pdf_page": 3,
+          "line": 22,
+          "text": "الفرع الأول: تعريف الضرر المعنوي لغةً"
+        },
+        {
+          "pdf_page": 3,
+          "line": 23,
+          "text": "الفرع الثاني: تعريف الضرر المعنوي اصطلاحًا"
+        },
+        {
+          "pdf_page": 3,
+          "line": 24,
+          "text": "الفرع الثالث: صور الضرر المعنوي"
+        },
+        {
+          "pdf_page": 4,
+          "line": 3,
+          "text": "المطلب الثاني: التعويض وطرق تقديره وجبره"
+        },
+        {
+          "pdf_page": 4,
+          "line": 4,
+          "text": "الفرع الأول: ماهية التعويض"
+        },
+        {
+          "pdf_page": 4,
+          "line": 5,
+          "text": "الفرع الثاني: المبادئ التي تحكم الضرر في الفقه الإسلامي"
+        },
+        {
+          "pdf_page": 4,
+          "line": 6,
+          "text": "الفرع الثالث: طرق تقدير الضرر المعنوي"
+        },
+        {
+          "pdf_page": 10,
+          "line": 17,
+          "text": "ويُعرف التعويض اصطلاحًا بأنه:\" المال الذي يُحكم به على من أوقع ضررًا على غيره في نفس أو مال"
+        },
+        {
+          "pdf_page": 12,
+          "line": 3,
+          "text": "وكما يزال الضرر بأخذ المتضرر نظير ماله، يزال كذلك بتغريم صاحب الفعل الضار قيمة المُتلَف"
+        },
+        {
+          "pdf_page": 12,
+          "line": 6,
+          "text": "وإذا كان الضرر مما شأنه الاستمرار إذا لم يُزل عينًا، وقد نتجت عنه أضرارٌ قبل ذلك، فلا بد من"
+        },
+        {
+          "pdf_page": 12,
+          "line": 15,
+          "text": "وتطبيقًا لهذا المبدأ، فلا يجوز لإنسان محتاج أن يدفع الهلاك عن نفسه بأن يأخذ مالًا من محتاجٍ"
+        },
+        {
+          "pdf_page": 12,
+          "line": 19,
+          "text": "ويستثنى من هذه المسألة حالتين، وهما:"
+        },
+        {
+          "pdf_page": 13,
+          "line": 3,
+          "text": "الثانية: وهي توقّي الضرر العام؛ وذلك بالتضحية بالضرر الخاص؛ لأن الضرر الخاص لا يكون في"
+        },
+        {
+          "pdf_page": 15,
+          "line": 10,
+          "text": "انتهى"
+        }
+      ]
+    },
+    "cross-page-paragraph-join": {
+      "count": 2,
+      "examples": [
+        {
+          "pdf_page": 7,
+          "line": 3,
+          "text": "سببًا للتعويض[^7]، والواقع أنَّ هذه التفرقة بين مصطلح الضرر المعنوي ومصطلح الضرر الأدبي لا"
+        },
+        {
+          "pdf_page": 8,
+          "line": 3,
+          "text": "الأضرار المعنوية الخاصة والتي يصعب معها تقديرها بالنقود، ولما تتميز به الأضرار المعنوية أيضًا"
+        }
+      ]
+    },
+    "paragraph-boundary": {
+      "count": 1,
+      "examples": [
+        {
+          "pdf_page": 12,
+          "line": 13,
+          "text": "... ولا ضرار\"، فمعنى (لا ضرار) في هذا الحديث تعني عند جُلّ الفقهاء: عدم جواز مقابلة الضرر"
+        }
+      ]
+    }
+  },
+  "reader_findings": {
+    "glyph_mapping_requires_atlas_review": 141,
+    "ocr-unread-ink-band": 2,
+    "ocr-missing-text": 2,
+    "image-content-review": 1
+  },
+  "reader_provenance": {
+    "primary_failed_fonts": [],
+    "second_reader_pages": []
+  },
+  "ocr_unavailable": false,
+  "ocr_word_replacements": [],
+  "diacritic_changes": [],
+  "seconds": 4.9,
+  "ocr_errors": {}
+}

@@ -1,0 +1,19 @@
+.venv/
+.qalam/
+work/staging/
+work/conversions/
+/output/
+work/recovery/
+work/renders/
+work/cache/
+__pycache__/
+*.pdf
+
+# Large regenerable evidence (re-create with the scripts; kept on disk, not in git)
+work/session/*-readers.json
+work/session/primary-sample.json
+work/session/civil-assembly.json
+work/review/*.png
+work/review/*-primary.json
+work/review/*-second.json
+Reviewed-output/_checks/

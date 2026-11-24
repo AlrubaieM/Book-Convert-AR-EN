@@ -1,0 +1,42 @@
+[
+  {
+    "previous": {
+      "item_id": "a4ffd69a224de5ca",
+      "kind": "seeded-sample",
+      "page": 5,
+      "line": 10,
+      "observed_text": "بحسبك في القوم أن يعلموا أنكَ فيهم غنيّ مضر .",
+      "source_lines": [
+        {
+          "page": 5,
+          "line": 10
+        }
+      ],
+      "crop_path": "work\\renders\\sample-review\\seeded-block-6.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open",
+      "seed": 18246616272878105846
+    },
+    "current": {
+      "item_id": "597386225b779d72",
+      "kind": "seeded-sample",
+      "page": 5,
+      "line": 11,
+      "observed_text": "بحسبك في القوم أن يعلموا … أنكَ فيهم غنيّ مضــــــــــــــــــــــــــــر .",
+      "source_lines": [
+        {
+          "page": 5,
+          "line": 11
+        }
+      ],
+      "crop_path": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-review\\seeded-block-6.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open",
+      "seed": 18246616272878105846
+    }
+  }
+]

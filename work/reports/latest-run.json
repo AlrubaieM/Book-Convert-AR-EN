@@ -1,0 +1,12 @@
+{
+  "started": "2026-11-09T07:34:38.122508+00:00",
+  "stage": "scan",
+  "results": [
+    {
+      "passed": true,
+      "doc_id": "Judicial-apprenticeship-in-criminal-courts",
+      "stage": "scan"
+    }
+  ],
+  "failed": 0
+}

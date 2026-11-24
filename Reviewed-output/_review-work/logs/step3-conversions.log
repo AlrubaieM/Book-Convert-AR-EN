@@ -1,0 +1,130 @@
+Step 3 conversions started 2026-11-24T10:33:22.6001248+03:00
+inputs: judicial=C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\input\الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf | types=C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\input\أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf | moral=C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\input\‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf | docx=C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\input\القواعد الفقهية.docx | md=C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\input\ايات الظلم.md
+
+=== convert-text.py direct (expect refusal: no --output option, output/ exists) | START 2026-11-24T10:33:22.7928640+03:00
+Installed 3 packages in 235ms
+Conversion failed: Output already exists: C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\output\Islamic Legal Maxims
+=== convert-text.py direct (expect refusal: no --output option, output/ exists) | EXIT 1 | 2.4 s
+
+=== convert.py moral-damage | START 2026-11-24T10:33:25.2280383+03:00
+Downloading pypdfium2 (4.0MiB)
+ Downloaded pypdfium2
+Installed 15 packages in 3.61s
+Reading 15 PDF pages through two native readers…
+Checking tables and image text…
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\Compensation for Moral Damage under the Civil Transactions Law\Compensation for Moral Damage under the Civil Transactions Law.md | 15 pages | 15 pages need text review
+=== convert.py moral-damage | EXIT 0 | 35.3 s
+
+=== convert.py moral-damage run 2 (determinism) | START 2026-11-24T10:34:00.5710521+03:00
+Reading 15 PDF pages through two native readers…
+Checking tables and image text…
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\_checks\determinism-moral-run2\Compensation for Moral Damage under the Civil Transactions Law.md | 15 pages | 15 pages need text review
+=== convert.py moral-damage run 2 (determinism) | EXIT 0 | 23.9 s
+
+=== convert.py judicial (trimmed input) | START 2026-11-24T10:34:24.4767351+03:00
+Reading 24 PDF pages through two native readers…
+Checking tables and image text…
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\Judicial Protection for Injured Parties in Saudi Administrative Justice\Judicial Protection for Injured Parties in Saudi Administrative Justice.md | 24 pages | 24 pages need text review
+=== convert.py judicial (trimmed input) | EXIT 0 | 38.7 s
+
+=== apply-review.py stale review on new judicial draft (expect hash refusal) | START 2026-11-24T10:35:03.2302698+03:00
+Installed 3 packages in 98ms
+Review failed: Review hashes do not match the draft Markdown and its source PDF
+=== apply-review.py stale review on new judicial draft (expect hash refusal) | EXIT 1 | 0.8 s
+
+=== convert.py types (scanned) | START 2026-11-24T10:35:04.0347767+03:00
+Reading 38 PDF pages through two native readers…
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+1 extra bytes in post.stringData array
+Checking tables and image text…
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\Types of Administrative Decisions and Criteria for Distinguishing Them\Types of Administrative Decisions and Criteria for Distinguishing Them.md | 38 pages | 38 pages need text review
+=== convert.py types (scanned) | EXIT 0 | 451.8 s
+
+=== convert-text docx with heading pattern (wrapper) | START 2026-11-24T10:42:35.8619099+03:00
+Installed 3 packages in 67ms
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\Islamic Legal Maxims\Islamic Legal Maxims.md
+=== convert-text docx with heading pattern (wrapper) | EXIT 0 | 1 s
+
+=== convert-text docx WITHOUT heading pattern (wrapper) | START 2026-11-24T10:42:36.8903576+03:00
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\_checks\docx-no-heading-pattern\Islamic Legal Maxims\Islamic Legal Maxims.md
+=== convert-text docx WITHOUT heading pattern (wrapper) | EXIT 0 | 0.9 s
+
+=== convert-text md (wrapper) | START 2026-11-24T10:42:37.8099223+03:00
+C:\Users\rubaie\Projects\Codex-Book-Convert-Claude-Review\Reviewed-output\Verses on Injustice\Verses on Injustice.md
+=== convert-text md (wrapper) | EXIT 0 | 0.7 s
+
+Step 3 conversions finished 2026-11-24T10:42:38.5396390+03:00

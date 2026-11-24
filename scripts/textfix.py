@@ -1,0 +1,109 @@
+"""Curated glyph profiles and impossible-diacritic repairs for native PDF lines.
+
+Both kinds of repair are counted so structure.json can list what was changed.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+import re
+import unicodedata as ud
+
+import yaml
+
+from glyphvote import font_family, line_text
+
+PRIVATE_USE = re.compile("[-]")
+TANWEEN = "ًٌٍ"
+MARKS = "ً-ْٰ"
+WORD = re.compile("[ء-يً-ْٰـ]+")
+LETTERS = re.compile("[ء-غف-ي]")
+DOUBLED = re.compile("([" + MARKS + r"])\1+")
+LA = ("لا", "ولا", "فلا", "إلا", "وإلا", "ألا")  # particles that never take tanween
+
+
+def load_profile(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return [{**rule, "pattern": re.compile(rule["font"])} for rule in data.get("rules", [])]
+
+
+def _matches(rule: dict, glyph: dict) -> bool:
+    if not rule["pattern"].search(font_family(glyph)):
+        return False
+    if rule.get("gid") is not None and glyph.get("gid") != rule["gid"]:
+        return False
+    if "from" in rule:
+        return ud.normalize("NFC", glyph.get("text", "")) == ud.normalize("NFC", rule["from"])
+    char = rule.get("char")
+    if char == "any":
+        return bool(glyph.get("text", "").strip())
+    if char == "any-private-use":
+        return bool(PRIVATE_USE.search(glyph.get("text", "")))
+    return bool(char) and char in glyph.get("text", "")
+
+
+def apply_profile(line: dict, rules: list[dict]) -> tuple[dict, Counter]:
+    used = Counter()
+    glyphs = line.get("logical_glyphs") or line.get("glyphs") or []
+    hits = [(i, rule) for i, g in enumerate(glyphs) for rule in rules if _matches(rule, g)]
+    if not hits:
+        return line, used
+    copy = deepcopy(line)
+    glyphs = copy.get("logical_glyphs") or copy.get("glyphs")
+    for i, rule in hits:
+        glyph = glyphs[i]
+        glyph["repaired_from"] = glyph["text"]
+        glyph["text"] = rule["text"]
+        used[(rule["font"], rule.get("gid"), rule.get("from", rule.get("char")), rule["text"])] += 1
+    copy["text"] = line_text(glyphs)
+    copy["repaired"] = True
+    return copy, used
+
+
+def fix_marks(text: str) -> tuple[str, Counter, list]:
+    """Remove or move diacritics that Arabic orthography never allows.
+
+    Returns the new text, counts by kind, and (before, after) word pairs for the review file.
+    - the same mark twice in a row («أولًًا» → «أولًا»);
+    - tanween on the particle «لا» («لًا نبي» → «لا نبي»);
+    - tanween with exactly one letter after it (not alef/alef maqsura) is a mark extracted one
+      position early: it is moved after that letter («كتاًب» → «كتابً»);
+    - tanween with two or more letters after it in the same word is deleted («حالًات» → «حالات»);
+      tanween fath before a final alef or alef maqsura is its normal seat and is kept.
+    """
+    counts, changes = Counter(), []
+
+    def word(match):
+        original = match.group(0)
+        w = DOUBLED.sub(r"\1", original)
+        if w != original:
+            counts["doubled-mark"] += 1
+        base = "".join(LETTERS.findall(w))
+        out, carry = [], ""
+        for i, char in enumerate(w):
+            if char in TANWEEN:
+                rest = "".join(LETTERS.findall(w[i + 1:]))
+                if base in LA:
+                    counts["tanween-on-la"] += 1
+                    continue
+                if rest == "" or (char == "ً" and rest in ("ا", "ى")):
+                    out.append(char)
+                elif len(rest) == 1:
+                    counts["tanween-moved"] += 1
+                    carry = char
+                else:
+                    counts["tanween-inside-word"] += 1
+                continue
+            out.append(char)
+        if carry:
+            out.append(carry)
+        result = "".join(out)
+        if result != original:
+            changes.append((original, result))
+        return result
+
+    return WORD.sub(word, text), counts, changes

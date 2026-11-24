@@ -1,0 +1,54 @@
+y=37.6 fonts=['Calibri'] :: ]]
+y=37.6 fonts=['Calibri'] ::  
+y=51.0 fonts=['Calibri'] ::  
+y=64.4 fonts=['Calibri'] ::  
+y=77.9 fonts=['Calibri'] ::  
+y=91.2 fonts=['Calibri'] ::  
+y=104.7 fonts=['Calibri'] ::  
+y=755.6 fonts=['ArialMT'] ::  
+y=768.2 fonts=['ArialMT'] ::  
+y=780.9 fonts=['ArialMT'] ::  
+y=795.3 fonts=['Calibri'] ::  
+y=14.7 fonts=['SakkalMajalla-Bold'] :: املحامية / ربى بنت احمد الرس ي  
+y=35.8 fonts=['SakkalMajalla-Bold'] ::  ترخيــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ـــــــــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ــص رقــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ـــــ /م441470
+y=35.8 fonts=['SakkalMajalla-Bold'] ::   
+y=800.4 fonts=['SakkalMajalla-Bold'] ::  :للتواصل واتساب/ 
+y=800.4 fonts=['SakkalMajalla-Bold'] :: 0508909385
+y=800.4 fonts=['SakkalMajalla-Bold'] ::                      اإليميل / 
+y=800.4 fonts=['SakkalMajalla-Bold'] :: Alrubaahmad@gmail.com 
+y=800.4 fonts=['SakkalMajalla-Bold'] ::                  
+y=800.4 fonts=['SakkalMajalla-Bold'] ::  
+y=115.2 fonts=['SakkalMajalla'] ::  وباستقراء األحكام القضائية الصادرة عن القضاء اإلداري يُالحظ أن املعمول به هو إعمال األصل
+y=140.1 fonts=['SakkalMajalla'] ::  في تقدير التعويض عمومًا، بأن املثل يُعوض عنه بامل ثل، واملتقوم يعوض عنه بالقيمة، فإذا تعذر
+y=164.2 fonts=['SakkalMajalla'] :: ذلك فإن ه يُصار  إلى
+y=164.2 fonts=['SakkalMajalla'] :: ح ال كم بالتعويض املبني على التقدير واالجتهاد-أي: الخرص-
+y=164.2 fonts=['SakkalMajalla'] ::  ، قال شيخ اإلسالم
+y=188.4 fonts=['SakkalMajalla'] ::  ابن تيمية-رحمه هللا-
+y=188.4 fonts=['SakkalMajalla'] ::  :" وقدر املتلف إذا لم يتمكن من تحديده عُمل فيه باالجتهاد، كما يُفعل في
+y=212.5 fonts=['SakkalMajalla'] ::  قدر قيمته باالجتهاد، إذّ الخرص والتقويم واحد، فإن الخرص هو االجتهاد في معرفة مقدار الش يء
+y=235.9 fonts=['SakkalMajalla'] :: والتقويم هو االجتهاد في معرفة مقدار ثمنه، بل يكون الخرص أسهل، وكالهما يجوز مع الحاجة(
+y=236.9 fonts=['SakkalMajalla'] :: 33
+y=236.7 fonts=['SakkalMajalla'] :: ) .  
+y=268.9 fonts=['SakkalMajalla-Bold'] ::  
+y=300.9 fonts=['SakkalMajalla-Bold'] :: انتهـــــــــــــــــــــــــــــــــــــــــ
+y=300.9 fonts=['SakkalMajalla-Bold'] :: ـــــــــــــــى 
+y=333.1 fonts=['SakkalMajalla'] ::  
+y=365.1 fonts=['SakkalMajalla'] ::  
+y=397.3 fonts=['SakkalMajalla'] ::  
+y=429.5 fonts=['SakkalMajalla'] ::  
+y=461.5 fonts=['SakkalMajalla'] ::  
+y=493.5 fonts=['SakkalMajalla'] ::  
+y=729.9 fonts=['Calibri'] ::  
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  (
+y=741.2 fonts=['SakkalMajalla-Bold'] :: 33
+y=741.2 fonts=['SakkalMajalla-Bold'] :: ) 
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  مجموعة األحكام واملبادئ اإلدارية لعام1436
+y=741.2 fonts=['SakkalMajalla-Bold'] :: ( ،هـ، ديوان املظالم6
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  /
+y=741.2 fonts=['SakkalMajalla-Bold'] :: 2892
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  .)
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  
+y=294.2 fonts=['SakkalMajalla'] ::  وهللا ولي التوفيق 

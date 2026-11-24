@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "ocr-spotcheck-low-similarity",
+    "page": 15,
+    "line": 2,
+    "text": "ترخيص رقم/ 441470",
+    "similarity": 0.875,
+    "ocr_text": {
+      "ara": ">4 لك ترخيص رقم/ 441470",
+      "script/Arabic": "oles! ترخي ص رقم/ 441470"
+    },
+    "model_similarities": {
+      "ara": 0.9032258064516129,
+      "script/Arabic": 0.875
+    },
+    "below_threshold": true,
+    "status": "open",
+    "render": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-spot\\page-0015\\page-0015.png"
+  },
+  {
+    "kind": "ocr-spotcheck-low-similarity",
+    "page": 15,
+    "line": 7,
+    "text": "قدر قيمته بالاجتهاد، إذّ الخرص والتقويم واحد، فإن الخرص هو الاجتهاد في معرفة مقدار الشيء",
+    "similarity": 0.0,
+    "ocr_text": {
+      "ara": "",
+      "script/Arabic": ""
+    },
+    "model_similarities": {
+      "ara": 0.0,
+      "script/Arabic": 0.0
+    },
+    "below_threshold": true,
+    "status": "open",
+    "render": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-spot\\page-0015\\page-0015.png"
+  },
+  {
+    "kind": "ocr-spotcheck-low-similarity",
+    "page": 15,
+    "line": 10,
+    "text": "انتهى",
+    "similarity": 0.2857142857142857,
+    "ocr_text": {
+      "ara": ".2 واللهولي التوفيق",
+      "script/Arabic": "والته ولي التوفيق"
+    },
+    "model_similarities": {
+      "ara": 0.2857142857142857,
+      "script/Arabic": 0.4
+    },
+    "below_threshold": true,
+    "status": "open",
+    "render": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-spot\\page-0015\\page-0015.png"
+  },
+  {
+    "kind": "ocr-spotcheck-low-similarity",
+    "page": 15,
+    "line": 11,
+    "text": "( 33) مجموعة الأحكام والمبادئ الإدارية لعام 1436هـ، ديوان المظالم، (6/ 2892).",
+    "similarity": 0.8421052631578947,
+    "ocr_text": {
+      "ara": "(”\" مجموعة الأحكام والمبادئ الإدارية لعام ”57 1هء ديوان المظالم. (5/ .)18557",
+      "script/Arabic": "مجموعة الأحكام والمبادئ الإدارية لعام 9341ه ديوان المظالم. (2892/2)."
+    },
+    "model_similarities": {
+      "ara": 0.8421052631578947,
+      "script/Arabic": 0.9026548672566371
+    },
+    "below_threshold": true,
+    "status": "open",
+    "render": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-spot\\page-0015\\page-0015.png"
+  },
+  {
+    "kind": "ocr-spotcheck-low-similarity",
+    "page": 15,
+    "line": 12,
+    "text": "للتواصل: واتساب/ 0508909385 الإيميل/ Alrubaahmad@gmail.com",
+    "similarity": 0.6,
+    "ocr_text": {
+      "ara": "للتواصل: واتساب/ 0508909385 الإيميل/ تدمء. انددع © لدسطهمدطبءام",
+      "script/Arabic": "للتواصل: واتساب/ 0508909385 |lيمJı/ Alrubaahmad@gmail.com"
+    },
+    "model_similarities": {
+      "ara": 0.6,
+      "script/Arabic": 0.9166666666666666
+    },
+    "below_threshold": true,
+    "status": "open",
+    "render": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\work\\renders\\sample-spot\\page-0015\\page-0015.png"
+  }
+]

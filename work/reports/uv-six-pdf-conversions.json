@@ -1,0 +1,114 @@
+[
+  {
+    "order": 1,
+    "title": "Types of Administrative Decisions and Criteria for Distinguishing Them",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Types of Administrative Decisions and Criteria for Distinguishing Them\\Types of Administrative Decisions and Criteria for Distinguishing Them.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf",
+    "pages": 38,
+    "statuses": {
+      "review-needed": 38
+    },
+    "ocr_pages": 38,
+    "pages_without_text": [],
+    "fallback": null
+  },
+  {
+    "order": 2,
+    "title": "Invalid Administrative Decisions before the Saudi Board of Grievances",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Invalid Administrative Decisions before the Saudi Board of Grievances\\Invalid Administrative Decisions before the Saudi Board of Grievances.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\انعدام مشروعية قرار اداري منعدم في ديوان المظالم السعودي.pdf",
+    "pages": 68,
+    "statuses": {
+      "review-needed": 68
+    },
+    "ocr_pages": 0,
+    "pages_without_text": [],
+    "fallback": "Unresolved font glyph identity on page 6, font RXWRNA+mylotus, CID 77; inspect its font resource or explicitly force OCR for this page"
+  },
+  {
+    "order": 3,
+    "title": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Judicial Protection for Injured Parties in Saudi Administrative Justice\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf",
+    "pages": 94,
+    "statuses": {
+      "review-needed": 94
+    },
+    "ocr_pages": 34,
+    "pages_without_text": [
+      4,
+      16,
+      24
+    ],
+    "fallback": "Unresolved font glyph identity on page 5, font GVZHSH+mylotus, CID 3; inspect its font resource or explicitly force OCR for this page",
+    "reviewed_markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+    "reviewed_statuses": {
+      "review-needed": 91,
+      "visually-reviewed": 1,
+      "visually-blank": 2
+    },
+    "blank_pages": [
+      16,
+      24
+    ],
+    "transcribed_calligraphy_pages": [
+      4
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Criminal Dangerousness and Its Effect on Sentencing",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Criminal Dangerousness and Its Effect on Sentencing\\Criminal Dangerousness and Its Effect on Sentencing.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\الخطورة الإجرامية وأثرها في تقدير العقوبة.pdf",
+    "pages": 182,
+    "statuses": {
+      "review-needed": 182
+    },
+    "ocr_pages": 36,
+    "pages_without_text": [
+      18,
+      20,
+      66,
+      114
+    ],
+    "fallback": "Unresolved font glyph identity on page 8, font TIJDVG+mylotus-Bold, CID 206; inspect its font resource or explicitly force OCR for this page",
+    "reviewed_markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Criminal Dangerousness and Its Effect on Sentencing-reviewed\\Criminal Dangerousness and Its Effect on Sentencing.md",
+    "reviewed_statuses": {
+      "review-needed": 178,
+      "visually-blank": 4
+    },
+    "blank_pages": [
+      18,
+      20,
+      66,
+      114
+    ],
+    "transcribed_calligraphy_pages": []
+  },
+  {
+    "order": 5,
+    "title": "Judicial Discretion under the Saudi Law of Evidence",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Judicial Discretion under the Saudi Law of Evidence\\Judicial Discretion under the Saudi Law of Evidence.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\سلطة المحكمة التقديرية في نظام الإثبات السعودي.pdf",
+    "pages": 62,
+    "statuses": {
+      "review-needed": 62
+    },
+    "ocr_pages": 3,
+    "pages_without_text": [],
+    "fallback": null
+  },
+  {
+    "order": 6,
+    "title": "Judicial Discretion under the Saudi Civil Transactions Law",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Judicial Discretion under the Saudi Civil Transactions Law\\Judicial Discretion under the Saudi Civil Transactions Law.md",
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي.pdf",
+    "pages": 40,
+    "statuses": {
+      "review-needed": 40
+    },
+    "ocr_pages": 19,
+    "pages_without_text": [],
+    "fallback": "Unresolved font glyph identity on page 5, font AZPTMO+mylotus, CID 262; inspect its font resource or explicitly force OCR for this page"
+  }
+]

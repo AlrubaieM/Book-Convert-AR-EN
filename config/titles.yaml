@@ -1,0 +1,8 @@
+# English titles (folder and file names) for input files, keyed by file name (Unicode NFC,
+# without a leading left-to-right mark). Used by `book.py convert` and `convert-all`.
+
+"الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf": "Judicial Protection for Injured Parties in Saudi Administrative Justice"
+"القواعد الفقهية.docx": "Islamic Legal Maxims"
+"ايات الظلم.md": "Verses on Injustice"
+"أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf": "Types of Administrative Decisions and Criteria for Distinguishing Them"
+"التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf": "Compensation for Moral Damage under the Civil Transactions Law"

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "القواعد الفقهية.docx",
+    "sha256": "b09b2d62e4e7bf2231544ce7b97310dcd96f88ca2a371fd19291b089df741baa"
+  },
+  "markdown": {
+    "file": "Islamic Legal Maxims.md",
+    "sha256": "8d2e3fc2854eaba335e94b6b29efe120fe21c0dbbcd30e0dd62f30e46100885b"
+  },
+  "sections": [
+    {
+      "title": "القاعدة الأولى:",
+      "level": 2,
+      "markdown_line": 1
+    },
+    {
+      "title": "القاعدة الثانية:",
+      "level": 2,
+      "markdown_line": 5
+    },
+    {
+      "title": "القاعدة الثالثة:",
+      "level": 2,
+      "markdown_line": 9
+    },
+    {
+      "title": "القاعدة الرابعة:",
+      "level": 2,
+      "markdown_line": 13
+    },
+    {
+      "title": "القاعدة الخامسة:",
+      "level": 2,
+      "markdown_line": 17
+    },
+    {
+      "title": "القاعدة السادسة:",
+      "level": 2,
+      "markdown_line": 21
+    },
+    {
+      "title": "القاعدة السابعة:",
+      "level": 2,
+      "markdown_line": 25
+    },
+    {
+      "title": "القاعدة الثامنة:",
+      "level": 2,
+      "markdown_line": 29
+    },
+    {
+      "title": "القاعدة التاسعة:",
+      "level": 2,
+      "markdown_line": 33
+    },
+    {
+      "title": "القاعدة العاشرة:",
+      "level": 2,
+      "markdown_line": 37
+    },
+    {
+      "title": "القاعدة الحادية عشرة:",
+      "level": 2,
+      "markdown_line": 41
+    },
+    {
+      "title": "القاعدة الثانية عشرة:",
+      "level": 2,
+      "markdown_line": 45
+    },
+    {
+      "title": "القاعدة الثالثة عشرة:",
+      "level": 2,
+      "markdown_line": 49
+    },
+    {
+      "title": "القاعدة الرابعة عشرة:",
+      "level": 2,
+      "markdown_line": 53
+    },
+    {
+      "title": "القاعدة الخامسة عشرة:",
+      "level": 2,
+      "markdown_line": 57
+    },
+    {
+      "title": "القاعدة السادسة عشرة:",
+      "level": 2,
+      "markdown_line": 61
+    },
+    {
+      "title": "القاعدة السابعة عشرة:",
+      "level": 2,
+      "markdown_line": 65
+    },
+    {
+      "title": "القاعدة الثامنة عشرة:",
+      "level": 2,
+      "markdown_line": 69
+    },
+    {
+      "title": "القاعدة التاسعة عشرة:",
+      "level": 2,
+      "markdown_line": 73
+    },
+    {
+      "title": "القاعدة العشرون:",
+      "level": 2,
+      "markdown_line": 77
+    },
+    {
+      "title": "القاعدة الحادية والعشرون:",
+      "level": 2,
+      "markdown_line": 81
+    },
+    {
+      "title": "القاعدة الثانية والعشرون:",
+      "level": 2,
+      "markdown_line": 85
+    },
+    {
+      "title": "القاعدة الثالثة والعشرون:",
+      "level": 2,
+      "markdown_line": 89
+    },
+    {
+      "title": "القاعدة الرابعة والعشرون:",
+      "level": 2,
+      "markdown_line": 93
+    },
+    {
+      "title": "القاعدة الخامسة والعشرون:",
+      "level": 2,
+      "markdown_line": 97
+    },
+    {
+      "title": "القاعدة السادسة والعشرون:",
+      "level": 2,
+      "markdown_line": 101
+    },
+    {
+      "title": "القاعدة السابعة والعشرون:",
+      "level": 2,
+      "markdown_line": 105
+    },
+    {
+      "title": "القاعدة الثامنة والعشرون:",
+      "level": 2,
+      "markdown_line": 109
+    },
+    {
+      "title": "القاعدة التاسعة والعشرون:",
+      "level": 2,
+      "markdown_line": 113
+    },
+    {
+      "title": "القاعدة الثلاثون:",
+      "level": 2,
+      "markdown_line": 117
+    },
+    {
+      "title": "القاعدة الحادية والثلاثون:",
+      "level": 2,
+      "markdown_line": 121
+    },
+    {
+      "title": "القاعدة الثانية والثلاثون:",
+      "level": 2,
+      "markdown_line": 125
+    },
+    {
+      "title": "القاعدة الثالثة والثلاثون:",
+      "level": 2,
+      "markdown_line": 129
+    },
+    {
+      "title": "القاعدة الرابعة والثلاثون:",
+      "level": 2,
+      "markdown_line": 133
+    },
+    {
+      "title": "القاعدة الخامسة والثلاثون:",
+      "level": 2,
+      "markdown_line": 137
+    },
+    {
+      "title": "القاعدة السادسة والثلاثون:",
+      "level": 2,
+      "markdown_line": 141
+    },
+    {
+      "title": "القاعدة السابعة والثلاثون:",
+      "level": 2,
+      "markdown_line": 145
+    },
+    {
+      "title": "القاعدة الثامنة والثلاثون:",
+      "level": 2,
+      "markdown_line": 149
+    },
+    {
+      "title": "القاعدة التاسعة والثلاثون:",
+      "level": 2,
+      "markdown_line": 153
+    },
+    {
+      "title": "القاعدة الأربعون:",
+      "level": 2,
+      "markdown_line": 157
+    },
+    {
+      "title": "القاعدة الحادية والأربعون:",
+      "level": 2,
+      "markdown_line": 161
+    }
+  ]
+}

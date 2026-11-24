@@ -1,0 +1,39 @@
+# Curated glyph readings for fonts whose ToUnicode map is known to be wrong.
+# Each rule applies only when the font name matches, the glyph id matches (if given)
+# and the glyph's current text equals `from` (or holds `char`), so a different font
+# version with other glyph ids is never changed. Every use is listed in structure.json.
+#
+# Fields: font (regular expression on the font name without its subset prefix),
+#         gid (optional), from (exact current text) or char (a code point the text contains),
+#         text (the reading; "" drops the glyph), basis (why the rule is correct).
+
+rules:
+  - font: '^SakkalMajalla(-Bold)?$'
+    gid: 1493
+    from: "لَّلِّ"
+    text: "للَّهِ"
+    basis: >-
+      Allah ligature (لله) whose ToUnicode reads «لَّلِّ»; the reading restores the printed
+      shadda-fatha and kasra («اللَّهِ»). Verified against the rendered page in the strict-route review
+      of the Moral damage sample (tests/fixtures/configs/Moral-damage-compensation.yaml).
+  - font: '^SakkalMajalla(-Bold)?$'
+    gid: 1756
+    from: " "
+    text: ""
+    basis: >-
+      Joining connector mapped to a space; verified in the same strict-route review.
+  - font: '^KFGQPCBasmalah'
+    char: ""
+    text: "بسم الله الرحمن الرحيم"
+    basis: >-
+      KFGQPC Basmalah font: the whole basmala is one private-use glyph (U+F057).
+  - font: '(?i)fontawesome'
+    char: "any"
+    text: ""
+    basis: >-
+      Icon font (e-mail, telephone, social media symbols); the icon carries no text (some versions map icons to names such as SQUARE-X-TWITTER).
+  - font: '(?i)zakharif|ornament|dingbat|wingding'
+    char: "any"
+    text: ""
+    basis: >-
+      Decorative ornament fonts (زخارف): the glyphs are title ornaments, not text («][» in Judicial).

@@ -1,0 +1,4168 @@
+source_name: 'الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf'
+sha256: '4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004'
+dpi: 180
+ocr_available: True
+ocr_psm: 3
+pages: list(94)
+  [0]:
+    page: 1
+    image: 'pages/page-0001.png'
+    status: 'review-needed'
+    native_readers_agree: False
+    issues: dict(2)
+      glyph_mapping_requires_atlas_review: 3
+      ltr_island_requires_visual_check: 1
+    forced_ocr: False
+    issue_details: list(4)
+      [0]:
+        kind: 'glyph_mapping_requires_atlas_review'
+        page: 1
+        font: 'ARBCMT+mylotus-Bold'
+        gid: 188
+        text: '1'
+        cmap: []
+    table_rows: list(0)
+      []
+    images: list(0)
+      []
+    ocr: list(0)
+      []
+    alternate_native: '105'
+    primary_native: None
+primary_reader_error: 'Unresolved font glyph identity on page 5, font GVZHSH+mylotus, CID 3; inspect its font resource or explicitly force OCR for this page'
+document_issues: dict(1)
+  word_gap_threshold_requires_calibration: 1
+
+===== PAGE 1 (930 chars) =====
+{
+ "page": 1,
+ "image": "pages/page-0001.png",
+ "status": "review-needed",
+ "native_readers_agree": false,
+ "issues": {
+  "glyph_mapping_requires_atlas_review": 3,
+  "ltr_island_requires_visual_check": 1
+ },
+ "forced_ocr": false,
+ "issue_details": [
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 1,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 188,
+   "text": "1",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 1,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 187,
+   "text": "0",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 1,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 192,
+   "text": "5",
+   "cmap": []
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "105",
+   "baseline": 144.08209228515625,
+   "page": 1
+  }
+ ],
+ "table_rows": [],
+ "images": [],
+ "ocr": [],
+ "alternate_native": "105",
+ "primary_native": null
+}
+===== PAGE 2 (53970 chars) =====
+{
+ "page": 2,
+ "image": "pages/page-0002.png",
+ "status": "review-needed",
+ "native_readers_agree": false,
+ "issues": {
+  "glyph_mapping_requires_atlas_review": 47,
+  "possible_joining_connector_requires_render": 10,
+  "ltr_island_requires_visual_check": 6,
+  "column-order-review": 1,
+  "ocr-digit": 49,
+  "ocr-low-confidence": 104,
+  "ocr-final-hamza": 3,
+  "ocr-look-alike": 5,
+  "ocr-disagreement": 4,
+  "ocr-source-not-exact": 1
+ },
+ "forced_ocr": false,
+ "issue_details": [
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 8,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 1,
+   "order": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 20,
+   "text": "q",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 12,
+   "text": "a",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 14,
+   "text": "d",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 16,
+   "text": "h",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 2,
+   "text": ".",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 19,
+   "text": "o",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 21,
+   "text": "r",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 15,
+   "text": "g",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 22,
+   "text": "s",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 3,
+   "text": "/",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 13,
+   "text": "b",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 17,
+   "text": "k",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 7,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 1,
+   "order": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 18,
+   "text": "m",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 10,
+   "text": "@",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 6,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 1,
+   "order": [
+    0,
+    7,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 9,
+   "text": "9",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 6,
+   "text": "6",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 5,
+   "text": "5",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 4,
+   "text": "3",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 8,
+   "text": "8",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 7,
+   "text": "7",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "XXQFWZ+FontAwesome6Brands-Regul",
+   "gid": 1,
+   "text": "SQUARE-X-TWITTER",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 1,
+   "order": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 5,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 11,
+   "text": "_",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 4,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 1,
+   "order": [
+    0,
+    14,
+    1
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 3,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 1,
+   "order": [
+    0,
+    14,
+    3
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "NVNXMT+FontAwesome",
+   "gid": 2,
+   "text": "",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "CCDJOP+AvenirLTStd-Heavy",
+   "gid": 1,
+   "order": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 24,
+   "text": ":",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 121,
+   "text": "خ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 150,
+   "text": "س",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 101,
+   "text": "ن",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 84,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 208,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    418,
+    18,
+    5
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 211,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 109,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 151,
+   "text": "ب",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 99,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 73,
+   "text": "ط",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 237,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    418,
+    18,
+    12
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 132,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 119,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 219,
+   "text": "ز",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 141,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 153,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    418,
+    18,
+    21
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 2,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 79,
+   "text": "شر",
+   "cmap": []
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "qadha.org.sa/ar/books @qdha",
+   "baseline": 549.7017473493304,
+   "page": 2
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": " SQUARE-X-TWITTER",
+   "baseline": 549.7908935546875,
+   "page": 2
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "m@qadha.org.sa/qadha_ksa",
+   "baseline": 575.7596923828125,
+   "page": 2
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "",
+   "baseline": 575.7908935546875,
+   "page": 2
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "966538999887 /qadha.ksa",
+   "baseline": 601.7778930664062,
+   "page": 2
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "  ",
+   "baseline": 601.8948974609375,
+   "page": 2
+  },
+  {
+   "kind": "column-order-review",
+   "page": 2,
+   "columns": 2,
+   "status": "open"
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "5",
+   "word": "5",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    428.4,
+    42.96,
+    438.96,
+    53.76
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "00100",
+   "word": "00100",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    261.36,
+    269.28,
+    276.48,
+    273.12
+   ],
+   "line": [
+    2,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "00100",
+   "confidence": 52.271919,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    261.36,
+    269.28,
+    276.48,
+    273.12
+   ],
+   "line": [
+    2,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "مد",
+   "confidence": 34.152344,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    222.48,
+    264.71999999999997,
+    236.39999999999998,
+    274.08
+   ],
+   "line": [
+    2,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "-",
+   "confidence": 59.564648,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    210.23999999999998,
+    268.08,
+    215.76,
+    270.96
+   ],
+   "line": [
+    2,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ألطبعة",
+   "confidence": 22.079582,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    240.95999999999998,
+    268.56,
+    274.8,
+    291.12
+   ],
+   "line": [
+    2,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "الأول",
+   "confidence": 64.296455,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    206.88,
+    268.56,
+    235.67999999999998,
+    291.12
+   ],
+   "line": [
+    2,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "واه",
+   "confidence": 6.493652,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    253.2,
+    295.92,
+    282.96,
+    307.2
+   ],
+   "line": [
+    2,
+    1,
+    3
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "-",
+   "confidence": 58.073647,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    240.95999999999998,
+    294.71999999999997,
+    246.48,
+    308.88
+   ],
+   "line": [
+    2,
+    1,
+    3
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "”.كم",
+   "confidence": 20.639572,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    200.4,
+    295.92,
+    282.96,
+    307.2
+   ],
+   "line": [
+    2,
+    1,
+    3
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "7",
+   "word": "غ7",
+   "offset": 1,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    246.72,
+    322.08,
+    270.96,
+    334.56
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "غ7",
+   "confidence": 41.572807,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    246.72,
+    322.08,
+    270.96,
+    334.56
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-final-hamza",
+   "text": "ء",
+   "word": "رء",
+   "offset": 1,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    224.88,
+    329.76,
+    236.39999999999998,
+    336.47999999999996
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "رء",
+   "confidence": 23.749779,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    224.88,
+    329.76,
+    236.39999999999998,
+    336.47999999999996
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "4",
+   "word": "4",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    214.07999999999998,
+    325.68,
+    217.2,
+    330.71999999999997
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "4",
+   "confidence": 36.918968,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    214.07999999999998,
+    325.68,
+    217.2,
+    330.71999999999997
+   ],
+   "line": [
+    2,
+    1,
+    4
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "5",
+   "word": "5",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    208.32,
+    339.36,
+    266.4,
+    370.56
+   ],
+   "line": [
+    2,
+    2,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "5",
+   "confidence": 60.899448,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    208.32,
+    339.36,
+    266.4,
+    370.56
+   ],
+   "line": [
+    2,
+    2,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ا",
+   "confidence": 29.307709,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    273.84,
+    478.56,
+    275.52,
+    485.03999999999996
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ا",
+   "confidence": 39.400082,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    267.59999999999997,
+    479.76,
+    271.2,
+    483.84
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "0",
+   "word": "0",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    254.16,
+    480.24,
+    255.35999999999999,
+    482.64
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "0",
+   "confidence": 23.974289,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    254.16,
+    480.24,
+    255.35999999999999,
+    482.64
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "اك",
+   "confidence": 45.689663,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    222.72,
+    479.76,
+    223.67999999999998,
+    482.4
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "اعون",
+   "confidence": 22.173248,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    194.16,
+    480.0,
+    212.88,
+    483.12
+   ],
+   "line": [
+    7,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "8",
+   "word": "8",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    222.0,
+    489.35999999999996,
+    224.16,
+    491.03999999999996
+   ],
+   "line": [
+    7,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "8",
+   "confidence": 75.621681,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    222.0,
+    489.35999999999996,
+    224.16,
+    491.03999999999996
+   ],
+   "line": [
+    7,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "3",
+   "word": "3",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    186.48,
+    489.35999999999996,
+    188.4,
+    491.03999999999996
+   ],
+   "line": [
+    7,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "3",
+   "confidence": 65.604904,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    186.48,
+    489.35999999999996,
+    188.4,
+    491.03999999999996
+   ],
+   "line": [
+    7,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "طثرم",
+   "confidence": 0.0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    177.6,
+    486.47999999999996,
+    196.32,
+    498.0
+   ],
+   "line": [
+    7,
+    2,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": ".",
+   "confidence": 24.84597,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    183.12,
+    494.64,
+    186.48,
+    496.32
+   ],
+   "line": [
+    7,
+    3,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "00",
+   "word": "00",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    253.44,
+    489.84,
+    258.71999999999997,
+    491.76
+   ],
+   "line": [
+    8,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "00",
+   "confidence": 79.909523,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    253.44,
+    489.84,
+    258.71999999999997,
+    491.76
+   ],
+   "line": [
+    8,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "0",
+   "word": "0",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    286.32,
+    487.68,
+    287.28,
+    488.88
+   ],
+   "line": [
+    9,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ا",
+   "confidence": 19.416138,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    207.12,
+    486.71999999999997,
+    213.12,
+    489.12
+   ],
+   "line": [
+    9,
+    1,
+    1
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "الصا",
+   "confidence": 0.0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    278.4,
+    490.08,
+    299.28,
+    498.24
+   ],
+   "line": [
+    9,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "علرب",
+   "confidence": 23.834373,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    251.04,
+    487.44,
+    271.92,
+    497.03999999999996
+   ],
+   "line": [
+    9,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "2",
+   "word": "2",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    243.35999999999999,
+    494.15999999999997,
+    244.56,
+    495.84
+   ],
+   "line": [
+    9,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "2",
+   "confidence": 35.63414,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    243.35999999999999,
+    494.15999999999997,
+    244.56,
+    495.84
+   ],
+   "line": [
+    9,
+    1,
+    2
+   ],
+   "page": 2
+  },
+  {
+   "kind": "ocr-digit",
+
+===== PAGE 5 (33518 chars) =====
+{
+ "page": 5,
+ "image": "pages/page-0005.png",
+ "status": "review-needed",
+ "native_readers_agree": false,
+ "issues": {
+  "glyph_mapping_requires_atlas_review": 132,
+  "possible_joining_connector_requires_render": 51,
+  "bracket_font_requires_render_decision": 4,
+  "ligature_mark_requires_visual_check": 3,
+  "ltr_island_requires_visual_check": 20,
+  "column-order-review": 1
+ },
+ "forced_ocr": false,
+ "issue_details": [
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 210,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 108,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 74,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 140,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 146,
+   "text": "ض",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 99,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 83,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 207,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    9,
+    1,
+    9
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 219,
+   "text": "س",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 123,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 101,
+   "text": "ه",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 80,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    11,
+    2,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 79,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 65,
+   "text": "ه",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 164,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 201,
+   "text": "س",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 119,
+   "order": [
+    12,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 189,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 184,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 64,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    15,
+    6,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 110,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 104,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 197,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "JXNZIB+Fanan",
+   "gid": 172,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    57,
+    8,
+    9
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 23,
+   "text": "]",
+   "cmap": [
+    "["
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 24,
+   "text": "[",
+   "cmap": [
+    "]"
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 196,
+   "text": "9",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    59,
+    11,
+    1
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    60,
+    12,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    61,
+    13,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 111,
+   "text": "ة",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 103,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 94,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 100,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 155,
+   "text": "ج",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    62,
+    14,
+    7
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 88,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 122,
+   "text": "د",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 97,
+   "text": "ق",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    62,
+    15,
+    2
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    63,
+    16,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    64,
+    17,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 188,
+   "text": "1",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 190,
+   "text": "3",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 3,
+   "text": " ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 24,
+   "text": ":",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 114,
+   "text": "ث",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 157,
+   "text": "ح",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 152,
+   "text": "ب",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 85,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 208,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 112,
+   "text": "ة",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 93,
+   "text": "ط",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 66,
+   "text": "خ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 144,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 229,
+   "text": "ـ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 82,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 218,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 125,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 92,
+   "text": "ض",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 154,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 101,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 100,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 104,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 253,
+   "text": "ئ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 110,
+   "text": "ا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 98,
+   "text": "ق",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 120,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 135,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 95,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 62,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 72,
+   "text": "س",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 250,
+   "text": "لأ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 139,
+   "text": "م",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 119,
+   "text": "ه",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 97,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 123,
+   "text": "د",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 103,
+   "text": "ه",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 194,
+   "text": "7",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 239,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 216,
+   "text": "د",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 142,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 151,
+   "text": "س",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 252,
+   "text": "لإ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 202,
+   "text": "ء",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 195,
+   "text": "8",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    92,
+    51,
+    2
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    93,
+    52,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    94,
+    53,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 253,
+   "text": "ئ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 91,
+   "text": "ض",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    95,
+    54,
+    8
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 156,
+   "text": "ح",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    95,
+    54,
+    16
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 233,
+   "text": "ل",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 250,
+   "text": "لأ",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    95,
+    54,
+    23
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 110,
+   "text": "ب",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 92,
+   "text": "ط",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 195,
+   "text": "8",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 240,
+   "text": "ً",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 248,
+   "text": "لًا",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 237,
+   "text": "و",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 204,
+   "text": "أ",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 105,
+   "text": "ن",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 63,
+   "text": "ث",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 189,
+   "text": "2",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 187,
+   "text": "0",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "GVZHSH+mylotus",
+   "gid": 155,
+   "text": "ث",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 189,
+   "text": "2",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    115,
+    84,
+    2
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    116,
+    85,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    117,
+    86,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 218,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 124,
+   "text": "ر",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    118,
+    87,
+    5
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 134,
+   "text": "ف",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 61,
+   "text": "ت",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    118,
+    87,
+    11
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 143,
+   "text": "ي",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 104,
+   "text": "ن",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 154,
+   "text": "ث",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 5,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3
+===== PAGE 33 (49788 chars) =====
+{
+ "page": 33,
+ "image": "pages/page-0033.png",
+ "status": "review-needed",
+ "native_readers_agree": false,
+ "issues": {
+  "possible_joining_connector_requires_render": 37,
+  "glyph_mapping_requires_atlas_review": 20,
+  "bracket_font_requires_render_decision": 17,
+  "ltr_island_requires_visual_check": 5,
+  "ocr-unread-ink-band": 6,
+  "ocr-low-confidence": 64,
+  "ocr-final-hamza": 20,
+  "ocr-digit": 24,
+  "ocr-disagreement": 16,
+  "ocr-source-not-exact": 1
+ },
+ "forced_ocr": false,
+ "issue_details": [
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    9,
+    1,
+    9
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    11,
+    2,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 73,
+   "order": [
+    12,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 176,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    14,
+    5,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 159,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 111,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    18,
+    9,
+    1
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 116,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 211,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 96,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    22,
+    13,
+    1
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 190,
+   "order": [
+    22,
+    13,
+    2
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 161,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    24,
+    15,
+    3
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 195,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 99,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    28,
+    19,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 210,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 120,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    32,
+    23,
+    0
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    32,
+    23,
+    3
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    32,
+    23,
+    12
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 31,
+   "order": [
+    34,
+    25,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "JXNZIB+Fanan",
+   "gid": 66,
+   "text": "�",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    36,
+    27,
+    6
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    0
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 64,
+   "text": "خ",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    9
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    17
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    23
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 81,
+   "text": "ق",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    28
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    31
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    39
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    44
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 203,
+   "text": "أ",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    37,
+    28,
+    56
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 223,
+   "text": "ط",
+   "cmap": []
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 71,
+   "text": "ش",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    38,
+    31,
+    5
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 187,
+   "text": "(",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    7
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    13
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    18
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    21
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    29
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    40,
+    34,
+    34
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    7
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    16
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    22
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    26
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    35
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    44
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 226,
+   "text": "ع",
+   "cmap": []
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    105,
+    100,
+    52
+   ]
+  },
+  {
+   "kind": "glyph_mapping_requires_atlas_review",
+   "page": 33,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 11,
+   "text": "-",
+   "cmap": []
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 23,
+   "text": "]",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 24,
+   "text": "[",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 6,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 187,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 7,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 23,
+   "text": "]",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 24,
+   "text": "[",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 33
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 33
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "33",
+   "baseline": 59.2158203125,
+   "page": 33
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "1- اتساع نطاقها الموضوعي ضمن دعاوى القضاء الكامل، إذ تخوّل",
+   "baseline": 426.61822509765625,
+   "page": 33
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "(1 )القضاء الإداري الإسلامي (440-439)، القضاء الإداري قضاء التعويض للطماوي",
+   "baseline": 573.4487915039062,
+   "page": 33
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "(13-11)، القضاء الإداري: الحلو (439-437) شرح نظام المرافعات أمام ديوان",
+   "baseline": 591.4537963867188,
+   "page": 33
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "المظالم: الموجان (253).",
+   "baseline": 609.4588012695312,
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "ara",
+   "bbox": [
+    0.0,
+    85.68,
+    481.8900146484375,
+    103.2
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "ara",
+   "bbox": [
+    0.0,
+    116.64,
+    481.8900146484375,
+    136.8
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "ara",
+   "bbox": [
+    0.0,
+    554.88,
+    481.8900146484375,
+    556.08
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "script/Arabic",
+   "bbox": [
+    0.0,
+    85.68,
+    481.8900146484375,
+    103.2
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "script/Arabic",
+   "bbox": [
+    0.0,
+    116.64,
+    481.8900146484375,
+    136.8
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-unread-ink-band",
+   "model": "script/Arabic",
+   "bbox": [
+    0.0,
+    554.88,
+    481.8900146484375,
+    556.08
+   ],
+   "status": "open",
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "أهميخ",
+   "confidence": 36.96447,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    377.76,
+    47.28,
+    397.91999999999996,
+    63.599999999999994
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-final-hamza",
+   "text": "ء",
+   "word": "قضاء",
+   "offset": 3,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    282.0,
+    50.4,
+    312.96,
+    60.72
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "قبولها ",
+   "confidence": 67.839172,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    130.32,
+    50.64,
+    151.44,
+    59.04
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ح",
+   "confidence": 78.212051,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    108.72,
+    54.239999999999995,
+    120.0,
+    56.879999999999995
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "(",
+   "confidence": 65.323929,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    100.32,
+    47.28,
+    106.56,
+    63.599999999999994
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "م«",
+   "confidence": 0.0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    70.8,
+    48.239999999999995,
+    104.39999999999999,
+    62.64
+   ],
+   "line": [
+    1,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ع",
+   "confidence": 57.46788,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    272.88,
+    182.4,
+    296.64,
+    189.84
+   ],
+   "line": [
+    1,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "0",
+   "word": "0",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    213.6,
+    180.95999999999998,
+    268.32,
+    193.44
+   ],
+   "line": [
+    1,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "0",
+   "confidence": 42.205719,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    213.6,
+    180.95999999999998,
+    268.32,
+    193.44
+   ],
+   "line": [
+    1,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "6",
+   "word": "6ن",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    186.23999999999998,
+    182.4,
+    210.0,
+    189.84
+   ],
+   "line": [
+    1,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "6ن",
+   "confidence": 0.0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    186.23999999999998,
+    182.4,
+    210.0,
+    189.84
+   ],
+   "line": [
+    1,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-final-hamza",
+   "text": "ء",
+   "word": "قضاء",
+   "offset": 3,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    197.76,
+    250.32,
+    225.84,
+    262.32
+   ],
+   "line": [
+    2,
+    1,
+    2
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "المظالم”\"",
+   "confidence": 21.51355,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    117.36,
+    250.56,
+    161.04,
+    266.88
+   ],
+   "line": [
+    2,
+    1,
+    2
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "وح",
+   "confidence": 52.812782,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    283.44,
+    278.88,
+    297.59999999999997,
+    299.28
+   ],
+   "line": [
+    3,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "يلوو",
+   "confidence": 0.0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    213.6,
+    284.4,
+    296.64,
+    296.88
+   ],
+   "line": [
+    3,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "ل",
+   "confidence": 25.213684,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    186.23999999999998,
+    285.84,
+    205.67999999999998,
+    293.28
+   ],
+   "line": [
+    3,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "مبدا",
+   "confidence": 66.896484,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    71.03999999999999,
+    325.2,
+    89.28,
+    340.32
+   ],
+   "line": [
+    4,
+    1,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "أوجه.",
+   "confidence": 23.846687,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    246.48,
+    380.15999999999997,
+    272.15999999999997,
+    400.56
+   ],
+   "line": [
+    4,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "الآني:",
+   "confidence": 72.108963,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    108.47999999999999,
+    380.15999999999997,
+    135.12,
+    400.56
+   ],
+   "line": [
+    4,
+    1,
+    3
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-digit",
+   "text": "1",
+   "word": "1",
+   "offset": 0,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    386.15999999999997,
+    418.08,
+    389.03999999999996,
+    426.71999999999997
+   ],
+   "line": [
+    4,
+    2,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "-",
+   "confidence": 69.051514,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    378.96,
+    422.64,
+    382.56,
+    423.35999999999996
+   ],
+   "line": [
+    4,
+    2,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-low-confidence",
+   "text": "اتساع",
+   "confidence": 69.051514,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    346.56,
+    415.44,
+    372.96,
+    434.64
+   ],
+   "line": [
+    4,
+    2,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-final-hamza",
+   "text": "ء",
+   "word": "القضاء",
+   "offset": 5,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    154.56,
+    415.44,
+    186.0,
+    434.64
+   ],
+   "line": [
+    4,
+    2,
+    1
+   ],
+   "page": 33
+  },
+  {
+   "kind": "ocr-final-hamza",
+   "text": "ء",
+   "word": "الكاملء",
+   "offset": 6,
+   "status": "open",
+   "model": "ara",
+   "bbox": [
+    114.96,
+    415.44,
+    146.64,
+    434.64
+   ],
+   "line": [
+    4,
+    2,
+    1
+   ]
+===== PAGE 60 (8147 chars) =====
+{
+ "page": 60,
+ "image": "pages/page-0060.png",
+ "status": "review-needed",
+ "native_readers_agree": false,
+ "issues": {
+  "possible_joining_connector_requires_render": 19,
+  "bracket_font_requires_render_decision": 16,
+  "ligature_mark_requires_visual_check": 2,
+  "ltr_island_requires_visual_check": 8
+ },
+ "forced_ocr": false,
+ "issue_details": [
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    158,
+    1,
+    9
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    159,
+    2,
+    6
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    160,
+    3,
+    7
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    160,
+    3,
+    11
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "XXQFWZ+QadiLinotype",
+   "gid": 3,
+   "order": [
+    160,
+    3,
+    17
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    165,
+    10,
+    3
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    165,
+    10,
+    11
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    165,
+    10,
+    18
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    165,
+    10,
+    24
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    165,
+    10,
+    29
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    168,
+    13,
+    8
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    168,
+    13,
+    16
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    168,
+    13,
+    22
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    168,
+    13,
+    29
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    192,
+    41,
+    7
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    192,
+    41,
+    13
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    192,
+    41,
+    18
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    265,
+    116,
+    6
+   ]
+  },
+  {
+   "kind": "possible_joining_connector_requires_render",
+   "page": 60,
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 3,
+   "order": [
+    265,
+    116,
+    13
+   ]
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 23,
+   "text": "]",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+Zakharif-Light",
+   "gid": 24,
+   "text": "[",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 7,
+   "text": ")",
+   "page": 60
+  },
+  {
+   "kind": "bracket_font_requires_render_decision",
+   "font": "GVZHSH+mylotus",
+   "gid": 8,
+   "text": "(",
+   "page": 60
+  },
+  {
+   "kind": "ligature_mark_requires_visual_check",
+   "font": "ARBCMT+mylotus-Bold",
+   "gid": 248,
+   "order": [
+    166,
+    11,
+    0
+   ],
+   "page": 60
+  },
+  {
+   "kind": "ligature_mark_requires_visual_check",
+   "font": "GVZHSH+mylotus",
+   "gid": 248,
+   "order": [
+    225,
+    75,
+    1
+   ],
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "60",
+   "baseline": 59.2158203125,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "أولًاً: شروط الضرر الواجب التعويض عنه(1):",
+   "baseline": 211.9784080103824,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "1. ارتباط الضرر بالنشاط الإداري:",
+   "baseline": 250.50039672851562,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "2. تحقق الضرر وثبوته:",
+   "baseline": 326.7294006347656,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "3. خصوصية الضرر:",
+   "baseline": 467.8414001464844,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "(1 )انظر: القضاء الإداري: الحلو (493)، القضاء الإداري: عبد الوهاب (276/2)،",
+   "baseline": 573.4487915039062,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "القضاء الإداري: الظاهر (323)، القضاء الإداري الإسلامي (461)، القضاء الإداري",
+   "baseline": 591.4537963867188,
+   "page": 60
+  },
+  {
+   "kind": "ltr_island_requires_visual_check",
+   "text": "السعودي، د. خالد الخضير، ص(301).",
+   "baseline": 609.4588012695312,
+   "page": 60
+  }
+ ],
+ "table_rows": [],
+ "images": [],
+ "ocr": [],
+ "alternate_native": "60\nالمطلب الثاني\nشروط الضرر محل التعويض\n][\nأولًاً: شروط الضرر الواجب التعويض عنه(1):\n1. ارتباط الضرر بالنشاط الإداري:\nيشترط أن يكون الضرر ناشئًا عن تصرف أو نشاط صادر من جهة الإدارة.\n2. تحقق الضرر وثبوته:\nلًا بد أن يكون الضرر محققًا، سواء أصاب مال المتضرر أو بدنه أو أحد\nحقوقه المشروعة، ويشمل ذلك الضرر المؤكد سواء كان حالًًا أو مستقبليًا.\nأما الضرر المحتمل أو المفترض الذي لم يثبت بعد، فلا يترتب عليه تعويض.\n3. خصوصية الضرر:\nيجب أن يكون الضرر واقعًا على فرد أو مجموعة أفراد معينين بذواتهم،\nلًا ضررًا عامًا يصيب الناس كافة.\n(1 )انظر: القضاء الإداري: الحلو (493)، القضاء الإداري: عبد الوهاب (276/2)،\nالقضاء الإداري: الظاهر (323)، القضاء الإداري الإسلامي (461)، القضاء الإداري\nالسعودي، د. خالد الخضير، ص(301).\nفهرس الموضوعات",
+ "primary_native": null
+}

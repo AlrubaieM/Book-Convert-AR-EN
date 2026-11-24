@@ -1,0 +1,3137 @@
+[
+ {
+  "i": 0,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الأولى:    ",
+  "runs": [
+   {
+    "text": "القاعدة الأولى",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 1,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأمور بمقاصدها.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأمور بمقاصدها",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 2,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثانية:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثانية",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 3,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     العبرة في العقود بالمقاصد والمعاني لا بالألفاظ والمباني.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "العبرة في العقود بالمقاصد والمعاني لا بالألفاظ والمباني",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 4,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثالثة:",
+  "runs": [
+   {
+    "text": "القاعدة الثالثة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 5,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     العادة مُحَكَّمة.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "العادة مُحَكَّمة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 6,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الرابعة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الرابعة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 7,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     التعيين بالعرف كالتعيين بالنص.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "التعيين بالعرف كالتعيين بالنص",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 8,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الخامسة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الخامسة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 9,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     المعروف عرفًا كالمشروط شرطًا.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "المعروف عرفًا كالمشروط شرطًا",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 10,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السادسة:    ",
+  "runs": [
+   {
+    "text": "القاعدة السادسة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 11,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الممتنع عادة كالممتنع حقيقة.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الممتنع عادة كالممتنع حقيقة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 12,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السابعة:    ",
+  "runs": [
+   {
+    "text": "القاعدة السابعة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 13,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     اليقين لا يزول بالشك.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "اليقين لا يزول بالشك",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 14,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثامنة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثامنة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 15,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل بقاء ما كان على ما كان.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل بقاء ما كان على ما كان",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 16,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة التاسعة:    ",
+  "runs": [
+   {
+    "text": "القاعدة التاسعة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 17,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل براءة الذمة.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل براءة الذمة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 18,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة العاشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة العاشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 19,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل في العقود والشروط الصحة واللزوم.     ",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل في العقود والشروط الصحة واللزوم",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 20,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الحادية عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الحادية عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 21,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل في الصفات العارضة العدم.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل في الصفات العارضة العدم",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 22,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثانية عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثانية عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 23,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل إضافة الحادث إلى أقرب أوقاته.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل إضافة الحادث إلى أقرب أوقاته",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 24,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثالثة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثالثة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 25,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     لا ينسب إلى ساكت قول، لكن السكوت في معرض الحاجة إلى البيان بيان.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "لا ينسب إلى ساكت قول، لكن السكوت في معرض الحاجة إلى البيان بيان",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 26,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الرابعة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الرابعة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 27,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     لا عبرة بالدلالة في مقابلة التصريح. ",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "لا عبرة بالدلالة في مقابلة التصريح",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ". ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 28,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الخامسة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الخامسة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 29,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     لا عبرة بالظن البين خطؤه.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "لا عبرة بالظن البين خطؤه",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 30,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السادسة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة السادسة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 31,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الضرر يزال.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الضرر يزال",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 32,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السابعة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة السابعة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 33,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الضرر لا يزال بمثله.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الضرر لا يزال بمثله",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 34,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثامنة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثامنة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 35,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     يُدفع الضرر الأشد بالضرر الأخف.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "يُدفع الضرر الأشد بالضرر الأخف",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 36,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة التاسعة عشرة:    ",
+  "runs": [
+   {
+    "text": "القاعدة التاسعة عشرة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 37,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     درء المفاسد مقدم على جلب المصالح.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "درء المفاسد مقدم على جلب المصالح",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 38,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة العشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة العشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 39,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     إذا تعارض المانع والمقتضي قُدِّم المانع.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "إذا تعارض المانع والمقتضي قُدِّم المانع",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 40,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الحادية والعشرون: ",
+  "runs": [
+   {
+    "text": "القاعدة الحادية والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ": ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 41,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     المشقة تجلب التيسير.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "المشقة تجلب التيسير",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 42,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثانية والعشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثانية والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 43,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الضرورات تقدر بقدرها.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الضرورات تقدر بقدرها",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 44,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثالثة والعشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثالثة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 45,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الاضطرار لا يُبطل حق الغير.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الاضطرار لا يُبطل حق الغير",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 46,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الرابعة والعشرون:     ",
+  "runs": [
+   {
+    "text": "القاعدة الرابعة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 47,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الأصل في الكلام الحقيقة. ",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الأصل في الكلام الحقيقة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ". ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 48,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الخامسة والعشرون:     ",
+  "runs": [
+   {
+    "text": "القاعدة الخامسة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 49,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     إعمال الكلام أولى من إهماله.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "إعمال الكلام أولى من إهماله",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 50,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السادسة والعشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة السادسة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 51,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     المطلق يجري على إطلاقه؛ ما لم يقم دليل التقييد نصًّا أو دلالة.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "المطلق يجري على إطلاقه؛ ما لم يقم دليل التقييد نصًّا أو دلالة",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 52,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السابعة والعشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة السابعة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 53,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الوصف في الحاضر لغو وفي الغائب معتبر. ",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الوصف في الحاضر لغو وفي الغائب معتبر",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ". ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 54,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثامنة والعشرون:     ",
+  "runs": [
+   {
+    "text": "القاعدة الثامنة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 55,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     التابع تابع.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "التابع تابع",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 56,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة التاسعة والعشرون:    ",
+  "runs": [
+   {
+    "text": "القاعدة التاسعة والعشرون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 57,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     يُغتفر في التوابع ما لا يُغتفر في غيرها.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "يُغتفر في التوابع ما لا يُغتفر في غيرها",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 58,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثلاثون:    ",
+  "runs": [
+   {
+    "text": "القاعدة الثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":    ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 59,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     يُغتفر في البقاء ما لا يُغتفر في الابتداء.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "يُغتفر في البقاء ما لا يُغتفر في الابتداء",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 60,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الحادية والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الحادية والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 61,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     إذا سقط الأصل سقط الفرع.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "إذا سقط الأصل سقط الفرع",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 62,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثانية والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الثانية والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 63,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     لا مساغ للاجتهاد في مورد النص.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "لا مساغ للاجتهاد في مورد النص",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 64,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثالثة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الثالثة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 65,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     على اليد ما أخذت حتى تؤديه.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "على اليد ما أخذت حتى تؤديه",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 66,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الرابعة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الرابعة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 67,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الخراج بالضمان.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الخراج بالضمان",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 68,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الخامسة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الخامسة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 69,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     ما لا يتم الواجب إلا به فهو واجب.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "ما لا يتم الواجب إلا به فهو واجب",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 70,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السادسة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة السادسة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 71,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     إذا زال المانع عاد الممنوع.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "إذا زال المانع عاد الممنوع",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 72,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة السابعة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة السابعة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 73,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     ما ثبت لعذر يزول بزواله.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "ما ثبت لعذر يزول بزواله",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 74,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الثامنة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة الثامنة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 75,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الساقط لا يعود.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "الساقط لا يعود",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 76,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة التاسعة والثلاثون:",
+  "runs": [
+   {
+    "text": "القاعدة التاسعة والثلاثون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 77,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     إذا تعذَّر الأصل يُصار إلى البدل.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "إذا تعذَّر الأصل يُصار إلى البدل",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 78,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الأربعون:",
+  "runs": [
+   {
+    "text": "القاعدة الأربعون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 79,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     من سعى في نقض ما تمَّ من جهته فسعيه مردودٌ عليه.",
+  "runs": [
+   {
+    "text": "     ",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": "من سعى في نقض ما تمَّ من جهته فسعيه مردودٌ عليه",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ".",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 80,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "القاعدة الحادية والأربعون:",
+  "runs": [
+   {
+    "text": "القاعدة الحادية والأربعون",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   },
+   {
+    "text": ":",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": false,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ },
+ {
+  "i": 81,
+  "style": null,
+  "num": null,
+  "jc": null,
+  "bidi": true,
+  "text": "     الجهل بالحكم ليس عذرًا.",
+  "runs": [
+   {
+    "text": "     الجهل بالحكم ليس عذرًا.",
+    "b": false,
+    "bCs": false,
+    "i": false,
+    "iCs": false,
+    "u": false,
+    "rtl": true,
+    "rStyle": null,
+    "sz": null
+   }
+  ],
+  "mark_bold": false
+ }
+]

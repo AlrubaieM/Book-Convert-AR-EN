@@ -1,0 +1,1874 @@
+{
+ "inputs": {
+  "596b63cc47fa0c3f017e58c91a66638d62ab768aae9172642748126332eaac1b": {
+   "name": "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf",
+   "bytes": 983041
+  },
+  "b09b2d62e4e7bf2231544ce7b97310dcd96f88ca2a371fd19291b089df741baa": {
+   "name": "القواعد الفقهية.docx",
+   "bytes": 16971
+  },
+  "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131": {
+   "name": "ايات الظلم.md",
+   "bytes": 50465
+  },
+  "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513": {
+   "name": "أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf",
+   "bytes": 6662398
+  },
+  "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc": {
+   "name": "‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf",
+   "bytes": 484235
+  }
+ },
+ "bundles": {
+  "Compensation for Moral Damage under the Civil Transactions Law": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout",
+    "3 running header/footer lines are inside page text, unmarked in JSON",
+    "sections[] empty although 14 bold heading-like lines exist",
+    "objects[] empty although 66 inline (n) footnote markers and 33 (n)-led lines exist"
+   ],
+   "schema_version": 2,
+   "top_level_keys": [
+    "schema_version",
+    "markdown",
+    "source_pdf",
+    "pages",
+    "sections",
+    "objects",
+    "pdf_outline"
+   ],
+   "markdown_file": "Compensation for Moral Damage under the Civil Transactions Law.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Compensation for Moral Damage under the Civil Transactions Law\\Compensation for Moral Damage under the Civil Transactions Law.md",
+    "bytes": 47122,
+    "style": "CRLF",
+    "crlf": 454,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "caf5bb6a3003d27ae4adc1fbea7a8242fc040972137115aed9117cc3766ccee9",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Compensation for Moral Damage under the Civil Transactions Law\\_support\\review.json",
+     "bytes": 242099,
+     "style": "CRLF",
+     "crlf": 5764,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Compensation for Moral Damage under the Civil Transactions Law\\Compensation for Moral Damage under the Civil Transactions Law.md",
+     "bytes": 47122,
+     "style": "CRLF",
+     "crlf": 454,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Compensation for Moral Damage under the Civil Transactions Law\\structure.json",
+     "bytes": 4656,
+     "style": "CRLF",
+     "crlf": 165,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc",
+   "matches_current_input": "‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf",
+   "pdf": {
+    "sha256_actual": "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc",
+    "sha256_recorded": "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc",
+    "sha_match": true,
+    "pymupdf_page_count": 15,
+    "recorded_page_count": 15,
+    "pages_len": 15,
+    "toc_entries": 0,
+    "page_label_rules": [],
+    "metadata": {
+     "format": "PDF 1.7",
+     "producer": "iLovePDF",
+     "modDate": "D:20240129071904Z"
+    }
+   },
+   "markdown_line_count": 454,
+   "h1": "# ‎التعويض\\_عن\\_الضرر\\_المعنوي\\_في\\_نظام\\_المعاملات\\_المدنية\\_المحامية\\_ربى",
+   "duplicate_ids_in_md": {},
+   "coverage": {
+    "first_start": 3,
+    "last_end": 454,
+    "line_count": 454,
+    "lines_covered": 452,
+    "uncovered_after_h1": []
+   },
+   "range_anchor_target_ok": true,
+   "page_images": {
+    "missing": [],
+    "extra": []
+   },
+   "text_status_counts": {
+    "review-needed": 15
+   },
+   "review_json_status_counts": {
+    "review-needed": 15
+   },
+   "text_status_mismatch": [],
+   "review_json": {
+    "bytes": 242099,
+    "source_name": "‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf",
+    "sha_match_source": true,
+    "primary_reader_error": null,
+    "document_issues": {},
+    "forced_ocr_pages": 0,
+    "pages_with_ocr_regions": 1,
+    "native_readers_agree_pages": 1,
+    "issue_kinds": {
+     "ocr-unread-ink-band": 2,
+     "ocr-missing-text": 2,
+     "image-content-review": 1,
+     "ltr_island_requires_visual_check": 114,
+     "glyph_mapping_requires_atlas_review": 280,
+     "possible_joining_connector_requires_render": 33,
+     "short_ligature_requires_render": 1,
+     "bracket_font_requires_render_decision": 178,
+     "ligature_mark_requires_visual_check": 21
+    },
+    "pages_with_tables": 0,
+    "table_count": 0,
+    "image_regions": 29
+   },
+   "printed_labels": {
+    "non_null": 0,
+    "total": 15,
+    "first_non_null": null,
+    "last_non_null": null,
+    "equal_to_pymupdf_get_label": true,
+    "label_confirmed_by_page_text": 0,
+    "label_vs_page_text_disagreements": [],
+    "null_label_but_page_number_found": 11,
+    "null_label_examples": [
+     [
+      2,
+      [
+       1,
+       2,
+       2396,
+       2664,
+       4031
+      ]
+     ],
+     [
+      5,
+      [
+       4,
+       83
+      ]
+     ],
+     [
+      6,
+      [
+       1,
+       6,
+       682
+      ]
+     ],
+     [
+      7,
+      [
+       12,
+       13
+      ]
+     ],
+     [
+      8,
+      [
+       13,
+       14
+      ]
+     ],
+     [
+      10,
+      [
+       56,
+       1431
+      ]
+     ],
+     [
+      11,
+      [
+       19,
+       138
+      ]
+     ],
+     [
+      12,
+      [
+       24,
+       143
+      ]
+     ],
+     [
+      13,
+      [
+       14,
+       26,
+       1436
+      ]
+     ],
+     [
+      14,
+      [
+       17,
+       18,
+       32
+      ]
+     ],
+     [
+      15,
+      [
+       6,
+       33,
+       1436,
+       2892
+      ]
+     ]
+    ],
+    "dominant_offset_printed_minus_pdf": [
+     [
+      -1,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "structure_evidence": {
+    "sections": 0,
+    "objects": 0,
+    "pdf_outline": 0,
+    "pdf_toc_entries_pymupdf": 0,
+    "explicit_md_headings_besides_h1_and_page_headings": 0,
+    "generated_page_headings": 15,
+    "bold_only_lines": 116,
+    "heading_keyword_bold_lines": 14,
+    "heading_keyword_examples": [
+     [
+      82,
+      "المطلب الأول: ماهية الضرر المعنوي"
+     ],
+     [
+      98,
+      "المطلب الثاني: التعويض وطرق تقديره وجبره"
+     ],
+     [
+      114,
+      "المطلب الأول:"
+     ],
+     [
+      116,
+      "الفرع الأول: تعريف الضرر المعنوي لغةً(3):"
+     ],
+     [
+      118,
+      "أولاً: تعريف (الضرر) في اللغة:"
+     ],
+     [
+      152,
+      "الفرع الثاني: تعريف الضرر المعنوي اصطلاحًا:"
+     ],
+     [
+      193,
+      "الفرع الثالث: صور الضرر المعنوي:"
+     ],
+     [
+      195,
+      "أولاً: الأضرار المعنوية المتصلة بالأضرار المادية:"
+     ],
+     [
+      271,
+      "المطلب الثاني:"
+     ],
+     [
+      273,
+      "الفرع الأول: ماهية التعويض:"
+     ],
+     [
+      302,
+      "الفرع الثاني: المبادئ التي تحكم الضرر في الفقه الإسلامي:"
+     ],
+     [
+      307,
+      "أولاً: مبدأ (الضرر يزال):"
+     ]
+    ],
+    "inline_footnote_markers_(n)": 66,
+    "lines_starting_with_(n)_footnote_bodies": 33,
+    "footnote_body_examples": [
+     [
+      50,
+      "( 1) أخرجه الترمذي بعد حديث (2396)، وابن ماجه (4031) ."
+     ],
+     [
+      51,
+      "(2) أخرجه مسلم (2664) مطولاً."
+     ],
+     [
+      131,
+      "( 3) عبد الملك بن عبد المحسن العسكر، التعويض عن الضرر المعنوي، مجلة قض"
+     ],
+     [
+      133,
+      "( 4) سورة الأنبياء- الآية 83."
+     ],
+     [
+      167,
+      "( 5) سورة طه- الآية 111."
+     ],
+     [
+      168,
+      "( 6) عبد الرزاق أحمد السنهوري، الوسيط في شرح القانون المدني الجديد، ج1"
+     ]
+    ],
+    "html_tables_in_md": 0,
+    "object_kinds": {},
+    "running_furniture_lines_(text,pages)": [
+     [
+      "ترخيص رقم/ #",
+      14
+     ],
+     [
+      "المحامية / ربى بنت احمد الرسي",
+      14
+     ],
+     [
+      "للتواصل: واتساب/ # الإيميل/ Alrubaahmad@gmail.com",
+      13
+     ]
+    ]
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\review.json": 242099,
+    "_support\\source.pdf": 484235
+   }
+  },
+  "Invalid Administrative Decisions before the Saudi Board of Grievances": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout",
+    "STALE: source hash matches no file currently in input/",
+    "3 running header/footer lines are inside page text, unmarked in JSON",
+    "sections[] empty although 6 bold heading-like lines exist",
+    "objects[] empty although 24 inline (n) footnote markers and 0 (n)-led lines exist"
+   ],
+   "schema_version": 2,
+   "top_level_keys": [
+    "schema_version",
+    "markdown",
+    "source_pdf",
+    "pages",
+    "sections",
+    "objects",
+    "pdf_outline"
+   ],
+   "markdown_file": "Invalid Administrative Decisions before the Saudi Board of Grievances.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Invalid Administrative Decisions before the Saudi Board of Grievances\\Invalid Administrative Decisions before the Saudi Board of Grievances.md",
+    "bytes": 197333,
+    "style": "CRLF",
+    "crlf": 2101,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "67dbfe2d8c1627afd0deb5e2d10afa8b6363b970aa9d51cfc3c06d6f9f77d38e",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Invalid Administrative Decisions before the Saudi Board of Grievances\\_support\\review.json",
+     "bytes": 4261671,
+     "style": "CRLF",
+     "crlf": 172198,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Invalid Administrative Decisions before the Saudi Board of Grievances\\Invalid Administrative Decisions before the Saudi Board of Grievances.md",
+     "bytes": 197333,
+     "style": "CRLF",
+     "crlf": 2101,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Invalid Administrative Decisions before the Saudi Board of Grievances\\structure.json",
+     "bytes": 20330,
+     "style": "CRLF",
+     "crlf": 695,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "b1ba239ea15c495e8bf74e5e59052d98f5ce19cb73e63e79c27ccd011a0cc73e",
+   "matches_current_input": null,
+   "pdf": {
+    "sha256_actual": "b1ba239ea15c495e8bf74e5e59052d98f5ce19cb73e63e79c27ccd011a0cc73e",
+    "sha256_recorded": "b1ba239ea15c495e8bf74e5e59052d98f5ce19cb73e63e79c27ccd011a0cc73e",
+    "sha_match": true,
+    "pymupdf_page_count": 68,
+    "recorded_page_count": 68,
+    "pages_len": 68,
+    "toc_entries": 0,
+    "page_label_rules": [
+     {
+      "startpage": 0,
+      "prefix": "",
+      "firstpagenum": 497,
+      "style": "D"
+     }
+    ],
+    "metadata": {
+     "format": "PDF 1.4",
+     "creator": "Adobe InDesign 18.5 (Windows)",
+     "producer": "Adobe PDF Library 17.0",
+     "creationDate": "D:20250318020514+02'00'",
+     "modDate": "D:20250318020517+02'00'"
+    }
+   },
+   "markdown_line_count": 2101,
+   "h1": "# انعدام مشروعية قرار اداري منعدم في ديوان المظالم السعودي",
+   "duplicate_ids_in_md": {},
+   "coverage": {
+    "first_start": 3,
+    "last_end": 2101,
+    "line_count": 2101,
+    "lines_covered": 2099,
+    "uncovered_after_h1": []
+   },
+   "range_anchor_target_ok": true,
+   "page_images": {
+    "missing": [],
+    "extra": []
+   },
+   "text_status_counts": {
+    "review-needed": 68
+   },
+   "review_json_status_counts": {
+    "review-needed": 68
+   },
+   "text_status_mismatch": [],
+   "review_json": {
+    "bytes": 4261671,
+    "source_name": "انعدام مشروعية قرار اداري منعدم في ديوان المظالم السعودي.pdf",
+    "sha_match_source": true,
+    "primary_reader_error": "Unresolved font glyph identity on page 6, font RXWRNA+mylotus, CID 77; inspect its font resource or explicitly force OCR for this page",
+    "document_issues": {
+     "word_gap_threshold_requires_calibration": 1
+    },
+    "forced_ocr_pages": 0,
+    "pages_with_ocr_regions": 0,
+    "native_readers_agree_pages": 0,
+    "issue_kinds": {
+     "glyph_mapping_requires_atlas_review": 436,
+     "possible_joining_connector_requires_render": 13969,
+     "ltr_island_requires_visual_check": 348,
+     "ligature_mark_requires_visual_check": 79,
+     "bracket_font_requires_render_decision": 1530
+    },
+    "pages_with_tables": 0,
+    "table_count": 0,
+    "image_regions": 0
+   },
+   "printed_labels": {
+    "non_null": 68,
+    "total": 68,
+    "first_non_null": "497",
+    "last_non_null": "564",
+    "equal_to_pymupdf_get_label": true,
+    "label_confirmed_by_page_text": 68,
+    "label_vs_page_text_disagreements": [],
+    "null_label_but_page_number_found": 0,
+    "null_label_examples": [],
+    "dominant_offset_printed_minus_pdf": []
+   },
+   "structure_evidence": {
+    "sections": 0,
+    "objects": 0,
+    "pdf_outline": 0,
+    "pdf_toc_entries_pymupdf": 0,
+    "explicit_md_headings_besides_h1_and_page_headings": 0,
+    "generated_page_headings": 68,
+    "bold_only_lines": 27,
+    "heading_keyword_bold_lines": 6,
+    "heading_keyword_examples": [
+     [
+      105,
+      "المبحث الأول: المعايير الفقهية لتحديد ماهية القرارات المنعدمة."
+     ],
+     [
+      118,
+      "المبحث الثاني: المعايير القضائية لتحديد ماهية القرارات المنعدمة."
+     ],
+     [
+      119,
+      "المبحث الثالث: الرأي المختار في تحديد ماهية القرارات المنعدمة."
+     ],
+     [
+      121,
+      "فهرس المصادر."
+     ],
+     [
+      1964,
+      "وفي ضوء هذه الدراسة كانت النتائج التالية:"
+     ],
+     [
+      2009,
+      "التوصيات:"
+     ]
+    ],
+    "inline_footnote_markers_(n)": 24,
+    "lines_starting_with_(n)_footnote_bodies": 0,
+    "footnote_body_examples": [],
+    "html_tables_in_md": 0,
+    "object_kinds": {},
+    "running_furniture_lines_(text,pages)": [
+     [
+      "معيار القرار الإداري المنعدم",
+      68
+     ],
+     [
+      "العدد الثامن والثلاثون | رجب #هـ | يناير #ممجلة قضاء | مجلة ",
+      34
+     ],
+     [
+      "مجلة قضاء | مجلة علمية محكمةالعدد الثامن والثلاثون | رجب #هـ",
+      34
+     ]
+    ]
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\review.json": 4261671,
+    "_support\\source.pdf": 648009
+   }
+  },
+  "Islamic Legal Maxims": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout"
+   ],
+   "schema_version": 1,
+   "top_level_keys": [
+    "schema_version",
+    "source",
+    "markdown",
+    "sections"
+   ],
+   "markdown_file": "Islamic Legal Maxims.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Islamic Legal Maxims\\Islamic Legal Maxims.md",
+    "bytes": 4321,
+    "style": "CRLF",
+    "crlf": 163,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "8d2e3fc2854eaba335e94b6b29efe120fe21c0dbbcd30e0dd62f30e46100885b",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Islamic Legal Maxims\\_support\\review.json",
+     "bytes": 70,
+     "style": "CRLF",
+     "crlf": 4,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Islamic Legal Maxims\\Islamic Legal Maxims.md",
+     "bytes": 4321,
+     "style": "CRLF",
+     "crlf": 163,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Islamic Legal Maxims\\structure.json",
+     "bytes": 5340,
+     "style": "CRLF",
+     "crlf": 218,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "b09b2d62e4e7bf2231544ce7b97310dcd96f88ca2a371fd19291b089df741baa",
+   "matches_current_input": "القواعد الفقهية.docx",
+   "source_files": [
+    "source.docx"
+   ],
+   "source": {
+    "sha256_actual": "b09b2d62e4e7bf2231544ce7b97310dcd96f88ca2a371fd19291b089df741baa",
+    "sha256_recorded": "b09b2d62e4e7bf2231544ce7b97310dcd96f88ca2a371fd19291b089df741baa",
+    "match": true,
+    "name": "القواعد الفقهية.docx"
+   },
+   "sections_checked": 41,
+   "section_mismatches": [],
+   "markdown_heading_count": 41,
+   "markdown_line_count": 163,
+   "section_span_lines": {
+    "min": 3,
+    "max": 4
+   },
+   "lines_before_first_section": 0,
+   "duplicate_section_titles": [],
+   "review_json": {
+    "bytes": 70,
+    "content": {
+     "reader": "Pandoc 3.9",
+     "running_headers_and_footers": {}
+    }
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\review.json": 70,
+    "_support\\source.docx": 16971
+   }
+  },
+  "Judicial Protection for Injured Parties in Saudi Administrative Justice": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout",
+    "STALE: source hash matches no file currently in input/",
+    "1 running header/footer lines are inside page text, unmarked in JSON",
+    "sections[] empty although 32 bold heading-like lines exist",
+    "objects[] empty although 164 inline (n) footnote markers and 54 (n)-led lines exist"
+   ],
+   "schema_version": 2,
+   "top_level_keys": [
+    "schema_version",
+    "markdown",
+    "source_pdf",
+    "pages",
+    "sections",
+    "objects",
+    "pdf_outline"
+   ],
+   "markdown_file": "Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+    "bytes": 178893,
+    "style": "CRLF",
+    "crlf": 2496,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "dc1770640a0f4eee653e1ae4e5283ebb13b8755b50c12ff181100e6ceaf89111",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice\\_support\\review.json",
+     "bytes": 2592601,
+     "style": "CRLF",
+     "crlf": 100189,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+     "bytes": 178893,
+     "style": "CRLF",
+     "crlf": 2496,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice\\structure.json",
+     "bytes": 28057,
+     "style": "CRLF",
+     "crlf": 955,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+   "matches_current_input": null,
+   "pdf": {
+    "sha256_actual": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+    "sha256_recorded": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+    "sha_match": true,
+    "pymupdf_page_count": 94,
+    "recorded_page_count": 94,
+    "pages_len": 94,
+    "toc_entries": 0,
+    "page_label_rules": [],
+    "metadata": {
+     "format": "PDF 1.4",
+     "creator": "Adobe InDesign 18.5 (Windows)",
+     "producer": "Adobe PDF Library 17.0",
+     "creationDate": "D:20260201192541+02'00'",
+     "modDate": "D:20260201192543+02'00'"
+    }
+   },
+   "markdown_line_count": 2496,
+   "h1": "# الحماية القضائية للمتضرر في القضاء الإداري السعودي",
+   "duplicate_ids_in_md": {},
+   "coverage": {
+    "first_start": 3,
+    "last_end": 2496,
+    "line_count": 2496,
+    "lines_covered": 2494,
+    "uncovered_after_h1": []
+   },
+   "range_anchor_target_ok": true,
+   "page_images": {
+    "missing": [],
+    "extra": []
+   },
+   "text_status_counts": {
+    "review-needed": 94
+   },
+   "review_json_status_counts": {
+    "review-needed": 94
+   },
+   "text_status_mismatch": [],
+   "review_json": {
+    "bytes": 2592601,
+    "source_name": "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf",
+    "sha_match_source": true,
+    "primary_reader_error": "Unresolved font glyph identity on page 5, font GVZHSH+mylotus, CID 3; inspect its font resource or explicitly force OCR for this page",
+    "document_issues": {
+     "word_gap_threshold_requires_calibration": 1
+    },
+    "forced_ocr_pages": 0,
+    "pages_with_ocr_regions": 34,
+    "native_readers_agree_pages": 0,
+    "issue_kinds": {
+     "glyph_mapping_requires_atlas_review": 552,
+     "ltr_island_requires_visual_check": 532,
+     "possible_joining_connector_requires_render": 1704,
+     "column-order-review": 5,
+     "ocr-digit": 511,
+     "ocr-low-confidence": 2016,
+     "ocr-final-hamza": 297,
+     "ocr-look-alike": 23,
+     "ocr-disagreement": 471,
+     "ocr-source-not-exact": 32,
+     "ocr-unread-ink-band": 126,
+     "ocr-missing-text": 2,
+     "visible-ink-without-readable-text": 1,
+     "bracket_font_requires_render_decision": 830,
+     "ligature_mark_requires_visual_check": 46,
+     "lookalike_requires_render_decision": 95,
+     "initial_medial_alef_maksura_requires_render": 2,
+     "no_visible_text_requires_ocr": 2,
+     "ocr-comma": 19
+    },
+    "pages_with_tables": 0,
+    "table_count": 0,
+    "image_regions": 0
+   },
+   "printed_labels": {
+    "non_null": 0,
+    "total": 94,
+    "first_non_null": null,
+    "last_non_null": null,
+    "equal_to_pymupdf_get_label": true,
+    "label_confirmed_by_page_text": 0,
+    "label_vs_page_text_disagreements": [],
+    "null_label_but_page_number_found": 88,
+    "null_label_examples": [
+     [
+      1,
+      [
+       105
+      ]
+     ],
+     [
+      2,
+      [
+       2,
+       5
+      ]
+     ],
+     [
+      3,
+      [
+       105
+      ]
+     ],
+     [
+      5,
+      [
+       5
+      ]
+     ],
+     [
+      6,
+      [
+       6
+      ]
+     ],
+     [
+      7,
+      [
+       7
+      ]
+     ],
+     [
+      8,
+      [
+       8
+      ]
+     ],
+     [
+      9,
+      [
+       9
+      ]
+     ],
+     [
+      10,
+      [
+       10
+      ]
+     ],
+     [
+      11,
+      [
+       11
+      ]
+     ],
+     [
+      12,
+      [
+       12
+      ]
+     ],
+     [
+      13,
+      [
+       13
+      ]
+     ]
+    ],
+    "dominant_offset_printed_minus_pdf": [
+     [
+      0,
+      86
+     ],
+     [
+      104,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "structure_evidence": {
+    "sections": 0,
+    "objects": 0,
+    "pdf_outline": 0,
+    "pdf_toc_entries_pymupdf": 0,
+    "explicit_md_headings_besides_h1_and_page_headings": 0,
+    "generated_page_headings": 94,
+    "bold_only_lines": 136,
+    "heading_keyword_bold_lines": 32,
+    "heading_keyword_examples": [
+     [
+      69,
+      "مقدمة الجمعية"
+     ],
+     [
+      71,
+      "المقدمة"
+     ],
+     [
+      78,
+      "المطلب الأول: الحماية القضائية"
+     ],
+     [
+      86,
+      "المطلب الثاني: تعريف الضرر"
+     ],
+     [
+      92,
+      "المطلب الثالث: تعريف الدعوى الإدارية والتعويض ودعوى"
+     ],
+     [
+      100,
+      "الفصل الأول: الإطار الشرعي والنظامي لدعوى التعويض 25"
+     ],
+     [
+      101,
+      "المبحث الأول: الأساس الشرعي لدعوى التعويض 26"
+     ],
+     [
+      117,
+      "المبحث الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته 30"
+     ],
+     [
+      122,
+      "المطلب الثالث: التعويض في القانون الإداري"
+     ],
+     [
+      124,
+      "المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم"
+     ],
+     [
+      128,
+      "المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان"
+     ],
+     [
+      143,
+      "المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان"
+     ]
+    ],
+    "inline_footnote_markers_(n)": 164,
+    "lines_starting_with_(n)_footnote_bodies": 54,
+    "footnote_body_examples": [
+     [
+      322,
+      "(1 )سورة النساء: 58."
+     ],
+     [
+      480,
+      "(1 )المصباح المنير مادة (حمي)."
+     ],
+     [
+      481,
+      "(2 )موسوعة المفاهيم الإسلامية، ص(241)."
+     ],
+     [
+      482,
+      "(3 )انظر: مختار الصحاح: للرازي مادة (ق ض ى) (255). المعجم الوسيط (769)"
+     ],
+     [
+      483,
+      "(4 )الدر المختار مع حاشية ابن عابدين (352/5)، لسان الحكام: لًابن الشحن"
+     ],
+     [
+      508,
+      "(1 )تبصرة الحكام، ابن فرحون (9/1)، مواهب الجليل، للطرابلسي (86/6)، شرح"
+     ]
+    ],
+    "html_tables_in_md": 0,
+    "object_kinds": {},
+    "running_furniture_lines_(text,pages)": [
+     [
+      "فهرس الموضوعات",
+      88
+     ]
+    ]
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\review.json": 2592601,
+    "_support\\source.pdf": 1330925
+   }
+  },
+  "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout",
+    "STALE: source hash matches no file currently in input/",
+    "1 running header/footer lines are inside page text, unmarked in JSON",
+    "sections[] empty although 32 bold heading-like lines exist",
+    "objects[] empty although 164 inline (n) footnote markers and 54 (n)-led lines exist"
+   ],
+   "schema_version": 2,
+   "top_level_keys": [
+    "schema_version",
+    "markdown",
+    "source_pdf",
+    "pages",
+    "sections",
+    "objects",
+    "pdf_outline"
+   ],
+   "markdown_file": "Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+    "bytes": 178999,
+    "style": "CRLF",
+    "crlf": 2502,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "0a0a3ff1014328e3bba9b5a36656f68d57e8f39a7980bf8f679474d54d8fb4db",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\_support\\automatic-draft.md",
+     "bytes": 178893,
+     "style": "CRLF",
+     "crlf": 2496,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\_support\\corrections.json",
+     "bytes": 821,
+     "style": "CRLF",
+     "crlf": 23,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\_support\\review.json",
+     "bytes": 2592601,
+     "style": "CRLF",
+     "crlf": 100189,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
+     "bytes": 178999,
+     "style": "CRLF",
+     "crlf": 2502,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice-reviewed\\structure.json",
+     "bytes": 28064,
+     "style": "CRLF",
+     "crlf": 955,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+   "matches_current_input": null,
+   "pdf": {
+    "sha256_actual": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+    "sha256_recorded": "4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004",
+    "sha_match": true,
+    "pymupdf_page_count": 94,
+    "recorded_page_count": 94,
+    "pages_len": 94,
+    "toc_entries": 0,
+    "page_label_rules": [],
+    "metadata": {
+     "format": "PDF 1.4",
+     "creator": "Adobe InDesign 18.5 (Windows)",
+     "producer": "Adobe PDF Library 17.0",
+     "creationDate": "D:20260201192541+02'00'",
+     "modDate": "D:20260201192543+02'00'"
+    }
+   },
+   "markdown_line_count": 2502,
+   "h1": "# الحماية القضائية للمتضرر في القضاء الإداري السعودي",
+   "duplicate_ids_in_md": {},
+   "coverage": {
+    "first_start": 3,
+    "last_end": 2502,
+    "line_count": 2502,
+    "lines_covered": 2500,
+    "uncovered_after_h1": []
+   },
+   "range_anchor_target_ok": true,
+   "page_images": {
+    "missing": [],
+    "extra": []
+   },
+   "corrections": {
+    "pages": [
+     {
+      "pdf_page": 4,
+      "text_status": "visually-reviewed"
+     },
+     {
+      "pdf_page": 16,
+      "text_status": "visually-blank"
+     },
+     {
+      "pdf_page": 24,
+      "text_status": "visually-blank"
+     }
+    ],
+    "notes": [
+     "Listed blank pages render solid white.",
+     "The calligraphic basmala on PDF page 4 was transcribed from the image. The small artist mark is retained in the page image."
+    ],
+    "draft_sha_actual": "dc1770640a0f4eee653e1ae4e5283ebb13b8755b50c12ff181100e6ceaf89111",
+    "draft_sha_recorded": "dc1770640a0f4eee653e1ae4e5283ebb13b8755b50c12ff181100e6ceaf89111",
+    "draft_sha_match": true,
+    "final_sha_match_structure": true,
+    "final_sha_match_file": true,
+    "source_sha_match": true,
+    "review_yaml_sha256": "f8a4f2926c151d89e81cff87bd491d26ac1d26ef32a302348eeb5aa1e108823d",
+    "review_yaml_in_bundle": false,
+    "review_json_status_for_corrected_pages": {
+     "4": "review-needed",
+     "16": "review-needed",
+     "24": "review-needed"
+    },
+    "pages_changed_vs_draft": [
+     {
+      "pdf_page": 4,
+      "draft_nonblank_lines": 0,
+      "final_nonblank_lines": 3,
+      "final_body_preview": [
+       "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+      ]
+     }
+    ],
+    "status_only_pages(draft_already_blank)": [
+     16,
+     24
+    ],
+    "review_yaml_found_in_project": "work\\reports\\uv-six-pdf-review-3.yaml"
+   },
+   "text_status_counts": {
+    "review-needed": 91,
+    "visually-reviewed": 1,
+    "visually-blank": 2
+   },
+   "review_json_status_counts": {
+    "review-needed": 94
+   },
+   "text_status_mismatch": [],
+   "review_json": {
+    "bytes": 2592601,
+    "source_name": "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf",
+    "sha_match_source": true,
+    "primary_reader_error": "Unresolved font glyph identity on page 5, font GVZHSH+mylotus, CID 3; inspect its font resource or explicitly force OCR for this page",
+    "document_issues": {
+     "word_gap_threshold_requires_calibration": 1
+    },
+    "forced_ocr_pages": 0,
+    "pages_with_ocr_regions": 34,
+    "native_readers_agree_pages": 0,
+    "issue_kinds": {
+     "glyph_mapping_requires_atlas_review": 552,
+     "ltr_island_requires_visual_check": 532,
+     "possible_joining_connector_requires_render": 1704,
+     "column-order-review": 5,
+     "ocr-digit": 511,
+     "ocr-low-confidence": 2016,
+     "ocr-final-hamza": 297,
+     "ocr-look-alike": 23,
+     "ocr-disagreement": 471,
+     "ocr-source-not-exact": 32,
+     "ocr-unread-ink-band": 126,
+     "ocr-missing-text": 2,
+     "visible-ink-without-readable-text": 1,
+     "bracket_font_requires_render_decision": 830,
+     "ligature_mark_requires_visual_check": 46,
+     "lookalike_requires_render_decision": 95,
+     "initial_medial_alef_maksura_requires_render": 2,
+     "no_visible_text_requires_ocr": 2,
+     "ocr-comma": 19
+    },
+    "pages_with_tables": 0,
+    "table_count": 0,
+    "image_regions": 0
+   },
+   "printed_labels": {
+    "non_null": 0,
+    "total": 94,
+    "first_non_null": null,
+    "last_non_null": null,
+    "equal_to_pymupdf_get_label": true,
+    "label_confirmed_by_page_text": 0,
+    "label_vs_page_text_disagreements": [],
+    "null_label_but_page_number_found": 88,
+    "null_label_examples": [
+     [
+      1,
+      [
+       105
+      ]
+     ],
+     [
+      2,
+      [
+       2,
+       5
+      ]
+     ],
+     [
+      3,
+      [
+       105
+      ]
+     ],
+     [
+      5,
+      [
+       5
+      ]
+     ],
+     [
+      6,
+      [
+       6
+      ]
+     ],
+     [
+      7,
+      [
+       7
+      ]
+     ],
+     [
+      8,
+      [
+       8
+      ]
+     ],
+     [
+      9,
+      [
+       9
+      ]
+     ],
+     [
+      10,
+      [
+       10
+      ]
+     ],
+     [
+      11,
+      [
+       11
+      ]
+     ],
+     [
+      12,
+      [
+       12
+      ]
+     ],
+     [
+      13,
+      [
+       13
+      ]
+     ]
+    ],
+    "dominant_offset_printed_minus_pdf": [
+     [
+      0,
+      86
+     ],
+     [
+      104,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "structure_evidence": {
+    "sections": 0,
+    "objects": 0,
+    "pdf_outline": 0,
+    "pdf_toc_entries_pymupdf": 0,
+    "explicit_md_headings_besides_h1_and_page_headings": 0,
+    "generated_page_headings": 94,
+    "bold_only_lines": 136,
+    "heading_keyword_bold_lines": 32,
+    "heading_keyword_examples": [
+     [
+      75,
+      "مقدمة الجمعية"
+     ],
+     [
+      77,
+      "المقدمة"
+     ],
+     [
+      84,
+      "المطلب الأول: الحماية القضائية"
+     ],
+     [
+      92,
+      "المطلب الثاني: تعريف الضرر"
+     ],
+     [
+      98,
+      "المطلب الثالث: تعريف الدعوى الإدارية والتعويض ودعوى"
+     ],
+     [
+      106,
+      "الفصل الأول: الإطار الشرعي والنظامي لدعوى التعويض 25"
+     ],
+     [
+      107,
+      "المبحث الأول: الأساس الشرعي لدعوى التعويض 26"
+     ],
+     [
+      123,
+      "المبحث الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته 30"
+     ],
+     [
+      128,
+      "المطلب الثالث: التعويض في القانون الإداري"
+     ],
+     [
+      130,
+      "المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم"
+     ],
+     [
+      134,
+      "المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان"
+     ],
+     [
+      149,
+      "المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان"
+     ]
+    ],
+    "inline_footnote_markers_(n)": 164,
+    "lines_starting_with_(n)_footnote_bodies": 54,
+    "footnote_body_examples": [
+     [
+      328,
+      "(1 )سورة النساء: 58."
+     ],
+     [
+      486,
+      "(1 )المصباح المنير مادة (حمي)."
+     ],
+     [
+      487,
+      "(2 )موسوعة المفاهيم الإسلامية، ص(241)."
+     ],
+     [
+      488,
+      "(3 )انظر: مختار الصحاح: للرازي مادة (ق ض ى) (255). المعجم الوسيط (769)"
+     ],
+     [
+      489,
+      "(4 )الدر المختار مع حاشية ابن عابدين (352/5)، لسان الحكام: لًابن الشحن"
+     ],
+     [
+      514,
+      "(1 )تبصرة الحكام، ابن فرحون (9/1)، مواهب الجليل، للطرابلسي (86/6)، شرح"
+     ]
+    ],
+    "html_tables_in_md": 0,
+    "object_kinds": {},
+    "running_furniture_lines_(text,pages)": [
+     [
+      "فهرس الموضوعات",
+      88
+     ]
+    ]
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\automatic-draft.md": 178893,
+    "_support\\corrections.json": 821,
+    "_support\\review.json": 2592601,
+    "_support\\source.pdf": 1330925
+   },
+   "vs_automatic_bundle": {
+    "automatic_draft_identical_to_base_md": true,
+    "review_json_identical_to_base": true,
+    "source_pdf_identical": true
+   }
+  },
+  "Types of Administrative Decisions and Criteria for Distinguishing Them": {
+   "errors": [],
+   "warnings": [
+    "markdown.sha256 would NOT match after git text=auto eol=lf checkout",
+    "1 running header/footer lines are inside page text, unmarked in JSON",
+    "objects[] empty although 4 inline (n) footnote markers and 2 (n)-led lines exist"
+   ],
+   "schema_version": 2,
+   "top_level_keys": [
+    "schema_version",
+    "markdown",
+    "source_pdf",
+    "pages",
+    "sections",
+    "objects",
+    "pdf_outline"
+   ],
+   "markdown_file": "Types of Administrative Decisions and Criteria for Distinguishing Them.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Types of Administrative Decisions and Criteria for Distinguishing Them\\Types of Administrative Decisions and Criteria for Distinguishing Them.md",
+    "bytes": 131457,
+    "style": "CRLF",
+    "crlf": 1174,
+    "lone_lf": 0,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": true,
+    "recorded_sha256": "7881f7289bb4f40b94b9a289ab4d8a313c78481d8231b32c56678e536002d9e0",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": false
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Types of Administrative Decisions and Criteria for Distinguishing Them\\_support\\review.json",
+     "bytes": 6200189,
+     "style": "CRLF",
+     "crlf": 254238,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Types of Administrative Decisions and Criteria for Distinguishing Them\\structure.json",
+     "bytes": 11513,
+     "style": "CRLF",
+     "crlf": 395,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": false,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Types of Administrative Decisions and Criteria for Distinguishing Them\\Types of Administrative Decisions and Criteria for Distinguishing Them.md",
+     "bytes": 131457,
+     "style": "CRLF",
+     "crlf": 1174,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    }
+   ],
+   "source_sha256": "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513",
+   "matches_current_input": "أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf",
+   "pdf": {
+    "sha256_actual": "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513",
+    "sha256_recorded": "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513",
+    "sha_match": true,
+    "pymupdf_page_count": 38,
+    "recorded_page_count": 38,
+    "pages_len": 38,
+    "toc_entries": 0,
+    "page_label_rules": [],
+    "metadata": {
+     "format": "PDF 1.6",
+     "producer": "iLovePDF",
+     "modDate": "D:20250915150432Z"
+    }
+   },
+   "markdown_line_count": 1174,
+   "h1": "# أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره",
+   "duplicate_ids_in_md": {},
+   "coverage": {
+    "first_start": 3,
+    "last_end": 1174,
+    "line_count": 1174,
+    "lines_covered": 1172,
+    "uncovered_after_h1": []
+   },
+   "range_anchor_target_ok": true,
+   "page_images": {
+    "missing": [],
+    "extra": []
+   },
+   "text_status_counts": {
+    "review-needed": 38
+   },
+   "review_json_status_counts": {
+    "review-needed": 38
+   },
+   "text_status_mismatch": [],
+   "review_json": {
+    "bytes": 6200189,
+    "source_name": "أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf",
+    "sha_match_source": true,
+    "primary_reader_error": null,
+    "document_issues": {},
+    "forced_ocr_pages": 0,
+    "pages_with_ocr_regions": 38,
+    "native_readers_agree_pages": 26,
+    "issue_kinds": {
+     "glyph_mapping_requires_atlas_review": 1038,
+     "font-resource-ambiguity": 57,
+     "ocr-unread-ink-band": 104,
+     "ocr-low-confidence": 3702,
+     "ocr-digit": 904,
+     "ocr-final-hamza": 694,
+     "ocr-look-alike": 43,
+     "ocr-disagreement": 1162,
+     "ocr-source-not-exact": 38,
+     "possible_joining_connector_requires_render": 10344,
+     "ltr_island_requires_visual_check": 249,
+     "ocr-comma": 35,
+     "bracket_font_requires_render_decision": 300,
+     "ligature_mark_requires_visual_check": 15
+    },
+    "pages_with_tables": 0,
+    "table_count": 0,
+    "image_regions": 152
+   },
+   "printed_labels": {
+    "non_null": 0,
+    "total": 38,
+    "first_non_null": null,
+    "last_non_null": null,
+    "equal_to_pymupdf_get_label": true,
+    "label_confirmed_by_page_text": 0,
+    "label_vs_page_text_disagreements": [],
+    "null_label_but_page_number_found": 38,
+    "null_label_examples": [
+     [
+      1,
+      [
+       48,
+       1441
+      ]
+     ],
+     [
+      2,
+      [
+       49,
+       1441
+      ]
+     ],
+     [
+      3,
+      [
+       50,
+       1441
+      ]
+     ],
+     [
+      4,
+      [
+       51,
+       1441
+      ]
+     ],
+     [
+      5,
+      [
+       52,
+       1441
+      ]
+     ],
+     [
+      6,
+      [
+       53,
+       1441
+      ]
+     ],
+     [
+      7,
+      [
+       54,
+       1441
+      ]
+     ],
+     [
+      8,
+      [
+       55,
+       1441
+      ]
+     ],
+     [
+      9,
+      [
+       1,
+       56,
+       1441
+      ]
+     ],
+     [
+      10,
+      [
+       57,
+       1441
+      ]
+     ],
+     [
+      11,
+      [
+       58,
+       1441
+      ]
+     ],
+     [
+      12,
+      [
+       59,
+       1441
+      ]
+     ]
+    ],
+    "dominant_offset_printed_minus_pdf": [
+     [
+      47,
+      38
+     ],
+     [
+      1440,
+      1
+     ],
+     [
+      1439,
+      1
+     ]
+    ]
+   },
+   "structure_evidence": {
+    "sections": 0,
+    "objects": 0,
+    "pdf_outline": 0,
+    "pdf_toc_entries_pymupdf": 0,
+    "explicit_md_headings_besides_h1_and_page_headings": 0,
+    "generated_page_headings": 38,
+    "bold_only_lines": 0,
+    "heading_keyword_bold_lines": 0,
+    "heading_keyword_examples": [],
+    "inline_footnote_markers_(n)": 4,
+    "lines_starting_with_(n)_footnote_bodies": 2,
+    "footnote_body_examples": [
+     [
+      304,
+      "(1) القرار الإداري المستمر- ص04 - للدكتور عبد العليم عبد المجيد مشرف."
+     ],
+     [
+      901,
+      "(1) القانون الإداري دراسة مقارنة لتنظيم ونشاط الإدارة العامة؛ الجزء ال"
+     ]
+    ],
+    "html_tables_in_md": 0,
+    "object_kinds": {},
+    "running_furniture_lines_(text,pages)": [
+     [
+      "جمادى الأولى #اه - السنة الأولى - العدد الأول",
+      24
+     ]
+    ]
+   },
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\review.json": 6200189,
+    "_support\\source.pdf": 6662398
+   }
+  },
+  "Verses on Injustice": {
+   "errors": [],
+   "warnings": [
+    "2 section titles repeat (no ids/parents to disambiguate): ['الآيات', 'الأحاديث']"
+   ],
+   "schema_version": 1,
+   "top_level_keys": [
+    "schema_version",
+    "source",
+    "markdown",
+    "sections"
+   ],
+   "markdown_file": "Verses on Injustice.md",
+   "markdown_exists": true,
+   "markdown_sha": {
+    "file": "Verses on Injustice\\Verses on Injustice.md",
+    "bytes": 50465,
+    "style": "LF",
+    "crlf": 0,
+    "lone_lf": 458,
+    "lone_cr": 0,
+    "utf8_bom": false,
+    "ends_with_newline": true,
+    "git_text_auto_binary": false,
+    "changes_after_git_eol_lf": false,
+    "recorded_sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+    "sha_matches_now": true,
+    "sha_matches_after_git_eol_lf": true
+   },
+   "eol_all_text_files": [
+    {
+     "file": "Verses on Injustice\\_support\\source.md",
+     "bytes": 50465,
+     "style": "LF",
+     "crlf": 0,
+     "lone_lf": 458,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": false
+    },
+    {
+     "file": "Verses on Injustice\\structure.json",
+     "bytes": 2312,
+     "style": "CRLF",
+     "crlf": 113,
+     "lone_lf": 0,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": true
+    },
+    {
+     "file": "Verses on Injustice\\Verses on Injustice.md",
+     "bytes": 50465,
+     "style": "LF",
+     "crlf": 0,
+     "lone_lf": 458,
+     "lone_cr": 0,
+     "utf8_bom": false,
+     "ends_with_newline": true,
+     "git_text_auto_binary": false,
+     "changes_after_git_eol_lf": false
+    }
+   ],
+   "source_sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+   "matches_current_input": "ايات الظلم.md",
+   "source_files": [
+    "source.md"
+   ],
+   "source": {
+    "sha256_actual": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+    "sha256_recorded": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+    "match": true,
+    "name": "ايات الظلم.md"
+   },
+   "md_identical_to_source": true,
+   "sections_checked": 20,
+   "section_mismatches": [],
+   "markdown_heading_count": 20,
+   "markdown_line_count": 458,
+   "section_span_lines": {
+    "min": 2,
+    "max": 62
+   },
+   "lines_before_first_section": 0,
+   "duplicate_section_titles": [
+    "الآيات",
+    "الأحاديث"
+   ],
+   "path_or_user_leaks": {},
+   "support_sizes": {
+    "_support\\source.md": 50465
+   }
+  }
+ },
+ "inputs_without_bundle": [
+  "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf"
+ ]
+}

@@ -1,0 +1,21 @@
+doc_id: Moral-damage-compensation
+doc_type: research
+title_ar: التعويض عن الضرر المعنوي في نظام المعاملات المدنية السعودي
+title_en: Compensation for Moral Damage in the Saudi Civil Transactions Law
+title_en_basis: descriptive
+source_files:
+- original_name: __التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى_.pdf
+  sha256: fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc
+  role: part
+proposed:
+- doc_id
+- title_en
+calibration:
+  glyph_decisions:
+    SakkalMajalla:1756: ''
+    SakkalMajalla-Bold:1756: ''
+    SakkalMajalla-Bold:1493: لله
+  brackets:
+    SakkalMajalla: logical
+    SakkalMajalla-Bold: logical
+decisions: {}

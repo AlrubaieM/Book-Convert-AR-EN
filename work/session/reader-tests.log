@@ -1,0 +1,7 @@
+WARN `--no-project` was provided, but no project was found
+warning: `--no-sync` has no effect when used alongside `--no-project`
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 0.522s
+
+OK

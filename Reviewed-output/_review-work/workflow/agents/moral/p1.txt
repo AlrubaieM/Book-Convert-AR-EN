@@ -1,0 +1,38 @@
+   3 RAW: <a id="pdf-page-1"></a>
+   3 TXT: 
+   4 RAW: 
+   4 TXT: 
+   5 RAW: ## صفحة PDF 1
+   5 TXT: ## صفحة PDF 1
+   6 RAW: 
+   6 TXT: 
+   7 RAW: <div dir="rtl">
+   7 TXT: 
+   8 RAW: 
+   8 TXT: 
+   9 RAW: <span dir="auto"><strong>المحامية</strong></span>  
+   9 TXT: المحامية  
+  10 RAW: <span dir="auto">ربى بنت احمد الرسي</span>  
+  10 TXT: ربى بنت احمد الرسي  
+  11 RAW: <span dir="auto">ترخيص محاماة رقم 44/1470</span>  
+  11 TXT: ترخيص محاماة رقم 44/1470  
+  12 RAW: <span dir="auto"><strong>التعويض عن الضرر المعنوي في</strong></span>  
+  12 TXT: التعويض عن الضرر المعنوي في  
+  13 RAW: <span dir="auto"><strong>نظام المعاملات المدنية السعودي</strong></span>  
+  13 TXT: نظام المعاملات المدنية السعودي  
+  14 RAW: <span dir="auto">الصادر بالمرسوم الملكي رقم م/ 191 وتاريخ 29/ 11/ 1444هـ</span>  
+  14 TXT: الصادر بالمرسوم الملكي رقم م/ 191 وتاريخ 29/ 11/ 1444هـ  
+  15 RAW: <span dir="auto"><strong>966508909385</strong></span>  
+  15 TXT: 966508909385  
+  16 RAW: <span dir="auto">Alrubaahmad@gmail.com</span>  
+  16 TXT: Alrubaahmad@gmail.com  
+  17 RAW: <span dir="auto">Alrubaahmad1</span>  
+  17 TXT: Alrubaahmad1  
+  18 RAW: <span dir="auto">Alrubaahmad</span>
+  18 TXT: Alrubaahmad
+  19 RAW: 
+  19 TXT: 
+  20 RAW: </div>
+  20 TXT: 
+  21 RAW: 
+  21 TXT: 

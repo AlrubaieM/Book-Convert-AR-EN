@@ -1,0 +1,15 @@
+# page 1 lines 3..12 (1-based start, exclusive end)
+## RAW
+    3| <a id="pdf-page-1"></a>
+    4| 
+    5| ## صفحة PDF 1
+    6| 
+    7| <div dir="rtl">
+    8| 
+    9| <span dir="auto">105</span>
+   10| 
+   11| </div>
+   12| 
+## PLAIN
+  1| ## صفحة PDF 1
+  2| 105

@@ -1,0 +1,18 @@
+line bbox=(97.3, 534.7, 207.2, 552.1) dir=(1.0, 0.0): <FontAwesome|17.5>'\uf0ac' <AvenirLTStd-Heavy|7.3>' ' <AvenirLTStd-Heavy|8.7>'qadha.org.sa/ar/books'
+line bbox=(97.3, 560.7, 182.2, 578.1) dir=(1.0, 0.0): <FontAwesome|17.5>'\uf199' <AvenirLTStd-Heavy|7.3>' ' <AvenirLTStd-Heavy|8.7>'m@qadha.org.sa'
+line bbox=(97.3, 586.7, 176.5, 604.1) dir=(1.0, 0.0): <FontAwesome|17.5>'\uf232' <AvenirLTStd-Heavy|7.3>' ' <AvenirLTStd-Heavy|8.7>'966538999887'
+line bbox=(221.4, 534.7, 266.5, 552.1) dir=(1.0, 0.0): <FontAwesome6Brands-Regul|17.5>'SQUARE-X-TWITTER' <AvenirLTStd-Heavy|7.3>' ' <AvenirLTStd-Heavy|8.7>'@qdha'
+line bbox=(221.4, 561.8, 284.2, 578.3) dir=(1.0, 0.0): <FontAwesome|16.4>'\uf2c6' <AvenirLTStd-Heavy|8.7>'/qadha_ksa'
+line bbox=(221.4, 587.0, 321.8, 604.4) dir=(1.0, 0.0): <FontAwesome|17.5>'\uf2ad \uf16d \uf082' <AvenirLTStd-Heavy|7.3>' ' <AvenirLTStd-Heavy|8.7>'/qadha.ksa'
+line bbox=(176.8, 401.1, 305.1, 428.2) dir=(1.0, 0.0): <mylotus-Bold|14.0>':للنرش والتوزيع وطلبات النسخ'
+---- plain text (sort=False) ----
+ qadha.org.sa/ar/books
+ m@qadha.org.sa
+ 966538999887
+SQUARE-X-TWITTER @qdha
+/qadha_ksa
+   /qadha.ksa
+:للنرش والتوزيع وطلبات النسخ
+
+---- drawings count ----
+624

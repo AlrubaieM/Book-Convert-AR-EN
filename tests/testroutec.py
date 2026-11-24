@@ -1,0 +1,246 @@
+"""Tests for the route C (hybrid) converter: book.py and its modules."""
+
+import json
+import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest import mock
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import booktools  # noqa: E402
+import bundle  # noqa: E402
+import glyphvote  # noqa: E402
+import mdtext  # noqa: E402
+import pdfbook  # noqa: E402
+import textbook  # noqa: E402
+import textfix  # noqa: E402
+
+ROOT = SCRIPTS.parent
+
+
+def glyph(text, gid, font="AXtManal", x=0.0):
+    return {"text": text, "gid": gid, "font": font, "x0": x, "x1": x + 5, "top": 10, "bottom": 20}
+
+
+def word_line(*words, font="AXtManal"):
+    """A native line from words given as lists of (text, gid); glyphs laid out right to left."""
+    glyphs, x = [], 500.0
+    for n, word in enumerate(words):
+        if n:
+            glyphs.append(glyph(" ", 3, font, x)); x -= 5
+        for text, gid in word:
+            glyphs.append(glyph(text, gid, font, x)); x -= 5
+    return {"text": "".join(g["text"] for g in glyphs), "glyphs": glyphs, "logical_glyphs": glyphs}
+
+
+def ocr_word(text, glyphs):
+    xs = [g["x0"] for g in glyphs] + [g["x1"] for g in glyphs]
+    return {"text": text, "conf": 90.0, "bbox": [min(xs), 10, max(xs), 20], "line": [1, 1, 1]}
+
+
+class MarkdownTextTests(unittest.TestCase):
+    def test_escape_keeps_footnote_references_and_plain_brackets(self):
+        self.assertEqual(mdtext.escape("قال[^3] (انظر [سورة النساء])"), "قال[^3] (انظر [سورة النساء])")
+        self.assertEqual(mdtext.escape("a*b_c <b> &amp;"), "a\\*b\\_c \\<b> \\&amp;")
+        self.assertEqual(mdtext.escape("[نص](رابط)"), "\\[نص](رابط)")
+
+    def test_block_start_neutralises_markdown_syntax(self):
+        self.assertEqual(mdtext.block_start("# عنوان"), "\\# عنوان")
+        self.assertEqual(mdtext.block_start("1. أولا"), "1\\. أولا")
+        self.assertEqual(mdtext.block_start("- بند"), "\\- بند")
+        self.assertEqual(mdtext.block_start("أ- بند"), "أ- بند")
+
+    def test_normalize_applies_v17_rules_only(self):
+        self.assertEqual(mdtext.normalize("\u200fسنة ١٤٤١هـ  الإداريـــة"), "سنة 1441هـ الإدارية")
+
+
+class GlyphVoteTests(unittest.TestCase):
+    def test_pair_reading_is_learned_from_consistent_votes_and_applied(self):
+        votes = glyphvote.GlyphVotes()
+        # «�ص» (glyphs 122+126) is «س» in every word; three agreeing observations
+        for _ in range(3):
+            line = word_line([("ن", 70), ("\ufffd", 122), ("ص", 126), ("ت", 45)])
+            votes.observe(line, [ocr_word("نست", line["glyphs"])], 1)
+        rules = votes.rules()
+        ident = (("AXtManal", 122, "\ufffd"), ("AXtManal", 126, "ص"))
+        self.assertEqual(rules[ident]["text"], "س")
+        fixed, used = glyphvote.apply(word_line([("ا", 1), ("\ufffd", 122), ("ص", 126)]), rules)
+        self.assertEqual(fixed["text"], "اس")
+        self.assertEqual(used, [ident])
+
+    def test_known_letter_needs_a_strong_majority(self):
+        votes = glyphvote.GlyphVotes()
+        for _ in range(20):  # the glyph usually reads correctly
+            line = word_line([("ي", 74), ("ن", 70)])
+            votes.observe(line, [ocr_word("ين", line["glyphs"])], 1)
+        for _ in range(4):  # OCR noise
+            line = word_line([("ي", 74), ("ن", 70)])
+            votes.observe(line, [ocr_word("بن", line["glyphs"])], 1)
+        self.assertNotIn((("AXtManal", 74, "ي"),), votes.rules())
+
+    def test_readable_punctuation_and_digits_are_never_relearned(self):
+        votes = glyphvote.GlyphVotes()
+        for _ in range(30):  # OCR reads every Arabic comma as a full stop
+            line = word_line([("ه", 635), ("،", 1431)], font="SakkalMajalla")
+            votes.observe(line, [ocr_word("ه.", line["glyphs"])], 1)
+        self.assertEqual(votes.rules(), {})
+        self.assertFalse(glyphvote.letter_change("ا،", "اء", 30, 30))
+        self.assertFalse(glyphvote.letter_change("12", "17", 30, 30))
+        self.assertTrue(glyphvote.letter_change("إل", "لإ", 30, 30))
+        self.assertTrue(glyphvote.letter_change("(", "2", 25, 26))
+
+    def test_font_defects_extend_to_other_hamza_letters_and_keep_marks(self):
+        votes = glyphvote.GlyphVotes()
+        for _ in range(20):  # «إا» → «إ» learned from enough votes
+            line = word_line([("إ", 40), ("ا", 42), ("ن", 70)])
+            votes.observe(line, [ocr_word("إن", line["glyphs"])], 1)
+        for _ in range(12):  # «ان» is correct elsewhere, so the alternative explanation loses
+            line = word_line([("م", 69), ("ا", 42), ("ن", 70)])
+            votes.observe(line, [ocr_word("مان", line["glyphs"])], 1)
+        for _ in range(3):  # «آا» seen too rarely to learn on its own
+            line = word_line([("آ", 37), ("ا", 42), ("خ", 49), ("ر", 120)])
+            votes.observe(line, [ocr_word("آخر", line["glyphs"])], 1)
+        rules = votes.rules()
+        fixed, _ = glyphvote.apply(word_line([("آ", 37), ("ا", 42), ("خ", 49), ("ر", 120)]), rules)
+        self.assertEqual(fixed["text"], "آخر")
+        self.assertEqual(glyphvote.reading_with_marks("لً", "لا"), "لاً")
+
+    def test_diacritics_are_compared_out_but_hamza_is_kept(self):
+        self.assertEqual(glyphvote.key("إِلَى"), "إلى")
+        self.assertNotEqual(glyphvote.key("أن"), glyphvote.key("ان"))
+
+    def test_apply_keeps_glyph_lists_shared(self):
+        line = word_line([("أ", 38), ("ا", 42), ("ن", 70)])
+        rules = {(("AXtManal", 38, "أ"), ("AXtManal", 42, "ا")): {"text": "أ"}}
+        fixed, _ = glyphvote.apply(line, rules)
+        self.assertEqual(fixed["text"], "أن")
+        self.assertIs(fixed["glyphs"][0], fixed["logical_glyphs"][0])
+        self.assertEqual(line["text"], "أان")  # the input line is not changed
+
+
+class TextFixTests(unittest.TestCase):
+    def test_impossible_tanween_and_doubled_marks(self):
+        cases = {"أولًًا": "أولًا", "حالًات": "حالات", "لًابن": "لابن", "من لًا نبي": "من لا نبي",
+                 "للتنازع إلًا أنه": "للتنازع إلا أنه",
+                 "مهمًا": "مهمًا", "هدًى": "هدًى", "شيءٌ": "شيءٌ", "إنَّ اللهَ": "إنَّ اللهَ"}
+        for source, expected in cases.items():
+            self.assertEqual(textfix.fix_marks(source)[0], expected, source)
+
+    def test_profile_rules_need_matching_font_gid_and_text(self):
+        rules = textfix.load_profile(ROOT / "config" / "glyph-profiles.yaml")
+        line = word_line([("ا", 1), ("لَّلِّ", 1493)], font="BCDFEE+SakkalMajalla-Bold")
+        fixed, used = textfix.apply_profile(line, rules)
+        self.assertEqual(fixed["text"], "اللَّهِ")
+        self.assertEqual(sum(used.values()), 1)
+        other = word_line([("ا", 1), ("لَّلِّ", 1494)], font="SakkalMajalla-Bold")
+        self.assertEqual(textfix.apply_profile(other, rules)[0]["text"], other["text"])
+        icon = word_line([("\uf0ac", 5)], font="NVNXMT+FontAwesome")
+        self.assertEqual(textfix.apply_profile(icon, rules)[0]["text"], "")
+
+
+class PageLabelTests(unittest.TestCase):
+    def test_parse_assembler_ranges(self):
+        self.assertEqual(pdfbook.parse_page_labels(["1-3 = 48-50", "5 = 52"]),
+                         {1: "48", 2: "49", 3: "50", 5: "52"})
+
+    def test_offset_is_inferred_only_with_support(self):
+        import pymupdf
+
+        doc = pymupdf.open()
+        for _ in range(6):
+            doc.new_page()
+        labels, sources = pdfbook.printed_labels(doc, {2: "49", 3: "50", 4: "51"})
+        self.assertEqual(labels, [None, "49", "50", "51", "52", "53"])
+        self.assertEqual(sources[4], "inferred-offset")
+        labels, _ = pdfbook.printed_labels(doc, {2: "49"})
+        self.assertEqual(labels[4], None)
+
+
+class ToolDiscoveryTests(unittest.TestCase):
+    def test_xpdf_is_skipped_for_poppler(self):
+        xpdf, poppler = Path("C:/Git/ucrt64/bin/pdftotext.exe"), Path("C:/Poppler/bin/pdftotext.exe")
+        banners = {str(xpdf): "pdftotext version 4.06 [www.xpdfreader.com]", str(poppler): "pdftotext version 25.07.0\nCopyright 2005-2025 The Poppler Developers"}
+        booktools.poppler.cache_clear()
+        with mock.patch.object(booktools, "candidates", return_value=[xpdf, poppler]), \
+                mock.patch.object(booktools, "_version", side_effect=lambda path, flag: banners[str(path)]):
+            self.assertEqual(booktools.poppler("pdftotext")["path"], str(poppler))
+        booktools.poppler.cache_clear()
+
+
+class MarkdownIndexTests(unittest.TestCase):
+    def test_sections_blocks_and_footnotes_have_exact_lines(self):
+        text = "# كتاب\n\nمقدمة.[^1]\n\n## باب أول\n\nنص.\n\n| أ | ب |\n|---|---|\n| 1 | 2 |\n\n[^1]: حاشية.\n"
+        sections, blocks, objects = textbook.index_markdown(text)
+        self.assertEqual([(s["id"], s["level"], s["markdown_lines"]) for s in sections],
+                         [("s1", 1, [1, 13]), ("s2", 2, [5, 13])])
+        self.assertEqual([b["kind"] for b in blocks][:3], ["paragraph", "paragraph", "table"])
+        self.assertIn("footnote", [o["kind"] for o in objects])
+
+    def test_front_matter_is_not_a_heading_and_anchors_give_ids(self):
+        text = '---\ntitle: "x"\n---\n\n<a id="q1"></a>\n\n## القاعدة الأولى:\n\nنص.\n'
+        sections, blocks, _ = textbook.index_markdown(text)
+        self.assertEqual([(s["id"], s["anchor"], s["markdown_lines"]) for s in sections], [("q1", "#q1", [5, 9])])
+        self.assertEqual([b["kind"] for b in blocks], ["paragraph"])
+
+
+class BundleTests(unittest.TestCase):
+    def _structure(self):
+        return {"schema": "book-bundle/structure-v3", "schema_version": 3,
+                "converter": {"name": "t", "version": "0", "route": "C", "code_sha256": "0" * 64},
+                "document": {"title": "كتاب", "title_en": "Book", "title_source": "option", "language": "ar",
+                             "direction": "rtl", "source": {"file_name": "a.md", "sha256": "1" * 64, "bytes": 1, "kind": "md"}},
+                "markdown": {}, "pages": [], "sections": [], "blocks": [], "objects": [],
+                "repairs": {"learned_glyphs": [], "profile_glyphs": [], "diacritics": {}, "ocr_lines": 0, "gaps": 0},
+                "quality": {"summary": {}}}
+
+    def test_write_validate_and_refuse_overwrite(self):
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "Book"
+            bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure())
+            self.assertEqual(bundle.validate_bundle(target), [])
+            self.assertNotIn(b"\r", (target / "Book.md").read_bytes())
+            with self.assertRaises(FileExistsError):
+                bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure())
+            bundle.write_bundle(target, "Book.md", "# كتاب آخر\n", self._structure(), force=True)
+            self.assertIn("آخر", (target / "Book.md").read_text(encoding="utf-8"))
+
+    def test_validation_catches_bad_lines_and_hashes(self):
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "Book"
+            bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure())
+            data = json.loads((target / "structure.json").read_text(encoding="utf-8"))
+            data["blocks"] = [{"id": "b1", "kind": "paragraph", "section_id": None, "markdown_lines": [1, 9],
+                               "text_source": "native", "sha256": "2" * 64}]
+            (target / "structure.json").write_text(json.dumps(data), encoding="utf-8")
+            errors = bundle.validate_bundle(target)
+            self.assertTrue(any("outside" in e for e in errors), errors)
+
+    def test_crlf_markdown_is_rejected(self):
+        with TemporaryDirectory() as temp, self.assertRaises(ValueError):
+            bundle.write_bundle(Path(temp) / "Book", "Book.md", "# كتاب\r\n", self._structure())
+
+
+@unittest.skipUnless(os.environ.get("SLOW_OCR") == "1", "set SLOW_OCR=1 for the full Moral damage conversion")
+class MoralDamageGoldenTests(unittest.TestCase):
+    def test_moral_damage_sample(self):
+        import book
+
+        sample = ROOT / "tests" / "fixtures" / "samples" / "Moral-damage-compensation.pdf"
+        with TemporaryDirectory() as temp:
+            path = book.convert(sample, Path(temp), title_en="Moral damage", page_images="none")
+            self.assertEqual(bundle.validate_bundle(path), [])
+            text = (path / "Moral damage.md").read_text(encoding="utf-8")
+            data = json.loads((path / "structure.json").read_text(encoding="utf-8"))
+        self.assertIn("إِلَى اللَّهِ", text)
+        self.assertNotIn("\ufffd", text)
+        self.assertGreaterEqual(len(data["sections"]), 15)
+        self.assertGreaterEqual(sum(o["kind"] == "footnote" for o in data["objects"]), 30)
+        self.assertEqual(text.count("ربى بنت احمد الرسي"), 1)  # running header removed from pages 2-15
+
+
+if __name__ == "__main__":
+    unittest.main()

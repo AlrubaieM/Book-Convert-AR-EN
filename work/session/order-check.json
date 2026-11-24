@@ -1,0 +1,15 @@
+{
+  "checked": 114,
+  "mismatches": [
+    {
+      "page": 7,
+      "line": 25,
+      "text": ".13 -12",
+      "expected_visual": ".13-12",
+      "computed_visual": "12-13."
+    }
+  ],
+  "negative_controls": 91,
+  "negative_controls_caught": 91,
+  "method": "paragraph W1-W7/N1-N2/I1-I2; L1-L2 and mirroring per physical line"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "order": 1,
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Types of Administrative Decisions and Criteria for Distinguishing Them\\Types of Administrative Decisions and Criteria for Distinguishing Them.md",
+    "pages": 38,
+    "source_sha256": "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513",
+    "markdown_sha256": "7881f7289bb4f40b94b9a289ab4d8a313c78481d8231b32c56678e536002d9e0",
+    "statuses": {
+      "review-needed": 38
+    },
+    "pages_with_ocr_evidence": 38,
+    "pages_without_text": [],
+    "primary_reader_error": null
+  },
+  {
+    "order": 2,
+    "source": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\input\\انعدام مشروعية قرار اداري منعدم في ديوان المظالم السعودي.pdf",
+    "markdown": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert\\output\\Invalid Administrative Decisions before the Saudi Board of Grievances\\Invalid Administrative Decisions before the Saudi Board of Grievances.md",
+    "pages": 68,
+    "source_sha256": "b1ba239ea15c495e8bf74e5e59052d98f5ce19cb73e63e79c27ccd011a0cc73e",
+    "markdown_sha256": "67dbfe2d8c1627afd0deb5e2d10afa8b6363b970aa9d51cfc3c06d6f9f77d38e",
+    "statuses": {
+      "review-needed": 68
+    },
+    "pages_with_ocr_evidence": 0,
+    "pages_without_text": [],
+    "primary_reader_error": "Unresolved font glyph identity on page 6, font RXWRNA+mylotus, CID 77; inspect its font resource or explicitly force OCR for this page"
+  }
+]

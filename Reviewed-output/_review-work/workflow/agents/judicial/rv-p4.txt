@@ -1,0 +1,18 @@
+page 4 status=review-needed agree=False forced_ocr=False
+issues={"glyph_mapping_requires_atlas_review": 1, "ltr_island_requires_visual_check": 1, "ocr-unread-ink-band": 2, "ocr-missing-text": 2, "ocr-source-not-exact": 1, "visible-ink-without-readable-text": 1}
+keys=['page', 'image', 'status', 'native_readers_agree', 'issues', 'forced_ocr', 'issue_details', 'table_rows', 'images', 'ocr', 'alternate_native', 'primary_native']
+---- primary_native ----
+None
+---- alternate_native ----
+
+---- non-glyph issue details ----
+{"kind": "ltr_island_requires_visual_check", "text": "", "baseline": 373.9269104003906}
+{"kind": "ocr-unread-ink-band", "model": "ara", "bbox": [0.0, 41.28, 481.8900146484375, 638.64], "status": "open"}
+{"kind": "ocr-missing-text", "model": "ara", "ink_fraction": 0.04549017334541903, "status": "open"}
+{"kind": "ocr-unread-ink-band", "model": "script/Arabic", "bbox": [0.0, 41.28, 481.8900146484375, 638.64], "status": "open"}
+{"kind": "ocr-missing-text", "model": "script/Arabic", "ink_fraction": 0.04549017334541903, "status": "open"}
+{"kind": "ocr-source-not-exact", "status": "open"}
+{"kind": "visible-ink-without-readable-text", "status": "open"}
+---- ocr ----
+{"clip": [0.0, 0.0, 481.8900146484375, 680.3150024414062], "readings": {"ara": "", "script/Arabic": ""}}
+---- images ----

@@ -1,0 +1,67 @@
+y=37.6 fonts=['Calibri'] :: ]]
+y=37.6 fonts=['Calibri'] ::  
+y=51.0 fonts=['Calibri'] ::  
+y=64.4 fonts=['Calibri'] ::  
+y=77.9 fonts=['Calibri'] ::  
+y=91.2 fonts=['Calibri'] ::  
+y=104.7 fonts=['Calibri'] ::  
+y=755.6 fonts=['ArialMT'] ::  
+y=768.2 fonts=['ArialMT'] ::  
+y=780.9 fonts=['ArialMT'] ::  
+y=795.3 fonts=['Calibri'] ::  
+y=14.7 fonts=['SakkalMajalla-Bold'] :: املحامية / ربى بنت احمد الرس ي  
+y=35.8 fonts=['SakkalMajalla-Bold'] ::  ترخيــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ـــــــــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ــص رقــ
+y=35.8 fonts=['SakkalMajalla-Bold'] :: ـــــ /م441470
+y=35.8 fonts=['SakkalMajalla-Bold'] ::   
+y=800.4 fonts=['SakkalMajalla-Bold'] ::  :للتواصل واتساب/ 
+y=800.4 fonts=['SakkalMajalla-Bold'] :: 0508909385
+y=800.4 fonts=['SakkalMajalla-Bold'] ::                      اإليميل / 
+y=800.4 fonts=['SakkalMajalla-Bold'] :: Alrubaahmad@gmail.com 
+y=800.4 fonts=['SakkalMajalla-Bold'] ::                  
+y=800.4 fonts=['SakkalMajalla-Bold'] ::  
+y=115.0 fonts=['SakkalMajalla-Bold'] ::  املطلب:األول 
+y=151.1 fonts=['SakkalMajalla-Bold'] :: ماهية 
+y=150.2 fonts=['SakkalMajalla-Bold'] ::  الضرر املعنوي 
+y=186.4 fonts=['SakkalMajalla-Bold'] ::  
+y=217.6 fonts=['SakkalMajalla-Bold'] ::  الفرع األول ً: تعريف الضرر املعنوي لغة(3): 
+y=249.8 fonts=['SakkalMajalla'] ::  ًللتوصل إلى تعريف الضرر املعنوي لغة 
+y=250.6 fonts=['SakkalMajalla'] :: :يلزم تعريف كال شقيه كاآلتي 
+y=282.8 fonts=['SakkalMajalla-Bold'] :: أ:ًوال 
+y=282.8 fonts=['SakkalMajalla-Bold'] ::  تعريف(
+y=282.5 fonts=['SakkalMajalla-Bold'] ::  الضرر) 
+y=282.8 fonts=['SakkalMajalla-Bold'] ::  :في اللغة 
+y=310.1 fonts=['SakkalMajalla'] ::  الضرر مأخوذ من: (ضرر)، فيقال: ضر ه يضرُّه ضرًا، وضر  به، وأضر ه، وضار ه ،مُضار ة وض رارًا
+y=338.5 fonts=['SakkalMajalla'] :: والضرَ بالفتح: املصدر، وبالضم: االسم، والضرر ابتداء الفعل، وهو االسم من هذه املادة ّ، وأضر
+y=363.1 fonts=['SakkalMajalla'] ::  :الرجل: راحت عليه ضرة في املال، ومن ذلك قولهم 
+y=395.3 fonts=['SakkalMajalla'] :: بحسبك في القوم أن يعلموا                        أنكَ فيهم غنيّ مضــــــــــر . 
+y=426.9 fonts=['SakkalMajalla-Bold'] :: وللض :رر معانٍ عدة، منها 
+y=459.5 fonts=['SakkalMajalla'] :: 1- 
+y=459.5 fonts=['SakkalMajalla'] ::  ُالفاقة 
+y=459.5 fonts=['SakkalMajalla'] ::  .والفقر 
+y=491.6 fonts=['SakkalMajalla'] :: 2- 
+y=491.6 fonts=['SakkalMajalla'] ::  :املرض أو الهزال، ومنه قوله تعالى (
+y=483.8 fonts=['SakkalMajalla', 'SakkalMajalla-Bold'] ::  َوَأَي وبَ إ ذْ نَادَىٰ رَبَّه  أَنّ ي مَسَّن يَ الض ر  وَأَنتَ أَرْحَم  الرَّاح م ين (4)) 
+y=523.7 fonts=['SakkalMajalla'] :: 3- 
+y=523.3 fonts=['SakkalMajalla'] ::  ُالنُقصان، ي.قال: دخل على الرجل ضررٌ في ماله، أي: نقصان 
+y=555.8 fonts=['SakkalMajalla'] :: 4- 
+y=555.8 fonts=['SakkalMajalla'] ::  سوء الحال في .النفس؛ لقلة العلم والفضل والعفّة 
+y=587.5 fonts=['SakkalMajalla'] ::  َوي.جمع كل هذه املعاني، أن الضرر ضد النفع أيًا كان 
+y=620.0 fonts=['SakkalMajalla-Bold'] :: :ثانيًا 
+y=620.0 fonts=['SakkalMajalla-Bold'] ::  تعريف(
+y=619.2 fonts=['SakkalMajalla-Bold'] ::  املعنوي ) 
+y=620.0 fonts=['SakkalMajalla-Bold'] ::  :في اللغة 
+y=651.4 fonts=['SakkalMajalla'] ::  :املعنوي مأخوذ من: (عني)، وهو أصلٌ يدل على معانٍ ثالثة، هي 
+y=702.1 fonts=['Calibri'] ::  
+y=713.3 fonts=['SakkalMajalla-Bold'] ::  (3) 
+y=712.9 fonts=['SakkalMajalla-Bold'] ::  ،عبد امللك بن عبد املحسن العسكر، التعويض عن الضرر املعنوي، مجلة قضاء، العدد السابع والعشرين1443
+y=713.3 fonts=['SakkalMajalla-Bold'] ::  هـ، ص172
+y=713.3 fonts=['SakkalMajalla-Bold'] :: - 
+y=713.3 fonts=['SakkalMajalla-Bold'] ::  محمـد بن املدني بو
+y=727.0 fonts=['SakkalMajalla-Bold'] :: ساق، التعويض عن الضرر في الفقه اإلسالمي، دار اشبيليا للنشر والتوزيع، اململكة العربية السعودية- 
+y=727.3 fonts=['SakkalMajalla-Bold'] ::  ،الرياض1419هـ، ص20
+y=727.3 fonts=['SakkalMajalla-Bold'] ::  . 
+y=740.9 fonts=['SakkalMajalla-Bold'] ::  (4) سورة األنبياء- 
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  اآلية83
+y=741.2 fonts=['SakkalMajalla-Bold'] ::  . 

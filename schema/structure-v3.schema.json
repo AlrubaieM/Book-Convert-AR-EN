@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book-bundle/structure-v3",
+  "title": "Book bundle index (structure.json, schema version 3)",
+  "description": "Index of one converted book. Every page, section, block and object points to an inclusive 1-based line range of the bundle's Markdown file; blocks carry the SHA-256 of those exact lines so a quotation can be verified.",
+  "type": "object",
+  "required": ["schema", "schema_version", "converter", "document", "markdown", "pages", "sections", "blocks", "objects", "repairs", "quality"],
+  "additionalProperties": false,
+  "$defs": {
+    "lines": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+    "pagePair": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+    "labelPair": {"type": ["array", "null"], "items": {"type": ["string", "null"]}, "minItems": 2, "maxItems": 2},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "textSource": {"enum": ["native", "repaired", "ocr", "mixed", "gap", "generated"]}
+  },
+  "properties": {
+    "schema": {"const": "book-bundle/structure-v3"},
+    "schema_version": {"const": 3},
+    "converter": {
+      "type": "object",
+      "required": ["name", "version", "route", "code_sha256"],
+      "properties": {
+        "name": {"type": "string"}, "version": {"type": "string"}, "route": {"type": "string"},
+        "code_sha256": {"$ref": "#/$defs/sha256"}, "tools": {"type": "object"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["title", "title_en", "title_source", "language", "direction", "source"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "title_en": {"type": "string", "minLength": 1},
+        "title_source": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "language": {"const": "ar"},
+        "direction": {"const": "rtl"},
+        "metadata": {"type": "object"},
+        "source": {
+          "type": "object",
+          "required": ["file_name", "sha256", "bytes", "kind"],
+          "properties": {
+            "file_name": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"},
+            "bytes": {"type": "integer", "minimum": 1}, "kind": {"enum": ["pdf", "docx", "md"]},
+            "page_count": {"type": ["integer", "null"], "minimum": 1}
+          }
+        }
+      }
+    },
+    "markdown": {
+      "type": "object",
+      "required": ["file", "sha256", "bytes", "lines", "line_endings", "encoding"],
+      "properties": {
+        "file": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}, "bytes": {"type": "integer"},
+        "lines": {"type": "integer"}, "line_endings": {"const": "LF"}, "encoding": {"const": "UTF-8"}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pdf_page", "printed_label", "printed_label_source", "anchor", "markdown_lines", "text_source", "status", "content_sha256"],
+        "properties": {
+          "pdf_page": {"type": "integer", "minimum": 1},
+          "printed_label": {"type": ["string", "null"]},
+          "printed_label_source": {"enum": ["printed-folio", "pdf-page-labels", "inferred-offset", null]},
+          "anchor": {"type": "string", "pattern": "^#page-[0-9]+$"},
+          "markdown_lines": {"$ref": "#/$defs/lines"},
+          "text_source": {"enum": ["native", "native-repaired", "ocr", "mixed", "empty"]},
+          "reader": {"enum": ["primary", "second", null]},
+          "ocr_checked": {"type": "boolean"},
+          "ocr_agreement": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "status": {"enum": ["verified", "unchecked", "review", "ocr", "blank"]},
+          "ocr_lines": {"type": "integer", "minimum": 0},
+          "gaps": {"type": "integer", "minimum": 0},
+          "furniture_lines_removed": {"type": "integer", "minimum": 0},
+          "content_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "level", "parent_id", "markdown_lines"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+          "title": {"type": "string"},
+          "level": {"type": "integer", "minimum": 1, "maximum": 6},
+          "kind": {"type": ["string", "null"]},
+          "code": {"type": ["string", "null"]},
+          "number": {"type": ["integer", "null"]},
+          "parent_id": {"type": ["string", "null"]},
+          "anchor": {"type": ["string", "null"]},
+          "pdf_pages": {"$ref": "#/$defs/pagePair"},
+          "printed_pages": {"$ref": "#/$defs/labelPair"},
+          "markdown_lines": {"$ref": "#/$defs/lines"},
+          "heading_source": {"type": "string"}
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "section_id", "markdown_lines", "text_source", "sha256"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^b[0-9]+$"},
+          "kind": {"enum": ["paragraph", "verse", "table", "footnote", "note", "list", "quote", "html", "code", "footnotes", "rule", "heading"]},
+          "section_id": {"type": ["string", "null"]},
+          "pdf_pages": {"$ref": "#/$defs/pagePair"},
+          "printed_pages": {"$ref": "#/$defs/labelPair"},
+          "markdown_lines": {"$ref": "#/$defs/lines"},
+          "text_source": {"$ref": "#/$defs/textSource"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "label": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "markdown_lines"],
+        "properties": {
+          "kind": {"enum": ["footnote", "table", "ocr-text", "figure"]},
+          "markdown_lines": {"$ref": "#/$defs/lines"}
+        }
+      }
+    },
+    "repairs": {
+      "type": "object",
+      "required": ["learned_glyphs", "profile_glyphs", "diacritics", "ocr_lines", "gaps"],
+      "properties": {
+        "learned_glyphs": {"type": "array"},
+        "profile_glyphs": {"type": "array"},
+        "diacritics": {"type": "object"},
+        "ocr_lines": {"type": "integer", "minimum": 0},
+        "gaps": {"type": "integer", "minimum": 0}
+      }
+    },
+    "furniture": {"type": "object"},
+    "outline": {"type": "array"},
+    "quality": {"type": "object", "required": ["summary"]}
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "schema": "book-bundle/structure-v3",
+  "schema_version": 3,
+  "converter": {
+    "name": "book-convert",
+    "version": "3.0.0",
+    "route": "C-hybrid",
+    "code_sha256": "04a9db00b8af359989f9ee37b6be3e2b7d6e02e0b8f91f2753cf4b78465e1a2c",
+    "tools": {
+      "pymupdf": "1.28.2",
+      "pdfplumber": "0.11.10",
+      "fonttools": "4.67.0",
+      "markdown-it-py": "4.2.0"
+    }
+  },
+  "document": {
+    "title": "الآيات والأحاديث مرتبة حسب الموضوعات",
+    "title_en": "Verses on Injustice",
+    "title_source": "first-heading",
+    "authors": [],
+    "language": "ar",
+    "direction": "rtl",
+    "metadata": {},
+    "source": {
+      "file_name": "ايات الظلم.md",
+      "sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+      "bytes": 50465,
+      "kind": "md",
+      "page_count": null
+    }
+  },
+  "markdown": {
+    "file": "Verses on Injustice.md",
+    "sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
+    "bytes": 50465,
+    "lines": 458,
+    "line_endings": "LF",
+    "encoding": "UTF-8"
+  },
+  "pages": [],
+  "sections": [
+    {
+      "id": "s1",
+      "title": "الآيات والأحاديث مرتبة حسب الموضوعات",
+      "level": 1,
+      "kind": "heading",
+      "parent_id": null,
+      "anchor": null,
+      "markdown_lines": [
+        1,
+        458
+      ],
+      "heading_line": 1,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s2",
+      "title": "فهرس الموضوعات",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        5,
+        13
+      ],
+      "heading_line": 5,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s3",
+      "title": "الظلم",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        14,
+        91
+      ],
+      "heading_line": 14,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s4",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s3",
+      "anchor": null,
+      "markdown_lines": [
+        16,
+        41
+      ],
+      "heading_line": 16,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s5",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s3",
+      "anchor": null,
+      "markdown_lines": [
+        42,
+        91
+      ],
+      "heading_line": 42,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s6",
+      "title": "الزور",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        92,
+        171
+      ],
+      "heading_line": 92,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s7",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s6",
+      "anchor": null,
+      "markdown_lines": [
+        94,
+        115
+      ],
+      "heading_line": 94,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s8",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s6",
+      "anchor": null,
+      "markdown_lines": [
+        116,
+        171
+      ],
+      "heading_line": 116,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s9",
+      "title": "الاعتداء والأذى",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        172,
+        257
+      ],
+      "heading_line": 172,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s10",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s9",
+      "anchor": null,
+      "markdown_lines": [
+        174,
+        195
+      ],
+      "heading_line": 174,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s11",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s9",
+      "anchor": null,
+      "markdown_lines": [
+        196,
+        257
+      ],
+      "heading_line": 196,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s12",
+      "title": "العقد",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        258,
+        327
+      ],
+      "heading_line": 258,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s13",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s12",
+      "anchor": null,
+      "markdown_lines": [
+        260,
+        285
+      ],
+      "heading_line": 260,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s14",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s12",
+      "anchor": null,
+      "markdown_lines": [
+        286,
+        327
+      ],
+      "heading_line": 286,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s15",
+      "title": "الوفاء",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        328,
+        395
+      ],
+      "heading_line": 328,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s16",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s15",
+      "anchor": null,
+      "markdown_lines": [
+        330,
+        361
+      ],
+      "heading_line": 330,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s17",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s15",
+      "anchor": null,
+      "markdown_lines": [
+        362,
+        395
+      ],
+      "heading_line": 362,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s18",
+      "title": "الصدق",
+      "level": 2,
+      "kind": "heading",
+      "parent_id": "s1",
+      "anchor": null,
+      "markdown_lines": [
+        396,
+        458
+      ],
+      "heading_line": 396,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s19",
+      "title": "الآيات",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s18",
+      "anchor": null,
+      "markdown_lines": [
+        398,
+        425
+      ],
+      "heading_line": 398,
+      "heading_source": "markdown"
+    },
+    {
+      "id": "s20",
+      "title": "الأحاديث",
+      "level": 3,
+      "kind": "heading",
+      "parent_id": "s18",
+      "anchor": null,
+      "markdown_lines": [
+        426,
+        458
+      ],
+      "heading_line": 426,
+      "heading_source": "markdown"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "paragraph",
+      "section_id": "s1",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        3,
+        3
+      ],
+      "text_source": "native",
+      "sha256": "b08242f0f7b57ea4327d71a11012cf9ced5904013c5f9ae98caf3383c110e1fb"
+    },
+    {
+      "id": "b2",
+      "kind": "list",
+      "section_id": "s2",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        7,
+        13
+      ],
+      "text_source": "native",
+      "sha256": "8e4c23ca23d90ca434d6278b0a08de3f7aee7a635d06e2ea67e81db10fa5e9da"
+    },
+    {
+      "id": "b3",
+      "kind": "list",
+      "section_id": "s4",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        18,
+        41
+      ],
+      "text_source": "native",
+      "sha256": "92d0d60041e87427b459d4a97fdb65953fb983766ae9f5e708343ecbd9bb3555"
+    },
+    {
+      "id": "b4",
+      "kind": "list",
+      "section_id": "s5",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        44,
+        91
+      ],
+      "text_source": "native",
+      "sha256": "eeb4b6e7adb548373d43933b607000686ff9fb1bdda60ef6ab63ef9fb6c03da1"
+    },
+    {
+      "id": "b5",
+      "kind": "list",
+      "section_id": "s7",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        96,
+        115
+      ],
+      "text_source": "native",
+      "sha256": "1cb23bcfe847bb49c49ce9160b9c57c1e14f27e88b1adfafb29cc5cd2a618ae8"
+    },
+    {
+      "id": "b6",
+      "kind": "list",
+      "section_id": "s8",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        118,
+        171
+      ],
+      "text_source": "native",
+      "sha256": "46e833590f456370e2f5a36f9549276b391b2e79ee41a6ed4509437502aa2f95"
+    },
+    {
+      "id": "b7",
+      "kind": "list",
+      "section_id": "s10",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        176,
+        195
+      ],
+      "text_source": "native",
+      "sha256": "7306d0ef8162ac5df84eee3c5e0041afb7e99b2a154c471281933b568e852cbb"
+    },
+    {
+      "id": "b8",
+      "kind": "list",
+      "section_id": "s11",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        198,
+        257
+      ],
+      "text_source": "native",
+      "sha256": "59a422d878f686c16d72ef6b424136e5e0710b4a6f0c5797e19bc012afaab68d"
+    },
+    {
+      "id": "b9",
+      "kind": "list",
+      "section_id": "s13",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        262,
+        285
+      ],
+      "text_source": "native",
+      "sha256": "5d92cb54c9a899537555464c7e5c23f638acf3216c391cfaeebddc0bfdf97468"
+    },
+    {
+      "id": "b10",
+      "kind": "list",
+      "section_id": "s14",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        288,
+        327
+      ],
+      "text_source": "native",
+      "sha256": "65fed856e2ea91d8f20ae55f83d3b406e95161efac744c1867e0cffaa9d4f296"
+    },
+    {
+      "id": "b11",
+      "kind": "list",
+      "section_id": "s16",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        332,
+        361
+      ],
+      "text_source": "native",
+      "sha256": "9b9d581552321e9141ceb411d065f1018c20ec7e5d19e9eccce577566ab7bcb8"
+    },
+    {
+      "id": "b12",
+      "kind": "list",
+      "section_id": "s17",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        364,
+        395
+      ],
+      "text_source": "native",
+      "sha256": "95028645a8ae3a79d3ccf5bddde555e143978edaae81187ed0db95b033b39e34"
+    },
+    {
+      "id": "b13",
+      "kind": "list",
+      "section_id": "s19",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        400,
+        425
+      ],
+      "text_source": "native",
+      "sha256": "27f05aa650d72a64fab576f4c042e088f180c0881fa1cf9f2b9faa22f0c0f7e2"
+    },
+    {
+      "id": "b14",
+      "kind": "list",
+      "section_id": "s20",
+      "pdf_pages": null,
+      "printed_pages": null,
+      "markdown_lines": [
+        428,
+        458
+      ],
+      "text_source": "native",
+      "sha256": "ab33bfef3c4b531da2fe59abd775eda72208b7ffa9a1561b6355775a975436fe"
+    }
+  ],
+  "objects": [],
+  "repairs": {
+    "learned_glyphs": [],
+    "profile_glyphs": [],
+    "diacritics": {},
+    "ocr_lines": 0,
+    "gaps": 0
+  },
+  "furniture": {},
+  "outline": [],
+  "quality": {
+    "summary": {
+      "sections": 20,
+      "blocks": 14,
+      "footnotes": 0,
+      "heading_source": "markdown"
+    },
+    "how_to_read": {
+      "citation": "no printed pages: cite the section title and block id"
+    }
+  }
+}

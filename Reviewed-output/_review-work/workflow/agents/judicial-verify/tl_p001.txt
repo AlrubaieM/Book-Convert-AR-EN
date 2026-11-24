@@ -1,0 +1,6 @@
+line bbox=(194.2, 130.3, 212.2, 153.6) dir=(1.0, 0.0): <mylotus-Bold|12.0>'105'
+---- plain text (sort=False) ----
+105
+
+---- drawings count ----
+433

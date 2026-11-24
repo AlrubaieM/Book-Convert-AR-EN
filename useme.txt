@@ -1,0 +1,155 @@
+ARABIC PDF TO MARKDOWN — WINDOWS POWERSHELL GUIDE
+================================================
+
+WORD AND MARKDOWN FILES
+
+Use convert-text.py for Word documents and existing Markdown:
+
+    uv run scripts/convert-text.py 'input\مفهوم الالتزام في القانون.docx' --title-en 'The Concept of Obligation in Law'
+    uv run scripts/convert-text.py 'input\ايات الظلم.md' --title-en 'Verses on Injustice'
+
+Each command creates a new English-named folder under output. Word text is
+converted to Markdown. An existing Markdown file is copied byte for byte.
+structure.json lists heading locations by line number. The original file
+and any extracted running header or footer text stay under _support.
+
+
+1. START HERE
+
+Open PowerShell and go to the project folder:
+
+    Set-Location -LiteralPath 'C:\Users\rubaie\Projects\Codex-Book-Convert'
+    uv --version
+
+If PowerShell cannot find uv and it is installed in the usual local folder:
+
+    $uv = Join-Path $env:USERPROFILE '.local\bin\uv.exe'
+    & $uv --version
+
+In that case, replace "uv run" in the examples with "& $uv run".
+The scripts declare their Python dependencies. UV prepares them on first use.
+Digital PDFs can be read without Tesseract. For scanned pages, install local
+Tesseract with the ara and script/Arabic language models. See section 5.
+
+
+2. CONVERT A PDF
+
+Replace the example PDF path and English title with your own:
+
+    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book'
+
+This creates output\My Book\ inside the main project folder, even when
+the PDF is stored elsewhere. It contains:
+
+    My Book.md         Arabic transcription, with an English filename
+    structure.json     Section and page index, links, and text review status
+    _support\          Original PDF, page images, and review.json
+
+Give the AI My Book.md and structure.json. Keep _support for manual checking.
+If the PDF filename is already English, --title-en can be omitted.
+
+Choose a different output folder:
+
+    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --output 'output\My Book Draft'
+
+The output folder must be new. Choose another folder when you rerun a book.
+The original PDF and earlier output folders are preserved.
+
+
+3. EXAMPLES USING THE PROJECT SAMPLES
+
+A. Judicial apprenticeship, using the saved page review:
+
+    uv run scripts/convert.py 'samples\أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf' --title-en 'Foundations of Judicial Apprenticeship in Criminal Courts' --review 'samples\judicial-apprenticeship-review.yaml' --output 'output\judicial-guide-example'
+
+B. Civil Transactions commentary, create a fresh automatic draft:
+
+    $env:OMP_THREAD_LIMIT = '1'
+    uv run scripts/convert.py 'samples\شرح نظام المعاملات المدنية (1).pdf' --title-en 'Commentary on the Civil Transactions Law' --output 'output\civil-guide-draft'
+
+C. Apply the saved Civil Transactions review to the original automatic bundle:
+
+    uv run scripts/apply-review.py 'work\conversions\Civil-transactions-commentary-automatic' --review 'samples\civil-transactions-commentary-review.yaml' --output 'output\civil-guide-reviewed'
+
+You can use civil-guide-draft from example B instead of the original automatic
+bundle if the saved review's source and Markdown hashes match that draft.
+If any example output folder already exists, change its name before running.
+
+
+4. REVIEW AND CORRECT YOUR OWN BOOK
+
+1) Open structure.json and look for pages with text_status "review-needed".
+   For a new PDF, compare those pages with the source images before relying on
+   exact wording. For verbatim work, check the full transcription against the
+   source because two readers can agree on an incorrect PDF character map.
+
+2) Open the matching images in _support\pages. For example, page-0007.png
+   is PDF page 7, regardless of the printed page number. Read
+   _support\review.json for OCR and reader differences.
+
+3) Get the two hashes from the automatic bundle's structure.json:
+
+    $draft = 'output\My Book Draft'
+    $index = Get-Content -Raw -LiteralPath (Join-Path $draft 'structure.json') | ConvertFrom-Json
+    $index.source_pdf.sha256
+    $index.markdown.sha256
+
+4) Create C:\Books\my-review.yaml as UTF-8 text. Replace the two example
+   hash values with the ones printed above. Replace the sample body below with
+   the full, visually checked Markdown for each page you want to replace:
+
+    source_sha256: 'PASTE_SOURCE_HASH_HERE'
+    markdown_sha256: 'PASTE_DRAFT_MARKDOWN_HASH_HERE'
+    pages:
+      7: |
+        ### عنوان الصفحة
+
+        النص الكامل للصفحة بعد مطابقته بالصورة.
+      8: ""
+
+   Use 1-based PDF page numbers. An empty string means you inspected the page
+   and confirmed it is visually blank. Omit pages you do not want to change.
+   Supply the page body only. The script keeps the PDF page heading and anchor.
+
+5) Apply corrections into a separate new folder:
+
+    uv run scripts/apply-review.py 'output\My Book Draft' --review 'C:\Books\my-review.yaml'
+
+   This creates output\My Book-reviewed\. The new bundle rebuilds
+   structure.json and retains automatic-draft.md,
+   review.json, and corrections.json in _support. The original draft stays
+   available. If the script reports a hash mismatch, compare the review with
+   the exact draft it was made for before applying it.
+
+   Two review formats are used in this project. convert.py --review uses a
+   source-only hash named sha256. apply-review.py --review uses source_sha256
+   and markdown_sha256. Use the corresponding examples above.
+
+
+5. OCR OPTIONS AND COMMON ISSUES
+
+Check the locally installed OCR language models:
+
+    & 'C:\Program Files\Tesseract-OCR\tesseract.exe' --list-langs
+
+Look for ara and script/Arabic. If Tesseract is installed elsewhere, set the
+correct paths for your current PowerShell window:
+
+    $env:BOOK_TESSERACT = 'C:\Program Files\Tesseract-OCR\tesseract.exe'
+    $env:TESSDATA_PREFIX = 'C:\Program Files\Tesseract-OCR\tessdata'
+
+Force OCR when a page has a broken text layer. Repeat --ocr-page for more pages:
+
+    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --ocr-page 7 --ocr-page 9 --output 'output\My Book OCR'
+
+Use --ocr-psm 3 for automatic layout (default), 6 for a single text block,
+or 11 for sparse text. Use --dpi 220 to save larger page images for review.
+--dpi controls the bundle images, while the OCR engine renders its own input.
+Decorative lettering, strange font maps, and complex reading order can require
+manual correction. A successful UV run means the program produced its output.
+The page review status records what still needs checking.
+
+For the current command options:
+
+    uv run scripts/convert.py --help
+    uv run scripts/apply-review.py --help

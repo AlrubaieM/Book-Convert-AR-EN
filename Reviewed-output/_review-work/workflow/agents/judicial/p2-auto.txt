@@ -1,0 +1,59 @@
+# page 2 lines 13..44 (1-based start, exclusive end)
+## RAW
+   13| <a id="pdf-page-2"></a>
+   14| 
+   15| ## صفحة PDF 2
+   16| 
+   17| <div dir="rtl">
+   18| 
+   19| <span dir="auto">5</span>  
+   20| <span dir="auto">00100 مد -</span>  
+   21| <span dir="auto">ألطبعة الأول</span>  
+   22| <span dir="auto">واه - ”.كم</span>  
+   23| <span dir="auto">غ7 رء 4</span>  
+   24| <span dir="auto">5</span>  
+   25| <span dir="auto">للنشر والتوزيع وطلبات النسخ:</span>  
+   26| <span dir="auto">ا ا 0 طلا اك اعون</span>  
+   27| <span dir="auto">طثرم</span>  
+   28| <span dir="auto">0 ا</span>  
+   29| <span dir="auto">الصا علرب 2 7 ا</span>  
+   30| <span dir="auto">8 3</span>  
+   31| <span dir="auto">00</span>  
+   32| <span dir="auto">مركرفضاء لجحوت والدراسات</span>  
+   33| <span dir="auto">.</span>  
+   34| <span dir="auto">9 02 1</span>  
+   35| <span dir="auto">دطك و © 3/3/0015 .0303.0 0</span>  
+   36| <span dir="auto">7ر0</span>  
+   37| <span dir="auto">اد 6/2 3.0.3 ط30 0 ©مر 9 1</span>  
+   38| <span dir="auto">6 نا</span>  
+   39| <span dir="auto">ا 00 ا انز لصت</span>  
+   40| <span dir="auto">2</span>  
+   41| <span dir="auto">2</span>
+   42| 
+   43| </div>
+   44| 
+## PLAIN
+  1| ## صفحة PDF 2
+  2| 5  
+  3| 00100 مد -  
+  4| ألطبعة الأول  
+  5| واه - ”.كم  
+  6| غ7 رء 4  
+  7| 5  
+  8| للنشر والتوزيع وطلبات النسخ:  
+  9| ا ا 0 طلا اك اعون  
+ 10| طثرم  
+ 11| 0 ا  
+ 12| الصا علرب 2 7 ا  
+ 13| 8 3  
+ 14| 00  
+ 15| مركرفضاء لجحوت والدراسات  
+ 16| .  
+ 17| 9 02 1  
+ 18| دطك و © 3/3/0015 .0303.0 0  
+ 19| 7ر0  
+ 20| اد 6/2 3.0.3 ط30 0 ©مر 9 1  
+ 21| 6 نا  
+ 22| ا 00 ا انز لصت  
+ 23| 2  
+ 24| 2

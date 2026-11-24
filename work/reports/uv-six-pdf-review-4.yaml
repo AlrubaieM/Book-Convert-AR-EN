@@ -1,0 +1,9 @@
+source_sha256: 8a6b53d237d7f90b99f45a110be04a8db9119dd440fd3d140e70c6ac084cbddb
+markdown_sha256: 64e2ccdbfefe542175773b2b8acc42e9f81c0b17920f248a63d76c169a360f24
+pages:
+  18: ''
+  20: ''
+  66: ''
+  114: ''
+notes:
+- Listed blank pages render solid white.

@@ -1,0 +1,9 @@
+424 <span dir="auto">الإداري وما نصت عليه القوانين أوجد فرقا بين القرارين؛ وبمراجعة ما نص عليه نظام ديوان</span>  
+<class 'dict'> ['source_name', 'sha256', 'dpi', 'ocr_available', 'ocr_psm', 'pages', 'document_issues']
+source_name: "أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf"
+sha256: "7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513"
+dpi: 180
+ocr_available: true
+ocr_psm: 3
+pages: [{"page": 1, "image": "pages/page-0001.png", "status": "review-needed", "native_readers_agree": true, "issues": {"glyph_mapping_requires_atlas_review": 544, "font-resource-ambiguity": 2, "ocr-unread-ink-band": 2, "ocr-low-confidence": 85, "ocr-digit": 10, "ocr-final-hamza": 3, "ocr-look-alike": 1, "
+document_issues: {}

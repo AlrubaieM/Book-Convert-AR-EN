@@ -1,0 +1,9 @@
+WARN `--no-project` was provided, but no project was found
+warning: `--no-sync` has no effect when used alongside `--no-project`
+CIVIL_FIXTURE {"reader": "primary", "pages": 122, "articles": 721, "styles": {"part": 14, "ch": 44, "sec": 82, "div": 0}, "doubled_bodies": 607, "title_duplicate_glyphs": 17, "duplicate_glyphs": 49}
+CIVIL_FIXTURE {"reader": "second", "pages": 122, "articles": 721, "styles": {"part": 14, "ch": 44, "sec": 82, "div": 0}, "doubled_bodies": 607, "title_duplicate_glyphs": 17, "duplicate_glyphs": 49}
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 105.094s
+
+OK

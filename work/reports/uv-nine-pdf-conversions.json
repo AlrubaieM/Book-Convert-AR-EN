@@ -1,0 +1,170 @@
+[
+  {
+    "order": 1,
+    "title": "Formal Notice under the Civil Transactions Law",
+    "source": "input\\الإعذار في نظام المعاملات المدنية.pdf",
+    "bundle": "output\\Formal Notice under the Civil Transactions Law",
+    "markdown": "output\\Formal Notice under the Civil Transactions Law\\Formal Notice under the Civil Transactions Law.md",
+    "pages": 3,
+    "statuses": {
+      "review-needed": 3
+    },
+    "text_pages": 3,
+    "ocr_pages": 1,
+    "primary_reader_error": null,
+    "sha256": "604e1a3a3779feaf6d6dd2fc33c6b5f993181ec9fd543194421cc1e8c1882853",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 2,
+    "title": "Compensation for Moral Damage under the Civil Transactions Law",
+    "source": "input\\‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf",
+    "bundle": "output\\Compensation for Moral Damage under the Civil Transactions Law",
+    "markdown": "output\\Compensation for Moral Damage under the Civil Transactions Law\\Compensation for Moral Damage under the Civil Transactions Law.md",
+    "pages": 15,
+    "statuses": {
+      "review-needed": 15
+    },
+    "text_pages": 15,
+    "ocr_pages": 1,
+    "primary_reader_error": null,
+    "sha256": "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 3,
+    "title": "Statutory Presumptions under the Civil Transactions Law",
+    "source": "input\\‎القرائن_النظامية_في_نظام_المعاملات_المدنية_.pdf",
+    "bundle": "output\\Statutory Presumptions under the Civil Transactions Law",
+    "markdown": "output\\Statutory Presumptions under the Civil Transactions Law\\Statutory Presumptions under the Civil Transactions Law.md",
+    "pages": 145,
+    "statuses": {
+      "review-needed": 145
+    },
+    "text_pages": 143,
+    "ocr_pages": 61,
+    "primary_reader_error": "Unresolved font glyph identity on page 137, font FTURLE+Fanan, CID 64; inspect its font resource or explicitly force OCR for this page",
+    "sha256": "1012358e0122a4b72c154e252f088c74a46e1cbda154ab2423913c70fc27f82b",
+    "pages_without_markdown_text": [
+      {
+        "pdf_page": 4,
+        "solid_white_render": false
+      },
+      {
+        "pdf_page": 20,
+        "solid_white_render": true
+      }
+    ],
+    "pdf_bookmarks_indexed": 0,
+    "reviewed_markdown": "output\\Statutory Presumptions under the Civil Transactions Law-reviewed\\Statutory Presumptions under the Civil Transactions Law.md",
+    "reviewed_pages": [
+      4,
+      20
+    ],
+    "reviewed_pages_remaining": 143
+  },
+  {
+    "order": 4,
+    "title": "Summary of Arrest Search and Investigation under the Criminal Procedure Law",
+    "source": "input\\تلخيص_القبض_و_التفتيش_و_التحقيق_من_نظام_الاجراءات_الجزائية_و_لائحته.pdf",
+    "bundle": "output\\Summary of Arrest Search and Investigation under the Criminal Procedure Law",
+    "markdown": "output\\Summary of Arrest Search and Investigation under the Criminal Procedure Law\\Summary of Arrest Search and Investigation under the Criminal Procedure Law.md",
+    "pages": 10,
+    "statuses": {
+      "review-needed": 10
+    },
+    "text_pages": 10,
+    "ocr_pages": 0,
+    "primary_reader_error": null,
+    "sha256": "647b1198226f8a4da197d9bad3f7de1460bf6398c1ef9b9e47bd78149d6e3716",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 5,
+    "title": "Guide to Summons and Investigation under the Labor Law",
+    "source": "input\\دليل الاستدعاء والتحقيق في نظام العمل.pdf",
+    "bundle": "output\\Guide to Summons and Investigation under the Labor Law",
+    "markdown": "output\\Guide to Summons and Investigation under the Labor Law\\Guide to Summons and Investigation under the Labor Law.md",
+    "pages": 14,
+    "statuses": {
+      "review-needed": 14
+    },
+    "text_pages": 14,
+    "ocr_pages": 14,
+    "primary_reader_error": null,
+    "sha256": "ae502e174c904f03b6ceaed78a90514398740e5f852454412eaef09fc72a527f",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 6,
+    "title": "Breach of Good Faith in Contract Negotiations",
+    "source": "input\\‎⁨مجلة قضاء العدد 40 - أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد⁩.pdf",
+    "bundle": "output\\Breach of Good Faith in Contract Negotiations",
+    "markdown": "output\\Breach of Good Faith in Contract Negotiations\\Breach of Good Faith in Contract Negotiations.md",
+    "pages": 60,
+    "statuses": {
+      "review-needed": 60
+    },
+    "text_pages": 60,
+    "ocr_pages": 0,
+    "primary_reader_error": "Unresolved font glyph identity on page 3, font UWQXTA+mylotus, CID 53; inspect its font resource or explicitly force OCR for this page",
+    "sha256": "5e2167c80a267e091648e1ffb5bd7e4172e8be97d8b5a1f0f205e5d5f2f99c0c",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 7,
+    "title": "Civil Transactions Law with Ministry Commentary Links",
+    "source": "input\\نظام المعاملات المدنية مع ربط المواد بشرح الوزارة.pdf",
+    "bundle": "output\\Civil Transactions Law with Ministry Commentary Links",
+    "markdown": "output\\Civil Transactions Law with Ministry Commentary Links\\Civil Transactions Law with Ministry Commentary Links.md",
+    "pages": 199,
+    "statuses": {
+      "review-needed": 199
+    },
+    "text_pages": 199,
+    "ocr_pages": 8,
+    "primary_reader_error": null,
+    "sha256": "096a4faa2402c0b055d7580b7e065e6d84a578c23fe081dbcb044ca70f80111a",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 903
+  },
+  {
+    "order": 8,
+    "title": "Worksheet on Drafting Pleadings and Memoranda",
+    "source": "input\\ورقة عمل_ كتابة اللوائح والمذكرات.pdf",
+    "bundle": "output\\Worksheet on Drafting Pleadings and Memoranda",
+    "markdown": "output\\Worksheet on Drafting Pleadings and Memoranda\\Worksheet on Drafting Pleadings and Memoranda.md",
+    "pages": 9,
+    "statuses": {
+      "review-needed": 9
+    },
+    "text_pages": 9,
+    "ocr_pages": 1,
+    "primary_reader_error": null,
+    "sha256": "3d90ce0fdbd79b9373fbd3337cf096cb7674a8ae2a4e20bd252ae1c7384d9a78",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  },
+  {
+    "order": 9,
+    "title": "Foundations of Judicial Apprenticeship in Criminal Courts",
+    "source": "input\\أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf",
+    "bundle": "output\\Foundations of Judicial Apprenticeship in Criminal Courts",
+    "markdown": "output\\Foundations of Judicial Apprenticeship in Criminal Courts\\Foundations of Judicial Apprenticeship in Criminal Courts.md",
+    "pages": 63,
+    "statuses": {
+      "review-needed": 63
+    },
+    "text_pages": 63,
+    "ocr_pages": 20,
+    "primary_reader_error": null,
+    "sha256": "ce1233e7268ef1533ecb9e53f7b14b709d47843939777b71bcc5f8d254f9c997",
+    "pages_without_markdown_text": [],
+    "pdf_bookmarks_indexed": 0
+  }
+]

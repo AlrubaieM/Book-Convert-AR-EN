@@ -1,0 +1,29 @@
+{
+  "pdfs": [
+    {
+      "source_path": "__التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى_.pdf",
+      "size": 484235,
+      "sha256": "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc",
+      "pages": 15,
+      "title_candidates": [
+        "التــعويــض عن الضـــرر المعنـــوي في",
+        "نظام المعامالت المدنية السعودي",
+        " تقديـــــــــم ",
+        " المحاميــــة",
+        "هـ1444 /11 /29   وتاريخ191 /م  الصادر بالمرسوم الملكي رقم",
+        "ربـــى بنـــــت احمـــــــد الرســـــي",
+        " ",
+        "ا"
+      ],
+      "title_candidates_basis": "Advisory only; confirm with geometry and render before configuring"
+    }
+  ],
+  "other_files": [
+    ".gitattributes",
+    ".gitignore",
+    "Book-convert-task-ar-en.md",
+    "README.md",
+    "work-primary-inventory.txt"
+  ],
+  "errors": []
+}

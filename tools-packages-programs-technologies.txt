@@ -1,0 +1,74 @@
+TOOLS, PACKAGES, PROGRAMS AND TECHNOLOGIES
+
+
+Evidence is static code, documentation and local environment metadata; it does not prove successful execution. Git object history and binary caches are not treated as project dependencies.
+
+RUNTIME AND PROGRAMS
+- Python / CPython: Python scripts; each .venv/pyvenv.cfg records CPython 3.12.10. Home: C:\Users\rubaie\AppData\Local\Programs\Python\Python312
+- uv: README execution/install commands; all three .venv/pyvenv.cfg files record uv 0.13.1.
+- Python virtual environment: All three projects contain .venv; include-system-site-packages = true. Mentioned interpreter paths: .venv/bin/python; .venv\Scripts\python.exe.
+- PowerShell / Bash: Command templates and fenced shell examples in 
+- Git: Repository .git directories, .gitignore and .gitattributes in all three folders.
+- Ruff: admin-law/.ruff_cache/0.17.1 exists; cache evidence only.
+- Poppler pdftotext: Independent PDF text extraction/crosscheck in all three projects. Overrides: 
+- Xpdf pdftotext: offcial-law-pdf/scripts/pdf_source.py uses -simple2 for visual-order text.
+- Tesseract OCR: local installed 
+- Web browser:
+- HarfBuzz:
+- Microsoft Print To PDF: 
+
+
+PYTHON STANDARD LIBRARY MODULES
+- argparse
+- collections
+- concurrent.futures
+- dataclasses
+- datetime
+- difflib
+- functools
+- hashlib
+- html
+- importlib.metadata
+- io
+- json
+- logging
+- os
+- pathlib
+- posixpath
+- re
+- shutil
+- subprocess
+- sys
+- tempfile
+- types
+- typing
+- unicodedata
+- unittest
+- zipfile
+
+TECHNOLOGIES AND FORMATS
+- PDF text/glyph geometry, ToUnicode/CMap and CID font mapping, embedded font outlines, right-to-left Arabic text and Unicode normalization.
+- OCR with page rasterization, grayscale images, thresholding and PNG crops.
+- DOCX / Office Open XML / WordprocessingML: ZIP container and XML parsing with lxml; word/document.xml, word/numbering.xml, word/footnotes.xml, word/endnotes.xml, word/comments.xml.
+- Markdown vault files, YAML configuration/front matter/review records, JSON, HTML, CSS and JavaScript.
+- SHA-256 hashing, deterministic builds, independent text crosschecks and Python unittest tests.
+- Browser localStorage and Blob downloads in admin-law/scripts/ocr_sheet.py.
+
+MENTIONED TOOL SEARCH PATHS AND FONT PATHS
+- C:/Program Files
+- C:/Program Files (x86)
+- Path.home() / AppData / Local
+- Path.home() / AppData / Local / Programs / Tesseract-OCR / tesseract.exe
+- C:/Program Files/Tesseract-OCR/tesseract.exe
+- C:/Program Files (x86)/Tesseract-OCR/tesseract.exe
+- Microsoft/WinGet/Packages/*/*/Library/bin/pdftotext.exe (relative to search roots)
+- poppler*/**/pdftotext.exe (relative to search roots)
+- */poppler*/**/pdftotext.exe (relative to search roots)
+- C:\Windows\Fonts (PyMuPDF Archive)
+- tahoma.ttf; tahomabd.ttf; consola.ttf (font files under the font archive)
+- Segoe UI; Noto Naskh Arabic; Tahoma; system-ui; -apple-system; sans-serif (browser font fallbacks)
+
+
+DOCUMENTATION-ONLY EXCLUSION
+- admin-law/README.md explicitly states pdfplumber is not used by admin-law; it is imported by the other two projects.
+- No pyproject.toml, requirements file or uv.lock was present in the supplied project folders.

@@ -1,0 +1,256 @@
+{
+  "sheets": [
+    "work\\renders\\sample-review\\font-atlas-1.png",
+    "work\\renders\\sample-review\\font-atlas-2.png",
+    "work\\renders\\sample-review\\font-atlas-3.png",
+    "work\\renders\\sample-review\\font-atlas-4.png",
+    "work\\renders\\sample-review\\font-atlas-5.png",
+    "work\\renders\\sample-review\\font-atlas-6.png",
+    "work\\renders\\sample-review\\font-atlas-7.png",
+    "work\\renders\\sample-review\\font-atlas-8.png",
+    "work\\renders\\sample-review\\font-atlas-9.png"
+  ],
+  "items": [
+    {
+      "item_id": "8ade818c88ed4364",
+      "kind": "seeded-sample",
+      "page": 3,
+      "line": 17,
+      "observed_text": "تطبيقها أمام القضاء العام في المملكة.",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-3-line-17.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "9d23ed74065e5a7b",
+      "kind": "seeded-sample",
+      "page": 7,
+      "line": 13,
+      "observed_text": "المعنوي للتعبير عن هذا النوع من الأضرار.",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-7-line-13.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "875383dcbc184379",
+      "kind": "seeded-sample",
+      "page": 14,
+      "line": 6,
+      "observed_text": "في هذه الطريقة يتم تقسيم الضرر من ألم ومعاناة على حسب عدد الأيام أو الساعات وغيرها من",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-14-line-6.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "ec3af2d1d0dd806c",
+      "kind": "seeded-sample",
+      "page": 13,
+      "line": 16,
+      "observed_text": "الأضرار المعنوية؛ لأن أساس التعويض فيها مبنيّ من غير أدلةٍ، بل يُبنى على العاطفة والتحيّز( 26)،",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-13-line-16.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "c2e8f374a0566df0",
+      "kind": "seeded-sample",
+      "page": 6,
+      "line": 21,
+      "observed_text": "العارية إلى المُعير، والمستأجر يمتنع عن تسليم الوديعة إلى مالكها، والمستأجر يمتنع عن تسليم",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-6-line-21.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "1bb225b08ed7e092",
+      "kind": "seeded-sample",
+      "page": 3,
+      "line": 5,
+      "observed_text": "السعودي، والذي حسم الجدل الذي كان حاصلاً في قاعات محاكم القضاء العام، حول جواز",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-3-line-5.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "567c5f77c7558b92",
+      "kind": "seeded-sample",
+      "page": 12,
+      "line": 13,
+      "observed_text": "بمثله.(22)",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-12-line-13.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "0e0d44d86546eb6c",
+      "kind": "seeded-sample",
+      "page": 5,
+      "line": 12,
+      "observed_text": "1- الفاقةُ والفقر.",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-5-line-12.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "008d09397df9d809",
+      "kind": "seeded-sample",
+      "page": 13,
+      "line": 0,
+      "observed_text": "المحامية / ربى بنت احمد الرسي",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-13-line-0.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "428078c40ca9315a",
+      "kind": "seeded-sample",
+      "page": 12,
+      "line": 21,
+      "observed_text": "قيمة الأقل؛ إزالةً لأكبر الضرر بأخفهما.( 24)",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-12-line-21.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "11d23a7e85481b58",
+      "kind": "seeded-sample",
+      "page": 5,
+      "line": 0,
+      "observed_text": "المحامية / ربى بنت احمد الرسي",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-5-line-0.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "19b897533171e3c5",
+      "kind": "seeded-sample",
+      "page": 14,
+      "line": 17,
+      "observed_text": "وهذه الطريقة يمكن أن تكون مقبولةً في بعض القضايا، كما أمر النبي ﷺ بدفع عشرين صاعًا لزيد",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-14-line-17.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "5b0e923ef55c691b",
+      "kind": "seeded-sample",
+      "page": 13,
+      "line": 9,
+      "observed_text": "وطرق تقدير الأضرار المعنوية المطبقة في المحاكم حول العالم متنوعة إلا أن أبرزها هو ما سيتم",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-13-line-9.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "546ad5dbf37e75ba",
+      "kind": "seeded-sample",
+      "page": 11,
+      "line": 8,
+      "observed_text": "أصل هذا المبدأ هو الحديث السابق، وهو قوله ﷺ:\" لا ضرر ولا ضرار\" فالضرر ظلم وغدرٌ يجب",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-11-line-8.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "c1eeee4d5902d8d2",
+      "kind": "seeded-sample",
+      "page": 8,
+      "line": 15,
+      "observed_text": "فقط(12)، وهذا ما قد ينتهجه القضاء العام في مقبل الأحكام -بإذن الله-.",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-8-line-15.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "cf4c78eb0dd1d9c9",
+      "kind": "seeded-sample",
+      "page": 4,
+      "line": 6,
+      "observed_text": "للتواصل: واتساب/ 0508909385 الإيميل/ Alrubaahmad@gmail.com",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-4-line-6.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "e72a06048cb7654a",
+      "kind": "seeded-sample",
+      "page": 14,
+      "line": 25,
+      "observed_text": "( 31) منصور بن عبدالرحمن الحيدري، المرجع السابق، ص 17.",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-14-line-25.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "259ed6337f3a1b39",
+      "kind": "seeded-sample",
+      "page": 4,
+      "line": 2,
+      "observed_text": "المطلب الثاني: التعويض وطرق تقديره وجبره",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-4-line-2.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "516e095acc3c00db",
+      "kind": "seeded-sample",
+      "page": 11,
+      "line": 16,
+      "observed_text": "ولمّا كان الضرر يزال، ولا ضرر ولا ضرار في ظل الشريعة الغرَّاء، وقد تعذر نفي الضرر من حيث",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-11-line-16.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    },
+    {
+      "item_id": "26862b790efb58d3",
+      "kind": "seeded-sample",
+      "page": 11,
+      "line": 4,
+      "observed_text": "ما جاء في الشريعة الإسلامية حول هذا المفهوم، قوله ﷺ:\" لا ضرر ولا ضرار( 16)\" ومن هذا الحديث",
+      "crop_path": "work\\renders\\sample-review\\seeded-page-11-line-4.png",
+      "source_sha256": [
+        "fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc"
+      ],
+      "status": "open"
+    }
+  ],
+  "seed": 18246616272878105846
+}

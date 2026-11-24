@@ -1,0 +1,1782 @@
+{
+  "summary": "Verify route-C bundles against page images, adversarially re-check errors, review new code",
+  "agentCount": 9,
+  "logs": [],
+  "result": {
+    "pdf": [
+      {
+        "fidelity": {
+          "book": "Compensation for Moral Damage under the Civil Transactions Law",
+          "pages": [
+            {
+              "pdf_page": 1,
+              "words_checked": 32,
+              "errors": [],
+              "structure_issues": [
+                "Cover title 'التعويض عن الضرر المعنوي في نظام المعاملات المدنية السعودي' is plain paragraph text (two lines), not marked as a heading; minor, cover page",
+                "printed_label null is correct (no printed page number)"
+              ]
+            },
+            {
+              "pdf_page": 2,
+              "words_checked": 205,
+              "errors": [
+                {
+                  "md_text": "وحده. والسلام",
+                  "printed_text": "وحده، والسلام",
+                  "kind": "wrong-letter",
+                  "note": "Arabic comma U+060C changed to full stop (native text layer has ، too)"
+                },
+                {
+                  "md_text": "وصدّه. وعلى",
+                  "printed_text": "وصدّه، وعلى",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period"
+                },
+                {
+                  "md_text": "بعده. وبعد:",
+                  "printed_text": "بعده، وبعد:",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period"
+                },
+                {
+                  "md_text": "عِظمِ البلاءِ. وإنَّ",
+                  "printed_text": "عِظمِ البلاءِ، وإنَّ",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period inside hadith quotation"
+                },
+                {
+                  "md_text": "ابتَلاهم. فمَن",
+                  "printed_text": "ابتَلاهم، فمَن",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period inside hadith"
+                },
+                {
+                  "md_text": "الرِّضَا. ومَن",
+                  "printed_text": "الرِّضَا، ومَن",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period inside hadith"
+                },
+                {
+                  "md_text": "إِلَى الَّلِّ مِنَ",
+                  "printed_text": "إِلَى اللَّهِ مِنَ",
+                  "kind": "wrong-letter",
+                  "note": "Divine name corrupted: final ه missing and diacritics wrong (shadda+kasra on lam); repair of broken native glyphs 'َّاّلل' failed. Serious for verbatim hadith citation"
+                },
+                {
+                  "md_text": "عصرهاء كما",
+                  "printed_text": "عصرها، كما",
+                  "kind": "wrong-letter",
+                  "note": "Arabic comma turned into hamza ء glued to word"
+                },
+                {
+                  "md_text": "نطاقهاء حتى",
+                  "printed_text": "نطاقها، حتى",
+                  "kind": "wrong-letter",
+                  "note": "Arabic comma turned into hamza ء glued to word"
+                }
+              ],
+              "structure_issues": [
+                "Heading 'تقديم' correct (##)",
+                "Footnote refs [^1] and [^2] correctly placed and defined; definitions match ('(2396). وابن ماجه (4031) .' has only an extra space before final period)",
+                "printed_label null correct"
+              ]
+            },
+            {
+              "pdf_page": 5,
+              "words_checked": 180,
+              "errors": [
+                {
+                  "md_text": "وضرَّ به. وأضرَّه",
+                  "printed_text": "وضرَّ به، وأضرَّه",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period"
+                },
+                {
+                  "md_text": "وللضرر معانٍ عدة. منها:",
+                  "printed_text": "وللضرر معانٍ عدة، منها:",
+                  "kind": "wrong-letter",
+                  "note": "comma -> period"
+                },
+                {
+                  "md_text": "[^3]: عبد الملك بن عبد المحسن العسكر. التعويض عن الضرر المعنوي. مجلة قضاء. العدد السابع والعشرين. 1443هـ. ص 172- محمد بن المدني بو ساق. التعويض عن الضرر في الفقه الإسلامي. دار اشبيليا للنشر والتوزيع. المملكة العربية السعودية- الرياض. 1419هـ. ص20.",
+                  "printed_text": "عبد الملك بن عبد المحسن العسكر، التعويض عن الضرر المعنوي، مجلة قضاء، العدد السابع والعشرين، ١٤٤٣هـ، ص ١٧٢- محمد بن المدني بو ساق، التعويض عن الضرر في الفقه الإسلامي، دار اشبيليا للنشروالتوزيع، المملكة العربية السعودية- الرياض، ١٤١٩هـ، ص٢٠.",
+                  "kind": "wrong-letter",
+                  "note": "All 10 Arabic commas in the footnote changed to periods; also 'للنشر والتوزيع' has a space the print lacks ('للنشروالتوزيع') - trivial"
+                },
+                {
+                  "md_text": "( وَأَيُّوبَ",
+                  "printed_text": "(وَأَيُّوبَ",
+                  "kind": "other",
+                  "note": "extra space after opening bracket; trivial"
+                }
+              ],
+              "structure_issues": [
+                "'المطلب الأول:' and 'ماهية الضرر المعنوي' printed on two centred lines merged into one ## heading - acceptable",
+                "Heading levels ### الفرع الأول / #### أولاً / #### ثانيًا look correct",
+                "[^3] (in heading) and [^4] (Quran verse) linked to the correct notes; [^4] text 'سورة الأنبياء- الآية 83.' correct",
+                "printed_label null correct (no printed page numbers in this book)"
+              ]
+            },
+            {
+              "pdf_page": 9,
+              "words_checked": 62,
+              "errors": [
+                {
+                  "md_text": "في أصلهاء كما في القذف",
+                  "printed_text": "في أصلها، كما في القذف",
+                  "kind": "wrong-letter",
+                  "note": "Arabic comma turned into hamza ء glued to word (same defect as page 2)"
+                }
+              ],
+              "structure_issues": [
+                "Line 240 '[^13]: نوال بو بكر ...' falls inside page 9's markdown_lines range, but page 9 prints no footnote; it is page 8's note placed at section end - allowed by convention, but a page-scoped citation of page 9 would include a foreign note",
+                "printed_label null correct"
+              ]
+            },
+            {
+              "pdf_page": 13,
+              "words_checked": 195,
+              "errors": [
+                {
+                  "md_text": "[^25]: محمد بن المدني بو ساق. المرجع السابق. ص 144.",
+                  "printed_text": "محمد بن المدني بو ساق، المرجع السابق، ص ١٤٤.",
+                  "kind": "wrong-letter",
+                  "note": "commas -> periods"
+                },
+                {
+                  "md_text": "[^26]: منصور بن عبدالرحمن الحيدري. طرق تقدير التعويض عن الضرر المعنوي. مجلة وزارة العدل. العدد التاسع والستين. 1436هـ. ص 14.",
+                  "printed_text": "منصور بن عبدالرحمن الحيدري، طرق تقدير التعويض عن الضرر المعنوي، مجلة وزارة العدل، العدد التاسع والستين، ١٤٣٦هـ، ص ١٤.",
+                  "kind": "wrong-letter",
+                  "note": "5 commas -> periods; definition sits at line 342 (page 14 range), after section end"
+                }
+              ],
+              "structure_issues": [
+                "Heading '### الفرع الثالث: طرق تقدير الضرر المعنوي:' and '#### أولاً: طريقة القاعدة الذهبية:' correct",
+                "Bold lead-in 'الثانية:' rendered as plain text (formatting only)",
+                "Lines 316-320 [^22]-[^24] lie inside page 13 range but belong to page 12 notes (section-end placement); [^26] definition for a page-13 ref is outside page 13 range (line 342)",
+                "[^25] and [^26] refs placed correctly in text",
+                "printed_label null correct"
+              ]
+            }
+          ],
+          "summary": "Body text is faithful word-for-word on all 5 pages (all diacritics, hamza and tanween checked match), but there are two systematic defects plus one serious corruption. (1) The Arabic comma ، is often written as a period '.' in running text and in every footnote (pages 2, 5, 13), although the native text layer has U+060C. This changes punctuation inside hadith quotes and in citations. (2) In 3 places the comma becomes a hamza glued to the word before it: 'عصرهاء', 'نطاقهاء' (p2), 'أصلهاء' (p9). (3) On p2 the hadith has 'إِلَى الَّلِّ' where the page prints 'إِلَى اللَّهِ': the Divine name lost its final ه and got the wrong diacritics. Headings and footnote linking are correct. Some footnote definitions fall outside their page's markdown_lines range because they sit at the end of the section. Printed labels are null, which is correct (the book has no printed page numbers). Scratch renders are in C:\\Users\\rubaie\\AppData\\Local\\Temp\\claude\\92461084ad5cbe15\\2ed564a9-b560-43a1-9d24-44a276b3b638\\scratchpad\\step4\\verify\\moral-damage\\"
+        },
+        "verdicts": {
+          "book": "Compensation for Moral Damage under the Civil Transactions Law",
+          "verdicts": [
+            {
+              "pdf_page": 2,
+              "md_text": "وحده. والسلام",
+              "printed_text": "وحده، والسلام",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 72 actually reads 'وحده، والسلام' with Arabic comma; claim's md_text not present (grep '.' matched any char)."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "وصدّه. وعلى",
+              "printed_text": "وصدّه، وعلى",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 72 has 'وصدّه، وعلى' matching print."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "بعده. وبعد:",
+              "printed_text": "بعده، وبعد:",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 72 has 'بعده، وبعد:' matching print."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "عِظمِ البلاءِ. وإنَّ",
+              "printed_text": "عِظمِ البلاءِ، وإنَّ",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 74 has 'البلاءِ، وإنَّ' matching print."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "ابتَلاهم. فمَن",
+              "printed_text": "ابتَلاهم، فمَن",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 74 has 'ابتَلاهم، فمَن' matching print."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "الرِّضَا. ومَن",
+              "printed_text": "الرِّضَا، ومَن",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 74 has 'الرِّضَا، ومَن' matching print."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "إِلَى الَّلِّ مِنَ",
+              "printed_text": "إِلَى اللَّهِ مِنَ",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "No 'الَّلِّ' in MD; line 74 reads 'إِلَى الله مِنَ'. Divine name is intact; only its shadda/kasra diacritics are dropped compared with printed 'اللَّهِ'. The claimed corruption does not exist."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "عصرهاء كما",
+              "printed_text": "عصرها، كما",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 76 has 'عصرها، كما' matching print; no hamza artefact."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "نطاقهاء حتى",
+              "printed_text": "نطاقها، حتى",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 76 has 'نطاقها، حتى' matching print."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "وضرَّ به. وأضرَّه",
+              "printed_text": "وضرَّ به، وأضرَّه",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 148 has 'وضرَّ به، وأضرَّه' matching print."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "وللضرر معانٍ عدة. منها:",
+              "printed_text": "وللضرر معانٍ عدة، منها:",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 152 has 'وللضرر معانٍ عدة، منها:' matching print."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "[^3]: عبد الملك ... العسكر. التعويض ... ص20.",
+              "printed_text": "عبد الملك ... العسكر، التعويض ... ص٢٠.",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 142 keeps all Arabic commas. 'للنشر والتوزيع' with a space matches the native text layer; the printed gap is just tight typesetting. Digits are an allowed normalisation."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "( وَأَيُّوبَ",
+              "printed_text": "(وَأَيُّوبَ",
+              "kind": "other",
+              "real": true,
+              "reason": "Rendered page shows '(وَأَيُّوبَ' with no space after the bracket. MD line 156 has '( وَأَيُّوبَ'. This is a trivial extra space, but it is real."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "في أصلهاء كما في القذف",
+              "printed_text": "في أصلها، كما في القذف",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 238 has 'في أصلها، كما في القذف' matching print."
+            },
+            {
+              "pdf_page": 13,
+              "md_text": "[^25]: محمد بن المدني بو ساق. المرجع السابق. ص 144.",
+              "printed_text": "محمد بن المدني بو ساق، المرجع السابق، ص ١٤٤.",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 322 has commas: 'بو ساق، المرجع السابق، ص 144.'"
+            },
+            {
+              "pdf_page": 13,
+              "md_text": "[^26]: منصور بن عبدالرحمن الحيدري. طرق ... ص 14.",
+              "printed_text": "منصور بن عبدالرحمن الحيدري، طرق ... ص ١٤.",
+              "kind": "wrong-letter",
+              "real": false,
+              "reason": "MD line 342 has commas throughout and matches the print. The digits are an allowed normalisation."
+            }
+          ],
+          "structure_verdicts": [
+            {
+              "issue": "p9: [^13] definition at line 240 inside page 9 markdown_lines range though it belongs to page 8 (section-end placement)",
+              "real": true,
+              "reason": "Plausible by convention (notes at section end); not an MD text error, but page-scoped citation would include a foreign note."
+            },
+            {
+              "issue": "p13: [^22]-[^24] defs inside page 13 range; [^26] def at line 342 outside page 13 range",
+              "real": true,
+              "reason": "Consistent with section-end footnote placement; line numbers confirmed (322, 342)."
+            },
+            {
+              "issue": "p1 cover title not marked as heading",
+              "real": true,
+              "reason": "Minor formatting; not verified visually, low impact."
+            }
+          ]
+        }
+      },
+      {
+        "fidelity": {
+          "book": "Judicial Protection for Injured Parties in Saudi Administrative Justice (source: input\\الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf, sha256 596b63cc...ac1b, 24 pages)",
+          "pages": [
+            {
+              "pdf_page": 1,
+              "words_checked": 24,
+              "errors": [
+                {
+                  "md_text": "105",
+                  "printed_text": "الجمعية العلمية القضائية السعودية / الدراسات القضائية (١٠٥) / الحماية القضائية للمتضرر في القضاء الإداري السعودي / دعوى التعويض أنموذجا / دراسة تأصيلية مُتبعة بتطبيقات قضائية / تأليف / أنس بن عايد الجمعة",
+                  "kind": "missing-text",
+                  "note": "Cover page: the Markdown keeps only the bare number \"105\" from the series line. The whole printed cover text (society name, series label \"الدراسات القضائية\", book title, subtitle, study description, \"تأليف\", author name) is missing. It is not marked ⟦OCR⟧ or ⟦?⟧, so the gap is silent. The page is 'unchecked', with ocr_lines 0."
+                },
+                {
+                  "md_text": "105",
+                  "printed_text": "الدراسات القضائية (١٠٥)",
+                  "kind": "missing-text",
+                  "note": "The number is left without its label and brackets, so on its own it reads like a stray page number."
+                }
+              ],
+              "structure_issues": [
+                "The page that carries the book title, subtitle and author has no heading or title text; the H1 in the Markdown is the English title only.",
+                "No data-printed-page on this page. That is correct: no folio is printed."
+              ]
+            },
+            {
+              "pdf_page": 2,
+              "words_checked": 30,
+              "errors": [
+                {
+                  "md_text": "(nothing)",
+                  "printed_text": "الطبعة الأولى ١٤٤٧هـ - ٢٠٢٦م",
+                  "kind": "missing-text",
+                  "note": "The edition line and date are missing."
+                },
+                {
+                  "md_text": "(nothing)",
+                  "printed_text": "جميع الحقوق محفوظة",
+                  "kind": "missing-text",
+                  "note": "The calligraphic rights statement is missing."
+                },
+                {
+                  "md_text": "(nothing)",
+                  "printed_text": "الجمعية العلمية القضائية السعودية / مركز قضاء للبحوث والدراسات",
+                  "kind": "missing-text",
+                  "note": "The publisher name and centre name under the logo are missing."
+                },
+                {
+                  "md_text": "SQUARE-X-TWITTER",
+                  "printed_text": "(X logo icon, no text)",
+                  "kind": "extra-text",
+                  "note": "An icon-font glyph name leaked into the text as a word."
+                },
+                {
+                  "md_text": "@qdha",
+                  "printed_text": "@qdha",
+                  "kind": "other",
+                  "note": "Matches the print. The contact block is otherwise faithful (\"/qadha\\_ksa\" is only a Markdown escape)."
+                }
+              ],
+              "structure_issues": [
+                "False heading: \"## للنشر والتوزيع وطلبات النسخ:\" (anchor h1) is a colophon label, not a section heading. It also appears as the first entry of the in-file TOC.",
+                "No printed page label; correct, none is printed. The status is 'review' with ocr_agreement 0.444, which matches the missing text."
+              ]
+            },
+            {
+              "pdf_page": 4,
+              "words_checked": 4,
+              "errors": [],
+              "structure_issues": [
+                "\"بسم الله الرحمن الرحيم\" is transcribed correctly from the calligraphy. The page has no printed label, which is correct."
+              ]
+            },
+            {
+              "pdf_page": 9,
+              "words_checked": 150,
+              "errors": [
+                {
+                  "md_text": "][",
+                  "printed_text": "(decorative ornament under the title)",
+                  "kind": "furniture-left",
+                  "note": "The ornament glyphs leaked into the text as \"][\" on its own line (line 333)."
+                },
+                {
+                  "md_text": "بـــ «الحماية",
+                  "printed_text": "بـ «الحماية",
+                  "kind": "other",
+                  "note": "Minor: the kashida after the abbreviating بـ is kept as three tatweel characters, although front matter says decorative tatweel is removed. The wording is otherwise correct."
+                }
+              ],
+              "structure_issues": [
+                "Heading missed: the printed section title \"مقدمة الجمعية\" (large red centred title) is a plain paragraph (line 331), not a Markdown heading, and it is absent from the TOC.",
+                "data-printed-page=\"9\" is correct (folio ٩). The running header \"مقدمة الجمعية ٩\" and the \"فهرس الموضوعات\" button were removed correctly.",
+                "Text through \"وحالات\" matches word for word. The page-10 anchor sits mid-sentence after \"وحالات\", which is correct."
+              ]
+            },
+            {
+              "pdf_page": 12,
+              "words_checked": 150,
+              "errors": [
+                {
+                  "md_text": "تلحق بالأفراد. وقد كان من أبرز صور",
+                  "printed_text": "تلحق بالأفراد.¶ وقد كان من أبرز صور",
+                  "kind": "other",
+                  "note": "Two printed paragraphs are merged into one Markdown paragraph (line 359). The print starts a new indented paragraph at \"وقد كان\". This goes beyond the allowed joining of lines inside one paragraph."
+                }
+              ],
+              "structure_issues": [
+                "data-printed-page=\"12\" is correct (folio ١٢). The page anchor is inline in line 359, which is correct because the paragraph continues from page 11 (\"ويُعد القضاء | الإداري\").",
+                "Line 367 \"[^11-1]: سورة النساء: 58.\" falls inside page 12's markdown_lines. The note belongs to page 11 and is placed at the end of the section, which is acceptable; page 12 has no footnotes of its own.",
+                "Every word on the page matches: \"تنبع أهمية...\", \"ولذلك كان عنوان هذا العمل (...)\" and \"وبالله التوفيق.\""
+              ]
+            },
+            {
+              "pdf_page": 18,
+              "words_checked": 100,
+              "errors": [
+                {
+                  "md_text": "][",
+                  "printed_text": "(decorative ornament under the title)",
+                  "kind": "furniture-left",
+                  "note": "The ornament leaked as \"][\" (line 495)."
+                }
+              ],
+              "structure_issues": [
+                "Heading split: the printed two-line title \"المطلب الأول / الحماية القضائية\" becomes \"## المطلب الأول\" plus a plain line \"الحماية القضائية\". The TOC entry reads only \"المطلب الأول\".",
+                "Footnotes 1 to 4 link correctly: [^18-1] goes to المصباح المنير, [^18-2] to موسوعة المفاهيم ص(241), [^18-3] to مختار الصحاح (255) / المعجم الوسيط (769), and [^18-4] to الدر المختار (352/5) / لسان الحكام (218/1). [^18-3] and [^18-4] are defined after the page-19 text (lines 531 and 533), not inside page 18's line range, which is allowed. Reversed digit pairs follow the stored order, as intended.",
+                "data-printed-page=\"18\" is correct. Sub-headings \"### أولًا: الحماية:\" and \"### ثانيًا: القضاء والقضاء الإداري:\" are correct.",
+                "Nearby, outside the audited page: page 19 uses an unprefixed footnote id \"[^5]\" (line 527 / definition) where \"[^19-5]\" would be expected. That id could collide with another \"[^5]\" elsewhere."
+              ]
+            },
+            {
+              "pdf_page": 21,
+              "words_checked": 65,
+              "errors": [
+                {
+                  "md_text": "][",
+                  "printed_text": "(decorative ornament under the title)",
+                  "kind": "furniture-left",
+                  "note": "The ornament leaked as \"][\" (line 571)."
+                }
+              ],
+              "structure_issues": [
+                "Heading split: the printed title \"المطلب الثاني / تعريف الضرر\" becomes \"## المطلب الثاني\" plus a plain line \"تعريف الضرر\". The TOC entry reads only \"المطلب الثاني\".",
+                "Footnotes link correctly: [^21-1] goes to \"انظر: لسان العرب (153/6).\" and [^21-2] to \"التعويض عن الضرر في الفقه الإسلامي: محمد بو ساق (28).\"",
+                "data-printed-page=\"21\" is correct (folio ٢١). The running header \"المفاهيم الأساسية\" was removed correctly. The body text, including \"الضرر«كل أذى...\" with no space as printed, matches word for word."
+              ]
+            }
+          ],
+          "summary": "I audited 7 pages, about 523 printed words. The body text on pages 9, 12, 18 and 21 is very accurate: I found no letter, hamza, digit or diacritic errors. Footnote references [^18-1] to [^18-4] and [^21-1] to [^21-2] link to the right notes, and the printed page labels for 9, 12, 18 and 21 are correct.\n\nThe serious faults are on the front-matter pages:\n- **Page 1 (cover):** almost all printed text is missing. Only a bare \"105\" remains; the title, subtitle, author and series label are gone, with no ⟦OCR⟧ or ⟦?⟧ marker.\n- **Page 2 (colophon):** the edition line \"الطبعة الأولى ١٤٤٧هـ - ٢٠٢٦م\", \"جميع الحقوق محفوظة\" and the publisher or centre names are missing. An icon-font name, \"SQUARE-X-TWITTER\", leaked into the text, and the label \"للنشر والتوزيع وطلبات النسخ:\" was made into a false H2 heading.\n\nRepeated structure problems:\n- The decorative ornament under each title leaks into the text as \"][\" (pages 9, 18 and 21).\n- Two-line section titles are split. \"المطلب الأول / الحماية القضائية\" and \"المطلب الثاني / تعريف الضرر\" keep only the first line as the heading; the subtitle becomes a plain paragraph.\n- \"مقدمة الجمعية\" on page 9 is not made a heading at all.\n\nMinor points:\n- On page 12, two printed paragraphs are merged into one.\n- On page 9, \"بـــ\" keeps its tatweel.\n- Outside the audited pages: page 19 has an unprefixed footnote id \"[^5]\", and the in-file TOC is out of order and has duplicate entries.\n\nPage renders are in C:\\Users\\rubaie\\AppData\\Local\\Temp\\claude\\92461084ad5cbe15\\2ed564a9-b560-43a1-9d24-44a276b3b638\\scratchpad\\step4\\verify\\judicial\\."
+        },
+        "verdicts": {
+          "book": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
+          "verdicts": [
+            {
+              "pdf_page": 1,
+              "md_text": "105",
+              "printed_text": "الجمعية العلمية القضائية السعودية / الدراسات القضائية (١٠٥) / الحماية القضائية للمتضرر في القضاء الإداري السعودي / دعوى التعويض أنموذجا / دراسة تأصيلية مُتبعة بتطبيقات قضائية / تأليف / أنس بن عايد الجمعة",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Rendered cover shows society name, series label, title, subtitle, description, تأليف and author; Markdown lines 55-59 hold only '105'."
+            },
+            {
+              "pdf_page": 1,
+              "md_text": "105",
+              "printed_text": "الدراسات القضائية (١٠٥)",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Printed series line is 'الدراسات القضائية (١٠٥)'; only the bare number survives. Same gap as the first claim on this page, seen from a narrower angle."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "(nothing)",
+              "printed_text": "الطبعة الأولى ١٤٤٧هـ - ٢٠٢٦م",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Edition line and date are printed mid-page; absent from Markdown lines 59-79."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "(nothing)",
+              "printed_text": "جميع الحقوق محفوظة",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Calligraphic rights statement printed below the edition; absent from Markdown."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "(nothing)",
+              "printed_text": "الجمعية العلمية القضائية السعودية / مركز قضاء للبحوث والدراسات",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Publisher and centre names printed under the logo; absent from Markdown."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "SQUARE-X-TWITTER",
+              "printed_text": "(X logo icon, no text)",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Page shows only an X icon next to @qdha; the glyph name is leaked text."
+            },
+            {
+              "pdf_page": 2,
+              "md_text": "@qdha",
+              "printed_text": "@qdha",
+              "kind": "other",
+              "real": false,
+              "reason": "Matches the print; the claim itself says there is no difference."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "][",
+              "printed_text": "(decorative ornament under the title)",
+              "kind": "furniture-left",
+              "real": true,
+              "reason": "Only a decorative ornament is under 'مقدمة الجمعية'; '][' (line 333) is leaked ornament glyphs."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "بـــ «الحماية",
+              "printed_text": "بـ «الحماية",
+              "kind": "other",
+              "real": false,
+              "reason": "Print shows بـ with a stretched kashida; the wording is the same. Tatweel is a normalisation matter, not a textual difference."
+            },
+            {
+              "pdf_page": 12,
+              "md_text": "تلحق بالأفراد. وقد كان من أبرز صور",
+              "printed_text": "تلحق بالأفراد.¶ وقد كان من أبرز صور",
+              "kind": "other",
+              "real": true,
+              "reason": "Print ends the paragraph at 'تلحق بالأفراد.' and starts a new indented paragraph at 'وقـد كان'. Markdown line 359 merges two real paragraphs, which goes beyond joining lines inside one paragraph."
+            },
+            {
+              "pdf_page": 18,
+              "md_text": "][",
+              "printed_text": "(decorative ornament under the title)",
+              "kind": "furniture-left",
+              "real": true,
+              "reason": "Ornament under 'الحماية القضائية' leaked as '][' (line 495)."
+            },
+            {
+              "pdf_page": 21,
+              "md_text": "][",
+              "printed_text": "(decorative ornament under the title)",
+              "kind": "furniture-left",
+              "real": true,
+              "reason": "Ornament under 'تعريف الضرر' leaked as '][' (line 571)."
+            }
+          ],
+          "structure_verdicts": [
+            {
+              "issue": "p1: Cover page with title/subtitle/author has no heading or title text; H1 is English only.",
+              "real": true,
+              "reason": "Cover text is entirely absent; only '105' remains."
+            },
+            {
+              "issue": "p2: '## للنشر والتوزيع وطلبات النسخ:' (h1) is a colophon label, not a section heading, and leads the TOC.",
+              "real": true,
+              "reason": "Rendered page shows it as a small red label above the publisher logo and contacts, not a section title."
+            },
+            {
+              "issue": "p9: Printed title 'مقدمة الجمعية' is a plain paragraph (line 331), not a heading, and is missing from the TOC.",
+              "real": true,
+              "reason": "Large red centred title with an ornament on the page; the Markdown has a plain line."
+            },
+            {
+              "issue": "p18: Two-line title 'المطلب الأول / الحماية القضائية' split into '## المطلب الأول' plus plain line; TOC lacks the subtitle.",
+              "real": true,
+              "reason": "Print shows both lines as one centred title block; Markdown line 493 is plain text."
+            },
+            {
+              "issue": "p21: Title 'المطلب الثاني / تعريف الضرر' split into heading plus plain line.",
+              "real": true,
+              "reason": "Same pattern as page 18; line 569 is plain text."
+            },
+            {
+              "issue": "p19 (nearby): unprefixed footnote id [^5] where [^19-5] is expected.",
+              "real": true,
+              "reason": "Grep shows [^5] at line 529 and its definition at line 543, which breaks the page-prefixed id convention. Not checked against the page-19 render."
+            },
+            {
+              "issue": "p1/p2/p4/p9/p12/p18/p21 data-printed-page assertions (absent on 1, 2, 4; present and correct on the others).",
+              "real": false,
+              "reason": "These are confirmations, not defects; the anchors match the printed folios."
+            }
+          ]
+        }
+      },
+      {
+        "fidelity": {
+          "book": "Types of Administrative Decisions and Criteria for Distinguishing Them (أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره), sha256 7132d01f...",
+          "pages": [
+            {
+              "pdf_page": 1,
+              "words_checked": 150,
+              "errors": [],
+              "structure_issues": []
+            },
+            {
+              "pdf_page": 3,
+              "words_checked": 215,
+              "errors": [
+                {
+                  "md_text": "هذه لانتقادات وجيهة",
+                  "printed_text": "هذه الانتقادات وجيهة",
+                  "kind": "wrong-letter",
+                  "note": "the alef of the article is missing (the same لا/الا fault recurs through the book)"
+                },
+                {
+                  "md_text": "توجه لانتقادات الموجهة",
+                  "printed_text": "توجه الانتقادات الموجهة",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "إزاء هذه لانتقادات",
+                  "printed_text": "إزاء هذه الانتقادات",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "تعديل و إلغاء مركز",
+                  "printed_text": "تعديل او إلغاء مركز",
+                  "kind": "wrong-letter",
+                  "note": "'or' became 'and', which changes the meaning"
+                },
+                {
+                  "md_text": "ركن القرار لاداري",
+                  "printed_text": "ركن القرار الاداري",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "⟦OCR⟧)1( الحكمان 19لاء رقم .هاذ11/11/تر/ا/؟1⟦/OCR⟧",
+                  "printed_text": "(١) الحكمان رقم ٧٢٩، ٧٣٠/ت/١/١٤١١هـ.",
+                  "kind": "wrong-digit",
+                  "note": "footnote 1 is OCR garbage: the case numbers 729 and 730 and the year 1411 are lost; extra junk '19لاء', '.هاذ'"
+                },
+                {
+                  "md_text": "[^3-2]: دروس في القانون الإداري، ص77-74",
+                  "printed_text": "ص٧٤-٧٧",
+                  "kind": "wrong-order",
+                  "note": "the page range around '-' is reversed (the '/' exemption does not cover '-')"
+                }
+              ],
+              "structure_issues": [
+                "Footnote mark (1) after 'صحيحة' is left as the literal text '(1)' and is not linked; its note sits as an OCR paragraph in the body (line 124), not as a [^3-1] definition",
+                "Gold subheading 'الفرع الأول: مراحل إصدار القرار الإداري:' is a plain paragraph (line 114), not a heading, although its child 'المرحلة الأولى: مرحلة الإرادة:' is ###",
+                "The [^2-2] definition (a page-2 note) sits inside page 3's line range because notes are collected at the section end; this is acceptable but worth noting"
+              ]
+            },
+            {
+              "pdf_page": 5,
+              "words_checked": 200,
+              "errors": [
+                {
+                  "md_text": "⟦OCR⟧...لإعطاء الإدارة الحرية الكاملة الشكل 4⟦/OCR⟧",
+                  "printed_text": "لإعطاء الإدارة الحرية الكاملة في الشكل",
+                  "kind": "missing-text",
+                  "note": "'في' is missing and a stray '4' was added inside the OCR span"
+                },
+                {
+                  "md_text": "من الإدارة إاصدار قرار معين",
+                  "printed_text": "من الإدارة إصدار قرار معين",
+                  "kind": "extra-text",
+                  "note": "spurious alef after the hamza (the 'إا' fault recurs)"
+                },
+                {
+                  "md_text": "أو لافتراض أو الشك",
+                  "printed_text": "أو الافتراض أو الشك",
+                  "kind": "wrong-letter"
+                }
+              ],
+              "structure_issues": [
+                "Gold subheading 'الفرع الأول: القرار الإيجابي:' (line 174) is a plain paragraph, not a heading"
+              ]
+            },
+            {
+              "pdf_page": 9,
+              "words_checked": 230,
+              "errors": [
+                {
+                  "md_text": "على جهة إادارية ما",
+                  "printed_text": "على جهة إدارية ما",
+                  "kind": "extra-text"
+                },
+                {
+                  "md_text": "فإانه يجب عليها إاصداره، ولكن إاذا لم تصدره",
+                  "printed_text": "فإنه يجب عليها إصداره، ولكن إذا لم تصدره",
+                  "kind": "extra-text",
+                  "note": "3 words, each with a spurious alef"
+                },
+                {
+                  "md_text": "وفقاً لألانظمة واللوائح",
+                  "printed_text": "وفقاً للأنظمة واللوائح",
+                  "kind": "wrong-letter"
+                }
+              ],
+              "structure_issues": [
+                "Gold subheading 'الفرع الثالث: القرار السلبي:' (line 242) is a plain paragraph, while the sibling-style 'ثانياً: القرار الضمني بالرفض:' is ###, so heading levels are inconsistent"
+              ]
+            },
+            {
+              "pdf_page": 14,
+              "words_checked": 290,
+              "errors": [
+                {
+                  "md_text": "امتناعها عن إاصدار القرار",
+                  "printed_text": "امتناعها عن إصدار القرار",
+                  "kind": "extra-text"
+                },
+                {
+                  "md_text": "⟦OCR⟧...يفهم منها المخاطب قصدهاء إلا أن...⟦/OCR⟧",
+                  "printed_text": "يفهم منها المخاطب قصدها، إلا أن",
+                  "kind": "wrong-letter",
+                  "note": "the comma was read as hamza"
+                },
+                {
+                  "md_text": "أاولً: علاقة القرارين بالقرار الايجابي:",
+                  "printed_text": "أولاً: علاقة القرارين بالقرار الإيجابي:",
+                  "kind": "wrong-letter",
+                  "note": "'أاولً' is garbled; the hamza is lost in 'الايجابي'"
+                },
+                {
+                  "md_text": "⟦OCR⟧)1( الحكم القضية # رقم 001/07/س لعام 4771ه الصادر الاستئناف من محكمة الإدارية بديوان المظالم حكم غير منشور.⟦/OCR⟧",
+                  "printed_text": "(١) الحكم في القضية رقم ٥٦٣٠/٢/س لعام ١٤٣٦هـ الصادر من محكمة الاستئناف الإدارية بديوان المظالم حكم غير منشور.",
+                  "kind": "wrong-digit",
+                  "note": "the case number and year are wrong (001/07 for 5630/2, 4771 for 1436); 'في' is missing; junk '#' was added; words are out of order ('الاستئناف من محكمة الإدارية')"
+                },
+                {
+                  "md_text": "⟦OCR⟧(؟) راجع: القضاء الاداري- ص 500 للدكتور ماجد راغب الحلو ؛ ومرجع سابق - ص 10 للدكتور فودة. رأفت⟦/OCR⟧",
+                  "printed_text": "(٢) راجع: القضاء الاداري– ص ٥٠٠ للدكتور ماجد راغب الحلو ، ومرجع سابق – ص ٦٥ للدكتور رأفت فودة.",
+                  "kind": "wrong-digit",
+                  "note": "'ص 10' should be 'ص 65'; the note number reads (؟) instead of (2); the name order is 'فودة. رأفت'; '؛' replaces '،'"
+                }
+              ],
+              "structure_issues": [
+                "Footnote marks (1) and (2) are left as the literal text '(1)'/'(2)' (lines 292 and 294) and are not linked; both notes are OCR body paragraphs (lines 306 and 308), not [^id] definitions",
+                "The paragraph 'الفرق بين القرار الضمني والقرار السلبي: كثيرًا ما يحدث خلط بين القرار الضمني سواء' is split mid-sentence into lines 300 and 302 (a page line break was treated as a paragraph break)"
+              ]
+            },
+            {
+              "pdf_page": 20,
+              "words_checked": 300,
+              "errors": [
+                {
+                  "md_text": "يجعل من هذا لامتناع قراراً",
+                  "printed_text": "يجعل من هذا الامتناع قراراً",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "سنو⟦?⟧ضحها",
+                  "printed_text": "سنوضحها",
+                  "kind": "other",
+                  "note": "an unreadable-ink marker was inserted into a word that is clearly printed"
+                },
+                {
+                  "md_text": "يمكن لنا لاستفادة منها",
+                  "printed_text": "يمكن لنا الاستفادة منها",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "أاولً: القرار الايجابي:",
+                  "printed_text": "أولًا: القرار الإيجابي:",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "يتم خلالها لاعتراض على القرار",
+                  "printed_text": "يتم خلالها الاعتراض على القرار",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "⟦OCR⟧)1( الحكم /4/؟/ق رقم لعام 15741ه والمؤيد بالحكم رقم 40 /! س/5 لعام .ها451⟦/OCR⟧",
+                  "printed_text": "(١) الحكم رقم ٤٨/٢/ق لعام ١٤٢٤هـ والمؤيد بالحكم رقم ٤٧/إ س/٦ لعام ١٤٣٠هـ.",
+                  "kind": "wrong-digit",
+                  "note": "all the numbers are wrong (48/2, 1424, 47, 6, 1430 are lost) and the words are out of order"
+                },
+                {
+                  "md_text": "[^18-1]: ... مجموعة السنة 29/. ص 709. )1( رقم القضية 110/17/ق لعام 5791ه رقم الحكم الابتدائي ”7/د/!/11 لعام 141ه والمؤيد من الاستئناف بالحكم 7/أ س/6 /لعام ها تاريخ 1//11+/570اه. الجلسة",
+                  "printed_text": "(page 18 note 2) رقم القضية (١٢٠٧/٥/ق لعام ١٤٢٩هـ رقم الحكم الابتدائي ٣٢/د/إ/٢١ لعام ١٤٣٠هـ والمؤيد من الاستئناف بالحكم ٨٠٦/أ س/٦/لعام ١٤٣٠هـ تاريخ الجلسة ١٤٣٠/٠٧/١٧هـ.",
+                  "kind": "ocr-unmarked",
+                  "note": "in page 20's line range (line 364): garbled OCR of page 18's note 2 is appended to [^18-1] with no ⟦OCR⟧ marking; [^18-2] does not exist"
+                },
+                {
+                  "md_text": "[^18-3]: الحكم رقم (145/د/إا/9 ... [^19-1]: الحكم رقم (132/د/إا/27",
+                  "printed_text": "(١٤٥/د/إ/٩ ... (١٣٢/د/إ/٢٧",
+                  "kind": "extra-text",
+                  "note": "spurious alef 'إا' (lines 366 and 368; these are page 18/19 notes)"
+                },
+                {
+                  "md_text": "[^19-2]: ... بعدم لاختصص بنظر ... والغرض من يراده",
+                  "printed_text": "بعدم الاختصاص بنظر ... والغرض من ايراده",
+                  "kind": "missing-text",
+                  "note": "page 19 note, line 370"
+                },
+                {
+                  "md_text": "[^19-3]: ... تنفيذ القرار لاداري",
+                  "printed_text": "تنفيذ القرار الاداري",
+                  "kind": "wrong-letter",
+                  "note": "page 19 note, line 372"
+                }
+              ],
+              "structure_issues": [
+                "Footnote mark (1) after 'الطعن عليه»' is the literal text '(1)' and is not linked; its note is an OCR body paragraph (line 388)",
+                "Gold subheading 'الفرع الأول: من ناحية قبول دعوى الإلغاء:' (line 382) is a plain paragraph, not a heading",
+                "The page-20 anchor sits mid-paragraph inside line 346, which also holds page 19 text; markdown_lines 346-390 therefore include page 19 text and the whole block of section-end note definitions for pages 10-20",
+                "[^20-2] is linked correctly and its definition matches the print"
+              ]
+            },
+            {
+              "pdf_page": 29,
+              "words_checked": 330,
+              "errors": [
+                {
+                  "md_text": "⟦OCR⟧الفرع الرابيع :من ناحية سحب القرار الاداري: تعمد الجهات الإدارية الى سحب قرارها⟦/OCR⟧",
+                  "printed_text": "الفرع الرابع :من ناحية سحب القرار الإداري: تعمد الجهات الإدارية إلى سحب قرارها",
+                  "kind": "wrong-letter",
+                  "note": "'الرابيع' should be 'الرابع'; the hamza is lost in 'الاداري' and in 'الى'"
+                },
+                {
+                  "md_text": "⟦OCR⟧سحب القرار الاداري المشروع: القاعدة العامة عدم هي رجعية القرارات الإدارية: فالأصل⟦/OCR⟧",
+                  "printed_text": "سحب القرار الإداري المشروع: القاعدة العامة هي عدم رجعية القرارات الإدارية، فالأصل",
+                  "kind": "wrong-order",
+                  "note": "'عدم هي' should be 'هي عدم'; a ':' replaces '،'; the hamza is lost in 'الاداري'"
+                },
+                {
+                  "md_text": "للدكتور عبدالرؤووف هاشم بسيوني",
+                  "printed_text": "للدكتور عبدالرؤوف هاشم بسيوني",
+                  "kind": "extra-text",
+                  "note": "[^29-3] at line 598 has an extra waw"
+                }
+              ],
+              "structure_issues": [
+                "The paragraph starting with the inline label 'الفرع الرابع' is split mid-sentence after 'سحب قرارها' (lines 490 and 492)",
+                "The inline gold labels (الفرع الرابع، الفرق بين إلغاء القرار وسحب القرار، سحب القرار الإداري المشروع) are not marked as headings or bold; 'الفرع الرابع' is a section-level division like the other الفرع headings",
+                "Notes [^29-1], [^29-2] and [^29-3] are linked correctly"
+              ]
+            },
+            {
+              "pdf_page": 36,
+              "words_checked": 280,
+              "errors": [
+                {
+                  "md_text": "⟦OCR⟧بقرار مجلس الوزراء رقم 151 لعام 15051ه 7 إلا أنه نظرا إلى⟦/OCR⟧",
+                  "printed_text": "بقرار مجلس الوزراء رقم ١٩٠ لعام ١٤٠٩هـ (١) إلا أنه نظراً إلى",
+                  "kind": "wrong-digit",
+                  "note": "'151' should be '190' and '15051ه' should be '1409هـ'; the footnote mark (1) came out as a stray '7'"
+                },
+                {
+                  "md_text": "القرارات الإدارية السلبية ل يخضع",
+                  "printed_text": "القرارات الإدارية السلبية لا يخضع",
+                  "kind": "missing-text"
+                },
+                {
+                  "md_text": "المطلوب إلغاؤوه",
+                  "printed_text": "المطلوب إلغاؤه",
+                  "kind": "extra-text"
+                },
+                {
+                  "md_text": "مادامت حالة لامتناع قائمة",
+                  "printed_text": "مادامت حالة الامتناع قائمة",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "طبيعة لاستمرار في القرار",
+                  "printed_text": "طبيعة الاستمرار في القرار",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "إلى لاستجابة لطلب",
+                  "printed_text": "إلى الاستجابة لطلب",
+                  "kind": "wrong-letter"
+                },
+                {
+                  "md_text": "إلى قرار آاخر",
+                  "printed_text": "إلى قرار آخر",
+                  "kind": "extra-text"
+                },
+                {
+                  "md_text": "[^36-1]: الملغي، ... ديوان المظالم. )1( حكم رقم 7؟/د/رف/1 لعام القضية 5171ه يك رقم 070/1/5171ه 477/17/1171ه بتاريخ «حكم غير منشور».",
+                  "printed_text": "(٢) حكم رقم ٣٢/د/ف/٢ لعام ١٤١٦هـ في القضية رقم ٥٦٥/١/١٤١٦هـ بتاريخ ١٤٣٦/١٢/٢٧هـ «حكم غير منشور».",
+                  "kind": "ocr-unmarked",
+                  "note": "garbled OCR of note 2 is appended to note 1's definition with no OCR marking; all its numbers are wrong and the note number shows as (1)"
+                }
+              ],
+              "structure_issues": [
+                "[^36-1] (line 612) is an orphan definition: nothing in the text references it, because the mark (1) became '7' in the OCR span",
+                "Footnote mark (2) after 'جهة الإدارة»' is the literal text '(2)' and is not linked; there is no [^36-2]",
+                "The inline label 'رابعاً: القرار المستمر:' stays as plain text; this is consistent with the siblings 'أولاً/ثانياً/ثالثاً' on page 35"
+              ]
+            }
+          ],
+          "summary": "I compared 8 pages of the bundle with 200 dpi renders of the source PDF (about 1,995 words checked). Page 1 is clean, and every printed page label (48, 50, 52, 56, 61, 67, 76, 83) is correct. Four faults repeat across the other pages:\n\n1. **Lost article alef.** \"لا\" appears where the print has \"الا\": لانتقادات, لاداري, لافتراض, لاستفادة, لاعتراض, لامتناع, لاستمرار, لاستجابة, لاختصص.\n2. **Spurious alef after hamza.** The Markdown adds an alef the print does not have: إاصدار, إادارية, فإانه, إاذا, آاخر, إا/9, and أاولً for أولاً.\n3. **Bad OCR spans.** On the pages that mix OCR text, the ⟦OCR⟧ spans have wrong digits (case numbers and Hijri years), wrong word order (\"عدم هي\", \"فودة. رأفت\"), and dropped words (\"في\").\n4. **Footnotes not linked on OCR pages.** The marks (1)/(2) stay as literal text with no link, and the notes become garbled OCR body paragraphs instead of [^id] definitions. On pages 18 and 36, a second note's garbled OCR is merged, unmarked, into the first note's definition. [^36-1] is an orphan: nothing references it.\n\nOther structure issues:\n- Gold الفرع subheadings are plain paragraphs, not headings, on pages 3, 5, 9 and 20.\n- Paragraphs are split mid-sentence at page line breaks on pages 14 and 29.\n- On page 20, an unreadable-ink marker ⟦?⟧ was inserted into a clearly printed word.\n- Natively extracted pages are mostly faithful apart from faults 1 and 2.\n\nRenders and crops are in C:\\Users\\rubaie\\AppData\\Local\\Temp\\claude\\92461084ad5cbe15\\2ed564a9-b560-43a1-9d24-44a276b3b638\\scratchpad\\step4\\verify\\types-admin\\ ."
+        },
+        "verdicts": {
+          "book": "Types of Administrative Decisions and Criteria for Distinguishing Them",
+          "verdicts": [
+            {
+              "pdf_page": 3,
+              "md_text": "هذه لانتقادات وجيهة",
+              "printed_text": "هذه الانتقادات وجيهة",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Rendered p3: print has الانتقادات; md line 98 drops the alef."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "توجه لانتقادات الموجهة",
+              "printed_text": "توجه الانتقادات الموجهة",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed on render; md line 100."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "إزاء هذه لانتقادات",
+              "printed_text": "إزاء هذه الانتقادات",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed on render; md line 102."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "تعديل و إلغاء مركز",
+              "printed_text": "تعديل او إلغاء مركز",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Print reads 'أو تعديل او إلغاء مركز'; md has 'و'."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "ركن القرار لاداري",
+              "printed_text": "ركن القرار الاداري",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed on render; md line 116."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "⟦OCR⟧)1( الحكمان 19لاء رقم .هاذ11/11/تر/ا/؟1⟦/OCR⟧",
+              "printed_text": "(١) الحكمان رقم ٧٢٩، ٧٣٠/ت/١/١٤١١هـ.",
+              "kind": "wrong-digit",
+              "real": true,
+              "reason": "Zoomed footnote: the print is clean. The md line 124 is OCR garbage that loses 729, 730 and 1411."
+            },
+            {
+              "pdf_page": 3,
+              "md_text": "[^3-2]: دروس في القانون الإداري، ص77-74",
+              "printed_text": "ص٧٤-٧٧",
+              "kind": "wrong-order",
+              "real": true,
+              "reason": "Zoom at 400 dpi shows the printed range as 74-77. The text layer stores '77-74', and the stored-order exemption only covers '/'. The md reads as a reversed page range. Borderline: the same mirroring appears in [^2-2] 'ص503-502'."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "⟦OCR⟧...لإعطاء الإدارة الحرية الكاملة الشكل 4⟦/OCR⟧",
+              "printed_text": "لإعطاء الإدارة الحرية الكاملة في الشكل",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Print has 'في الشكل' and no '4'; md line 150."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "من الإدارة إاصدار قرار معين",
+              "printed_text": "من الإدارة إصدار قرار معين",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Spurious alef in md line 154; the print is clean."
+            },
+            {
+              "pdf_page": 5,
+              "md_text": "أو لافتراض أو الشك",
+              "printed_text": "أو الافتراض أو الشك",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Print has الافتراض; md line 176."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "على جهة إادارية ما",
+              "printed_text": "على جهة إدارية ما",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Confirmed; md line 244."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "فإانه يجب عليها إاصداره، ولكن إاذا لم تصدره",
+              "printed_text": "فإنه يجب عليها إصداره، ولكن إذا لم تصدره",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Confirmed; md line 244."
+            },
+            {
+              "pdf_page": 9,
+              "md_text": "وفقاً لألانظمة واللوائح",
+              "printed_text": "وفقاً للأنظمة واللوائح",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed; md line 246."
+            },
+            {
+              "pdf_page": 14,
+              "md_text": "امتناعها عن إاصدار القرار",
+              "printed_text": "امتناعها عن إصدار القرار",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "md line 296 has 'إاصدار'; the print is clean."
+            },
+            {
+              "pdf_page": 14,
+              "md_text": "⟦OCR⟧...يفهم منها المخاطب قصدهاء إلا أن...⟦/OCR⟧",
+              "printed_text": "يفهم منها المخاطب قصدها، إلا أن",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Print shows a comma after قصدها; md line 302."
+            },
+            {
+              "pdf_page": 14,
+              "md_text": "أاولً: علاقة القرارين بالقرار الايجابي:",
+              "printed_text": "أولاً: علاقة القرارين بالقرار الإيجابي:",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Print reads 'أولاً ... الإيجابي'; md line 304 is garbled."
+            },
+            {
+              "pdf_page": 14,
+              "md_text": "⟦OCR⟧)1( الحكم القضية # رقم 001/07/س لعام 4771ه الصادر الاستئناف من محكمة الإدارية بديوان المظالم حكم غير منشور.⟦/OCR⟧",
+              "printed_text": "(١) الحكم في القضية رقم ٥٦٣٠/٢/س لعام ١٤٣٦هـ الصادر من محكمة الاستئناف الإدارية بديوان المظالم حكم غير منشور.",
+              "kind": "wrong-digit",
+              "real": true,
+              "reason": "Footnote on render: the numbers, the missing 'في', the stray '#' and the word order all differ."
+            },
+            {
+              "pdf_page": 14,
+              "md_text": "⟦OCR⟧(؟) راجع: القضاء الاداري- ص 500 للدكتور ماجد راغب الحلو ؛ ومرجع سابق - ص 10 للدكتور فودة. رأفت⟦/OCR⟧",
+              "printed_text": "(٢) راجع: القضاء الاداري– ص ٥٠٠ للدكتور ماجد راغب الحلو ، ومرجع سابق – ص ٦٥ للدكتور رأفت فودة.",
+              "kind": "wrong-digit",
+              "real": true,
+              "reason": "Print shows ص ٦٥ and 'رأفت فودة.'; the md has ص 10, (؟) and a scrambled name."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "يجعل من هذا لامتناع قراراً",
+              "printed_text": "يجعل من هذا الامتناع قراراً",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed; md line 346."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "سنو⟦?⟧ضحها",
+              "printed_text": "سنوضحها",
+              "kind": "other",
+              "real": true,
+              "reason": "The word is clearly printed; md line 380 has a spurious ⟦?⟧."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "يمكن لنا لاستفادة منها",
+              "printed_text": "يمكن لنا الاستفادة منها",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed; md line 384."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "أاولً: القرار الايجابي:",
+              "printed_text": "أولًا: القرار الإيجابي:",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed; md line 386."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "يتم خلالها لاعتراض على القرار",
+              "printed_text": "يتم خلالها الاعتراض على القرار",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed; md line 386."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "⟦OCR⟧)1( الحكم /4/؟/ق رقم لعام 15741ه والمؤيد بالحكم رقم 40 /! س/5 لعام .ها451⟦/OCR⟧",
+              "printed_text": "(١) الحكم رقم ٤٨/٢/ق لعام ١٤٢٤هـ والمؤيد بالحكم رقم ٤٧/إ س/٦ لعام ١٤٣٠هـ.",
+              "kind": "wrong-digit",
+              "real": true,
+              "reason": "Print footnote is clean; md line 388 is garbled."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "[^18-1]: ... مجموعة السنة 29/. ص 709. )1( رقم القضية 110/17/ق لعام 5791ه ...",
+              "printed_text": "(page 18 note 2) رقم القضية (١٢٠٧/٥/ق لعام ١٤٢٩هـ ...",
+              "kind": "ocr-unmarked",
+              "real": true,
+              "reason": "Page 18 render shows a separate note (2) with clean numbers. The md appends garbled text to [^18-1] without OCR marking, and there is no [^18-2]."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "[^18-3]: الحكم رقم (145/د/إا/9 ... [^19-1]: الحكم رقم (132/د/إا/27",
+              "printed_text": "(١٤٥/د/إ/٩ ... (١٣٢/د/إ/٢٧",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Page 18 and 19 renders show 'إ' only."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "[^19-2]: ... بعدم لاختصص بنظر ... والغرض من يراده",
+              "printed_text": "بعدم الاختصاص بنظر ... والغرض من ايراده",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Page 19 note 2 render confirms."
+            },
+            {
+              "pdf_page": 20,
+              "md_text": "[^19-3]: ... تنفيذ القرار لاداري",
+              "printed_text": "تنفيذ القرار الاداري",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Page 19 note 3 render confirms."
+            },
+            {
+              "pdf_page": 29,
+              "md_text": "⟦OCR⟧الفرع الرابيع :من ناحية سحب القرار الاداري: تعمد الجهات الإدارية الى سحب قرارها⟦/OCR⟧",
+              "printed_text": "الفرع الرابع :من ناحية سحب القرار الإداري: تعمد الجهات الإدارية إلى سحب قرارها",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Print reads الرابع, الإداري, إلى; md line 490."
+            },
+            {
+              "pdf_page": 29,
+              "md_text": "⟦OCR⟧سحب القرار الاداري المشروع: القاعدة العامة عدم هي رجعية القرارات الإدارية: فالأصل⟦/OCR⟧",
+              "printed_text": "سحب القرار الإداري المشروع: القاعدة العامة هي عدم رجعية القرارات الإدارية، فالأصل",
+              "kind": "wrong-order",
+              "real": true,
+              "reason": "Print reads 'هي عدم' with a comma; md line 496."
+            },
+            {
+              "pdf_page": 29,
+              "md_text": "للدكتور عبدالرؤووف هاشم بسيوني",
+              "printed_text": "للدكتور عبدالرؤوف هاشم بسيوني",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Note 3 render shows عبدالرؤوف; md line 598."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "⟦OCR⟧بقرار مجلس الوزراء رقم 151 لعام 15051ه 7 إلا أنه نظرا إلى⟦/OCR⟧",
+              "printed_text": "بقرار مجلس الوزراء رقم ١٩٠ لعام ١٤٠٩هـ (١) إلا أنه نظراً إلى",
+              "kind": "wrong-digit",
+              "real": true,
+              "reason": "Print shows ١٩٠ and ١٤٠٩هـ with a superscript (١); md line 568."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "القرارات الإدارية السلبية ل يخضع",
+              "printed_text": "القرارات الإدارية السلبية لا يخضع",
+              "kind": "missing-text",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "المطلوب إلغاؤوه",
+              "printed_text": "المطلوب إلغاؤه",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "مادامت حالة لامتناع قائمة",
+              "printed_text": "مادامت حالة الامتناع قائمة",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "طبيعة لاستمرار في القرار",
+              "printed_text": "طبيعة الاستمرار في القرار",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "إلى لاستجابة لطلب",
+              "printed_text": "إلى الاستجابة لطلب",
+              "kind": "wrong-letter",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "إلى قرار آاخر",
+              "printed_text": "إلى قرار آخر",
+              "kind": "extra-text",
+              "real": true,
+              "reason": "Confirmed."
+            },
+            {
+              "pdf_page": 36,
+              "md_text": "[^36-1]: الملغي، ... ديوان المظالم. )1( حكم رقم 7؟/د/رف/1 لعام القضية 5171ه ...",
+              "printed_text": "(٢) حكم رقم ٣٢/د/ف/٢ لعام ١٤١٦هـ في القضية رقم ٥٦٥/١/١٤١٦هـ بتاريخ ١٤٣٦/١٢/٢٧هـ «حكم غير منشور».",
+              "kind": "ocr-unmarked",
+              "real": true,
+              "reason": "Print has a separate clean note (2). The md appends a garbled, unmarked version to [^36-1] (line 612)."
+            }
+          ],
+          "structure_verdicts": [
+            {
+              "issue": "p3: Footnote mark (1) after 'صحيحة' is literal '(1)', unlinked; its note is an OCR body paragraph (line 124)",
+              "real": true,
+              "reason": "md line 100 has the literal '(1)' and line 124 holds the OCR note; there is no [^3-1]."
+            },
+            {
+              "issue": "p3: Gold subheading 'الفرع الأول: مراحل إصدار القرار الإداري:' is a plain paragraph (line 114) while its child is ###",
+              "real": true,
+              "reason": "The print shows a gold subheading; the md is a plain line."
+            },
+            {
+              "issue": "p3: [^2-2] definition sits in page 3's line range because notes are collected at the section end",
+              "real": false,
+              "reason": "The claim itself calls this acceptable and by design; it is not a defect."
+            },
+            {
+              "issue": "p5: Gold subheading 'الفرع الأول: القرار الإيجابي:' (line 174) is a plain paragraph",
+              "real": true,
+              "reason": "Gold subheading in print; plain in md."
+            },
+            {
+              "issue": "p9: 'الفرع الثالث: القرار السلبي:' (line 242) is plain while 'ثانياً: القرار الضمني بالرفض:' is ###",
+              "real": true,
+              "reason": "Both are gold subheadings in print; the md heading levels are inconsistent."
+            },
+            {
+              "issue": "p14: Footnote marks (1)/(2) are literal and unlinked; the notes are OCR body paragraphs (lines 306, 308)",
+              "real": true,
+              "reason": "Confirmed in md lines 292-308."
+            },
+            {
+              "issue": "p14: Paragraph 'الفرق بين القرار الضمني ... سواء' is split mid-sentence into lines 300 and 302",
+              "real": true,
+              "reason": "In print this is one paragraph; the md breaks it after 'سواء'."
+            },
+            {
+              "issue": "p20: Footnote mark (1) after 'الطعن عليه»' is literal and unlinked; its note is an OCR body paragraph (line 388)",
+              "real": true,
+              "reason": "Line 346 has '»(1)' and line 388 holds the OCR note."
+            },
+            {
+              "issue": "p20: Gold subheading 'الفرع الأول: من ناحية قبول دعوى الإلغاء:' (line 382) is a plain paragraph",
+              "real": true,
+              "reason": "Gold subheading in print; plain in md."
+            },
+            {
+              "issue": "p20: Page-20 anchor sits mid-paragraph in line 346; markdown_lines 346-390 include page 19 text and section-end notes for pages 10-20",
+              "real": true,
+              "reason": "The anchor is inline mid-line and markdown_lines is [346, 390], so the range includes those notes."
+            },
+            {
+              "issue": "p20: [^20-2] is linked correctly and its definition matches the print",
+              "real": false,
+              "reason": "This is not a defect."
+            },
+            {
+              "issue": "p29: Paragraph starting 'الفرع الرابع' is split after 'سحب قرارها' (lines 490/492)",
+              "real": true,
+              "reason": "One printed paragraph is split across md lines 490 and 492."
+            },
+            {
+              "issue": "p29: Inline gold labels (الفرع الرابع etc.) are not headings or bold; 'الفرع الرابع' is a section-level division",
+              "real": true,
+              "reason": "Gold labels in print; plain OCR text in md, unlike other الفرع divisions."
+            },
+            {
+              "issue": "p29: Notes [^29-1..3] are linked correctly",
+              "real": false,
+              "reason": "This is not a defect."
+            },
+            {
+              "issue": "p36: [^36-1] (line 612) is an orphan: the mark (1) became '7' in the OCR span",
+              "real": true,
+              "reason": "Line 568 has '7' where the print has superscript (١); nothing references [^36-1]."
+            },
+            {
+              "issue": "p36: Footnote mark (2) after 'جهة الإدارة»' is literal and unlinked; there is no [^36-2]",
+              "real": true,
+              "reason": "Line 568 ends with '» (2).' and there is no [^36-2]."
+            },
+            {
+              "issue": "p36: Inline label 'رابعاً: القرار المستمر:' is plain, consistent with its siblings",
+              "real": false,
+              "reason": "The claim describes it as consistent; it is not a defect."
+            }
+          ]
+        }
+      }
+    ],
+    "text": {
+      "findings": [
+        {
+          "file": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\Islamic Legal Maxims\\structure.json",
+          "line": 1,
+          "severity": "high",
+          "summary": "Every section id and anchor in structure.json is one position off from the Markdown. The YAML front matter (MD lines 1-12) is parsed as a setext H2 heading. That fake section takes id s1, its anchor is \"#s1\", and its title is the whole YAML text. Each maxim then gets the next id: JSON s2 is titled \"القاعدة الأولى\" (lines 64-69) but has anchor \"#s2\", and in the MD the anchor s2 sits on line 68, just before \"القاعدة الثانية\". The pattern repeats through s41. The last maxim (القاعدة الحادية والأربعون, line 304) is left with id \"s1-41\", anchor null and heading_source \"markdown\" instead of \"repeated-label\". The H1 \"# القواعد الفقهية\" on line 16 is not in sections at all. All maxims have parent_id \"s1\" (the YAML section, range [2,15]), so none nests inside its parent. Blocks b3/b4/b5 (lines 18-62) say section_id s1 but lie outside s1's range.",
+          "failure_scenario": "An AI that resolves a section by its anchor or id lands on the wrong maxim. JSON s2 is titled القاعدة الأولى (\"الأمور بمقاصدها\"), but following #s2 in the MD reaches القاعدة الثانية (\"العبرة في العقود بالمقاصد...\"), so citations mismatch. The MD's own table of contents (#s1..#s41) is correct, so the MD and the JSON disagree. Book title lookups from sections[0] return YAML text.",
+          "fix": "In textbook.render_docx: remove the front matter before calling index_markdown(text). One way is to index only the text after the closing '---' with first_line=13; another is to use mdit_py_plugins.front_matter. Stop using the iterator over by_title. Instead, for each heading take the id from the <a id=\"...\"> line placed just above it, and skip the generated H1 by its line number, not by level. Keep the H1 as section level 1 (id s0 or 'title') with the maxims as its children. Start each section's markdown_lines at its anchor line, so the '<a id>' line stops being a paragraph block in the previous section (b5, b7, b9... are currently anchor-only 'paragraph' blocks)."
+        },
+        {
+          "file": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\scripts\\bundle.py",
+          "line": 91,
+          "severity": "high",
+          "summary": "`book.py validate` returns OK for the broken Islamic Legal Maxims bundle. validate_bundle only checks the schema, file and block hashes, that line ranges are within bounds, duplicate ids, and that each anchor exists somewhere in the MD. It never checks that a section's title matches the heading text on its first line, that an anchor sits on or right before its section's heading, that a child's range lies inside its parent's, or that a block's lines fall inside the range of its section_id. It also does not flag a YAML/setext section.",
+          "failure_scenario": "Both bundles pass with 'OK', yet the maxims bundle has 42 sections with off-by-one anchors, a section titled with YAML text, broken nesting on 41 sections, and 3 blocks outside their section. My script found all of these with simple checks.",
+          "fix": "Add these checks to validate_bundle: (1) plain_title(line at markdown_lines[0]) == title for kind=heading. (2) For a section with an anchor, the nearest '<a id' line above markdown_lines[0] (within 2 lines) equals the anchor. (3) parent range contains child range. (4) The block range lies inside its section_id's range. (5) No section starts at line 2 when the file starts with '---' front matter. (6) heading_source is the same for all sections in a docx bundle."
+        },
+        {
+          "file": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\Islamic Legal Maxims\\structure.json",
+          "line": 1,
+          "severity": "medium",
+          "summary": "Text the converter generated is labelled as source text. Block b1 (kind 'rule', line 1) is the front-matter '---' with section_id null. b3 (line 18, the blockquote \"ملاحظة المستودع...\") and b4 (lines 20-61, the table of contents) are converter-added, yet both have text_source \"native\" like real source paragraphs. The YAML lines 2-12 are not covered by any block.",
+          "failure_scenario": "An AI citing by block could quote the repository note (b3) or the TOC (b4) as if it were text from the Word file. The note itself says it is not part of the source, but the JSON says native.",
+          "fix": "Do not emit blocks for front matter. Mark the note, the TOC and the anchor/div HTML lines as text_source \"generated\" (or a separate kind such as 'generated-note' or 'toc'), or leave them out of blocks entirely."
+        },
+        {
+          "file": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\Islamic Legal Maxims\\Islamic Legal Maxims.md",
+          "line": 64,
+          "severity": "low",
+          "summary": "The wording is complete and correct. All 82 non-empty DOCX paragraphs (41 «القاعدة …:» labels and 41 maxims) appear in order, with no loss or change after whitespace trimming and NFC. All 41 labels were found by the repeated-label inference; the source has no tracked changes, tables or notes. The only difference is NFC reordering of shadda in 5 words (تمَّ, مُحَكَّمة, قُدِّم, تعذَّر, نصًّا): the source has shadda before fatha/kasra/tanwin, the MD has it after. This is an allowed normalisation. One heading-text inconsistency: the MD headings keep the trailing ':' (\"## القاعدة الأولى:\") but section titles drop it.",
+          "failure_scenario": "An exact byte or string search with text copied from the Word file (shadda first) will not match the MD unless the query is NFC-normalised. Title-to-heading comparisons need to strip the colon.",
+          "fix": "Document in structure.json quality.how_to_read that queries must be NFC-normalised. Keep the source title (with ':') or record title_raw."
+        },
+        {
+          "file": "C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\Verses on Injustice\\structure.json",
+          "line": 1,
+          "severity": "low",
+          "summary": "Verses on Injustice is correct. The MD is byte-identical to input/ايات الظلم.md (the source has no CR, so nothing was converted), with sha256 b9edc9af... in source, markdown and file. validate passes. All 20 headings map 1:1 to sections with matching titles, correct nesting and contiguous ranges. 14 blocks cover every non-heading line, and every block hash matches. Citation weaknesses: (a) 'الآيات' and 'الأحاديث' each appear 6 times as titles and every section anchor is null, so 'section title' citation (as quality.how_to_read advises) is ambiguous without the parent path. (b) Each block is a whole list, e.g. b4 = lines 44-91 with many hadiths, so a block id does not pinpoint one verse or hadith. (c) The MD's TOC uses GFM slug links (#الظلم) that are not recorded in JSON. (d) Unlike the DOCX/PDF bundles, digits stay Arabic-Indic (٤٠), because the source is kept byte for byte. (e) title_en 'Verses on Injustice' covers only one of six topics (الظلم, الزور, الاعتداء والأذى, العقد, الوفاء, الصدق).",
+          "failure_scenario": "An AI asked to cite 'الأحاديث' cannot tell which of the six sections is meant from the title alone. A citation like 'b4' points at about 48 lines and not at the single hadith quoted.",
+          "fix": "Make how_to_read say to cite the section path plus markdown line range. Optionally add per-list-item blocks or objects (kind 'item') with their own line ranges and hashes, and record the GFM slug in section.anchor for MD sources."
+        }
+      ]
+    },
+    "code": [
+      {
+        "findings": [
+          {
+            "file": "scripts/textbook.py",
+            "line": 189,
+            "severity": "high",
+            "summary": "In render_docx, markdown-it re-parses the final text and reads the YAML front matter as a setext H2 heading. The opening '---' becomes an hr, the key lines become a paragraph, and the closing '---' underlines them. This fake level-2 section is not dropped by the `level == 1 and line < len(head)` filter, so it takes the first original section id. Every later section's id and anchor shifts by one, and the last real section keeps the offset-counter id with anchor None.",
+            "failure_scenario": "Shipped bundle 'Islamic Legal Maxims' shows it. sections[0] is id s1, level 2, markdown_lines [2,15], and its title is the front matter text ('title: \"القواعد الفقهية\" title_en: …'). The section titled 'القاعدة الأولى' carries id s2, but the s2 anchor at line 68 opens 'القاعدة الثانية'. The last section is 's1-41' with anchor None, and the summary reports 42 sections where there are 41. An AI citing #sN lands on the wrong maxim.",
+            "fix": "Drop the front matter before indexing (index only the text after the closing '---' and add the offset), or use the mdit front_matter plugin. Then match sections by line position, not iteration order, and assert the counts are equal."
+          },
+          {
+            "file": "scripts/textbook.py",
+            "line": 128,
+            "severity": "high",
+            "summary": "index_markdown builds section ids as 's' + '-'.join(c for c in counters if c). Because zero counters are skipped, different heading paths produce the same id. validate_bundle then reports 'duplicate id' and write_bundle raises, so the whole MD or DOCX conversion fails.",
+            "failure_scenario": "Reproduced. '## مقدمة' followed by '# الباب الأول' gives ids s1 and s1. '# أ', '### ب', '## ج' gives s1, s1-1, s1-1. YAML front matter followed by '# عنوان' gives s1 and s1. Any Markdown or Word book that starts with an H2 introduction before an H1 chapter, or skips a level, cannot be converted.",
+            "fix": "Keep the zero positions in the id (for example 's0-1'), or use a running sequential id. Assert uniqueness inside index_markdown."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 289,
+            "severity": "high",
+            "summary": "Each page's markdown_lines end is set to starts[n+1][1], which is the line holding the next page's anchor. When that anchor stands on its own line, page N's range includes the '<a id=\"page-N+1\">' line, so consecutive page ranges overlap by one line.",
+            "failure_scenario": "All three shipped PDF bundles show it. 'Judicial Protection…' has pages [[55,59],[59,79],[79,83]], and line 59 is '<a id=\"page-2\" …>'. 'Types of Administrative Decisions…' has [[34,68],[68,96],…]. A consumer that slices page 1 gets page 2's anchor, which breaks one-page-per-range citation and the page/line accounting.",
+            "fix": "Use end = next_start - 1 when the next page's anchor is a standalone line. Keep the shared line only when the anchor is inline in a paragraph."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 262,
+            "severity": "high",
+            "summary": "A footnote body is rendered from f['text'] with its source taken from the first line only (_source of f['lines'][0]). OCR-replaced or gap lines later in a multi-line or continued footnote get no ⟦OCR⟧ markers, and the block's text_source reads 'native' or 'repaired'. OCR text is presented as if it came from the text layer.",
+            "failure_scenario": "In 'Types of Administrative Decisions…', footnotes 11-1, 18-1 and 36-1 have a native first line followed by OCR lines. The shipped Markdown line 364 '[^18-1]: … 5791ه … ”7/د/!/11 … 1//11+/570اه' has no ⟦OCR⟧, and block b133's text_source is 'repaired'. An AI would quote OCR garbage as verbatim source text.",
+            "fix": "Build footnote text from its line_refs or lines through _segments/_paragraph, as body paragraphs are, so OCR runs are wrapped. Merge every line's source into text_source."
+          },
+          {
+            "file": "scripts/pdfbook.py",
+            "line": 325,
+            "severity": "high",
+            "summary": "When OCR is unavailable (Tesseract or the models are missing, which gives tools=None silently, or --ocr none) or Tesseract fails or times out on a page, scanned and text-less pages lose all their text. For a scanned page, page['lines'] is set to []. Its invisible OCR layer is already marked hidden by the reader. The page becomes text_source 'empty' and render gives it status 'blank' ('no text on the page'). Such a page is not in review.pages_to_check, and nothing warns or fails.",
+            "failure_scenario": "A searchable-scan PDF (full-page image plus an invisible text layer) or an image-only PDF converted on a machine without Tesseract produces a valid bundle with an empty body. Every page is 'blank', and validation passes. The same happens to a single scanned page whose Tesseract run times out: the error shows only in review.ocr_errors while the page is called blank.",
+            "fix": "When a page is in scanned or empty_pages and has no OCR words, either keep the hidden text layer and mark it (for example a text-layer-OCR source), or set status 'review' or 'ocr-missing' and list the page in pages_to_check. When no OCR tool exists and must-OCR pages exist, raise or warn loudly."
+          },
+          {
+            "file": "scripts/ocrwords.py",
+            "line": 79,
+            "severity": "medium",
+            "summary": "OCR word boxes come from page.get_pixmap, which renders in rotated display space using page.rect. The native readers' glyph boxes are in unrotated page coordinates. On any page with /Rotate ≠ 0 the boxes never line up. Glyph voting and agreement compare nothing, words_in_box finds no words (or the wrong ones) for unreadable lines, and empty-page OCR lines are placed in the wrong frame.",
+            "failure_scenario": "Tested on page 4 of the moral-damage PDF. With rotation 0, primary agreement is 36/38. With set_rotation(90), both readers report compared=0. The OCR boxes ([809,185,827,215]) lie outside the 595-wide native frame. Unreadable lines on rotated pages become ⟦?⟧ gaps instead of OCR text, and the page shows 'unchecked' instead of being verified or flagged.",
+            "fix": "Map each OCR bbox back with page.derotation_matrix (Rect(bbox) * page.derotation_matrix) before returning words, or render with the rotation removed. Include the rotation in the cache key."
+          },
+          {
+            "file": "scripts/glyphvote.py",
+            "line": 41,
+            "severity": "medium",
+            "summary": "Glyph identities strip the subset prefix (font.split('+')[-1]), so votes and learned rules merge across different subsets of the same font. Subsets renumber glyph ids, so (font, gid, '�') can name different shapes in different subsets. Their votes mix, and the majority reading is applied book-wide to the minority subset as well.",
+            "failure_scenario": "In 'Types of Administrative Decisions…' the subsets MONXOY+AXtManal and MRWWOY+AXtManal share 72 gids, and all 72 map to different text. gid 126 is 'ص' in one subset and 'ا' in the other; gid 163 is 'ي' and '�'. If two subsets both map different letters at the same gid to '�', the winning vote silently inserts the wrong letter everywhere in the losing subset (60 rules, 3955 repairs applied in this book).",
+            "fix": "Key identities on the full font_identity including the subset tag (or the font object xref) for votes, rules and apply. Merge across subsets only when the glyph outlines or hashes match."
+          },
+          {
+            "file": "scripts/bundle.py",
+            "line": 84,
+            "severity": "medium",
+            "summary": "write_bundle moves the existing bundle into the TemporaryDirectory ('previous') before staging.rename(destination). If that second rename fails, the context manager cleanup deletes the old bundle and no new one is installed. On Windows this happens with PermissionError when antivirus or the search indexer holds a freshly written staging file.",
+            "failure_scenario": "Running 'book.py convert … --force' on Windows: Defender scans the new PNGs in _support/pages, staging.rename raises PermissionError, and the exception unwinds through TemporaryDirectory, which removes 'previous'. The user loses the earlier good bundle and gets only an error.",
+            "fix": "Wrap the swap in try/except: if staging.rename fails, rename 'previous' back to destination before re-raising. Optionally retry the rename a few times on PermissionError."
+          },
+          {
+            "file": "scripts/pdfbook.py",
+            "line": 59,
+            "severity": "low",
+            "summary": "The read_native pickle cache key hashes only primaryreader.py, secondreader.py and a manual 'v1' tag. It leaves out paintcoverage.py (imported by primaryreader), _read_native itself, and the pymupdf and pdfplumber versions. After changes to any of these, stale reader output is reused silently. bundle.CODE_FILES also omits paintcoverage.py and scanlayer.py, so converter.code_sha256 does not show the change either.",
+            "failure_scenario": "After a fix in paintcoverage.disconnected_stroke_boxes, or a pymupdf upgrade that changes texttrace, re-running convert on the same PDF loads work/cache/readers/<sha>-auto-<code>.pickle and produces the old text. The bundle claims the new code hash.",
+            "fix": "Hash every module the readers import (paintcoverage.py, pdfbook.py) plus library versions into the cache key, and add paintcoverage.py and scanlayer.py to CODE_FILES."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 260,
+            "severity": "low",
+            "summary": "Footnote definitions are emitted after all of a unit's body blocks. A footnote from page N of a multi-page section therefore lands inside the markdown_lines range of the section's last page, not page N, while its block says pdf_pages [N,N]. Page ranges and page content_sha256 disagree about where that text lives.",
+            "failure_scenario": "In a section spanning pages 5 to 9, the definition '[^5-1]: …' appears after the page-9 anchor. A consumer that extracts 'the text of PDF page 5' by markdown_lines misses its footnotes, and extracting page 9 returns page 5's footnotes.",
+            "fix": "Document that footnote definitions are excluded from page ranges, or record footnote line ranges per page in pages[] (for example a footnote_lines list) so page-based extraction can find them."
+          },
+          {
+            "file": "scripts/book.py",
+            "line": 113,
+            "severity": "low",
+            "summary": "structure.json carries quality.summary.seconds (wall-clock runtime). Two conversions of the same PDF with the same code therefore produce different structure.json bytes, which defeats byte-level reproducibility and diff-based regression checks.",
+            "failure_scenario": "Converting the same book twice with --force gives identical Markdown but a different structure.json (seconds 41.3 vs 39.8). A golden-file test or an 'is this bundle stale?' check by hash reports a change.",
+            "fix": "Move timing into _support/review.json or a run log, and keep structure.json a pure function of the inputs and the code."
+          },
+          {
+            "file": "scripts/convert.py",
+            "line": 0,
+            "severity": "low",
+            "summary": "The route-C wrapper drops options. When -o is given, --title-en is ignored and the folder name is used as the title. --force is never forwarded, so re-running the legacy-style command on an existing output now fails.",
+            "failure_scenario": "'convert.py book.pdf -o out/Foo --title-en \"Real Title\"' creates out/Foo/Foo.md, not Real Title.md. Re-running it errors with 'Output already exists' and there is no way to pass --force through convert.py.",
+            "fix": "Pass --title-en whenever it is given (and check it matches output.name, or prefer it), and add a --force flag that is forwarded to book.main."
+          }
+        ]
+      },
+      {
+        "findings": [
+          {
+            "file": "scripts/glyphvote.py",
+            "line": 91,
+            "severity": "high",
+            "summary": "Learned glyph readings can delete real letters and strip diacritics, which breaks the module's claim that diacritics are 'never altered'. ALLOWED ({0,3}) accepts an empty middle, and letter_change() then accepts a letters-to-empty change. Votes are computed on key() text with harakat removed, but apply() writes that mark-free reading over glyphs whose text included a mark, or over a (letter, mark-glyph) pair.",
+            "failure_scenario": "Reproduced with the module. (1) In a word built from the glyphs ب + fatha + ت, OCR reads 'نت' in 5 or more places. Both the single rule ب→ن and the pair rule (ب, U+064E)→ن are adopted (5/5), and apply() uses the pair first. The output is 'نت', so the fatha in the source is deleted while the line is only flagged 'repaired'. (2) In 'سماء', Tesseract drops the small hamza on the line 5 times out of 5. The rule (ء)→'' is adopted, and every 'ء' of that glyph id in the book is deleted, giving 'سما'. In fully vowelled books (Qur'an, hadith, poetry), this silently removes marks and letters that are in the source.",
+            "fix": "Reject an empty middle for readable glyphs. Never adopt a span that contains a mark-only glyph. In apply(), carry over the original glyph's combining marks (or only replace the base letter). Also require len(reading)>=1 letter whenever the old glyph had a letter."
+          },
+          {
+            "file": "scripts/pdfbook.py",
+            "line": 325,
+            "severity": "high",
+            "summary": "Scanned pages, including pages with an invisible OCR text layer, are emptied without warning when OCR is unavailable or fails. page['lines'] is set to [] when words is empty, so the existing text layer is thrown away, the page gets text_source 'empty', and render reports it as status 'blank' ('no text on the page').",
+            "failure_scenario": "Run on a machine without Tesseract (booktools.ocr_ready() returns None), or with --ocr none, or let Tesseract time out on a page. Every page in invisible_scan_pages(doc) ends up with no text in the Markdown, marked 'blank'. An AI reader is told the page has no text, and the error appears only in review.json ocr_errors. A whole scanned book can come out as an empty Markdown file with exit code 0.",
+            "fix": "Only replace the lines when words is non-empty. Otherwise keep the invisible text layer, mark it as OCR (source='ocr', from the PDF's own OCR layer), and set status 'review'. Fail or warn loudly when scanned pages exist and OCR is unavailable."
+          },
+          {
+            "file": "scripts/pdfbook.py",
+            "line": 337,
+            "severity": "high",
+            "summary": "A single unreadable character (any U+E000-F8FF private-use code point, U+FFFD or (cid:N)) makes the whole native line be replaced by whatever OCR words overlap it by 50% or more. Correct native words on that line are lost, and if OCR found only some of the words, the rest of the line disappears without warning. native_text is kept only in the in-memory model and is never written to structure.json or the Markdown.",
+            "failure_scenario": "Many Arabic fonts map ornaments or honorifics (ﷺ, Qur'anic ornate brackets, decorative separators) to private-use code points. A line like 'قال رسول الله <PUA> إنما الأعمال بالنيات' has perfect native text. Because of the one PUA glyph, the full line becomes Tesseract output. If Tesseract finds only 3 of the 6 words, the Markdown shows ⟦OCR⟧ plus 3 words, and the other 3 source words exist nowhere in the bundle.",
+            "fix": "Replace only the unreadable word or glyph run (or mark it as ⟦?⟧) and keep the native words. Never drop native words that OCR did not cover. Export native_text (or the replaced span) in structure.json repairs, with page and line."
+          },
+          {
+            "file": "scripts/glyphvote.py",
+            "line": 41,
+            "severity": "medium",
+            "summary": "glyph_font() strips the subset prefix (ABCDEF+Lotus becomes Lotus), so glyph ids from different embedded subsets of the same font are pooled. Subset glyph ids are not guaranteed to be comparable, and primaryreader and provenance key glyphs by the full font_identity. Unreadable glyphs (U+FFFD or PUA) all share the same text, and their thresholds are loose (3 votes, 60%), so one subset's reading is applied to a different glyph in another subset. The broken-glyph path also skips letter_change and accepts punctuation, so bracket mirroring by OCR is learned too.",
+            "failure_scenario": "Take a book merged from chapter PDFs exported separately from Word, with subsets AAAAAA+Lotus and BBBBBB+Lotus. gid 57 is 'ب' in one subset and 'ن' in the other, and both extract as U+FFFD. Votes from the larger chapter adopt '�'→'ب', which then rewrites the other chapter's 'ن' glyphs to 'ب' with no OCR marker. Similarly, a PUA ornate opening bracket that Tesseract outputs as ')' (it mirrors RTL brackets, as the letter_change docstring notes) becomes ')' book-wide.",
+            "fix": "Key rules by the full font_identity (with subset prefix). Raise the thresholds for broken glyphs, or require votes from at least 2 different pages and words. Map bracket readings through bidi mirroring, or forbid punctuation readings for broken glyphs."
+          },
+          {
+            "file": "scripts/glyphvote.py",
+            "line": 164,
+            "severity": "medium",
+            "summary": "Any letter-to-letter change on a readable glyph is adopted book-wide when OCR disagrees in 5 or more places and 75% of observations. The share counts only words that OCR read exactly the same as agreements; words with any other OCR difference are ignored. There is no guard for systematic OCR confusions (ى/ي, أ/ا/إ, ة/ه) or for rare ligature glyphs. A rule learned on 40 sampled pages is applied to every page, and the Markdown gives no inline sign of which words were changed.",
+            "failure_scenario": "(a) An Egyptian-style book prints final ي without dots, so the text layer stores 'فى' and 'على'. If Tesseract's language model keeps outputting 'في' for the dotless glyph on the sampled pages, the rule ى→ي is adopted for that glyph id and all 'على/إلى/حتى/مصطفى' become 'علي/إلي/حتي/مصطفي', changing correct verbatim text. (b) A ligature glyph (for example a lam-meem-ha ligature) used 6 times, which OCR misreads the same way 5 times, is replaced everywhere. The only trace is a 'learned_glyphs' summary row.",
+            "fix": "Require a minimum number of observations (for example 20, plus OCR confidence) for readable glyphs. Keep a deny-list of known OCR confusion pairs (ى↔ي, hamza seats, ة↔ه) unless a curated profile approves them. Record each changed word's page and line in structure.json so a citation can be checked."
+          },
+          {
+            "file": "scripts/textfix.py",
+            "line": 86,
+            "severity": "medium",
+            "summary": "fix_marks deletes a tanween that has 'letters after it in the same word' instead of treating the case as a mark-order error. PDF extraction often puts a combining mark one position late or early, so a real tanween in the source is removed (it should be moved back or left in place). The check applies to every native line in every book.",
+            "failure_scenario": "The extraction order yields 'كتاٌب' for a printed 'كتابٌ', because the tanween is emitted before the final letter. fix_marks returns 'كتاب' (verified) and the line is only flagged 'repaired', so the source's tanween is lost. The same happens with 'لا' plus tanween where the PDF attaches a following word's tanween to lam-alef. Removing a mark the source contains goes against the verbatim goal, and the Markdown front matter only lists 'impossible diacritics removed'.",
+            "fix": "When a tanween sits before 1 trailing letter, move it after the last letter instead of deleting it, or leave it and flag it. Only delete true duplicates. Record page, line and word for each mark fix."
+          },
+          {
+            "file": "scripts/mdtext.py",
+            "line": 9,
+            "severity": "medium",
+            "summary": "FOOTNOTE_REF only protects [A-Za-z0-9_.-] labels, but structure.mark_label produces labels such as '*', '**', '†', '‡' and '※', and label_ids such as '5-*'. escape() then turns the reference into '[^\\*]', while render.py:265 writes the definition unescaped as '[^*]: …'. The reference no longer matches its definition, and a backslash is added to the text.",
+            "failure_scenario": "Confirmed: escape('نص[^*] تتمة [^12-*]') returns 'نص[^\\*] تتمة [^12-\\*]'. Asterisk footnotes are common in Arabic books (author or editor notes). Each one becomes a broken footnote link in rendered Markdown, and the raw text an AI quotes contains '\\*'.",
+            "fix": "Use FOOTNOTE_REF = r\"\\[\\^[^\\]\\s]+\\]\", or better, sanitize label_id to [A-Za-z0-9-] (for example star-1) in structure.py so references and definitions always match."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 260,
+            "severity": "medium",
+            "summary": "pages[].markdown_lines does not let an AI map a line back to its PDF page exactly. Footnotes are emitted at the end of each section, so they fall inside a later page's line range. Each page's end line is also the next page's start line, so consecutive ranges overlap on every boundary.",
+            "failure_scenario": "In the existing bundles, 30 of the 32 footnotes in 'Types of Administrative Decisions…' and 11 of 33 in 'Compensation for Moral Damage…' lie outside their own pdf_page's markdown_lines range. All page boundaries overlap by one line (14/14, 23/23, 37/37). An AI that cites by line-to-page lookup gives the wrong page for footnote quotations, unless it knows to consult blocks[].pdf_pages instead.",
+            "fix": "Make page ranges end at next_start-1. Add a per-page list of block ids (including footnote blocks), or document that blocks[].pdf_pages is the source of truth for citation and that pages[].markdown_lines covers body text only."
+          },
+          {
+            "file": "scripts/textbook.py",
+            "line": 128,
+            "severity": "medium",
+            "summary": "Section ids for DOCX and MD are built from the heading counters with zero levels left out. When heading levels are skipped, two different sections get the same id, so the <a id> anchors and structure.json sections[].id are ambiguous and the section cannot be cited exactly.",
+            "failure_scenario": "Confirmed: for headings H3 'أ', H2 'ب', H2 'ج', H4 'د', H3 'هـ', the ids are s1, s1, s2, s2-1, s2-1. A Word book that starts at Heading 3 or skips a level produces duplicate anchors, and links in the generated table of contents jump to the wrong section.",
+            "fix": "Keep zeros in the id (for example s0-1-0-1), or use a running counter (s1, s2, …) plus a separate path field. Check that the ids are unique before writing."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 239,
+            "severity": "low",
+            "summary": "Table blocks are always recorded with text_source 'native', and table cells are never wrapped in OCR markers or shown as repaired. Cells taken from lines changed by learned or profile glyph rules or by fix_marks (and any OCR-derived cell text that layout.enrich produces) look like unmodified native text in both the JSON and the Markdown.",
+            "failure_scenario": "A table whose cell glyphs were changed by a learned rule (apply() deliberately shares glyph dicts so the cells see the repair) is labelled 'native' in blocks[] and objects[]. An AI quoting a figure or name from the cell cannot tell it was machine-changed.",
+            "fix": "Derive the table's source from the source lines of its cells (table['source_lines']) using _source(), and wrap OCR cells in ⟦OCR⟧."
+          },
+          {
+            "file": "scripts/render.py",
+            "line": 262,
+            "severity": "low",
+            "summary": "The OCR marker for a footnote is decided from its first line only, and _segments() falls back to the first line's source whenever the joined line texts differ from block['text']. OCR-replaced lines inside a multi-line footnote, or inside a fallback paragraph, are emitted without ⟦OCR⟧, and the fallback also drops inline page anchors for paragraphs that cross a page.",
+            "failure_scenario": "A footnote runs over 3 lines, and line 2 contains a PUA glyph that pdfbook replaces with OCR words. Line 1 is native, so the whole definition is written without ⟦OCR⟧, and the OCR text looks like verified text-layer text.",
+            "fix": "Build footnote bodies from line_refs/lines segments, as _paragraph does, and mark each OCR segment. In the _segments fallback, take the 'worst' source over all lines ('ocr' wins) rather than the first line's."
+          },
+          {
+            "file": "scripts/pdfbook.py",
+            "line": 347,
+            "severity": "low",
+            "summary": "Page agreement, and so the page status 'verified', is measured after glyph rules learned from the same OCR words have been applied to the native text. This is circular: the repairs make the native text match OCR, so pages with heavy machine repairs are shown as 'verified'. Separately, the comment in glyphvote.rules() says single rules contained in an adopted pair are dropped, but no code does this, so the same evidence is counted twice.",
+            "failure_scenario": "In the existing bundles, 14 pages of 'Types of Administrative Decisions…' and 11 of 'Judicial Protection…' have text_source 'native-repaired' and status 'verified'. The how_to_read text tells an AI that OCR confirms these pages, when the repaired glyphs were taken from that OCR in the first place.",
+            "fix": "Compute agreement on the text before the learned repairs (or exclude repaired glyphs from it). Never give 'verified' to pages with learned or mark repairs; use a separate status such as 'repaired-verified'. Implement or remove the pair/single pruning comment."
+          }
+        ]
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Fidelity"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Text bundles"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Code review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "text-bundles",
+      "phaseIndex": 3,
+      "phaseTitle": "Text bundles",
+      "agentId": "ac2c30dfd434d6b84",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518168930,
+      "queuedAt": 1795518168376,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518308574,
+      "tokens": 110062,
+      "toolCalls": 15,
+      "durationMs": 139642,
+      "resultPreview": "{\"findings\":[{\"file\":\"C:\\\\Users\\\\rubaie\\\\Projects\\\\Codex-Book-Convert-Claude-Review\\\\Reviewed-output\\\\route-c\\\\Islamic Legal Maxims\\\\structure.json\",\"line\":1,\"severity\":\"high\",\"summary\":\"Every section id and anchor in structure.json is one position off from the Markdown. The YAML front matter (MD lines 1-12) is parsed as a setext H2 heading. That fake section takes id s1, its anchor is \\\"#s1\\\", an…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "fidelity:moral",
+      "phaseIndex": 1,
+      "phaseTitle": "Fidelity",
+      "agentId": "aecf401a364293d77",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518168930,
+      "queuedAt": 1795518168392,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Compensation for Moral Damage under the Civil Transactions …",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518284216,
+      "tokens": 124080,
+      "toolCalls": 17,
+      "durationMs": 115281,
+      "resultPreview": "{\"book\":\"Compensation for Moral Damage under the Civil Transactions Law\",\"pages\":[{\"pdf_page\":1,\"words_checked\":32,\"errors\":[],\"structure_issues\":[\"Cover title 'التعويض عن الضرر المعنوي في نظام المعاملات المدنية السعودي' is plain paragraph text (two lines), not marked as a heading; minor, cover page\",\"printed_label null is correct (no printed page number)\"]},{\"pdf_page\":2,\"words_checked\":205,\"erro…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "fidelity:judicial",
+      "phaseIndex": 1,
+      "phaseTitle": "Fidelity",
+      "agentId": "a276dd9b682e493bb",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518284234,
+      "queuedAt": 1795518168392,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Judicial Protection for Injured Parties in Saudi Administra…",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518389610,
+      "tokens": 123086,
+      "toolCalls": 16,
+      "durationMs": 105376,
+      "resultPreview": "{\"book\":\"Judicial Protection for Injured Parties in Saudi Administrative Justice (source: input\\\\الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf, sha256 596b63cc...ac1b, 24 pages)\",\"pages\":[{\"pdf_page\":1,\"words_checked\":24,\"errors\":[{\"md_text\":\"105\",\"printed_text\":\"الجمعية العلمية القضائية السعودية / الدراسات القضائية (١٠٥) / الحماية القضائية للمتضرر في القضاء الإداري السعودي / دعوى التعويض…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "fidelity:types",
+      "phaseIndex": 1,
+      "phaseTitle": "Fidelity",
+      "agentId": "a487558dde65f9eef",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518308583,
+      "queuedAt": 1795518168393,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Types of Administrative Decisions and Criteria for Distingu…",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518485612,
+      "tokens": 143459,
+      "toolCalls": 26,
+      "durationMs": 177028,
+      "resultPreview": "{\"book\":\"Types of Administrative Decisions and Criteria for Distinguishing Them (أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره), sha256 7132d01f...\",\"pages\":[{\"pdf_page\":1,\"words_checked\":150,\"errors\":[],\"structure_issues\":[]},{\"pdf_page\":3,\"words_checked\":215,\"errors\":[{\"md_text\":\"هذه لانتقادات وجيهة\",\"printed_text\":\"هذه الانتقادات وجيهة\",\"kind\":\"wrong-letter\",\"note\":\"the alef of the article…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "review:correctness",
+      "phaseIndex": 4,
+      "phaseTitle": "Code review",
+      "agentId": "aaf44b474f6122e63",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518389628,
+      "queuedAt": 1795518168393,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518896297,
+      "tokens": 168966,
+      "toolCalls": 37,
+      "durationMs": 506668,
+      "resultPreview": "{\"findings\":[{\"file\":\"scripts/textbook.py\",\"line\":189,\"severity\":\"high\",\"summary\":\"In render_docx, markdown-it re-parses the final text and reads the YAML front matter as a setext H2 heading. The opening '---' becomes an hr, the key lines become a paragraph, and the closing '---' underlines them. This fake level-2 section is not dropped by the `level == 1 and line < len(head)` filter, so it takes …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "review:fidelity",
+      "phaseIndex": 4,
+      "phaseTitle": "Code review",
+      "agentId": "a026b062eb6c2558e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518485668,
+      "queuedAt": 1795518168393,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518815050,
+      "tokens": 153988,
+      "toolCalls": 26,
+      "durationMs": 329381,
+      "resultPreview": "{\"findings\":[{\"file\":\"scripts/glyphvote.py\",\"line\":91,\"severity\":\"high\",\"summary\":\"Learned glyph readings can delete real letters and strip diacritics, which breaks the module's claim that diacritics are 'never altered'. ALLOWED ({0,3}) accepts an empty middle, and letter_change() then accepts a letters-to-empty change. Votes are computed on key() text with harakat removed, but apply() writes that…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:moral",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ab1e0cdf6ad5dbda1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518815081,
+      "queuedAt": 1795518284295,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Compensation for Moral Damage under the Civil Transactions …",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518869045,
+      "tokens": 95689,
+      "toolCalls": 8,
+      "durationMs": 53963,
+      "resultPreview": "{\"book\":\"Compensation for Moral Damage under the Civil Transactions Law\",\"verdicts\":[{\"pdf_page\":2,\"md_text\":\"وحده. والسلام\",\"printed_text\":\"وحده، والسلام\",\"kind\":\"wrong-letter\",\"real\":false,\"reason\":\"MD line 72 actually reads 'وحده، والسلام' with Arabic comma; claim's md_text not present (grep '.' matched any char).\"},{\"pdf_page\":2,\"md_text\":\"وصدّه. وعلى\",\"printed_text\":\"وصدّه، وعلى\",\"kind\":\"wron…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:judicial",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a4b507c98fcf8bb7c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518869056,
+      "queuedAt": 1795518389699,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Judicial Protection for Injured Parties in Saudi Administra…",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795518913946,
+      "tokens": 93354,
+      "toolCalls": 9,
+      "durationMs": 44889,
+      "resultPreview": "{\"book\":\"Judicial Protection for Injured Parties in Saudi Administrative Justice\",\"verdicts\":[{\"pdf_page\":1,\"md_text\":\"105\",\"printed_text\":\"الجمعية العلمية القضائية السعودية / الدراسات القضائية (١٠٥) / الحماية القضائية للمتضرر في القضاء الإداري السعودي / دعوى التعويض أنموذجا / دراسة تأصيلية مُتبعة بتطبيقات قضائية / تأليف / أنس بن عايد الجمعة\",\"kind\":\"missing-text\",\"real\":true,\"reason\":\"Rendered co…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:types",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a7d722f0a3769ceba",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795518896306,
+      "queuedAt": 1795518485896,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Types of Administrative Decisions and Criteria for Distingu…",
+      "promptPreview": "Context: a converter turns Arabic PDF/DOCX/MD books into one Markdown file + structure.json (schema v3) for verbatim AI citation.\nBundles are under C:\\Users\\rubaie\\Projects\\Codex-Book-Convert-Claude-Review\\Reviewed-output\\route-c\\<English title>\\ ; each has <title>.md, structure.json (pages[].markdown_lines give the Markdown line range of each PDF page; sections, blocks, objects), _support\\review.…",
+      "promptFramed": true,
+      "lastProgressAt": 1795519066487,
+      "tokens": 131673,
+      "toolCalls": 28,
+      "durationMs": 170181,
+      "resultPreview": "{\"book\":\"Types of Administrative Decisions and Criteria for Distinguishing Them\",\"verdicts\":[{\"pdf_page\":3,\"md_text\":\"هذه لانتقادات وجيهة\",\"printed_text\":\"هذه الانتقادات وجيهة\",\"kind\":\"wrong-letter\",\"real\":true,\"reason\":\"Rendered p3: print has الانتقادات; md line 98 drops the alef.\"},{\"pdf_page\":3,\"md_text\":\"توجه لانتقادات الموجهة\",\"printed_text\":\"توجه الانتقادات الموجهة\",\"kind\":\"wrong-letter\",\"re…"
+    }
+  ],
+  "totalTokens": 1144357,
+  "totalToolCalls": 182
+}

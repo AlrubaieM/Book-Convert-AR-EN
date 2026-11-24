@@ -1,0 +1,230 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "number": 1,
+      "name": "Preflight",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Coverage",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Letter conservation",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Reader agreement",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Exact wording",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Order",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Structure",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "IDs and links",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Markdown and characters",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Visual checks",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Determinism",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Mutation",
+      "passed": true,
+      "details": [
+        "Checked with fresh source evidence"
+      ]
+    }
+  ],
+  "open": 0,
+  "lines": [
+    "DOC Moral-damage-compensation pages=15 divisions=22 articles=0 footnotes=33",
+    "A1 Preflight: deficiencies=0 PASS",
+    "A2 Coverage: deficiencies=0 PASS",
+    "A3 Letter conservation: deficiencies=0 PASS",
+    "A4 Reader agreement: deficiencies=0 PASS",
+    "A5 Exact wording: deficiencies=0 PASS",
+    "A6 Order: deficiencies=0 PASS",
+    "A7 Structure: deficiencies=0 PASS",
+    "A8 IDs and links: deficiencies=0 PASS",
+    "A9 Markdown and characters: deficiencies=0 PASS",
+    "A10 Visual checks: deficiencies=0 PASS",
+    "A11 Determinism: deficiencies=0 PASS",
+    "A12 Mutation: rejected=14 N/A=0 deficiencies=0 PASS",
+    "RESULT Moral-damage-compensation PASS open=0"
+  ],
+  "mutations": [
+    {
+      "name": "changed-letter",
+      "status": "rejected"
+    },
+    {
+      "name": "moved-mark",
+      "status": "rejected"
+    },
+    {
+      "name": "space-removed",
+      "status": "rejected"
+    },
+    {
+      "name": "space-added",
+      "status": "rejected"
+    },
+    {
+      "name": "reversed-digit-run",
+      "status": "rejected"
+    },
+    {
+      "name": "swapped-bracket-pair",
+      "status": "rejected"
+    },
+    {
+      "name": "reversed-ligature-text",
+      "status": "rejected"
+    },
+    {
+      "name": "dropped-line",
+      "status": "rejected"
+    },
+    {
+      "name": "moved-paragraph",
+      "status": "rejected"
+    },
+    {
+      "name": "paragraph-split",
+      "status": "rejected"
+    },
+    {
+      "name": "duplicated-heading",
+      "status": "rejected"
+    },
+    {
+      "name": "broken-link",
+      "status": "rejected"
+    },
+    {
+      "name": "removed-footnote-definition",
+      "status": "rejected"
+    },
+    {
+      "name": "header-left-in-text",
+      "status": "rejected"
+    }
+  ],
+  "counts": {
+    "divisions": 22,
+    "articles": 0,
+    "footnotes": 33,
+    "removed": 55,
+    "issues": 0
+  },
+  "page_classes": {
+    "visual": 15
+  },
+  "glyph_audit_count": 533,
+  "repair_count": 123,
+  "reader_issue_counts": {
+    "primary": 173,
+    "second": 309
+  },
+  "order": {
+    "checked": 114,
+    "mismatches": [],
+    "negative_controls": 91,
+    "negative_controls_caught": 91,
+    "method": "paragraph W1-W7/N1-N2/I1-I2; L1-L2 and mirroring per physical line"
+  },
+  "source_structure": {
+    "outline_entries": 0,
+    "source_headings": 22,
+    "outcome": "skipped: fresh PDF has no outline",
+    "tagged_heading_lines": 0,
+    "observed_tag_glyph_counts": {
+      "Span": 90,
+      "ReversedChars": 4,
+      "P": 13393,
+      "TagSuspect": 1474
+    },
+    "tag_outcome": "skipped: observed heading-tag coverage is below half of source heading lines"
+  },
+  "visual_review_counts": {
+    "glyph-atlas": 533,
+    "ltr_island_requires_visual_check": 114,
+    "ligature_mark_requires_visual_check": 19,
+    "furniture-variant": 1,
+    "short-line-paragraph-break": 14,
+    "cross-page-paragraph-join": 2,
+    "paragraph-boundary": 1,
+    "seeded-sample": 20,
+    "source-error": 1,
+    "page-layout": 15,
+    "marked-passage": 6,
+    "structure-heading": 22,
+    "furniture-band": 4,
+    "hidden-removal": 26,
+    "ocr-spotcheck-low-similarity": 35
+  },
+  "staged_sha256": "851e92ec02773f86ccff7d205110ab7b792f250853ca167db5da2f2380f239d1"
+}

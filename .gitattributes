@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+# Converted bundles are hash-bound: store their bytes exactly (old Step-3 bundles are CRLF)
+Reviewed-output/** -text

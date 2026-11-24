@@ -1,0 +1,11 @@
+page 1 status=review-needed agree=False forced_ocr=False
+issues={"glyph_mapping_requires_atlas_review": 3, "ltr_island_requires_visual_check": 1}
+keys=['page', 'image', 'status', 'native_readers_agree', 'issues', 'forced_ocr', 'issue_details', 'table_rows', 'images', 'ocr', 'alternate_native', 'primary_native']
+---- primary_native ----
+None
+---- alternate_native ----
+105
+---- non-glyph issue details ----
+{"kind": "ltr_island_requires_visual_check", "text": "105", "baseline": 144.08209228515625}
+---- ocr ----
+---- images ----

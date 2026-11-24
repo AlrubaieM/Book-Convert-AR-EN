@@ -1,0 +1,53 @@
+page 60 status=review-needed agree=False forced_ocr=False
+issues={"possible_joining_connector_requires_render": 19, "bracket_font_requires_render_decision": 16, "ligature_mark_requires_visual_check": 2, "ltr_island_requires_visual_check": 8}
+keys=['page', 'image', 'status', 'native_readers_agree', 'issues', 'forced_ocr', 'issue_details', 'table_rows', 'images', 'ocr', 'alternate_native', 'primary_native']
+---- primary_native ----
+None
+---- alternate_native ----
+60
+المطلب الثاني
+شروط الضرر محل التعويض
+][
+أولًاً: شروط الضرر الواجب التعويض عنه(1):
+1. ارتباط الضرر بالنشاط الإداري:
+يشترط أن يكون الضرر ناشئًا عن تصرف أو نشاط صادر من جهة الإدارة.
+2. تحقق الضرر وثبوته:
+لًا بد أن يكون الضرر محققًا، سواء أصاب مال المتضرر أو بدنه أو أحد
+حقوقه المشروعة، ويشمل ذلك الضرر المؤكد سواء كان حالًًا أو مستقبليًا.
+أما الضرر المحتمل أو المفترض الذي لم يثبت بعد، فلا يترتب عليه تعويض.
+3. خصوصية الضرر:
+يجب أن يكون الضرر واقعًا على فرد أو مجموعة أفراد معينين بذواتهم،
+لًا ضررًا عامًا يصيب الناس كافة.
+(1 )انظر: القضاء الإداري: الحلو (493)، القضاء الإداري: عبد الوهاب (276/2)،
+القضاء الإداري: الظاهر (323)، القضاء الإداري الإسلامي (461)، القضاء الإداري
+السعودي، د. خالد الخضير، ص(301).
+فهرس الموضوعات
+---- non-glyph issue details ----
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+Zakharif-Light", "gid": 23, "text": "]"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+Zakharif-Light", "gid": 24, "text": "["}
+{"kind": "bracket_font_requires_render_decision", "font": "ARBCMT+mylotus-Bold", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "ARBCMT+mylotus-Bold", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 7, "text": ")"}
+{"kind": "bracket_font_requires_render_decision", "font": "GVZHSH+mylotus", "gid": 8, "text": "("}
+{"kind": "ligature_mark_requires_visual_check", "font": "ARBCMT+mylotus-Bold", "gid": 248, "order": [166, 11, 0]}
+{"kind": "ligature_mark_requires_visual_check", "font": "GVZHSH+mylotus", "gid": 248, "order": [225, 75, 1]}
+{"kind": "ltr_island_requires_visual_check", "text": "60", "baseline": 59.2158203125}
+{"kind": "ltr_island_requires_visual_check", "text": "أولًاً: شروط الضرر الواجب التعويض عنه(1):", "baseline": 211.9784080103824}
+{"kind": "ltr_island_requires_visual_check", "text": "1. ارتباط الضرر بالنشاط الإداري:", "baseline": 250.50039672851562}
+{"kind": "ltr_island_requires_visual_check", "text": "2. تحقق الضرر وثبوته:", "baseline": 326.7294006347656}
+{"kind": "ltr_island_requires_visual_check", "text": "3. خصوصية الضرر:", "baseline": 467.8414001464844}
+{"kind": "ltr_island_requires_visual_check", "text": "(1 )انظر: القضاء الإداري: الحلو (493)، القضاء الإداري: عبد الوهاب (276/2)،", "baseline": 573.4487915039062}
+{"kind": "ltr_island_requires_visual_check", "text": "القضاء الإداري: الظاهر (323)، القضاء الإداري الإسلامي (461)، القضاء الإداري", "baseline": 591.4537963867188}
+{"kind": "ltr_island_requires_visual_check", "text": "السعودي، د. خالد الخضير، ص(301).", "baseline": 609.4588012695312}
+---- ocr ----
+---- images ----
