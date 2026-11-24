@@ -589,7 +589,7 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
 - **Engine fix found on the way:**
   - A supplied or user-given title no longer drives the v17 cover detection. It had matched the part title on page 17 and moved pages 1–17 into the cover.
   - Supplied lines no longer shift the body-text calibration.
-- **Checks:** Moral damage and Types are unchanged. All 5 bundles validate, the rerun is byte-identical, and 158 tests pass (5 new).
+- **Checks:** Moral damage and Types are unchanged. All 5 bundles validate, the rerun is byte-identical, and 153 tests pass (3 new).
 - **Still open in Judicial:**
   - «للنشر والتوزيع وطلبات النسخ:» on the colophon is a heading.
   - Two plan items under «خطة البحث» on pages 13–14 («الفصل الأول…», «الفصل الثاني…») are headings, because they are bold division labels.
