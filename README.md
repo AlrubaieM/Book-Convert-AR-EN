@@ -1,5 +1,20 @@
 # Arabic books to citable Markdown + structure.json
 
+**Start here: [HOW-TO-USE.md](HOW-TO-USE.md).** Run the numbered uv scripts in `steps/` in order
+(`uv run steps/0-run-all.py` runs steps 1-4 and writes `output/RUN-REPORT.md`):
+
+| # | Script | Does |
+|---|---|---|
+| 0 | `steps/0-run-all.py` | 1 → 2 → 3 → 4 + report |
+| 1 | `steps/1-check-tools.py` | check Tesseract (Arabic models) and Pandoc |
+| 2 | `steps/2-convert-books.py` | convert new or changed books in `input/` |
+| 3 | `steps/3-validate-books.py` | validate bundles, list pages to look at |
+| 4 | `steps/4-draft-fixes.py` | draft fixes for PDF books |
+| 5 | `steps/5-check-corrections.py` | check edited correction files |
+| 6 | `steps/6-apply-corrections.py` | apply corrections: 5 → 2 → 3 → 4 + report |
+
+The sections below describe the tools these steps run.
+
 ## Quick start (route C, the default since 2026-11-24)
 
 Open PowerShell in this project folder. UV installs the Python packages on the first run.

@@ -705,3 +705,10 @@ The workflow re-checked every claimed error against the page images with a secon
 - **Checks:** all bundles validate, output is unchanged between two runs (except timings), and 166 tests pass.
 
 **Still not handled automatically:** a paragraph that starts on a full-width line after a sentence end with normal line spacing (Types p17 «من أمثلة القرار الإيجابي المستمر …»). The print gives no signal; `correct.py paragraphs` lists such lines for a book-specific decision.
+
+### Follow-up: numbered run scripts and HOW-TO-USE.md
+
+- `steps/` holds the uv scripts, numbered in the order they run: `0-run-all.py` (runs 1-4 and writes `output/RUN-REPORT.md`), `1-check-tools.py`, `2-convert-books.py`, `3-validate-books.py`, `4-draft-fixes.py`, `5-check-corrections.py`, `6-apply-corrections.py`. They only orchestrate `scripts/book.py` and `scripts/correct.py`.
+- Step 2 converts only new or changed books (converter code, glyph profiles, or the book's correction files changed); a book keeps its first title; a title already used by another book is refused.
+- An independent review (3 lenses, adversarially verified) confirmed 21 issues; all are fixed (old-schema bundles skipped instead of crashing, catalog keeps `input/`, duplicate bundles, correction changes detected by content, errors from every tool call reported, docs corrected).
+- `HOW-TO-USE.md` explains setup, the steps, how to read the output and markers, and the fix loop.
