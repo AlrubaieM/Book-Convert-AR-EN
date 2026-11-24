@@ -566,3 +566,30 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
   - **Applied last:** `book.py` applies it after every automatic repair, never to OCR-marked text, and reports each entry in `repairs.corrections`.
   - **Types:** 13 verified corrections, among them «فاعتبر», «الاستجابة», «الاستقالة», «رفضه», «القضية», «الشكل».
 - **Result for Types:** `correct.py suggest` finds nothing left. 37 of 38 pages are now `verified` (was 28). 150 tests pass and the rerun is byte-identical.
+
+### Follow-up: Judicial split headings and missing title page fixed
+
+- **Split titles:** a title printed on two or three centred lines in the same title typeface is now one heading, joined with a space as paragraph lines are:
+  - «المطلب الأول الحماية القضائية»;
+  - «المطلب الثاني تعريف الضرر»;
+  - «المطلب الثالث تعريف الدعوى الإدارية والتعويض ودعوى التعويض»;
+  - «التمهيد (المفاهيم الأساسية) تعريف الحماية القضائية للمتضرر في القضاء الإداري السعودي».
+
+  These lines are not joined:
+  - label lines ending in «:»;
+  - contents entries;
+  - lines on the book's own title page.
+- **Section titles in a title-only typeface:** a short centred line in that face is now a heading («مقدمة الجمعية»).
+- **Printed contents pages without the «فهرس» header:** pages 6–8 continue the contents list. Any page made mostly of entries ending in a page number is now dropped like the first contents page; `structure.json` is the index. This removed 16 false headings that were already in the earlier version.
+- **Missing title page:**
+  - **Why:** the cover, title page, colophon and the centre's signature are drawn (calligraphy and artwork). Pages 1 and 3 had only «105» in the text layer, and OCR reads them as noise.
+  - **Fix:** they are transcribed from the page images in [config/corrections/judicial-protection.yaml](config/corrections/judicial-protection.yaml) (`supplied`, bound to the PDF's SHA-256), together with the Arabic title and author.
+  - **Output:** they appear between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`. Pages 1 and 3 have status `transcribed`, and every entry is listed in `repairs.transcriptions`.
+  - **Title:** the H1 is now «الحماية القضائية للمتضرر في القضاء الإداري السعودي» (`title_source: correction-file`), and `document.authors` is «أنس بن عايد الجمعة».
+- **Engine fix found on the way:**
+  - A supplied or user-given title no longer drives the v17 cover detection. It had matched the part title on page 17 and moved pages 1–17 into the cover.
+  - Supplied lines no longer shift the body-text calibration.
+- **Checks:** Moral damage and Types are unchanged. All 5 bundles validate, the rerun is byte-identical, and 158 tests pass (5 new).
+- **Still open in Judicial:**
+  - «للنشر والتوزيع وطلبات النسخ:» on the colophon is a heading.
+  - Two plan items under «خطة البحث» on pages 13–14 («الفصل الأول…», «الفصل الثاني…») are headings, because they are bold division labels.

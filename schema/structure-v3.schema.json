@@ -11,7 +11,7 @@
     "pagePair": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
     "labelPair": {"type": ["array", "null"], "items": {"type": ["string", "null"]}, "minItems": 2, "maxItems": 2},
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "textSource": {"enum": ["native", "repaired", "ocr", "mixed", "gap", "generated"]}
+    "textSource": {"enum": ["native", "repaired", "ocr", "mixed", "gap", "generated", "transcribed"]}
   },
   "properties": {
     "schema": {"const": "book-bundle/structure-v3"},
@@ -65,11 +65,11 @@
           "printed_label_source": {"enum": ["printed-folio", "pdf-page-labels", "inferred-offset", null]},
           "anchor": {"type": "string", "pattern": "^#page-[0-9]+$"},
           "markdown_lines": {"$ref": "#/$defs/lines"},
-          "text_source": {"enum": ["native", "native-repaired", "ocr", "mixed", "empty"]},
+          "text_source": {"enum": ["native", "native-repaired", "ocr", "mixed", "empty", "transcribed"]},
           "reader": {"enum": ["primary", "second", null]},
           "ocr_checked": {"type": "boolean"},
           "ocr_agreement": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-          "status": {"enum": ["verified", "unchecked", "review", "ocr", "blank"]},
+          "status": {"enum": ["verified", "unchecked", "review", "ocr", "blank", "transcribed"]},
           "ocr_lines": {"type": "integer", "minimum": 0},
           "gaps": {"type": "integer", "minimum": 0},
           "furniture_lines_removed": {"type": "integer", "minimum": 0},

@@ -7,18 +7,22 @@ from hashlib import sha256
 import html
 import re
 
-from mdtext import GAP, OCR_CLOSE, OCR_OPEN, block_start, escape, normalize, plain_title, yaml_value
+from mdtext import (GAP, OCR_CLOSE, OCR_OPEN, TR_CLOSE, TR_OPEN, block_start, escape, normalize, plain_title,
+                    yaml_value)
 
 SCHEMA_ID = "https://example.invalid/book-bundle/structure-v3.schema.json"
 LEGEND = {
     OCR_OPEN + " … " + OCR_CLOSE: "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting",
     GAP: "ink that could not be read",
+    TR_OPEN + " … " + TR_CLOSE: ("text that is only drawn on the page (calligraphy, artwork), transcribed from the "
+                                 "page image and recorded in config/corrections; not from the PDF text layer"),
     '<a id="page-N">': "start of PDF page N; data-printed-page is the number printed on that page",
     "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed",
     "12/3, 74-77": ("numbers joined by / or - keep the PDF's stored character order, which displays exactly as "
                     "printed in a right-to-left view; read the groups right to left as printed"),
 }
 NOTE_AR = ("> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، "
+           "وما بين ⟦TRANSCRIBED⟧ و⟦/TRANSCRIBED⟧ نص مرسوم في الصفحة (خط أو زخرفة) نُسخ من صورتها، "
            "و⟦?⟧ موضع لم تُقرأ حروفه، ووسوم ‎page‎ تحدد بداية كل صفحة من ملف PDF ورقمها المطبوع. "
            "هذه الملاحظة والفهرس الآتي من إعداد المستودع لا من نص المصدر.")
 
@@ -87,6 +91,8 @@ def _source(line: dict | None) -> str:
         return "native"
     if line.get("source") == "ocr":
         return "ocr"
+    if line.get("source") == "supplied":
+        return "transcribed"
     if line.get("partial_ocr"):
         return "mixed"  # the line itself carries ⟦OCR⟧ markers around the replaced words
     if line.get("gap"):
@@ -108,7 +114,8 @@ def safe_refs(text: str) -> str:
 
 def _paragraph(out: Emitter, segments, *, prefix: str = "") -> tuple[str, list[int]]:
     """Text of one paragraph with inline page anchors and OCR markers; returns (text, pages)."""
-    pieces, pages, in_ocr = [], [], False
+    markers = {"ocr": (OCR_OPEN, OCR_CLOSE), "transcribed": (TR_OPEN, TR_CLOSE)}
+    pieces, pages, open_kind = [], [], None
     for page, text, source in segments:
         text = escape(normalize(safe_refs(text)))
         if not text:
@@ -124,18 +131,21 @@ def _paragraph(out: Emitter, segments, *, prefix: str = "") -> tuple[str, list[i
                 out.lines.append(out.anchor(out.page))
                 out.lines.append("")
         pages.append(page)
-        if source == "ocr" and not in_ocr:
-            pieces.append(OCR_OPEN)
-            in_ocr = True
-        elif source != "ocr" and in_ocr:
-            pieces.append(OCR_CLOSE)
-            in_ocr = False
+        kind = source if source in markers else None
+        if kind != open_kind:
+            if open_kind:
+                pieces.append(markers[open_kind][1])
+            if kind:
+                pieces.append(markers[kind][0])
+            open_kind = kind
         pieces.append(text)
-    if in_ocr:
-        pieces.append(OCR_CLOSE)
+    if open_kind:
+        pieces.append(markers[open_kind][1])
     if not pieces:
         return "", pages
-    body = " ".join(pieces).replace(OCR_OPEN + " ", OCR_OPEN).replace(" " + OCR_CLOSE, OCR_CLOSE)
+    body = " ".join(pieces)
+    for opening, closing in markers.values():
+        body = body.replace(opening + " ", opening).replace(" " + closing, closing)
     return prefix + block_start(body), pages
 
 
@@ -169,8 +179,13 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
     rows = {(p["number"], i): line for p in model["pages"] for i, line in enumerate(p["lines"])}
     texts = {(c["page"], c["line"]): c["text"] for c in A["classification"]}
     title_rows = sorted(A.get("title_lines", []), key=lambda r: (r["page"], r["line"]))
-    title = normalize(" ".join(r["text"] for r in title_rows)) if title_rows else (model.get("title_ar") or title_en)
-    title_source = "title-lines" if title_rows else ("detected" if model.get("title_ar") else "english-title")
+    if model.get("title_from_corrections"):  # a checked title beats lines detected on the page
+        title, title_source = normalize(model["title_ar"]), "correction-file"
+    elif title_rows:
+        title, title_source = normalize(" ".join(r["text"] for r in title_rows)), "title-lines"
+    else:
+        title = model.get("title_ar") or title_en
+        title_source = "detected" if model.get("title_ar") else "english-title"
     units = [u for u in A["units"]]
     sections_meta = [u for u in units if u["id"] != "text"]
 
@@ -327,7 +342,7 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
     starts = sorted(out.page_lines.items())
     pages_index = []
     stats = model["ocr_stats"]
-    removed = Counter((r["page"]) for r in A.get("removed", []))
+    removed = Counter((r["page"]) for r in A.get("removed", []) if r.get("text"))
     out_lines = markdown.split("\n")
     for n, (page, start) in enumerate(starts):
         if n + 1 < len(starts):
@@ -342,6 +357,7 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
         source_kind = p.get("text_source") or "native"
         status = ("review" if p.get("ocr_missing") or p.get("likely_missing_text") else
                   "blank" if source_kind == "empty" else "ocr" if source_kind == "ocr" else
+                  "transcribed" if source_kind == "transcribed" else
                   "review" if (p.get("gaps") or (agreement is not None and agreement < 0.85)) else
                   "unchecked" if agreement is None else "verified")
         content = "\n".join(normalize(l["text"]) for l in p["lines"] if not l.get("hidden") and l["text"].strip())
@@ -383,7 +399,9 @@ def _merge_sources(kinds) -> str:
         return "generated"
     if kinds == {"ocr"}:
         return "ocr"
-    if "ocr" in kinds or "mixed" in kinds:
+    if kinds == {"transcribed"}:
+        return "transcribed"
+    if kinds & {"ocr", "mixed", "transcribed"}:
         return "mixed"
     if "gap" in kinds:
         return "gap"

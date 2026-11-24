@@ -1,6 +1,6 @@
 {
   "schema": "book-bundle/catalog-v1",
-  "generated": "2026-11-24T13:18:30Z",
+  "generated": "2026-11-24T13:35:47Z",
   "books": [
     {
       "folder": "Compensation for Moral Damage under the Civil Transactions Law",
@@ -36,7 +36,9 @@
         "typography": {
           "body_size": 16.0,
           "footnote_size_ratio": 0.663,
-          "heading_face_lines": 3
+          "heading_face_lines": 3,
+          "heading_lines_merged": 0,
+          "contents_pages": []
         }
       },
       "converter": "3.0.0",
@@ -67,7 +69,7 @@
     },
     {
       "folder": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
-      "title": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
+      "title": "الحماية القضائية للمتضرر في القضاء الإداري السعودي",
       "title_en": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
       "kind": "pdf",
       "source_file": "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf",
@@ -75,34 +77,44 @@
       "markdown": "Judicial Protection for Injured Parties in Saudi Administrative Justice/Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
       "structure": "Judicial Protection for Injured Parties in Saudi Administrative Justice/structure.json",
       "pages": 24,
-      "sections": 33,
+      "sections": 20,
       "footnotes": 21,
       "quality": {
         "pages": 24,
         "status": {
-          "review": 4,
+          "transcribed": 2,
+          "review": 2,
           "unchecked": 1,
           "verified": 17,
           "blank": 2
         },
         "text_source": {
-          "native": 9,
+          "transcribed": 2,
+          "mixed": 2,
           "native-repaired": 13,
+          "native": 5,
           "empty": 2
         },
         "ocr_word_agreement": 0.936,
         "ocr_checked_pages": 24,
         "ocr_models": "default",
-        "sections": 33,
+        "sections": 20,
         "footnotes": 21,
         "footnotes_without_reference": 0,
         "tables": 0,
         "second_reader_pages": 17,
-        "open_structure_findings": 76,
+        "open_structure_findings": 60,
         "typography": {
           "body_size": 15.5,
           "footnote_size_ratio": 0.879,
-          "heading_face_lines": 3
+          "heading_face_lines": 12,
+          "heading_lines_merged": 5,
+          "contents_pages": [
+            5,
+            6,
+            7,
+            8
+          ]
         }
       },
       "converter": "3.0.0",
@@ -143,7 +155,9 @@
         "typography": {
           "body_size": 16.0,
           "footnote_size_ratio": 0.665,
-          "heading_face_lines": 20
+          "heading_face_lines": 20,
+          "heading_lines_merged": 0,
+          "contents_pages": []
         }
       },
       "converter": "3.0.0",

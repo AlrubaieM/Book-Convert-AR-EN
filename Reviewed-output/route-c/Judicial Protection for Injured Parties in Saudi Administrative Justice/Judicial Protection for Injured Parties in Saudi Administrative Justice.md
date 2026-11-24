@@ -1,7 +1,7 @@
 ---
-title: "Judicial Protection for Injured Parties in Saudi Administrative Justice"
+title: "الحماية القضائية للمتضرر في القضاء الإداري السعودي"
 title_en: "Judicial Protection for Injured Parties in Saudi Administrative Justice"
-title_source: "english-title"
+title_source: "correction-file"
 source_file: "الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf"
 source_sha256: "596b63cc47fa0c3f017e58c91a66638d62ab768aae9172642748126332eaac1b"
 pages: 24
@@ -9,74 +9,93 @@ schema: "book-bundle/structure-v3"
 index: "structure.json"
 converter: "book-convert 3.0.0"
 normalizations: ["Unicode NFC", "bidi control characters removed", "Western digits", "decorative tatweel removed", "paragraph lines joined", "page furniture removed (running headers/footers, page numbers, watermarks)", "footnotes as Markdown footnotes", "impossible diacritics removed", "mis-mapped font glyphs repaired (listed in structure.json repairs)"]
-markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "12/3, 74-77": "numbers joined by / or - keep the PDF's stored character order, which displays exactly as printed in a right-to-left view; read the groups right to left as printed"}
+markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧": "text that is only drawn on the page (calligraphy, artwork), transcribed from the page image and recorded in config/corrections; not from the PDF text layer", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "12/3, 74-77": "numbers joined by / or - keep the PDF's stored character order, which displays exactly as printed in a right-to-left view; read the groups right to left as printed"}
 ---
 
 <div dir="rtl">
 
-# Judicial Protection for Injured Parties in Saudi Administrative Justice
+# الحماية القضائية للمتضرر في القضاء الإداري السعودي
 
-> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، و⟦?⟧ موضع لم تُقرأ حروفه، ووسوم ‎page‎ تحدد بداية كل صفحة من ملف PDF ورقمها المطبوع. هذه الملاحظة والفهرس الآتي من إعداد المستودع لا من نص المصدر.
+> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، وما بين ⟦TRANSCRIBED⟧ و⟦/TRANSCRIBED⟧ نص مرسوم في الصفحة (خط أو زخرفة) نُسخ من صورتها، و⟦?⟧ موضع لم تُقرأ حروفه، ووسوم ‎page‎ تحدد بداية كل صفحة من ملف PDF ورقمها المطبوع. هذه الملاحظة والفهرس الآتي من إعداد المستودع لا من نص المصدر.
 
 - [للنشر والتوزيع وطلبات النسخ](#h1)
-- [المطلب الثالث: التعويض في القانون الإداري](#subtopic3)
-- [المبحث الأول: الخطأ الإداري](#topic1)
-- [الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض 41](#ch2)
-  - [المبحث الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته 30](#ch2-topic2)
-  - [المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم](#ch2-topic2-dup2)
-    - [المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان](#ch2-topic2-dup2-subtopic2)
-    - [المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان](#ch2-topic2-dup2-subtopic3)
-    - [المطلب الثاني: صور الخطأ الإداري](#ch2-topic2-dup2-subtopic2-dup2)
-  - [المبحث الثاني: الضرر](#ch2-topic2-dup3)
-    - [المطلب الثاني: شروط الضرر محل التعويض 60](#ch2-topic2-dup3-subtopic2)
-  - [المبحث الثالث: العلاقة السببية ومسؤولية الإدارة بدون خطأ 64](#ch2-topic3)
-    - [المطلب الثاني: نقض الرابطة السببية والسبب الأجنبي في المسؤولية](#ch2-topic3-subtopic2)
-    - [المطلب الثالث: المسؤولية الإدارية القائمة على تحمل المخاطر (التبعة)](#ch2-topic3-subtopic3)
-      - [خلاصة](#ch2-topic3-subtopic3-h1)
-- [خاتمة](#h2)
-- [المطلب الرابع: ضوابط تقدير التعويض وسلطة المحكمة في](#subtopic4)
-  - [خطة البحث](#subtopic4-h1)
+- [مقدمة الجمعية](#h2)
+- [المقدمة](#h3)
+  - [خطة البحث](#h3-h1)
 - [الفصل الأول: الإطار الفقهي والنظامي لدعوى التعويض وأهميتها وخصائصها وشروط قبولها](#ch1)
-- [الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض](#ch2-dup2)
-- [الخاتمة](#h3)
-- [المطلب الأول](#subtopic1)
+- [الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض](#ch2)
+- [الخاتمة](#h4)
+- [التمهيد (المفاهيم الأساسية) تعريف الحماية القضائية للمتضرر في القضاء الإداري السعودي](#h5)
+- [المطلب الأول الحماية القضائية](#subtopic1)
   - [أولًا: الحماية](#subtopic1-h1)
   - [ثانيًا: القضاء والقضاء الإداري](#subtopic1-h2)
   - [القضاء الإداري اصطلاحًا](#subtopic1-h3)
     - [ثالثاً: تعريف الحماية القضائية](#subtopic1-h3-h1)
-- [المطلب الثاني](#subtopic2)
+- [المطلب الثاني تعريف الضرر](#subtopic2)
   - [أولًا: الضرر لغة](#subtopic2-h1)
   - [ثانياً: تعريف الضرر اصطلاحاً](#subtopic2-h2)
-- [المطلب الثالث](#subtopic3-dup2)
-  - [أولًا: تعريف الدعوى لغة واصطلاحاً](#subtopic3-dup2-h1)
-  - [ثانياً تعريف التعويض لغة واصطلاحاً](#subtopic3-dup2-h2)
-    - [ثالثاً: تعريف دعوى التعويض في القضاء الإداري](#subtopic3-dup2-h2-h1)
+- [المطلب الثالث تعريف الدعوى الإدارية والتعويض ودعوى التعويض](#subtopic3)
+  - [أولًا: تعريف الدعوى لغة واصطلاحاً](#subtopic3-h1)
+  - [ثانياً تعريف التعويض لغة واصطلاحاً](#subtopic3-h2)
+    - [ثالثاً: تعريف دعوى التعويض في القضاء الإداري](#subtopic3-h2-h1)
 
 <a id="page-1" data-pdf-page="1"></a>
 
-105
+⟦TRANSCRIBED⟧قضاء⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧الجمعية العلمية القضائية السعودية⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧الدراسات القضائية (105)⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧الحماية القضائية للمتضرر في القضاء الإداري السعودي⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧دعوى التعويض أنموذجا⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧دراسة تأصيلية متبعة بتطبيقات قضائية⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧تأليف⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧أنس بن عايد الجمعة⟦/TRANSCRIBED⟧
 
 <a id="page-2" data-pdf-page="2"></a>
+
+⟦TRANSCRIBED⟧الطبعة الأولى⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧1447هـ - 2026م⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧جميع الحقوق محفوظة⟦/TRANSCRIBED⟧
 
 <a id="h1"></a>
 
 ## للنشر والتوزيع وطلبات النسخ:
 
-@qdha
+⟦TRANSCRIBED⟧قضاء⟦/TRANSCRIBED⟧
 
-/qadha\_ksa
+⟦TRANSCRIBED⟧الجمعية العلمية القضائية السعودية⟦/TRANSCRIBED⟧
 
-/qadha.ksa
+⟦TRANSCRIBED⟧مركز قضاء للبحوث والدراسات⟦/TRANSCRIBED⟧
 
-qadha.org.sa/ar/books
+qadha.org.sa/ar/books @qdha
 
-m@qadha.org.sa
+m@qadha.org.sa/qadha\_ksa
 
-966538999887
+966538999887 /qadha.ksa
 
 <a id="page-3" data-pdf-page="3"></a>
 
-105
+⟦TRANSCRIBED⟧الجمعية العلمية القضائية السعودية⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧الدراسات القضائية (105)⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧الحماية القضائية للمتضرر في القضاء الإداري السعودي⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧دعوى التعويض أنموذجا⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧دراسة تأصيلية متبعة بتطبيقات قضائية⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧تأليف⟦/TRANSCRIBED⟧
+
+⟦TRANSCRIBED⟧أنس بن عايد الجمعة⟦/TRANSCRIBED⟧
 
 <a id="page-4" data-pdf-page="4"></a>
 
@@ -86,247 +105,15 @@ m@qadha.org.sa
 
 <a id="page-6" data-pdf-page="6" data-printed-page="6"></a>
 
-تعريف الضمان لغة:
-
-تعريف الضمان اصطلاحاً:
-
-<a id="subtopic3"></a>
-
-## المطلب الثالث: التعويض في القانون الإداري
-
-وخصائصها وشروط قبولها
-
-المظالم
-
-1\. طبيعتها الشخصية:
-
-2\. انصبابها على تعويض مادي:
-
-3\. ارتباطها بقضاء الإلغاء:
-
-4\. عدم انحصارها في التعويض المالي:
-
-5\. تشابهها مع دعاوى القضاء المدني:
-
-6\. حجية الحكم الصادر فيها:
-
-المظالم
-
-أولًًا: الشروط المتعلقة بالقرار الإداري:
-
-ثانيًا: الشروط المتعلقة بالمدعي:
-
-ثالثًا: ميعاد رفع الدعوى:
-
-رابعًا: شرط التظلم المسبق:
-
-تمهيد
-
-<a id="topic1"></a>
-
-## المبحث الأول: الخطأ الإداري
-
-30
-
-30
-
-32
-
-33
-
-36
-
-36
-
-36
-
-36
-
-37
-
-37
-
-37
-
-38
-
-38
-
-39
-
-39
-
-40
-
-<a id="ch2"></a>
-
-## الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض 41
-
-42
-
-44
-
-<a id="ch2-topic2"></a>
-
-### المبحث الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته 30
-
-<a id="ch2-topic2-dup2"></a>
-
-### المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم
-
-المطلب الأول: أهمية دعوى التعويض في قضاء ديوان المظالم 33
-
-<a id="ch2-topic2-dup2-subtopic2"></a>
-
-#### المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان
-
-<a id="ch2-topic2-dup2-subtopic3"></a>
-
-#### المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان
-
 <a id="page-7" data-pdf-page="7" data-printed-page="7"></a>
-
-المطلب الأول: مفهوم الخطأ الإداري
-
-<a id="ch2-topic2-dup2-subtopic2-dup2"></a>
-
-#### المطلب الثاني: صور الخطأ الإداري
-
-أولًًا: الخطأ المرفقي والشخصي:
-
-أ- الخطأ المرفقي:
-
-ب- الخطأ الشخصي:
-
-ثانيًا: خطأ الإدارة:
-
-ثالثًا: الخطأ العمدي وغير العمدي:
-
-<a id="ch2-topic2-dup3"></a>
-
-### المبحث الثاني: الضرر
-
-المطلب الأول: مفهوم الضرر وأنواعه
-
-أنواع الضرر:
-
-المطلب الأول: مفهوم العلاقة السببية
-
-الإدارية
-
-أولًًا: خطأ المضرور نفسه:
-
-ثانيًا: خطأ الغير:
-
-ثالثًا: القوة القاهرة:
-
-دون خطأ
-
-تطبيق قضائي في إثبات العلاقة السببية:
-
-44
-
-46
-
-46
-
-46
-
-50
-
-53
-
-53
-
-58
-
-58
-
-59
-
-<a id="ch2-topic2-dup3-subtopic2"></a>
-
-#### المطلب الثاني: شروط الضرر محل التعويض 60
-
-أولًاً: شروط الضرر الواجب التعويض عنه: 60 ثانياً: تطبيق قضائي في ركن الضرر المادي والمعنوي: 61
-
-<a id="ch2-topic3"></a>
-
-### المبحث الثالث: العلاقة السببية ومسؤولية الإدارة بدون خطأ 64
-
-64
-
-65
-
-65
-
-66
-
-66
-
-68
-
-70
-
-<a id="ch2-topic3-subtopic2"></a>
-
-#### المطلب الثاني: نقض الرابطة السببية والسبب الأجنبي في المسؤولية
-
-<a id="ch2-topic3-subtopic3"></a>
-
-#### المطلب الثالث: المسؤولية الإدارية القائمة على تحمل المخاطر (التبعة)
 
 <a id="page-8" data-pdf-page="8" data-printed-page="8"></a>
 
-تطبيق قضائي في نقض العلاقة السببية:
-
-(التبعة) دون خطأ:
-
-تقديره
-
-أولًًا: قواعد التقدير:
-
-<a id="ch2-topic3-subtopic3-h1"></a>
-
-##### خلاصة:
+<a id="page-9" data-pdf-page="9" data-printed-page="9"></a>
 
 <a id="h2"></a>
 
-## خاتمة:
-
-أهم النتائج:
-
-أبرز التوصيات:
-
-فهرس المصادر والمراجع
-
-72
-
-75
-
-79
-
-79 ثانيًا: سلطة القاضي في تقدير التعويض في القضاء الإداري: 80
-
-82
-
-83
-
-83
-
-85
-
-86
-
-تطبيق قضائي: في مسؤولية الإدارية القائمة على تحمل المخاطر
-
-<a id="subtopic4"></a>
-
-## المطلب الرابع: ضوابط تقدير التعويض وسلطة المحكمة في
-
-<a id="page-9" data-pdf-page="9" data-printed-page="9"></a>
-
-مقدمة الجمعية
+## مقدمة الجمعية
 
 الحمد لله وحده، والصلاة والسلام على من لا نبي بعده، محمد بن عبد الله وعلى آله وصحبه. وبعد،
 
@@ -338,11 +125,15 @@ m@qadha.org.sa
 
 والجمعية إذ تنشر هذا العمل المميز؛ فإنها تشكر من قام بإعداده، وترحب بالتواصل مع جميع الجهات والمتخصصين الراغبين بتقديم الدراسات والمشاريع القضائية والنظامية، وتَشرُف بتقديم كافة سبل التعاون.
 
+⟦TRANSCRIBED⟧مركز قضاء للبحوث والدراسات⟦/TRANSCRIBED⟧
+
 m@qadha.org.sa
 
 <a id="page-11" data-pdf-page="11" data-printed-page="11"></a>
 
-المقدمة
+<a id="h3"></a>
+
+## المقدمة
 
 الحمد لله الذي وسِع علمه كل شيء، وأحصى كل شيء عددًا، وأرسل رسله مبشّرين ومنذرين، وشرع لعباده من الأحكام ما تستقيم به حياتهم الدنيوية والأخروية، والصلاة والسلام على أشرف الأنبياء والمرسلين محمد بن عبد الله، وعلى آله وصحبه، ومن سار على دربه واقتفى أثره إلى يوم الدين. وبعد..
 
@@ -362,7 +153,7 @@ m@qadha.org.sa
 
 <a id="page-13" data-pdf-page="13" data-printed-page="13"></a>
 
-<a id="subtopic4-h1"></a>
+<a id="h3-h1"></a>
 
 ### خطة البحث:
 
@@ -398,13 +189,17 @@ m@qadha.org.sa
 
 <a id="page-14" data-pdf-page="14" data-printed-page="14"></a>
 
-\- المطلب الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته. - المطلب الثالث: التعويض في القانون الإداري.
+\- المطلب الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته.
+
+\- المطلب الثالث: التعويض في القانون الإداري.
 
 المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم وخصائصها وشروط قبولها:
 
 وفيه ثلاثة مطالب:
 
-\- المطلب الأول: أهمية دعوى التعويض في قضاء ديوان المظالم. - المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان
+\- المطلب الأول: أهمية دعوى التعويض في قضاء ديوان المظالم.
+
+\- المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان
 
 المظالم.
 
@@ -412,7 +207,7 @@ m@qadha.org.sa
 
 المظالم.
 
-<a id="ch2-dup2"></a>
+<a id="ch2"></a>
 
 ## الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض:
 
@@ -454,7 +249,7 @@ m@qadha.org.sa
 
 تقديره.
 
-<a id="h3"></a>
+<a id="h4"></a>
 
 ## الخاتمة:
 
@@ -470,11 +265,9 @@ m@qadha.org.sa
 
 <a id="page-17" data-pdf-page="17" data-printed-page="17"></a>
 
-التمهيد
+<a id="h5"></a>
 
-(المفاهيم الأساسية) تعريف الحماية القضائية
-
-للمتضرر في القضاء الإداري السعودي
+## التمهيد (المفاهيم الأساسية) تعريف الحماية القضائية للمتضرر في القضاء الإداري السعودي
 
 فهرس الموضوعات
 
@@ -482,9 +275,7 @@ m@qadha.org.sa
 
 <a id="subtopic1"></a>
 
-## المطلب الأول
-
-الحماية القضائية
+## المطلب الأول الحماية القضائية
 
 <a id="subtopic1-h1"></a>
 
@@ -556,9 +347,7 @@ m@qadha.org.sa
 
 <a id="subtopic2"></a>
 
-## المطلب الثاني
-
-تعريف الضرر
+## المطلب الثاني تعريف الضرر
 
 <a id="subtopic2-h1"></a>
 
@@ -578,13 +367,11 @@ m@qadha.org.sa
 
 <a id="page-22" data-pdf-page="22" data-printed-page="22"></a>
 
-<a id="subtopic3-dup2"></a>
+<a id="subtopic3"></a>
 
-## المطلب الثالث
+## المطلب الثالث تعريف الدعوى الإدارية والتعويض ودعوى التعويض
 
-تعريف الدعوى الإدارية والتعويض ودعوى التعويض
-
-<a id="subtopic3-dup2-h1"></a>
+<a id="subtopic3-h1"></a>
 
 ### أولًا: تعريف الدعوى لغة واصطلاحاً:
 
@@ -602,7 +389,7 @@ m@qadha.org.sa
 
 <a id="page-23" data-pdf-page="23" data-printed-page="23"></a>
 
-<a id="subtopic3-dup2-h2"></a>
+<a id="subtopic3-h2"></a>
 
 ### ثانياً تعريف التعويض لغة واصطلاحاً:
 
@@ -614,7 +401,7 @@ m@qadha.org.sa
 
 [^23-2]: الموسوعة الفقهية الكويتية (35/13).
 
-<a id="subtopic3-dup2-h2-h1"></a>
+<a id="subtopic3-h2-h1"></a>
 
 #### ثالثاً: تعريف دعوى التعويض في القضاء الإداري:
 

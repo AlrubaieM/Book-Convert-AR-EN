@@ -1,23 +1,9 @@
 {
   "pages_to_check": [
     {
-      "pdf_page": 1,
-      "status": "review",
-      "ocr_agreement": null,
-      "gaps": 0,
-      "ocr_lines": 0
-    },
-    {
       "pdf_page": 2,
       "status": "review",
       "ocr_agreement": 0.444,
-      "gaps": 0,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 3,
-      "status": "review",
-      "ocr_agreement": null,
       "gaps": 0,
       "ocr_lines": 0
     },
@@ -65,26 +51,6 @@
         }
       ]
     },
-    "page-number-sequence": {
-      "count": 3,
-      "examples": [
-        {
-          "pdf_page": 5,
-          "line": 40,
-          "text": "28"
-        },
-        {
-          "pdf_page": 6,
-          "line": 42,
-          "text": "44"
-        },
-        {
-          "pdf_page": 7,
-          "line": 41,
-          "text": "70"
-        }
-      ]
-    },
     "contents-classification": {
       "count": 1,
       "examples": [
@@ -96,142 +62,92 @@
       ]
     },
     "short-line-paragraph-break": {
-      "count": 28,
+      "count": 26,
       "examples": [
         {
-          "pdf_page": 2,
+          "pdf_page": 1,
+          "line": 2,
+          "text": "الجمعية العلمية القضائية السعودية"
+        },
+        {
+          "pdf_page": 1,
+          "line": 3,
+          "text": "الدراسات القضائية (105)"
+        },
+        {
+          "pdf_page": 1,
           "line": 4,
-          "text": "/qadha_ksa"
+          "text": "الحماية القضائية للمتضرر في القضاء الإداري السعودي"
+        },
+        {
+          "pdf_page": 1,
+          "line": 6,
+          "text": "دراسة تأصيلية متبعة بتطبيقات قضائية"
+        },
+        {
+          "pdf_page": 1,
+          "line": 7,
+          "text": "تأليف"
+        },
+        {
+          "pdf_page": 1,
+          "line": 8,
+          "text": "أنس بن عايد الجمعة"
         },
         {
           "pdf_page": 2,
-          "line": 7,
-          "text": "/qadha.ksa"
+          "line": 0,
+          "text": "الطبعة الأولى"
+        },
+        {
+          "pdf_page": 2,
+          "line": 1,
+          "text": "1447هـ - 2026م"
         },
         {
           "pdf_page": 2,
           "line": 2,
-          "text": "qadha.org.sa/ar/books"
+          "text": "جميع الحقوق محفوظة"
         },
         {
           "pdf_page": 2,
           "line": 5,
-          "text": "m@qadha.org.sa"
-        },
-        {
-          "pdf_page": 2,
-          "line": 8,
-          "text": "966538999887"
+          "text": "الجمعية العلمية القضائية السعودية"
         },
         {
           "pdf_page": 2,
           "line": 6,
+          "text": "مركز قضاء للبحوث والدراسات"
+        },
+        {
+          "pdf_page": 2,
+          "line": 7,
+          "text": "qadha.org.sa/ar/books @qdha"
+        },
+        {
+          "pdf_page": 2,
+          "line": 8,
           "text": ""
         },
         {
-          "pdf_page": 4,
-          "line": 0,
-          "text": "بسم الله الرحمن الرحيم"
+          "pdf_page": 2,
+          "line": 10,
+          "text": ""
         },
         {
-          "pdf_page": 6,
-          "line": 2,
-          "text": "تعريف الضمان لغة:"
-        },
-        {
-          "pdf_page": 6,
-          "line": 13,
-          "text": "المظالم"
-        },
-        {
-          "pdf_page": 6,
-          "line": 30,
-          "text": "أولًًا: الشروط المتعلقة بالقرار الإداري:"
-        },
-        {
-          "pdf_page": 7,
-          "line": 20,
-          "text": "أنواع الضرر:"
-        },
-        {
-          "pdf_page": 7,
-          "line": 29,
-          "text": "الإدارية"
-        },
-        {
-          "pdf_page": 7,
-          "line": 31,
-          "text": "أولًًا: خطأ المضرور نفسه:"
-        },
-        {
-          "pdf_page": 7,
-          "line": 40,
-          "text": "تطبيق قضائي في إثبات العلاقة السببية:"
-        },
-        {
-          "pdf_page": 8,
-          "line": 9,
-          "text": "أولًًا: قواعد التقدير:"
+          "pdf_page": 2,
+          "line": 12,
+          "text": ""
         }
       ]
     },
-    "division-number-sequence": {
-      "count": 5,
+    "hemistich-reading-disagreement": {
+      "count": 1,
       "examples": [
         {
-          "pdf_page": 6,
-          "line": 8,
-          "text": "المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم"
-        },
-        {
-          "pdf_page": 7,
-          "line": 4,
-          "text": "المطلب الثاني: صور الخطأ الإداري"
-        },
-        {
-          "pdf_page": 7,
-          "line": 16,
-          "text": "المبحث الثاني: الضرر"
-        },
-        {
-          "pdf_page": 13,
-          "line": 13,
-          "text": "الفصل الأول: الإطار الفقهي والنظامي لدعوى التعويض وأهميتها وخصائصها وشروط قبولها:"
-        },
-        {
-          "pdf_page": 18,
-          "line": 1,
-          "text": "المطلب الأول"
-        }
-      ]
-    },
-    "duplicate-number": {
-      "count": 5,
-      "examples": [
-        {
-          "pdf_page": 6,
-          "line": 8,
-          "text": "المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم"
-        },
-        {
-          "pdf_page": 7,
-          "line": 4,
-          "text": "المطلب الثاني: صور الخطأ الإداري"
-        },
-        {
-          "pdf_page": 7,
-          "line": 16,
-          "text": "المبحث الثاني: الضرر"
-        },
-        {
-          "pdf_page": 14,
+          "pdf_page": 2,
           "line": 11,
-          "text": "الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض:"
-        },
-        {
-          "pdf_page": 22,
-          "line": 1,
-          "text": "المطلب الثالث"
+          "text": "966538999887 /qadha.ksa"
         }
       ]
     },
@@ -251,7 +167,7 @@
       ]
     },
     "paragraph-boundary": {
-      "count": 6,
+      "count": 4,
       "examples": [
         {
           "pdf_page": 11,
@@ -267,16 +183,6 @@
           "pdf_page": 12,
           "line": 12,
           "text": "ويهدف البحث إلى تحليل هذه الدعوى من حيث التأصيل الفقهي والنظامي،"
-        },
-        {
-          "pdf_page": 14,
-          "line": 2,
-          "text": "- المطلب الثالث: التعويض في القانون الإداري."
-        },
-        {
-          "pdf_page": 14,
-          "line": 7,
-          "text": "- المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان"
         },
         {
           "pdf_page": 21,
@@ -373,7 +279,7 @@
     "ltr_island_requires_visual_check": 135,
     "lookalike_requires_render_decision": 35,
     "ligature_mark_requires_visual_check": 14,
-    "column-order-review": 5,
+    "column-order-review": 4,
     "initial_medial_alef_maksura_requires_render": 2
   },
   "reader_provenance": {
@@ -533,6 +439,6 @@
       "after": "بالامتناع"
     }
   ],
-  "seconds": 4.9,
+  "seconds": 5.1,
   "ocr_errors": {}
 }

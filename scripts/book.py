@@ -101,11 +101,11 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
                "ocr_lines": sum(p["ocr_lines"] for p in pages), "gaps": sum(p["gaps"] for p in pages),
                "ocr_words": sum(p["ocr_words_inserted"] for p in pages),
                "repaired_words": sum(p["repaired_words"] for p in pages),
-               "corrections": model["corrections"]}
+               "corrections": model["corrections"], "transcriptions": model["supplied"]}
     if model["ocr_unavailable"] and any(p["status"] == "review" and p["text_source"] in ("ocr", "empty") for p in pages):
         print("WARNING: Tesseract is not available, so scanned pages kept only the PDF's own OCR layer or no text; "
               "run `book.py doctor`.", file=sys.stderr)
-    removed = Counter(r["rule"] for r in A.get("removed", []))
+    removed = Counter(r["rule"] for r in A.get("removed", []) if r.get("text"))  # merged heading lines are not furniture
     furniture = {"lines_removed": sum(removed.values()), "by_rule": dict(removed)}
     quality = {"summary": {
         "pages": len(pages), "status": dict(statuses), "text_source": dict(sources),
@@ -125,6 +125,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
             "unchecked": "native text layer, not compared with OCR",
             "review": "OCR confirms fewer than 85% of the words, or unreadable ink was found (⟦?⟧)",
             "ocr": "the page has no usable text layer; its text is OCR (marked ⟦OCR⟧ in the Markdown)",
+            "transcribed": ("the page's text is only drawn (calligraphy, artwork); it was transcribed from the page "
+                            "image (marked ⟦TRANSCRIBED⟧; see repairs.transcriptions)"),
             "blank": "no text on the page"}}
     grouped = {}
     for issue in A.get("issues", []):
@@ -170,15 +172,22 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
 
         import textfix
 
-        corrections = textfix.load_corrections(ROOT / "config" / "corrections", info["sha256"])
+        book_data = textfix.load_book_data(ROOT / "config" / "corrections", info["sha256"])
         if corrections_file is not None:
-            extra_items = textfix.load_corrections(corrections_file.parent, info["sha256"])
-            corrections += [c for c in extra_items if c["file"] == corrections_file.name and c not in corrections]
-            if not any(c["file"] == corrections_file.name for c in extra_items):
-                raise ValueError(f"{corrections_file.name}: its source_sha256 does not match {source.name}")
+            folder = ROOT / "config" / "corrections"
+            if corrections_file.resolve().parent != folder.resolve():  # files in that folder are already loaded
+                extra_data = textfix.load_book_data(corrections_file.parent, info["sha256"], only=corrections_file.name)
+                if not (extra_data["corrections"] or extra_data["supplied"] or extra_data["title_ar"]):
+                    raise ValueError(f"{corrections_file.name}: its source_sha256 does not match {source.name}")
+                for key_name in ("corrections", "supplied", "authors"):
+                    book_data[key_name] += extra_data[key_name]
+                book_data["title_ar"] = extra_data["title_ar"] or book_data["title_ar"]
+        title_ar = title_ar or book_data["title_ar"]
+        authors = list(authors) or book_data["authors"]
         with TemporaryDirectory(prefix=".book-") as temp:
             model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar,
-                                        corrections=corrections)
+                                        corrections=book_data["corrections"], supplied=book_data["supplied"])
+        model["title_from_corrections"] = bool(book_data["title_ar"]) and title_ar == book_data["title_ar"]
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,
                                             markdown_name=markdown_name)
         info["page_count"] = model["page_count"]

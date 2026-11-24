@@ -181,6 +181,53 @@ class AXtSequenceAndCorrectionTests(unittest.TestCase):
         self.assertEqual(pages[1]["lines"][1]["text"], "فاعتب")      # OCR text never corrected
 
 
+def text_line(text, top, *, font="QadiLinotype", size=16.0, x0=200, x1=280, **extra):
+    glyphs = [{"text": c, "font": font, "gid": 1, "x0": x0, "x1": x1, "top": top, "bottom": top + size} for c in text]
+    return {"text": text, "top": top, "bottom": top + size, "baseline": top + size, "x0": x0, "x1": x1,
+            "size": size, "bold": False, "glyphs": glyphs, "logical_glyphs": glyphs, **extra}
+
+
+class HeadingAndPageTests(unittest.TestCase):
+    def test_two_and_three_line_titles_are_joined(self):
+        page = {"number": 1, "width": 480, "height": 680, "lines": [
+            text_line("المطلب الأول", 85, font_cue=True), text_line("الحماية القضائية", 110),
+            text_line("نص المتن", 190, font="mylotus", size=15.5, x0=68, x1=411)]}
+        self.assertEqual(pdfbook.merge_heading_lines([page]), 1)
+        self.assertEqual(page["lines"][0]["text"], "المطلب الأول الحماية القضائية")
+        self.assertTrue(page["lines"][1]["hidden"])
+        self.assertFalse(page["lines"][2].get("hidden"))
+        page = {"number": 2, "width": 480, "height": 680, "lines": [
+            text_line("التمهيد", 314, font_cue=True), text_line("(المفاهيم الأساسية) تعريف الحماية", 345, x0=110, x1=370),
+            text_line("للمتضرر في القضاء", 371, x0=130, x1=350)]}
+        self.assertEqual(pdfbook.merge_heading_lines([page]), 2)
+        self.assertEqual(page["lines"][0]["text"], "التمهيد (المفاهيم الأساسية) تعريف الحماية للمتضرر في القضاء")
+
+    def test_contents_entries_are_not_joined_and_contents_pages_are_hidden(self):
+        page = {"number": 3, "width": 480, "height": 680, "lines": [
+            text_line("فهرس الموضوعات", 85, font_cue=True), text_line("مقدمة الجمعية 9", 110)]}
+        self.assertEqual(pdfbook.merge_heading_lines([page]), 0)
+        entries = [text_line(f"المطلب رقم {n}: عنوان 1{n}", 100 + 22 * n, font="mylotus", x0=70, x1=400)
+                   for n in range(8)]
+        contents = {"number": 6, "width": 480, "height": 680, "lines": entries}
+        body = {"number": 7, "width": 480, "height": 680,
+                "lines": [text_line("نص متصل في المتن بلا أرقام صفحات", 100 + 22 * n, x0=70, x1=400) for n in range(8)]}
+        self.assertEqual(pdfbook.hide_contents_pages([contents, body]), [6])
+        self.assertTrue(all(l["hidden"] for l in contents["lines"]))
+
+    def test_supplied_transcription_replaces_or_inserts_lines(self):
+        pages = [{"number": 1, "width": 480, "height": 680, "lines": [text_line("105", 140)]},
+                 {"number": 2, "width": 480, "height": 680, "lines": [text_line("للنشر والتوزيع", 414)]}]
+        supplied = [{"page": 1, "replace_page": True, "lines": ["العنوان", "المؤلف"], "basis": "b", "file": "f"},
+                    {"page": 2, "before": "للنشر", "lines": ["الطبعة الأولى"], "basis": "b", "file": "f"},
+                    {"page": 9, "lines": ["x"], "basis": "b", "file": "f"}]
+        report = textfix.apply_supplied(pages, supplied, 15.5)
+        self.assertEqual([r["applied"] for r in report], [2, 1, 0])
+        self.assertTrue(pages[0]["lines"][0]["hidden"])
+        self.assertEqual([l["text"] for l in pages[0]["lines"] if not l.get("hidden")], ["العنوان", "المؤلف"])
+        self.assertEqual(pages[1]["lines"][0]["text"], "الطبعة الأولى")
+        self.assertEqual(pages[1]["lines"][0]["source"], "supplied")
+
+
 class PageLabelTests(unittest.TestCase):
     def test_parse_assembler_ranges(self):
         self.assertEqual(pdfbook.parse_page_labels(["1-3 = 48-50", "5 = 52"]),

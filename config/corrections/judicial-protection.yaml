@@ -1,0 +1,55 @@
+# «الحماية القضائية للمتضرر في القضاء الإداري السعودي» (24-page version in input/).
+# The cover, title page, colophon and the centre's signature are drawn (calligraphy and artwork):
+# the PDF has no text for them (pages 1 and 3 hold only «105») and OCR cannot read them.
+# These lines were transcribed from the page images (rendered at 100-200 dpi) and are emitted
+# between ⟦TRANSCRIBED⟧ and ⟦/TRANSCRIBED⟧. Letters are transcribed exactly; the decorative
+# diacritics of the calligraphy are not; digits follow the bundle's Western-digit rule.
+
+source_sha256: 596b63cc47fa0c3f017e58c91a66638d62ab768aae9172642748126332eaac1b
+source_file: الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf
+title_ar: الحماية القضائية للمتضرر في القضاء الإداري السعودي
+authors: [أنس بن عايد الجمعة]
+
+supplied:
+  - page: 1
+    replace_page: true
+    lines:
+      - قضاء
+      - الجمعية العلمية القضائية السعودية
+      - الدراسات القضائية (105)
+      - الحماية القضائية للمتضرر في القضاء الإداري السعودي
+      - دعوى التعويض أنموذجا
+      - دراسة تأصيلية متبعة بتطبيقات قضائية
+      - تأليف
+      - أنس بن عايد الجمعة
+    basis: front cover, read from the page image; the text layer holds only «105»
+  - page: 2
+    before: للنشر والتوزيع
+    lines:
+      - الطبعة الأولى
+      - 1447هـ - 2026م
+      - جميع الحقوق محفوظة
+    basis: colophon (edition, date, rights statement in calligraphy), read from the page image
+  - page: 2
+    before: qadha.org.sa/ar/books
+    lines:
+      - قضاء
+      - الجمعية العلمية القضائية السعودية
+      - مركز قضاء للبحوث والدراسات
+    basis: publisher block under the logo (calligraphy), read from the page image
+  - page: 3
+    replace_page: true
+    lines:
+      - الجمعية العلمية القضائية السعودية
+      - الدراسات القضائية (105)
+      - الحماية القضائية للمتضرر في القضاء الإداري السعودي
+      - دعوى التعويض أنموذجا
+      - دراسة تأصيلية متبعة بتطبيقات قضائية
+      - تأليف
+      - أنس بن عايد الجمعة
+    basis: title page, read from the page image; the text layer holds only «105»
+  - page: 10
+    before: m@qadha.org.sa
+    lines:
+      - مركز قضاء للبحوث والدراسات
+    basis: signature of the foreword (calligraphy), read from the page image

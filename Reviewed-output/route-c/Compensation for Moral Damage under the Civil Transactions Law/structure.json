@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "e7fccc53e1770822d6339926abd3c5d0dfe00b2fc1dd356950e60a0c5411c857",
+    "code_sha256": "9a168cd2861ddc75ef05beb22f87c2310c580313711ed20b3c5540d88f27013f",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -37,8 +37,8 @@
   },
   "markdown": {
     "file": "Compensation for Moral Damage under the Civil Transactions Law.md",
-    "sha256": "22c8a9d9f4e76ba6f726e91f73ce31a40283cdb4792afa308ed55d05a149a2d2",
-    "bytes": 38335,
+    "sha256": "ee1e7b905dfd42143df7a608f17a25b0c3a3bfd08befb255d8f9d4598c284fe5",
+    "bytes": 38677,
     "lines": 382,
     "line_endings": "LF",
     "encoding": "UTF-8"
@@ -3165,7 +3165,8 @@
     "gaps": 0,
     "ocr_words": 0,
     "repaired_words": 1,
-    "corrections": []
+    "corrections": [],
+    "transcriptions": []
   },
   "furniture": {
     "lines_removed": 55,
@@ -3197,7 +3198,9 @@
       "typography": {
         "body_size": 16.0,
         "footnote_size_ratio": 0.663,
-        "heading_face_lines": 3
+        "heading_face_lines": 3,
+        "heading_lines_merged": 0,
+        "contents_pages": []
       }
     },
     "how_to_read": {
@@ -3206,6 +3209,7 @@
       "unchecked": "native text layer, not compared with OCR",
       "review": "OCR confirms fewer than 85% of the words, or unreadable ink was found (⟦?⟧)",
       "ocr": "the page has no usable text layer; its text is OCR (marked ⟦OCR⟧ in the Markdown)",
+      "transcribed": "the page's text is only drawn (calligraphy, artwork); it was transcribed from the page image (marked ⟦TRANSCRIBED⟧; see repairs.transcriptions)",
       "blank": "no text on the page"
     }
   },

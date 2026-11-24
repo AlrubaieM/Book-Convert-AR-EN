@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "e7fccc53e1770822d6339926abd3c5d0dfe00b2fc1dd356950e60a0c5411c857",
+    "code_sha256": "9a168cd2861ddc75ef05beb22f87c2310c580313711ed20b3c5540d88f27013f",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -16,10 +16,12 @@
     }
   },
   "document": {
-    "title": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
+    "title": "الحماية القضائية للمتضرر في القضاء الإداري السعودي",
     "title_en": "Judicial Protection for Injured Parties in Saudi Administrative Justice",
-    "title_source": "english-title",
-    "authors": [],
+    "title_source": "correction-file",
+    "authors": [
+      "أنس بن عايد الجمعة"
+    ],
     "language": "ar",
     "direction": "rtl",
     "metadata": {
@@ -39,9 +41,9 @@
   },
   "markdown": {
     "file": "Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
-    "sha256": "b646c0a91d47220d7f5f23a2c267ee8f20c6e2c4f0cf65a470ac78e1c3001e31",
-    "bytes": 28367,
-    "lines": 633,
+    "sha256": "740ad0178ea79bf8fc2a2325b181b16d6830fc3a893b612bbddc36d140da0c7a",
+    "bytes": 25098,
+    "lines": 420,
     "line_endings": "LF",
     "encoding": "UTF-8"
   },
@@ -52,20 +54,20 @@
       "printed_label_source": null,
       "anchor": "#page-1",
       "markdown_lines": [
-        55,
-        58
+        42,
+        59
       ],
-      "text_source": "native",
+      "text_source": "transcribed",
       "reader": "primary",
       "ocr_checked": true,
       "ocr_agreement": null,
-      "status": "review",
+      "status": "transcribed",
       "ocr_lines": 0,
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 0,
-      "content_sha256": "1253e9373e781b7500266caa55150e08e210bc8cd8cc70d89985e3600155e860"
+      "content_sha256": "f04b49d319de1b78df0081f0025cef4f804e0e1e783f7dea3e0195f82126c2b3"
     },
     {
       "pdf_page": 2,
@@ -73,10 +75,10 @@
       "printed_label_source": null,
       "anchor": "#page-2",
       "markdown_lines": [
-        59,
-        76
+        60,
+        83
       ],
-      "text_source": "native",
+      "text_source": "mixed",
       "reader": "primary",
       "ocr_checked": true,
       "ocr_agreement": 0.444,
@@ -86,7 +88,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 0,
-      "content_sha256": "64abce0929669030d98640b8fc02a76600a822a7cfb1b2ccbc5405c1079440ce"
+      "content_sha256": "ed3720c9b280b97a21e49974221f75ae550408b6db1ab575f5e33a7e26cb1211"
     },
     {
       "pdf_page": 3,
@@ -94,20 +96,20 @@
       "printed_label_source": null,
       "anchor": "#page-3",
       "markdown_lines": [
-        77,
-        80
+        84,
+        99
       ],
-      "text_source": "native",
+      "text_source": "transcribed",
       "reader": "primary",
       "ocr_checked": true,
       "ocr_agreement": null,
-      "status": "review",
+      "status": "transcribed",
       "ocr_lines": 0,
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 0,
-      "content_sha256": "1253e9373e781b7500266caa55150e08e210bc8cd8cc70d89985e3600155e860"
+      "content_sha256": "6626bf2f69e3c84b28e48cd49da5edb4fb7419dba0c471f2fe7028b92b6777c8"
     },
     {
       "pdf_page": 4,
@@ -115,8 +117,8 @@
       "printed_label_source": null,
       "anchor": "#page-4",
       "markdown_lines": [
-        81,
-        84
+        100,
+        103
       ],
       "text_source": "native-repaired",
       "reader": "primary",
@@ -136,8 +138,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-5",
       "markdown_lines": [
-        85,
-        86
+        104,
+        105
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -148,8 +150,8 @@
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
-      "furniture_lines_removed": 42,
-      "content_sha256": "06eb5cf1ff02dc11cec099c957ee3130ed08906e762b974e067cc4c4caf24c29"
+      "furniture_lines_removed": 41,
+      "content_sha256": "25584f7004d18dcf31fbbca7b843d99868a033cfd24f5d86e3dd3a59f23f2e44"
     },
     {
       "pdf_page": 6,
@@ -157,8 +159,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-6",
       "markdown_lines": [
-        87,
-        186
+        106,
+        107
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -169,8 +171,8 @@
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
-      "furniture_lines_removed": 2,
-      "content_sha256": "cb5287bfcfbb8b6390f5839211ec4615c80058406f39052bbeb7140af1fab333"
+      "furniture_lines_removed": 44,
+      "content_sha256": "27c0a24438dda561a07650686cb6d8ec9ad8df6ce063ec3f054f2d812e31045e"
     },
     {
       "pdf_page": 7,
@@ -178,8 +180,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-7",
       "markdown_lines": [
-        187,
-        278
+        108,
+        109
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -190,8 +192,8 @@
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
-      "furniture_lines_removed": 3,
-      "content_sha256": "6930c3a4fbade8aef1eff97e5ead6c28055cf2250d95b37b8ea76dc7c1cf6e8b"
+      "furniture_lines_removed": 43,
+      "content_sha256": "e0aeeef84ada60f9f2d3a342568c202fb7adeb89f746994ae6bbef7e02acbe2b"
     },
     {
       "pdf_page": 8,
@@ -199,8 +201,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-8",
       "markdown_lines": [
-        279,
-        326
+        110,
+        111
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -211,8 +213,8 @@
       "ocr_words_inserted": 0,
       "repaired_words": 0,
       "gaps": 0,
-      "furniture_lines_removed": 2,
-      "content_sha256": "8d2febac705ed55fc167e6e1cafa44d2c5bd05d70c39c8d1373bb13ed76d931e"
+      "furniture_lines_removed": 23,
+      "content_sha256": "f092bc9f04c2c515ae47ffbd3c6d5348d8399476276cf7f5cfc44b35a1f12438"
     },
     {
       "pdf_page": 9,
@@ -220,8 +222,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-9",
       "markdown_lines": [
-        327,
-        337
+        112,
+        124
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -241,10 +243,10 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-10",
       "markdown_lines": [
-        337,
-        342
+        124,
+        131
       ],
-      "text_source": "native",
+      "text_source": "mixed",
       "reader": "second",
       "ocr_checked": true,
       "ocr_agreement": 0.971,
@@ -254,7 +256,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 2,
-      "content_sha256": "495848a888d743ea63eba48816d3b4da7a945405cf4649ddaf8c7f486b6eb29c"
+      "content_sha256": "0d8a320b610ce7b92f98fab1db2450a8e33a73f3aa117dd46c64206c59a916df"
     },
     {
       "pdf_page": 11,
@@ -262,8 +264,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-11",
       "markdown_lines": [
-        343,
-        355
+        132,
+        146
       ],
       "text_source": "native",
       "reader": "second",
@@ -283,8 +285,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-12",
       "markdown_lines": [
-        355,
-        362
+        146,
+        153
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -304,8 +306,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-13",
       "markdown_lines": [
-        363,
-        398
+        154,
+        189
       ],
       "text_source": "native",
       "reader": "second",
@@ -325,8 +327,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-14",
       "markdown_lines": [
-        399,
-        430
+        190,
+        225
       ],
       "text_source": "native",
       "reader": "second",
@@ -346,8 +348,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-15",
       "markdown_lines": [
-        431,
-        468
+        226,
+        263
       ],
       "text_source": "native",
       "reader": "second",
@@ -367,8 +369,8 @@
       "printed_label_source": "inferred-offset",
       "anchor": "#page-16",
       "markdown_lines": [
-        469,
-        470
+        264,
+        265
       ],
       "text_source": "empty",
       "reader": "primary",
@@ -388,8 +390,8 @@
       "printed_label_source": "inferred-offset",
       "anchor": "#page-17",
       "markdown_lines": [
-        471,
-        480
+        266,
+        273
       ],
       "text_source": "native",
       "reader": "primary",
@@ -401,7 +403,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 0,
-      "content_sha256": "ba26afc20cebb4a4c79bc3930e40d67b40ca02f9e3276e37fecd1a02d1ef188f"
+      "content_sha256": "e20032830c8a5893e52fd092ee09b2d83fffdca849ae75a66ba292b785f14532"
     },
     {
       "pdf_page": 18,
@@ -409,8 +411,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-18",
       "markdown_lines": [
-        481,
-        514
+        274,
+        305
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -422,7 +424,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 2,
-      "content_sha256": "5c769670e607ff297e47b64ceaea2285fdafa9c9b1a2be5c06e1d9cc6bdece31"
+      "content_sha256": "804c915e62ada3836a898e653b51a6522ae1a77dd93f356c4b2d8db6803c9f5f"
     },
     {
       "pdf_page": 19,
@@ -430,8 +432,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-19",
       "markdown_lines": [
-        515,
-        536
+        306,
+        327
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -451,8 +453,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-20",
       "markdown_lines": [
-        537,
-        554
+        328,
+        345
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -472,8 +474,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-21",
       "markdown_lines": [
-        555,
-        578
+        346,
+        367
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -485,7 +487,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 3,
-      "content_sha256": "171673b14b05f5f36a6a00dcc6be10025d75dc74ad4b26bcb754f3e1d010e665"
+      "content_sha256": "7290a56f3acb9c774c93b619e14e19ea38017def19ebb0081cd7454894a7214c"
     },
     {
       "pdf_page": 22,
@@ -493,8 +495,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-22",
       "markdown_lines": [
-        579,
-        602
+        368,
+        389
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -506,7 +508,7 @@
       "repaired_words": 0,
       "gaps": 0,
       "furniture_lines_removed": 2,
-      "content_sha256": "758faa0b5cd707ef866604a4038250714863516491e8a1dc6a64aa356936542a"
+      "content_sha256": "678888d186011a49e2185a0c37a74f54785afd8b1ab3180365b77f7b68ffb3f3"
     },
     {
       "pdf_page": 23,
@@ -514,8 +516,8 @@
       "printed_label_source": "printed-folio",
       "anchor": "#page-23",
       "markdown_lines": [
-        603,
-        630
+        390,
+        417
       ],
       "text_source": "native-repaired",
       "reader": "second",
@@ -535,8 +537,8 @@
       "printed_label_source": "inferred-offset",
       "anchor": "#page-24",
       "markdown_lines": [
-        631,
-        632
+        418,
+        419
       ],
       "text_source": "empty",
       "reader": "primary",
@@ -563,358 +565,22 @@
       "anchor": "#h1",
       "pdf_pages": [
         2,
-        6
+        5
       ],
       "printed_pages": [
         null,
-        "6"
+        "5"
       ],
       "markdown_lines": [
-        61,
-        92
+        68,
+        113
       ],
-      "heading_line": 63,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "subtopic3",
-      "title": "المطلب الثالث: التعويض في القانون الإداري",
-      "level": 2,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": null,
-      "anchor": "#subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        93,
-        124
-      ],
-      "heading_line": 95,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "topic1",
-      "title": "المبحث الأول: الخطأ الإداري",
-      "level": 2,
-      "kind": "division",
-      "code": "topic",
-      "number": null,
-      "parent_id": null,
-      "anchor": "#topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        125,
-        160
-      ],
-      "heading_line": 127,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2",
-      "title": "الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض 41",
-      "level": 2,
-      "kind": "division",
-      "code": "ch",
-      "number": null,
-      "parent_id": null,
-      "anchor": "#ch2",
-      "pdf_pages": [
-        6,
-        8
-      ],
-      "printed_pages": [
-        "6",
-        "8"
-      ],
-      "markdown_lines": [
-        161,
-        292
-      ],
-      "heading_line": 163,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2",
-      "title": "المبحث الثاني: مفهوم التعويض في الفقه الإسلامي وتطبيقاته 30",
-      "level": 3,
-      "kind": "division",
-      "code": "topic",
-      "number": null,
-      "parent_id": "ch2",
-      "anchor": "#ch2-topic2",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        169,
-        172
-      ],
-      "heading_line": 171,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup2",
-      "title": "المبحث الثاني: أهمية دعوى التعويض في قضاء ديوان المظالم",
-      "level": 3,
-      "kind": "division",
-      "code": "topic",
-      "number": null,
-      "parent_id": "ch2",
-      "anchor": "#ch2-topic2-dup2",
-      "pdf_pages": [
-        6,
-        7
-      ],
-      "printed_pages": [
-        "6",
-        "7"
-      ],
-      "markdown_lines": [
-        173,
-        204
-      ],
-      "heading_line": 175,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup2-subtopic2",
-      "title": "المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic2-dup2",
-      "anchor": "#ch2-topic2-dup2-subtopic2",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        179,
-        182
-      ],
-      "heading_line": 181,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup2-subtopic3",
-      "title": "المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic2-dup2",
-      "anchor": "#ch2-topic2-dup2-subtopic3",
-      "pdf_pages": [
-        6,
-        7
-      ],
-      "printed_pages": [
-        "6",
-        "7"
-      ],
-      "markdown_lines": [
-        183,
-        190
-      ],
-      "heading_line": 185,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup2-subtopic2-dup2",
-      "title": "المطلب الثاني: صور الخطأ الإداري",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic2-dup2",
-      "anchor": "#ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        191,
-        204
-      ],
-      "heading_line": 193,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup3",
-      "title": "المبحث الثاني: الضرر",
-      "level": 3,
-      "kind": "division",
-      "code": "topic",
-      "number": null,
-      "parent_id": "ch2",
-      "anchor": "#ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        205,
-        252
-      ],
-      "heading_line": 207,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic2-dup3-subtopic2",
-      "title": "المطلب الثاني: شروط الضرر محل التعويض 60",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic2-dup3",
-      "anchor": "#ch2-topic2-dup3-subtopic2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        247,
-        252
-      ],
-      "heading_line": 249,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic3",
-      "title": "المبحث الثالث: العلاقة السببية ومسؤولية الإدارة بدون خطأ 64",
-      "level": 3,
-      "kind": "division",
-      "code": "topic",
-      "number": null,
-      "parent_id": "ch2",
-      "anchor": "#ch2-topic3",
-      "pdf_pages": [
-        7,
-        8
-      ],
-      "printed_pages": [
-        "7",
-        "8"
-      ],
-      "markdown_lines": [
-        253,
-        292
-      ],
-      "heading_line": 255,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic3-subtopic2",
-      "title": "المطلب الثاني: نقض الرابطة السببية والسبب الأجنبي في المسؤولية",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic3",
-      "anchor": "#ch2-topic3-subtopic2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        271,
-        274
-      ],
-      "heading_line": 273,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic3-subtopic3",
-      "title": "المطلب الثالث: المسؤولية الإدارية القائمة على تحمل المخاطر (التبعة)",
-      "level": 4,
-      "kind": "division",
-      "code": "subtopic",
-      "number": null,
-      "parent_id": "ch2-topic3",
-      "anchor": "#ch2-topic3-subtopic3",
-      "pdf_pages": [
-        7,
-        8
-      ],
-      "printed_pages": [
-        "7",
-        "8"
-      ],
-      "markdown_lines": [
-        275,
-        292
-      ],
-      "heading_line": 277,
-      "heading_source": "text-layer"
-    },
-    {
-      "id": "ch2-topic3-subtopic3-h1",
-      "title": "خلاصة",
-      "level": 5,
-      "kind": "division",
-      "code": "h",
-      "number": null,
-      "parent_id": "ch2-topic3-subtopic3",
-      "anchor": "#ch2-topic3-subtopic3-h1",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        289,
-        292
-      ],
-      "heading_line": 291,
+      "heading_line": 70,
       "heading_source": "text-layer"
     },
     {
       "id": "h2",
-      "title": "خاتمة",
+      "title": "مقدمة الجمعية",
       "level": 2,
       "kind": "division",
       "code": "h",
@@ -922,53 +588,53 @@
       "parent_id": null,
       "anchor": "#h2",
       "pdf_pages": [
-        8,
-        8
+        9,
+        10
       ],
       "printed_pages": [
-        "8",
-        "8"
+        "9",
+        "10"
       ],
       "markdown_lines": [
-        293,
-        322
+        114,
+        133
       ],
-      "heading_line": 295,
+      "heading_line": 116,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic4",
-      "title": "المطلب الرابع: ضوابط تقدير التعويض وسلطة المحكمة في",
+      "id": "h3",
+      "title": "المقدمة",
       "level": 2,
       "kind": "division",
-      "code": "subtopic",
+      "code": "h",
       "number": null,
       "parent_id": null,
-      "anchor": "#subtopic4",
+      "anchor": "#h3",
       "pdf_pages": [
-        8,
+        11,
         13
       ],
       "printed_pages": [
-        "8",
+        "11",
         "13"
       ],
       "markdown_lines": [
-        323,
-        386
+        134,
+        177
       ],
-      "heading_line": 325,
+      "heading_line": 136,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic4-h1",
+      "id": "h3-h1",
       "title": "خطة البحث",
       "level": 3,
       "kind": "division",
       "code": "h",
       "number": null,
-      "parent_id": "subtopic4",
-      "anchor": "#subtopic4-h1",
+      "parent_id": "h3",
+      "anchor": "#h3-h1",
       "pdf_pages": [
         13,
         13
@@ -978,10 +644,10 @@
         "13"
       ],
       "markdown_lines": [
-        365,
-        386
+        156,
+        177
       ],
-      "heading_line": 367,
+      "heading_line": 158,
       "heading_source": "text-layer"
     },
     {
@@ -1002,21 +668,21 @@
         "14"
       ],
       "markdown_lines": [
-        387,
-        414
+        178,
+        209
       ],
-      "heading_line": 389,
+      "heading_line": 180,
       "heading_source": "text-layer"
     },
     {
-      "id": "ch2-dup2",
+      "id": "ch2",
       "title": "الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض",
       "level": 2,
       "kind": "division",
       "code": "ch",
       "number": null,
       "parent_id": null,
-      "anchor": "#ch2-dup2",
+      "anchor": "#ch2",
       "pdf_pages": [
         14,
         15
@@ -1026,39 +692,63 @@
         "15"
       ],
       "markdown_lines": [
-        415,
-        456
+        210,
+        251
       ],
-      "heading_line": 417,
+      "heading_line": 212,
       "heading_source": "text-layer"
     },
     {
-      "id": "h3",
+      "id": "h4",
       "title": "الخاتمة",
       "level": 2,
       "kind": "division",
       "code": "h",
       "number": null,
       "parent_id": null,
-      "anchor": "#h3",
+      "anchor": "#h4",
       "pdf_pages": [
         15,
-        17
+        15
       ],
       "printed_pages": [
         "15",
+        "15"
+      ],
+      "markdown_lines": [
+        252,
+        267
+      ],
+      "heading_line": 254,
+      "heading_source": "text-layer"
+    },
+    {
+      "id": "h5",
+      "title": "التمهيد (المفاهيم الأساسية) تعريف الحماية القضائية للمتضرر في القضاء الإداري السعودي",
+      "level": 2,
+      "kind": "division",
+      "code": "h",
+      "number": null,
+      "parent_id": null,
+      "anchor": "#h5",
+      "pdf_pages": [
+        17,
+        17
+      ],
+      "printed_pages": [
+        "17",
         "17"
       ],
       "markdown_lines": [
-        457,
-        482
+        268,
+        275
       ],
-      "heading_line": 459,
+      "heading_line": 270,
       "heading_source": "text-layer"
     },
     {
       "id": "subtopic1",
-      "title": "المطلب الأول",
+      "title": "المطلب الأول الحماية القضائية",
       "level": 2,
       "kind": "division",
       "code": "subtopic",
@@ -1074,10 +764,10 @@
         "20"
       ],
       "markdown_lines": [
-        483,
-        556
+        276,
+        347
       ],
-      "heading_line": 485,
+      "heading_line": 278,
       "heading_source": "text-layer"
     },
     {
@@ -1098,10 +788,10 @@
         "18"
       ],
       "markdown_lines": [
-        489,
-        500
+        280,
+        291
       ],
-      "heading_line": 491,
+      "heading_line": 282,
       "heading_source": "text-layer"
     },
     {
@@ -1122,10 +812,10 @@
         "19"
       ],
       "markdown_lines": [
-        501,
-        538
+        292,
+        329
       ],
-      "heading_line": 503,
+      "heading_line": 294,
       "heading_source": "text-layer"
     },
     {
@@ -1146,10 +836,10 @@
         "20"
       ],
       "markdown_lines": [
-        539,
-        556
+        330,
+        347
       ],
-      "heading_line": 541,
+      "heading_line": 332,
       "heading_source": "text-layer"
     },
     {
@@ -1170,15 +860,15 @@
         "20"
       ],
       "markdown_lines": [
-        547,
-        556
+        338,
+        347
       ],
-      "heading_line": 549,
+      "heading_line": 340,
       "heading_source": "text-layer"
     },
     {
       "id": "subtopic2",
-      "title": "المطلب الثاني",
+      "title": "المطلب الثاني تعريف الضرر",
       "level": 2,
       "kind": "division",
       "code": "subtopic",
@@ -1194,10 +884,10 @@
         "21"
       ],
       "markdown_lines": [
-        557,
-        580
+        348,
+        369
       ],
-      "heading_line": 559,
+      "heading_line": 350,
       "heading_source": "text-layer"
     },
     {
@@ -1218,10 +908,10 @@
         "21"
       ],
       "markdown_lines": [
-        563,
-        570
+        352,
+        359
       ],
-      "heading_line": 565,
+      "heading_line": 354,
       "heading_source": "text-layer"
     },
     {
@@ -1242,21 +932,21 @@
         "21"
       ],
       "markdown_lines": [
-        571,
-        580
+        360,
+        369
       ],
-      "heading_line": 573,
+      "heading_line": 362,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic3-dup2",
-      "title": "المطلب الثالث",
+      "id": "subtopic3",
+      "title": "المطلب الثالث تعريف الدعوى الإدارية والتعويض ودعوى التعويض",
       "level": 2,
       "kind": "division",
       "code": "subtopic",
       "number": null,
       "parent_id": null,
-      "anchor": "#subtopic3-dup2",
+      "anchor": "#subtopic3",
       "pdf_pages": [
         22,
         23
@@ -1266,21 +956,21 @@
         "23"
       ],
       "markdown_lines": [
-        581,
-        632
+        370,
+        419
       ],
-      "heading_line": 583,
+      "heading_line": 372,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic3-dup2-h1",
+      "id": "subtopic3-h1",
       "title": "أولًا: تعريف الدعوى لغة واصطلاحاً",
       "level": 3,
       "kind": "division",
       "code": "h",
       "number": null,
-      "parent_id": "subtopic3-dup2",
-      "anchor": "#subtopic3-dup2-h1",
+      "parent_id": "subtopic3",
+      "anchor": "#subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -1290,21 +980,21 @@
         "22"
       ],
       "markdown_lines": [
-        587,
-        604
+        374,
+        391
       ],
-      "heading_line": 589,
+      "heading_line": 376,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic3-dup2-h2",
+      "id": "subtopic3-h2",
       "title": "ثانياً تعريف التعويض لغة واصطلاحاً",
       "level": 3,
       "kind": "division",
       "code": "h",
       "number": null,
-      "parent_id": "subtopic3-dup2",
-      "anchor": "#subtopic3-dup2-h2",
+      "parent_id": "subtopic3",
+      "anchor": "#subtopic3-h2",
       "pdf_pages": [
         23,
         23
@@ -1314,21 +1004,21 @@
         "23"
       ],
       "markdown_lines": [
-        605,
-        632
+        392,
+        419
       ],
-      "heading_line": 607,
+      "heading_line": 394,
       "heading_source": "text-layer"
     },
     {
-      "id": "subtopic3-dup2-h2-h1",
+      "id": "subtopic3-h2-h1",
       "title": "ثالثاً: تعريف دعوى التعويض في القضاء الإداري",
       "level": 4,
       "kind": "division",
       "code": "h",
       "number": null,
-      "parent_id": "subtopic3-dup2-h2",
-      "anchor": "#subtopic3-dup2-h2-h1",
+      "parent_id": "subtopic3-h2",
+      "anchor": "#subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -1338,10 +1028,10 @@
         "23"
       ],
       "markdown_lines": [
-        617,
-        632
+        404,
+        419
       ],
-      "heading_line": 619,
+      "heading_line": 406,
       "heading_source": "text-layer"
     }
   ],
@@ -1356,94 +1046,174 @@
       ],
       "printed_pages": null,
       "markdown_lines": [
-        57,
-        57
+        44,
+        44
       ],
-      "text_source": "native",
-      "sha256": "1253e9373e781b7500266caa55150e08e210bc8cd8cc70d89985e3600155e860"
+      "text_source": "transcribed",
+      "sha256": "1567a86f0181897b35f928ed465f6f392635567fa5473ff3646ea152d311d378"
     },
     {
       "id": "b2",
       "kind": "paragraph",
-      "section_id": "h1",
+      "section_id": null,
       "pdf_pages": [
-        2,
-        2
+        1,
+        1
       ],
       "printed_pages": null,
       "markdown_lines": [
-        65,
-        65
+        46,
+        46
       ],
-      "text_source": "native",
-      "sha256": "b34b03af37794ab882d6a49821634d7d684db20e4cfb24c8f35adb0778317624"
+      "text_source": "transcribed",
+      "sha256": "4218c7dd397cc954f715e64c6fe2fb50e5a6859c7a383971e4b4311825b10e59"
     },
     {
       "id": "b3",
       "kind": "paragraph",
-      "section_id": "h1",
+      "section_id": null,
       "pdf_pages": [
-        2,
-        2
+        1,
+        1
       ],
       "printed_pages": null,
       "markdown_lines": [
-        67,
-        67
+        48,
+        48
       ],
-      "text_source": "native",
-      "sha256": "11e327e77693bbe03324d0d159e65e05ebd06190e9994e61c45e527137314369"
+      "text_source": "transcribed",
+      "sha256": "1657f690198ad673c8d96e3fb1699f8e2596ced3b3964393e1adc3d89d520121"
     },
     {
       "id": "b4",
       "kind": "paragraph",
-      "section_id": "h1",
+      "section_id": null,
       "pdf_pages": [
-        2,
-        2
+        1,
+        1
       ],
       "printed_pages": null,
       "markdown_lines": [
-        69,
-        69
+        50,
+        50
       ],
-      "text_source": "native",
-      "sha256": "978daa72a586b5c988805965ede24e0f90e4579355c8eed7c1139fd470de131d"
+      "text_source": "transcribed",
+      "sha256": "6bcc6ba8f362181829fddf9a97dc527ba769cabfb15e3648dd930981db29e8bf"
     },
     {
       "id": "b5",
       "kind": "paragraph",
-      "section_id": "h1",
+      "section_id": null,
       "pdf_pages": [
-        2,
-        2
+        1,
+        1
       ],
       "printed_pages": null,
       "markdown_lines": [
-        71,
-        71
+        52,
+        52
       ],
-      "text_source": "native",
-      "sha256": "743092750f6036b861e88b8455ed3bebf32c7c6b4f0ca3f4b250c1ff7400253a"
+      "text_source": "transcribed",
+      "sha256": "bfc859bc4ee3584675e8671f199aeedc9c749b2de981c5e5317c2fb16db4fe2f"
     },
     {
       "id": "b6",
       "kind": "paragraph",
-      "section_id": "h1",
+      "section_id": null,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        54,
+        54
+      ],
+      "text_source": "transcribed",
+      "sha256": "5da999bea85e5462ca35f03f8b70bc55f0d4df3f695ce40a2a9fc2a64966bd32"
+    },
+    {
+      "id": "b7",
+      "kind": "paragraph",
+      "section_id": null,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        56,
+        56
+      ],
+      "text_source": "transcribed",
+      "sha256": "b324a0b23c68ee6a4bc500295250bd1dc741ad4a16da2934f6e493cd20495083"
+    },
+    {
+      "id": "b8",
+      "kind": "paragraph",
+      "section_id": null,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        58,
+        58
+      ],
+      "text_source": "transcribed",
+      "sha256": "c58203280a2b83744a459e4eacd9ca9f7c925b0ff5497565ec4759b20658f9fd"
+    },
+    {
+      "id": "b9",
+      "kind": "paragraph",
+      "section_id": null,
       "pdf_pages": [
         2,
         2
       ],
       "printed_pages": null,
       "markdown_lines": [
-        73,
-        73
+        62,
+        62
       ],
-      "text_source": "native",
-      "sha256": "9be2587e60f7020fb9e917d0872eaafd05dbeb76fd548232ea39556353a909c9"
+      "text_source": "transcribed",
+      "sha256": "d9f82efb647582046ff8a8c0d6a59a5e32767e2e8d7e113df096aef3b79794ce"
     },
     {
-      "id": "b7",
+      "id": "b10",
+      "kind": "paragraph",
+      "section_id": null,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        64,
+        64
+      ],
+      "text_source": "transcribed",
+      "sha256": "01be4469f13f82b8c189a35a845d20a2a4a1fd19de0548dd97da7592810151f0"
+    },
+    {
+      "id": "b11",
+      "kind": "paragraph",
+      "section_id": null,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        66,
+        66
+      ],
+      "text_source": "transcribed",
+      "sha256": "263be30f717f54f15c78d4c459c52943c28800ffe84f400da80f2ebd57be0225"
+    },
+    {
+      "id": "b12",
       "kind": "paragraph",
       "section_id": "h1",
       "pdf_pages": [
@@ -1452,14 +1222,94 @@
       ],
       "printed_pages": null,
       "markdown_lines": [
-        75,
-        75
+        72,
+        72
       ],
-      "text_source": "native",
-      "sha256": "5cb2a21782d68c619ce937dcf22ca04ec5d1f6e2cfded49d75e1930fa9440df1"
+      "text_source": "transcribed",
+      "sha256": "1567a86f0181897b35f928ed465f6f392635567fa5473ff3646ea152d311d378"
     },
     {
-      "id": "b8",
+      "id": "b13",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        74,
+        74
+      ],
+      "text_source": "transcribed",
+      "sha256": "4218c7dd397cc954f715e64c6fe2fb50e5a6859c7a383971e4b4311825b10e59"
+    },
+    {
+      "id": "b14",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        76,
+        76
+      ],
+      "text_source": "transcribed",
+      "sha256": "00b052325e585f6cbf22170d2a80ca64427e941437b5a512a16cb079dbf5538c"
+    },
+    {
+      "id": "b15",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        78,
+        78
+      ],
+      "text_source": "native",
+      "sha256": "846f4e56387a42bd97c374d19a9ca81b38d7b2b80db855821a212c3b503591e9"
+    },
+    {
+      "id": "b16",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        80,
+        80
+      ],
+      "text_source": "native",
+      "sha256": "90b35d81dfa1ed85f3259fd608422a481f534a00b286e1713dcbf111ce86fe7b"
+    },
+    {
+      "id": "b17",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        82,
+        82
+      ],
+      "text_source": "native",
+      "sha256": "f586828180ffd7b8f9d473778d710a64cbec512843dfc53d414cd5a45cd837bf"
+    },
+    {
+      "id": "b18",
       "kind": "paragraph",
       "section_id": "h1",
       "pdf_pages": [
@@ -1468,14 +1318,110 @@
       ],
       "printed_pages": null,
       "markdown_lines": [
-        79,
-        79
+        86,
+        86
       ],
-      "text_source": "native",
-      "sha256": "1253e9373e781b7500266caa55150e08e210bc8cd8cc70d89985e3600155e860"
+      "text_source": "transcribed",
+      "sha256": "4218c7dd397cc954f715e64c6fe2fb50e5a6859c7a383971e4b4311825b10e59"
     },
     {
-      "id": "b9",
+      "id": "b19",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        88,
+        88
+      ],
+      "text_source": "transcribed",
+      "sha256": "1657f690198ad673c8d96e3fb1699f8e2596ced3b3964393e1adc3d89d520121"
+    },
+    {
+      "id": "b20",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        90,
+        90
+      ],
+      "text_source": "transcribed",
+      "sha256": "6bcc6ba8f362181829fddf9a97dc527ba769cabfb15e3648dd930981db29e8bf"
+    },
+    {
+      "id": "b21",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        92,
+        92
+      ],
+      "text_source": "transcribed",
+      "sha256": "bfc859bc4ee3584675e8671f199aeedc9c749b2de981c5e5317c2fb16db4fe2f"
+    },
+    {
+      "id": "b22",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        94,
+        94
+      ],
+      "text_source": "transcribed",
+      "sha256": "5da999bea85e5462ca35f03f8b70bc55f0d4df3f695ce40a2a9fc2a64966bd32"
+    },
+    {
+      "id": "b23",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        96,
+        96
+      ],
+      "text_source": "transcribed",
+      "sha256": "b324a0b23c68ee6a4bc500295250bd1dc741ad4a16da2934f6e493cd20495083"
+    },
+    {
+      "id": "b24",
+      "kind": "paragraph",
+      "section_id": "h1",
+      "pdf_pages": [
+        3,
+        3
+      ],
+      "printed_pages": null,
+      "markdown_lines": [
+        98,
+        98
+      ],
+      "text_source": "transcribed",
+      "sha256": "c58203280a2b83744a459e4eacd9ca9f7c925b0ff5497565ec4759b20658f9fd"
+    },
+    {
+      "id": "b25",
       "kind": "paragraph",
       "section_id": "h1",
       "pdf_pages": [
@@ -1484,1631 +1430,16 @@
       ],
       "printed_pages": null,
       "markdown_lines": [
-        83,
-        83
+        102,
+        102
       ],
       "text_source": "repaired",
       "sha256": "4221505b325b11ca88a84d2a210011f9c2bec66edbf359787397239679abb3f0"
     },
     {
-      "id": "b10",
-      "kind": "paragraph",
-      "section_id": "h1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        89,
-        89
-      ],
-      "text_source": "native",
-      "sha256": "d5e6e8a317e94f59b8d57bd0a7939c8e7c8ff28d593c573a94ae2fdf6ce6f339"
-    },
-    {
-      "id": "b11",
-      "kind": "paragraph",
-      "section_id": "h1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        91,
-        91
-      ],
-      "text_source": "native",
-      "sha256": "3fbcff4472e345c3d2c0db685a00b27b8aa9b196b286615ae0532aaed9d59d9f"
-    },
-    {
-      "id": "b12",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        97,
-        97
-      ],
-      "text_source": "native",
-      "sha256": "020921a5fce4ab1442322a977c37e5094a9566e37cdf91a2905d0b692781fb04"
-    },
-    {
-      "id": "b13",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        99,
-        99
-      ],
-      "text_source": "native",
-      "sha256": "593df4f7a2273c192e2f32f5da3fbde06a8b81ce0e8c98d76753bd3258193875"
-    },
-    {
-      "id": "b14",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        101,
-        101
-      ],
-      "text_source": "native",
-      "sha256": "6859424541daeeaab6a0d2d5a364102853a5953c6e499c871936ec71797285e5"
-    },
-    {
-      "id": "b15",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        103,
-        103
-      ],
-      "text_source": "native",
-      "sha256": "ff2919e4e8eb823b562028827b5ebc191b158aabf0a677ab2014ba9b27d26833"
-    },
-    {
-      "id": "b16",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        105,
-        105
-      ],
-      "text_source": "native",
-      "sha256": "f4e1ea796b64d83bc6d76f04f46f665e608fe39dddac7b1367be7ee24db6b4c8"
-    },
-    {
-      "id": "b17",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        107,
-        107
-      ],
-      "text_source": "native",
-      "sha256": "9d861bb4d0b37e36bdbb80d7ad83cfc1d865a92246c4b2c00bfcd41fb7da976d"
-    },
-    {
-      "id": "b18",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        109,
-        109
-      ],
-      "text_source": "native",
-      "sha256": "2a4e3ef2e5c72fcc38c5394b3f7da17a7067c0d64ccd72f8cf80349556b583f7"
-    },
-    {
-      "id": "b19",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        111,
-        111
-      ],
-      "text_source": "native",
-      "sha256": "53e4cf0a20ef2462ff46a16067cdbc5507afc636e6984fd2359c287cf943297d"
-    },
-    {
-      "id": "b20",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        113,
-        113
-      ],
-      "text_source": "native",
-      "sha256": "593df4f7a2273c192e2f32f5da3fbde06a8b81ce0e8c98d76753bd3258193875"
-    },
-    {
-      "id": "b21",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        115,
-        115
-      ],
-      "text_source": "repaired",
-      "sha256": "62c61e655690c9d79416208ef8e29df90b06b76dc4e04b65a6ad8783340144e4"
-    },
-    {
-      "id": "b22",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        117,
-        117
-      ],
-      "text_source": "native",
-      "sha256": "35e39de4c4a27f61e59bfb1ca361869a6ad9a7f93609b3db28f678b42fce0ce5"
-    },
-    {
-      "id": "b23",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        119,
-        119
-      ],
-      "text_source": "native",
-      "sha256": "1835ac90488e236f5381bdcc7d1ba05143973dcd0ecf38656bf80dec314f2e94"
-    },
-    {
-      "id": "b24",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        121,
-        121
-      ],
-      "text_source": "native",
-      "sha256": "f8f9a3e2d3e1403ea56abcaf0710546e4264ada2c8fe4f6444ba494712b70c7f"
-    },
-    {
-      "id": "b25",
-      "kind": "paragraph",
-      "section_id": "subtopic3",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        123,
-        123
-      ],
-      "text_source": "native",
-      "sha256": "60f43088d2bae93e19d90d139c6d37427705975bbff187b98a029c05744874b1"
-    },
-    {
       "id": "b26",
       "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        129,
-        129
-      ],
-      "text_source": "native",
-      "sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
-    },
-    {
-      "id": "b27",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        131,
-        131
-      ],
-      "text_source": "native",
-      "sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
-    },
-    {
-      "id": "b28",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        133,
-        133
-      ],
-      "text_source": "native",
-      "sha256": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"
-    },
-    {
-      "id": "b29",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        135,
-        135
-      ],
-      "text_source": "native",
-      "sha256": "c6f3ac57944a531490cd39902d0f777715fd005efac9a30622d5f5205e7f6894"
-    },
-    {
-      "id": "b30",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        137,
-        137
-      ],
-      "text_source": "native",
-      "sha256": "76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269"
-    },
-    {
-      "id": "b31",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        139,
-        139
-      ],
-      "text_source": "native",
-      "sha256": "76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269"
-    },
-    {
-      "id": "b32",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        141,
-        141
-      ],
-      "text_source": "native",
-      "sha256": "76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269"
-    },
-    {
-      "id": "b33",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        143,
-        143
-      ],
-      "text_source": "native",
-      "sha256": "76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269"
-    },
-    {
-      "id": "b34",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        145,
-        145
-      ],
-      "text_source": "native",
-      "sha256": "7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25"
-    },
-    {
-      "id": "b35",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        147,
-        147
-      ],
-      "text_source": "native",
-      "sha256": "7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25"
-    },
-    {
-      "id": "b36",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        149,
-        149
-      ],
-      "text_source": "native",
-      "sha256": "7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25"
-    },
-    {
-      "id": "b37",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        151,
-        151
-      ],
-      "text_source": "native",
-      "sha256": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470"
-    },
-    {
-      "id": "b38",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        153,
-        153
-      ],
-      "text_source": "repaired",
-      "sha256": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470"
-    },
-    {
-      "id": "b39",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        155,
-        155
-      ],
-      "text_source": "native",
-      "sha256": "0b918943df0962bc7a1824c0555a389347b4febdc7cf9d1254406d80ce44e3f9"
-    },
-    {
-      "id": "b40",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        157,
-        157
-      ],
-      "text_source": "native",
-      "sha256": "0b918943df0962bc7a1824c0555a389347b4febdc7cf9d1254406d80ce44e3f9"
-    },
-    {
-      "id": "b41",
-      "kind": "paragraph",
-      "section_id": "topic1",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        159,
-        159
-      ],
-      "text_source": "native",
-      "sha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103"
-    },
-    {
-      "id": "b42",
-      "kind": "paragraph",
-      "section_id": "ch2",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        165,
-        165
-      ],
-      "text_source": "native",
-      "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
-    },
-    {
-      "id": "b43",
-      "kind": "paragraph",
-      "section_id": "ch2",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        167,
-        167
-      ],
-      "text_source": "native",
-      "sha256": "71ee45a3c0db9a9865f7313dd3372cf60dca6479d46261f3542eb9346e4a04d6"
-    },
-    {
-      "id": "b44",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2",
-      "pdf_pages": [
-        6,
-        6
-      ],
-      "printed_pages": [
-        "6",
-        "6"
-      ],
-      "markdown_lines": [
-        177,
-        177
-      ],
-      "text_source": "native",
-      "sha256": "a4256974839e1b547c3d73cb58679d9b1902ff14b9280f464b1c464142dc84b9"
-    },
-    {
-      "id": "b45",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        189,
-        189
-      ],
-      "text_source": "native",
-      "sha256": "dccc29cffbaf7182443820b1f9b1a67917fa4b4cbb2022d8bfda639452e1f49c"
-    },
-    {
-      "id": "b46",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        195,
-        195
-      ],
-      "text_source": "repaired",
-      "sha256": "6d09352b4b5eed4f279dab19e38b09f926a032bddbf46618e3fd18b7d4316bd3"
-    },
-    {
-      "id": "b47",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        197,
-        197
-      ],
-      "text_source": "native",
-      "sha256": "832c44e71bce9a6e00dfa430303c97217fb9a01a986c72cebf7d2b996811e68f"
-    },
-    {
-      "id": "b48",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        199,
-        199
-      ],
-      "text_source": "native",
-      "sha256": "a1a295a7ba5c726d06e284850af4bbced593600e63929f59a409cf4dce19865f"
-    },
-    {
-      "id": "b49",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        201,
-        201
-      ],
-      "text_source": "native",
-      "sha256": "0466831a0a3bc61c003635ec2cb0231534718fbc59e9fa30649a6a1c184f5128"
-    },
-    {
-      "id": "b50",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup2-subtopic2-dup2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        203,
-        203
-      ],
-      "text_source": "native",
-      "sha256": "73d9e5069bbdaa2dc19ba45efa03e50fd32852df07552463aea8356c48efd59d"
-    },
-    {
-      "id": "b51",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        209,
-        209
-      ],
-      "text_source": "native",
-      "sha256": "b01826e07374fc36b1a6c648edc7207e06aa3da06fb6a90f40fb672b72afb688"
-    },
-    {
-      "id": "b52",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        211,
-        211
-      ],
-      "text_source": "native",
-      "sha256": "f012d7d260ceac92c8a70fdde28da37029d62a907d88703b33d07a0956834ddc"
-    },
-    {
-      "id": "b53",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        213,
-        213
-      ],
-      "text_source": "native",
-      "sha256": "06d0028fe8b5646977b27657bfc50bcdce352ac79a377ed782efd15b339f380e"
-    },
-    {
-      "id": "b54",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        215,
-        215
-      ],
-      "text_source": "native",
-      "sha256": "f9d4bb9c4aa43aed13169f34abb25e24c4b908da8c043a105ab8d284b3501d4b"
-    },
-    {
-      "id": "b55",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        217,
-        217
-      ],
-      "text_source": "repaired",
-      "sha256": "c4c1c9625c849a73159aff57c92c3ccbb388dc135210a82e1f6031d131a29ee2"
-    },
-    {
-      "id": "b56",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        219,
-        219
-      ],
-      "text_source": "native",
-      "sha256": "4a447d2b5043b89777bf2c8ac0c158174e8a3909470ec7c270f807cce212c4d2"
-    },
-    {
-      "id": "b57",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        221,
-        221
-      ],
-      "text_source": "native",
-      "sha256": "5e17b540ce39232a4ff12bdf9d934a386375c2fb3a41d2e17bd681be5dc84085"
-    },
-    {
-      "id": "b58",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        223,
-        223
-      ],
-      "text_source": "native",
-      "sha256": "4f1c7512d9efa8f4fabc4c39aee33e1d1ad8a6b22232191d97c91075003b821e"
-    },
-    {
-      "id": "b59",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        225,
-        225
-      ],
-      "text_source": "native",
-      "sha256": "d57491861a8b1eb88e7b8c8776e08fb17b947ecc482e881f8c8c87d355b30dc5"
-    },
-    {
-      "id": "b60",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        227,
-        227
-      ],
-      "text_source": "native",
-      "sha256": "71ee45a3c0db9a9865f7313dd3372cf60dca6479d46261f3542eb9346e4a04d6"
-    },
-    {
-      "id": "b61",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        229,
-        229
-      ],
-      "text_source": "native",
-      "sha256": "25fc0e7096fc653718202dc30b0c580b8ab87eac11a700cba03a7c021bc35b0c"
-    },
-    {
-      "id": "b62",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        231,
-        231
-      ],
-      "text_source": "repaired",
-      "sha256": "25fc0e7096fc653718202dc30b0c580b8ab87eac11a700cba03a7c021bc35b0c"
-    },
-    {
-      "id": "b63",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        233,
-        233
-      ],
-      "text_source": "native",
-      "sha256": "25fc0e7096fc653718202dc30b0c580b8ab87eac11a700cba03a7c021bc35b0c"
-    },
-    {
-      "id": "b64",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        235,
-        235
-      ],
-      "text_source": "native",
-      "sha256": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
-    },
-    {
-      "id": "b65",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        237,
-        237
-      ],
-      "text_source": "native",
-      "sha256": "2858dcd1057d3eae7f7d5f782167e24b61153c01551450a628cee722509f6529"
-    },
-    {
-      "id": "b66",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        239,
-        239
-      ],
-      "text_source": "native",
-      "sha256": "2858dcd1057d3eae7f7d5f782167e24b61153c01551450a628cee722509f6529"
-    },
-    {
-      "id": "b67",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        241,
-        241
-      ],
-      "text_source": "native",
-      "sha256": "6208ef0f7750c111548cf90b6ea1d0d0a66f6bff40dbef07cb45ec436263c7d6"
-    },
-    {
-      "id": "b68",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        243,
-        243
-      ],
-      "text_source": "native",
-      "sha256": "6208ef0f7750c111548cf90b6ea1d0d0a66f6bff40dbef07cb45ec436263c7d6"
-    },
-    {
-      "id": "b69",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        245,
-        245
-      ],
-      "text_source": "native",
-      "sha256": "3e1e967e9b793e908f8eae83c74dba9bcccce6a5535b4b462bd9994537bfe15c"
-    },
-    {
-      "id": "b70",
-      "kind": "paragraph",
-      "section_id": "ch2-topic2-dup3-subtopic2",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        251,
-        251
-      ],
-      "text_source": "native",
-      "sha256": "05c3a15e035697ac3d7d782b568b93f7789cc129180658893180936bb9b07577"
-    },
-    {
-      "id": "b71",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        257,
-        257
-      ],
-      "text_source": "native",
-      "sha256": "a68b412c4282555f15546cf6e1fc42893b7e07f271557ceb021821098dd66c1b"
-    },
-    {
-      "id": "b72",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        259,
-        259
-      ],
-      "text_source": "native",
-      "sha256": "108c995b953c8a35561103e2014cf828eb654a99e310f87fab94c2f4b7d2a04f"
-    },
-    {
-      "id": "b73",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        261,
-        261
-      ],
-      "text_source": "repaired",
-      "sha256": "108c995b953c8a35561103e2014cf828eb654a99e310f87fab94c2f4b7d2a04f"
-    },
-    {
-      "id": "b74",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        263,
-        263
-      ],
-      "text_source": "native",
-      "sha256": "3ada92f28b4ceda38562ebf047c6ff05400d4c572352a1142eedfef67d21e662"
-    },
-    {
-      "id": "b75",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        265,
-        265
-      ],
-      "text_source": "native",
-      "sha256": "3ada92f28b4ceda38562ebf047c6ff05400d4c572352a1142eedfef67d21e662"
-    },
-    {
-      "id": "b76",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        267,
-        267
-      ],
-      "text_source": "native",
-      "sha256": "a21855da08cb102d1d217c53dc5824a3a795c1c1a44e971bf01ab9da3a2acbbf"
-    },
-    {
-      "id": "b77",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3",
-      "pdf_pages": [
-        7,
-        7
-      ],
-      "printed_pages": [
-        "7",
-        "7"
-      ],
-      "markdown_lines": [
-        269,
-        269
-      ],
-      "text_source": "native",
-      "sha256": "ff5a1ae012afa5d4c889c50ad427aaf545d31a4fac04ffc1c4d03d403ba4250a"
-    },
-    {
-      "id": "b78",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3-subtopic3",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        281,
-        281
-      ],
-      "text_source": "native",
-      "sha256": "059e4ea06ada346aae14e6d24bcfcf7c19d5c400e789d93ef17eaf31cd7eda39"
-    },
-    {
-      "id": "b79",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3-subtopic3",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        283,
-        283
-      ],
-      "text_source": "native",
-      "sha256": "a3fe12b4dba4224a16beef6f9538a5e3be27d4f51239cf0fc559363f07f4155f"
-    },
-    {
-      "id": "b80",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3-subtopic3",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        285,
-        285
-      ],
-      "text_source": "native",
-      "sha256": "3a3a1a9ede2135401b7bbe40e56ebf30b1d91f2ea99e51c18ac72452cbb808da"
-    },
-    {
-      "id": "b81",
-      "kind": "paragraph",
-      "section_id": "ch2-topic3-subtopic3",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        287,
-        287
-      ],
-      "text_source": "repaired",
-      "sha256": "c255e926f992179e34fcf36789b52dfca2d66a60568e5675b6ba7e9c7db13235"
-    },
-    {
-      "id": "b82",
-      "kind": "paragraph",
       "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        297,
-        297
-      ],
-      "text_source": "native",
-      "sha256": "b0c38a63c0cec384dca5fe5dd764d6a7d12d8398871c5735e7b5e55c33c7ea17"
-    },
-    {
-      "id": "b83",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        299,
-        299
-      ],
-      "text_source": "native",
-      "sha256": "09a72d406e86b35bd5c091e780a1cebb24256485a959286da1542367929b8cf4"
-    },
-    {
-      "id": "b84",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        301,
-        301
-      ],
-      "text_source": "native",
-      "sha256": "57ceddea37227613f205b9758f5477db14f6e022b3bc0f29b66900bf87b1bb73"
-    },
-    {
-      "id": "b85",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        303,
-        303
-      ],
-      "text_source": "native",
-      "sha256": "8722616204217eddb39e7df969e0698aed8e599ba62ed2de1ce49b03ade0fede"
-    },
-    {
-      "id": "b86",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        305,
-        305
-      ],
-      "text_source": "native",
-      "sha256": "f369cb89fc627e668987007d121ed1eacdc01db9e28f8bb26f358b7d8c4f08ac"
-    },
-    {
-      "id": "b87",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        307,
-        307
-      ],
-      "text_source": "native",
-      "sha256": "98a3ab7c340e8a033e7b37b6ef9428751581760af67bbab2b9e05d4964a8874a"
-    },
-    {
-      "id": "b88",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        309,
-        309
-      ],
-      "text_source": "repaired",
-      "sha256": "08a1ac08caf30ef898cb129eb366e8bb9b0ef0a449185ce719a119c9d33563ea"
-    },
-    {
-      "id": "b89",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        311,
-        311
-      ],
-      "text_source": "native",
-      "sha256": "a46e37632fa6ca51a13fe39a567b3c23b28c2f47d8af6be9bd63e030e214ba38"
-    },
-    {
-      "id": "b90",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        313,
-        313
-      ],
-      "text_source": "native",
-      "sha256": "bbb965ab0c80d6538cf2184babad2a564a010376712012bd07b0af92dcd3097d"
-    },
-    {
-      "id": "b91",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        315,
-        315
-      ],
-      "text_source": "native",
-      "sha256": "bbb965ab0c80d6538cf2184babad2a564a010376712012bd07b0af92dcd3097d"
-    },
-    {
-      "id": "b92",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        317,
-        317
-      ],
-      "text_source": "native",
-      "sha256": "b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc"
-    },
-    {
-      "id": "b93",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        319,
-        319
-      ],
-      "text_source": "native",
-      "sha256": "434c9b5ae514646bbd91b50032ca579efec8f22bf0b4aac12e65997c418e0dd6"
-    },
-    {
-      "id": "b94",
-      "kind": "paragraph",
-      "section_id": "h2",
-      "pdf_pages": [
-        8,
-        8
-      ],
-      "printed_pages": [
-        "8",
-        "8"
-      ],
-      "markdown_lines": [
-        321,
-        321
-      ],
-      "text_source": "native",
-      "sha256": "f2121c877659a71bb98bdb7e45cbcfc9ec7eb0bd35e32075c3ca123d6828c08a"
-    },
-    {
-      "id": "b95",
-      "kind": "paragraph",
-      "section_id": "subtopic4",
       "pdf_pages": [
         9,
         9
@@ -3118,35 +1449,16 @@
         "9"
       ],
       "markdown_lines": [
-        329,
-        329
-      ],
-      "text_source": "native",
-      "sha256": "fb5a699b517c6af2bbc2096cc4337dae303ac252dee6d5ac42e41f5b15500ffd"
-    },
-    {
-      "id": "b96",
-      "kind": "paragraph",
-      "section_id": "subtopic4",
-      "pdf_pages": [
-        9,
-        9
-      ],
-      "printed_pages": [
-        "9",
-        "9"
-      ],
-      "markdown_lines": [
-        331,
-        331
+        118,
+        118
       ],
       "text_source": "repaired",
       "sha256": "7db54660f9f823d9d079d13ec0f219412910692b4cdb04adc3310194e9b6b337"
     },
     {
-      "id": "b97",
+      "id": "b27",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h2",
       "pdf_pages": [
         9,
         9
@@ -3156,16 +1468,16 @@
         "9"
       ],
       "markdown_lines": [
-        333,
-        333
+        120,
+        120
       ],
       "text_source": "native",
       "sha256": "89017854201fbee2b97962cc01cabaa28fc342ef5a04e1a1d5f92a09529a19ae"
     },
     {
-      "id": "b98",
+      "id": "b28",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h2",
       "pdf_pages": [
         9,
         9
@@ -3175,16 +1487,16 @@
         "9"
       ],
       "markdown_lines": [
-        335,
-        335
+        122,
+        122
       ],
       "text_source": "native",
       "sha256": "ca676c432a2ff48876f7da2eb21488661aa772960c2602d0238599d5b9c27cbb"
     },
     {
-      "id": "b99",
+      "id": "b29",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h2",
       "pdf_pages": [
         9,
         10
@@ -3194,16 +1506,16 @@
         "10"
       ],
       "markdown_lines": [
-        337,
-        337
+        124,
+        124
       ],
       "text_source": "repaired",
       "sha256": "4e7672ad433ce7e45d5e6d8c8d690aa11573b5411b27168706ef5660fb54a872"
     },
     {
-      "id": "b100",
+      "id": "b30",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h2",
       "pdf_pages": [
         10,
         10
@@ -3213,16 +1525,16 @@
         "10"
       ],
       "markdown_lines": [
-        339,
-        339
+        126,
+        126
       ],
       "text_source": "native",
       "sha256": "13154555126bd1d144463521df18f259561f2735b5de5c721d6c6141a4222c76"
     },
     {
-      "id": "b101",
+      "id": "b31",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h2",
       "pdf_pages": [
         10,
         10
@@ -3232,16 +1544,35 @@
         "10"
       ],
       "markdown_lines": [
-        341,
-        341
+        128,
+        128
+      ],
+      "text_source": "transcribed",
+      "sha256": "00b052325e585f6cbf22170d2a80ca64427e941437b5a512a16cb079dbf5538c"
+    },
+    {
+      "id": "b32",
+      "kind": "paragraph",
+      "section_id": "h2",
+      "pdf_pages": [
+        10,
+        10
+      ],
+      "printed_pages": [
+        "10",
+        "10"
+      ],
+      "markdown_lines": [
+        130,
+        130
       ],
       "text_source": "native",
       "sha256": "9be2587e60f7020fb9e917d0872eaafd05dbeb76fd548232ea39556353a909c9"
     },
     {
-      "id": "b102",
+      "id": "b33",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         11,
         11
@@ -3251,35 +1582,16 @@
         "11"
       ],
       "markdown_lines": [
-        345,
-        345
-      ],
-      "text_source": "native",
-      "sha256": "5144a4cc6f71a0dc7a01d79648b50009a33a84ca6d3312dc9a116a967a6b39c1"
-    },
-    {
-      "id": "b103",
-      "kind": "paragraph",
-      "section_id": "subtopic4",
-      "pdf_pages": [
-        11,
-        11
-      ],
-      "printed_pages": [
-        "11",
-        "11"
-      ],
-      "markdown_lines": [
-        347,
-        347
+        138,
+        138
       ],
       "text_source": "native",
       "sha256": "08b9738ab3babf79fc4040c0a0c330afb39de188e2276bc7ae3a3d9c675a919c"
     },
     {
-      "id": "b104",
+      "id": "b34",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         11,
         11
@@ -3289,16 +1601,16 @@
         "11"
       ],
       "markdown_lines": [
-        349,
-        349
+        140,
+        140
       ],
       "text_source": "native",
       "sha256": "7f94f6d848b18a5ca5344575136316b037c20be129b4af9f74580d49f83337a6"
     },
     {
-      "id": "b105",
+      "id": "b35",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         11,
         11
@@ -3308,16 +1620,16 @@
         "11"
       ],
       "markdown_lines": [
-        351,
-        351
+        142,
+        142
       ],
       "text_source": "native",
       "sha256": "fa197f763ae19a3b0706dba61e3e975d3ce1d3ea4954353cbb1bf2908e227a58"
     },
     {
-      "id": "b106",
+      "id": "b36",
       "kind": "footnote",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         11,
         11
@@ -3327,17 +1639,17 @@
         "11"
       ],
       "markdown_lines": [
-        353,
-        353
+        144,
+        144
       ],
       "text_source": "native",
       "sha256": "25605ff677782f963c08238eb410b3d9051d4df19946faea76d616ab0663c55c",
       "label": "1"
     },
     {
-      "id": "b107",
+      "id": "b37",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         11,
         12
@@ -3347,16 +1659,16 @@
         "12"
       ],
       "markdown_lines": [
-        355,
-        355
+        146,
+        146
       ],
       "text_source": "native",
       "sha256": "20722d67e21ef14216510d482bb955ee93917d35efd39a1f2a5f9248edd65a73"
     },
     {
-      "id": "b108",
+      "id": "b38",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         12,
         12
@@ -3366,16 +1678,16 @@
         "12"
       ],
       "markdown_lines": [
-        357,
-        357
+        148,
+        148
       ],
       "text_source": "repaired",
       "sha256": "a52702094c65a11d41f5664df735d0261cb9e0a73ed92e482af5fa61daf6df80"
     },
     {
-      "id": "b109",
+      "id": "b39",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         12,
         12
@@ -3385,16 +1697,16 @@
         "12"
       ],
       "markdown_lines": [
-        359,
-        359
+        150,
+        150
       ],
       "text_source": "native",
       "sha256": "05aab6cb63c259e6889c335069445ef309bee98b91a12a31b9eb0ea1e636c7cd"
     },
     {
-      "id": "b110",
+      "id": "b40",
       "kind": "paragraph",
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "pdf_pages": [
         12,
         12
@@ -3404,16 +1716,16 @@
         "12"
       ],
       "markdown_lines": [
-        361,
-        361
+        152,
+        152
       ],
       "text_source": "native",
       "sha256": "37dfdfee83fe965b5b05cd59ea836f642b2b989f16c356977db86527a0998ee2"
     },
     {
-      "id": "b111",
+      "id": "b41",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3423,16 +1735,16 @@
         "13"
       ],
       "markdown_lines": [
-        369,
-        369
+        160,
+        160
       ],
       "text_source": "native",
       "sha256": "3cabe3024c22e0fe6c09e2d8a4a35f055433201fae28ac79bfdd624b57143cbd"
     },
     {
-      "id": "b112",
+      "id": "b42",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3442,16 +1754,16 @@
         "13"
       ],
       "markdown_lines": [
-        371,
-        371
+        162,
+        162
       ],
       "text_source": "native",
       "sha256": "476c0557fd4752d4f241a64a79a4dbee3bb2cb9388668d03271e2aeb59278aea"
     },
     {
-      "id": "b113",
+      "id": "b43",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3461,16 +1773,16 @@
         "13"
       ],
       "markdown_lines": [
-        373,
-        373
+        164,
+        164
       ],
       "text_source": "native",
       "sha256": "66d8d0a165f9eaaab6a2afa1a1e0197ca0889da9596ea4916445c869e4766937"
     },
     {
-      "id": "b114",
+      "id": "b44",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3480,16 +1792,16 @@
         "13"
       ],
       "markdown_lines": [
-        375,
-        375
+        166,
+        166
       ],
       "text_source": "native",
       "sha256": "afe31f6e9a0cd4f68c97135a125512e42c33adee84c448f8577cb20cd6f7bd1f"
     },
     {
-      "id": "b115",
+      "id": "b45",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3499,16 +1811,16 @@
         "13"
       ],
       "markdown_lines": [
-        377,
-        377
+        168,
+        168
       ],
       "text_source": "native",
       "sha256": "cedcd0752435310ac3284f5eacb08730d375daafdde413f2b9d25102bac716f4"
     },
     {
-      "id": "b116",
+      "id": "b46",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3518,16 +1830,16 @@
         "13"
       ],
       "markdown_lines": [
-        379,
-        379
+        170,
+        170
       ],
       "text_source": "native",
       "sha256": "796d994d32063372e13fd072e504d34ef5e077447b934ce95c9870a659185d17"
     },
     {
-      "id": "b117",
+      "id": "b47",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3537,16 +1849,16 @@
         "13"
       ],
       "markdown_lines": [
-        381,
-        381
+        172,
+        172
       ],
       "text_source": "native",
       "sha256": "76d9c265339aeb42e70099fdcd7e3083e03a87bd7e91b58d69e15d0d1e75f315"
     },
     {
-      "id": "b118",
+      "id": "b48",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3556,16 +1868,16 @@
         "13"
       ],
       "markdown_lines": [
-        383,
-        383
+        174,
+        174
       ],
       "text_source": "native",
       "sha256": "1dda6c0bcc162fc046765d211ae02e3c9ebe152dec4690bad7c76deb63a7d1f5"
     },
     {
-      "id": "b119",
+      "id": "b49",
       "kind": "paragraph",
-      "section_id": "subtopic4-h1",
+      "section_id": "h3-h1",
       "pdf_pages": [
         13,
         13
@@ -3575,14 +1887,14 @@
         "13"
       ],
       "markdown_lines": [
-        385,
-        385
+        176,
+        176
       ],
       "text_source": "native",
       "sha256": "5adf54ec66b145c7608bc627662e9020fd58119f5a9566dd523ecd960a204838"
     },
     {
-      "id": "b120",
+      "id": "b50",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3594,14 +1906,14 @@
         "13"
       ],
       "markdown_lines": [
-        391,
-        391
+        182,
+        182
       ],
       "text_source": "native",
       "sha256": "1cab223d50ef09f5801c843e54db3c3d6a3100e28ce88184bb9c7187c125e1fb"
     },
     {
-      "id": "b121",
+      "id": "b51",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3613,14 +1925,14 @@
         "13"
       ],
       "markdown_lines": [
-        393,
-        393
+        184,
+        184
       ],
       "text_source": "native",
       "sha256": "f9ec9d8fe67f156c5fb879145682174df8ea942cdf232d0f8a7f985fcb374c85"
     },
     {
-      "id": "b122",
+      "id": "b52",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3632,14 +1944,14 @@
         "13"
       ],
       "markdown_lines": [
-        395,
-        395
+        186,
+        186
       ],
       "text_source": "native",
       "sha256": "cedcd0752435310ac3284f5eacb08730d375daafdde413f2b9d25102bac716f4"
     },
     {
-      "id": "b123",
+      "id": "b53",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3651,14 +1963,14 @@
         "13"
       ],
       "markdown_lines": [
-        397,
-        397
+        188,
+        188
       ],
       "text_source": "native",
       "sha256": "4235d6e4320024af58f3c091f3c3c3bd2986d50125244caadbbf1f1fa9dca421"
     },
     {
-      "id": "b124",
+      "id": "b54",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3670,14 +1982,14 @@
         "14"
       ],
       "markdown_lines": [
-        401,
-        401
+        192,
+        192
       ],
       "text_source": "native",
-      "sha256": "90c7664d5441fb8c5406f9983647a21534f5e9e56f47467ff98bb6e981d9c1b2"
+      "sha256": "5fd411b5d5a80c01555f54e02e679846e06082ab5de2ab6fe9c3f2e2153dd679"
     },
     {
-      "id": "b125",
+      "id": "b55",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3689,14 +2001,33 @@
         "14"
       ],
       "markdown_lines": [
-        403,
-        403
+        194,
+        194
+      ],
+      "text_source": "native",
+      "sha256": "25523146f36c99ff1f57e445d1418fb2ef5e6b0f1e5e0cd09cfb892a3ca36878"
+    },
+    {
+      "id": "b56",
+      "kind": "paragraph",
+      "section_id": "ch1",
+      "pdf_pages": [
+        14,
+        14
+      ],
+      "printed_pages": [
+        "14",
+        "14"
+      ],
+      "markdown_lines": [
+        196,
+        196
       ],
       "text_source": "native",
       "sha256": "0a9f1a123221fbb617cd8e8e678941b34884e0408cecac819b175c3ee502cdc7"
     },
     {
-      "id": "b126",
+      "id": "b57",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3708,14 +2039,14 @@
         "14"
       ],
       "markdown_lines": [
-        405,
-        405
+        198,
+        198
       ],
       "text_source": "native",
       "sha256": "cedcd0752435310ac3284f5eacb08730d375daafdde413f2b9d25102bac716f4"
     },
     {
-      "id": "b127",
+      "id": "b58",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3727,14 +2058,14 @@
         "14"
       ],
       "markdown_lines": [
-        407,
-        407
+        200,
+        200
       ],
       "text_source": "native",
-      "sha256": "98d7eecf5b63cc24aa5be741480d9728316795385823fd60507153c7a550a27a"
+      "sha256": "cbb7ffd21ff90532d8001692396d2f25ce693cf739ceaf8bcfe074af1dbad6f1"
     },
     {
-      "id": "b128",
+      "id": "b59",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3746,14 +2077,33 @@
         "14"
       ],
       "markdown_lines": [
-        409,
-        409
+        202,
+        202
+      ],
+      "text_source": "native",
+      "sha256": "4404bcabeb25236c7818f8a8321d346ac20400dabe63985f7d666695ecbfd140"
+    },
+    {
+      "id": "b60",
+      "kind": "paragraph",
+      "section_id": "ch1",
+      "pdf_pages": [
+        14,
+        14
+      ],
+      "printed_pages": [
+        "14",
+        "14"
+      ],
+      "markdown_lines": [
+        204,
+        204
       ],
       "text_source": "native",
       "sha256": "17085faa49cf08fce5a50e1c85c6bf999d2abc98fe8a3b7624f0a3ec38352822"
     },
     {
-      "id": "b129",
+      "id": "b61",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3765,14 +2115,14 @@
         "14"
       ],
       "markdown_lines": [
-        411,
-        411
+        206,
+        206
       ],
       "text_source": "native",
       "sha256": "11c9f07de5ec2fb7b104011af065134dec1466cb690325ff6dfe20fb6b603a50"
     },
     {
-      "id": "b130",
+      "id": "b62",
       "kind": "paragraph",
       "section_id": "ch1",
       "pdf_pages": [
@@ -3784,16 +2134,16 @@
         "14"
       ],
       "markdown_lines": [
-        413,
-        413
+        208,
+        208
       ],
       "text_source": "native",
       "sha256": "17085faa49cf08fce5a50e1c85c6bf999d2abc98fe8a3b7624f0a3ec38352822"
     },
     {
-      "id": "b131",
+      "id": "b63",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3803,16 +2153,16 @@
         "14"
       ],
       "markdown_lines": [
-        419,
-        419
+        214,
+        214
       ],
       "text_source": "native",
       "sha256": "7a37e1c17e977b7419f7d4ee370c3f9f4d66c9386b1290ec7bf4da5ee5b87566"
     },
     {
-      "id": "b132",
+      "id": "b64",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3822,16 +2172,16 @@
         "14"
       ],
       "markdown_lines": [
-        421,
-        421
+        216,
+        216
       ],
       "text_source": "native",
       "sha256": "3321a5f3f642286300e49e744b99d02f041ae371bd59e0c5277be584515789ce"
     },
     {
-      "id": "b133",
+      "id": "b65",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3841,16 +2191,16 @@
         "14"
       ],
       "markdown_lines": [
-        423,
-        423
+        218,
+        218
       ],
       "text_source": "native",
       "sha256": "cc364bff682c080000fae7ec59866870f37f936c7d42f577ad761632f91bce07"
     },
     {
-      "id": "b134",
+      "id": "b66",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3860,16 +2210,16 @@
         "14"
       ],
       "markdown_lines": [
-        425,
-        425
+        220,
+        220
       ],
       "text_source": "native",
       "sha256": "9c2e93c6eb522169ab3e5b07c30a25e28929b1b01379ea6bf86515d2e9dd7d65"
     },
     {
-      "id": "b135",
+      "id": "b67",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3879,16 +2229,16 @@
         "14"
       ],
       "markdown_lines": [
-        427,
-        427
+        222,
+        222
       ],
       "text_source": "native",
       "sha256": "07747a5837fe4e71691729db38ad7e2026bbc962574e31572f72e4395c985eda"
     },
     {
-      "id": "b136",
+      "id": "b68",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         14,
         14
@@ -3898,16 +2248,16 @@
         "14"
       ],
       "markdown_lines": [
-        429,
-        429
+        224,
+        224
       ],
       "text_source": "native",
       "sha256": "4961da2db2746bf904b5029efc58b0d8f2b27e5270f66ce21a9cecae164933ea"
     },
     {
-      "id": "b137",
+      "id": "b69",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -3917,16 +2267,16 @@
         "15"
       ],
       "markdown_lines": [
-        433,
-        433
+        228,
+        228
       ],
       "text_source": "native",
       "sha256": "cc364bff682c080000fae7ec59866870f37f936c7d42f577ad761632f91bce07"
     },
     {
-      "id": "b138",
+      "id": "b70",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -3936,16 +2286,16 @@
         "15"
       ],
       "markdown_lines": [
-        435,
-        435
+        230,
+        230
       ],
       "text_source": "native",
       "sha256": "88d9891091907d406c0afc993f8cb94b5edd6da631f81719f5ba879c9b52312d"
     },
     {
-      "id": "b139",
+      "id": "b71",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -3955,16 +2305,16 @@
         "15"
       ],
       "markdown_lines": [
-        437,
-        437
+        232,
+        232
       ],
       "text_source": "native",
       "sha256": "7d8cf94296b8cbe1b91bbf07b03079e5f92875defc451d37cb5d22f2f8961faa"
     },
     {
-      "id": "b140",
+      "id": "b72",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -3974,16 +2324,16 @@
         "15"
       ],
       "markdown_lines": [
-        439,
-        439
+        234,
+        234
       ],
       "text_source": "native",
       "sha256": "e9deebd99265de4e1e59a6c87f3eb92ab744e45972e1181296bd3f2864b52a17"
     },
     {
-      "id": "b141",
+      "id": "b73",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -3993,16 +2343,16 @@
         "15"
       ],
       "markdown_lines": [
-        441,
-        441
+        236,
+        236
       ],
       "text_source": "native",
       "sha256": "371cf844f1b931f9bcadf8c72545bdb2b6df73e4a5e1e124377c6ce0798a6711"
     },
     {
-      "id": "b142",
+      "id": "b74",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4012,16 +2362,16 @@
         "15"
       ],
       "markdown_lines": [
-        443,
-        443
+        238,
+        238
       ],
       "text_source": "native",
       "sha256": "b720e302081bc4b553987cb258bd28071c00bb732dfa113a035a4ad229679b24"
     },
     {
-      "id": "b143",
+      "id": "b75",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4031,16 +2381,16 @@
         "15"
       ],
       "markdown_lines": [
-        445,
-        445
+        240,
+        240
       ],
       "text_source": "native",
       "sha256": "eb0f94de77eb0cb2137fbd79bf797572a4c263a20f0ace578a5e60f48628e745"
     },
     {
-      "id": "b144",
+      "id": "b76",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4050,16 +2400,16 @@
         "15"
       ],
       "markdown_lines": [
-        447,
-        447
+        242,
+        242
       ],
       "text_source": "native",
       "sha256": "f7d3e936e8ac0c756d77502d7db77d77d0b0b87991c23710fd9d9c9e9724c3ce"
     },
     {
-      "id": "b145",
+      "id": "b77",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4069,16 +2419,16 @@
         "15"
       ],
       "markdown_lines": [
-        449,
-        449
+        244,
+        244
       ],
       "text_source": "native",
       "sha256": "100d74c3e4bdbab46f6b16e87e01392d51e9015b6ae0bd207f0201cee5518729"
     },
     {
-      "id": "b146",
+      "id": "b78",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4088,16 +2438,16 @@
         "15"
       ],
       "markdown_lines": [
-        451,
-        451
+        246,
+        246
       ],
       "text_source": "native",
       "sha256": "924862576c4cad0ac9e5fbbab08b7f032faf748b286f2dac3766a794461e0ba1"
     },
     {
-      "id": "b147",
+      "id": "b79",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4107,16 +2457,16 @@
         "15"
       ],
       "markdown_lines": [
-        453,
-        453
+        248,
+        248
       ],
       "text_source": "native",
       "sha256": "e52fdc829947972d08d433d5585378b435f651f4cf90da859b70e82ce6d7826f"
     },
     {
-      "id": "b148",
+      "id": "b80",
       "kind": "paragraph",
-      "section_id": "ch2-dup2",
+      "section_id": "ch2",
       "pdf_pages": [
         15,
         15
@@ -4126,16 +2476,16 @@
         "15"
       ],
       "markdown_lines": [
-        455,
-        455
+        250,
+        250
       ],
       "text_source": "native",
       "sha256": "ccd2195153ddea3583879420a8ea7719d77aa5f8e536fd577ab10d1118460f99"
     },
     {
-      "id": "b149",
+      "id": "b81",
       "kind": "paragraph",
-      "section_id": "h3",
+      "section_id": "h4",
       "pdf_pages": [
         15,
         15
@@ -4145,16 +2495,16 @@
         "15"
       ],
       "markdown_lines": [
-        461,
-        461
+        256,
+        256
       ],
       "text_source": "native",
       "sha256": "c304f19efc9706ce7386342f05089807b5c67504356e5ed0182a068336e3e365"
     },
     {
-      "id": "b150",
+      "id": "b82",
       "kind": "paragraph",
-      "section_id": "h3",
+      "section_id": "h4",
       "pdf_pages": [
         15,
         15
@@ -4164,16 +2514,16 @@
         "15"
       ],
       "markdown_lines": [
-        463,
-        463
+        258,
+        258
       ],
       "text_source": "native",
       "sha256": "d80abec2f871179db0c0fee6360199f8003a0bc3e4dd2d19c0a8f38a72b0891a"
     },
     {
-      "id": "b151",
+      "id": "b83",
       "kind": "paragraph",
-      "section_id": "h3",
+      "section_id": "h4",
       "pdf_pages": [
         15,
         15
@@ -4183,16 +2533,16 @@
         "15"
       ],
       "markdown_lines": [
-        465,
-        465
+        260,
+        260
       ],
       "text_source": "native",
       "sha256": "acabc77d5178b1028e4613d220b3a5fe262a389c6b4cd4ea60bf65cb28e5c85d"
     },
     {
-      "id": "b152",
+      "id": "b84",
       "kind": "paragraph",
-      "section_id": "h3",
+      "section_id": "h4",
       "pdf_pages": [
         15,
         15
@@ -4202,16 +2552,16 @@
         "15"
       ],
       "markdown_lines": [
-        467,
-        467
+        262,
+        262
       ],
       "text_source": "native",
       "sha256": "e3c65ad1934155516e7504f1141445ecd2fc3294a934a075322dc233fbdbe1c7"
     },
     {
-      "id": "b153",
+      "id": "b85",
       "kind": "paragraph",
-      "section_id": "h3",
+      "section_id": "h5",
       "pdf_pages": [
         17,
         17
@@ -4221,90 +2571,14 @@
         "17"
       ],
       "markdown_lines": [
-        473,
-        473
-      ],
-      "text_source": "native",
-      "sha256": "8acd0b33a4fca8cea999bccb9da8119fb479821cdc8e30471413eb3941a007e8"
-    },
-    {
-      "id": "b154",
-      "kind": "paragraph",
-      "section_id": "h3",
-      "pdf_pages": [
-        17,
-        17
-      ],
-      "printed_pages": [
-        "17",
-        "17"
-      ],
-      "markdown_lines": [
-        475,
-        475
-      ],
-      "text_source": "native",
-      "sha256": "a1aec8a90e1da6fcec1f65d911db7ac5acb4b211bd9aa83913ad2fb5d3422093"
-    },
-    {
-      "id": "b155",
-      "kind": "paragraph",
-      "section_id": "h3",
-      "pdf_pages": [
-        17,
-        17
-      ],
-      "printed_pages": [
-        "17",
-        "17"
-      ],
-      "markdown_lines": [
-        477,
-        477
-      ],
-      "text_source": "native",
-      "sha256": "a2a5632b1809d9dd34aab29fb3fba70dd926dfe4039d6046ffab7fc0c779efde"
-    },
-    {
-      "id": "b156",
-      "kind": "paragraph",
-      "section_id": "h3",
-      "pdf_pages": [
-        17,
-        17
-      ],
-      "printed_pages": [
-        "17",
-        "17"
-      ],
-      "markdown_lines": [
-        479,
-        479
+        272,
+        272
       ],
       "text_source": "native",
       "sha256": "c0196b08797a19636227894d32ffffd259f8bcfd68537001d10a2a0e71a255ec"
     },
     {
-      "id": "b157",
-      "kind": "paragraph",
-      "section_id": "subtopic1",
-      "pdf_pages": [
-        18,
-        18
-      ],
-      "printed_pages": [
-        "18",
-        "18"
-      ],
-      "markdown_lines": [
-        487,
-        487
-      ],
-      "text_source": "native",
-      "sha256": "b166617de3c443482df308f073c3c9867816cafe4c5725778ecbc03221d1100b"
-    },
-    {
-      "id": "b158",
+      "id": "b86",
       "kind": "paragraph",
       "section_id": "subtopic1-h1",
       "pdf_pages": [
@@ -4316,14 +2590,14 @@
         "18"
       ],
       "markdown_lines": [
-        493,
-        493
+        284,
+        284
       ],
       "text_source": "native",
       "sha256": "e6ea024a3158b423155285d880bd15312db495d9ce5c36d7f4c5647192e43abf"
     },
     {
-      "id": "b159",
+      "id": "b87",
       "kind": "paragraph",
       "section_id": "subtopic1-h1",
       "pdf_pages": [
@@ -4335,14 +2609,14 @@
         "18"
       ],
       "markdown_lines": [
-        495,
-        495
+        286,
+        286
       ],
       "text_source": "native",
       "sha256": "8e03741134de52d099723eac013a3730cf6077f1af9f2555ffc979281f5f21f1"
     },
     {
-      "id": "b160",
+      "id": "b88",
       "kind": "footnote",
       "section_id": "subtopic1-h1",
       "pdf_pages": [
@@ -4354,15 +2628,15 @@
         "18"
       ],
       "markdown_lines": [
-        497,
-        497
+        288,
+        288
       ],
       "text_source": "native",
       "sha256": "6e2f91ee3946201f1353e7ae4729e4271e44f8a708d4a5fdd5d8570f5eec3cb5",
       "label": "1"
     },
     {
-      "id": "b161",
+      "id": "b89",
       "kind": "footnote",
       "section_id": "subtopic1-h1",
       "pdf_pages": [
@@ -4374,15 +2648,15 @@
         "18"
       ],
       "markdown_lines": [
-        499,
-        499
+        290,
+        290
       ],
       "text_source": "native",
       "sha256": "8b07e73d8a1cf41309ae521f9361ab2feba8c07f34b533990204982238a4511e",
       "label": "2"
     },
     {
-      "id": "b162",
+      "id": "b90",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4394,14 +2668,14 @@
         "18"
       ],
       "markdown_lines": [
-        505,
-        505
+        296,
+        296
       ],
       "text_source": "native",
       "sha256": "b5312080d196862e52985d948d80f8748344e4aa7767d1a555ab4b7cdd23467d"
     },
     {
-      "id": "b163",
+      "id": "b91",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4413,14 +2687,14 @@
         "18"
       ],
       "markdown_lines": [
-        507,
-        507
+        298,
+        298
       ],
       "text_source": "native",
       "sha256": "cf01376ad293e28cd302e2f83487136eac2a26de249654b55e17be136a581234"
     },
     {
-      "id": "b164",
+      "id": "b92",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4432,14 +2706,14 @@
         "18"
       ],
       "markdown_lines": [
-        509,
-        509
+        300,
+        300
       ],
       "text_source": "native",
       "sha256": "ad8902cb35b43ea5608c987522bdfbfb88288830d13e0b39744164e16931f1f9"
     },
     {
-      "id": "b165",
+      "id": "b93",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4451,15 +2725,15 @@
         "18"
       ],
       "markdown_lines": [
-        511,
-        511
+        302,
+        302
       ],
       "text_source": "native",
       "sha256": "c9c087e6317d3d3cafca9b13da66e48cb059b535da5fd2fd539aeef67884705e",
       "label": "3"
     },
     {
-      "id": "b166",
+      "id": "b94",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4471,15 +2745,15 @@
         "18"
       ],
       "markdown_lines": [
-        513,
-        513
+        304,
+        304
       ],
       "text_source": "repaired",
       "sha256": "51a50d39f040b31e7641cce56f6f51b884bd988c1a6d91b3b688e32f322b5540",
       "label": "4"
     },
     {
-      "id": "b167",
+      "id": "b95",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4491,14 +2765,14 @@
         "19"
       ],
       "markdown_lines": [
-        517,
-        517
+        308,
+        308
       ],
       "text_source": "native",
       "sha256": "39d6ee3532e5a8a2610eea83f392b4a3a495e421c0a954b1164b6fc08670db3f"
     },
     {
-      "id": "b168",
+      "id": "b96",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4510,14 +2784,14 @@
         "19"
       ],
       "markdown_lines": [
-        519,
-        519
+        310,
+        310
       ],
       "text_source": "native",
       "sha256": "2eb82f3988ad4b6d9d33c2cfeded17f2c14f9ae1d954d46566a12ae7e16a764c"
     },
     {
-      "id": "b169",
+      "id": "b97",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4529,14 +2803,14 @@
         "19"
       ],
       "markdown_lines": [
-        521,
-        521
+        312,
+        312
       ],
       "text_source": "native",
       "sha256": "ad21cad1ecc1ce6caeb959e7d45fae7fa421eb56b9ca00dc3c59b954915cf201"
     },
     {
-      "id": "b170",
+      "id": "b98",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4548,14 +2822,14 @@
         "19"
       ],
       "markdown_lines": [
-        523,
-        523
+        314,
+        314
       ],
       "text_source": "repaired",
       "sha256": "dc650a396905939ec7f87ac51599d0b28bdc01a7df8118c900a636e1a29c033c"
     },
     {
-      "id": "b171",
+      "id": "b99",
       "kind": "paragraph",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4567,14 +2841,14 @@
         "19"
       ],
       "markdown_lines": [
-        525,
-        525
+        316,
+        316
       ],
       "text_source": "native",
       "sha256": "724a81f1dadc9d033696ec4fc2f6997cd61f1ae8c0f0a408f8a9950786adad4d"
     },
     {
-      "id": "b172",
+      "id": "b100",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4586,15 +2860,15 @@
         "19"
       ],
       "markdown_lines": [
-        527,
-        527
+        318,
+        318
       ],
       "text_source": "native",
       "sha256": "93ba1eb76cb1cedfd84bab80718b8c99440042fdd2ab2286d5190f727b30d8e2",
       "label": "1"
     },
     {
-      "id": "b173",
+      "id": "b101",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4606,15 +2880,15 @@
         "19"
       ],
       "markdown_lines": [
-        529,
-        529
+        320,
+        320
       ],
       "text_source": "native",
       "sha256": "c6131520c48e49c5207a5b23c0bd63d4cbe9d48a5dcd50990e37d299cd02d982",
       "label": "2"
     },
     {
-      "id": "b174",
+      "id": "b102",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4626,15 +2900,15 @@
         "19"
       ],
       "markdown_lines": [
-        531,
-        531
+        322,
+        322
       ],
       "text_source": "repaired",
       "sha256": "282c5452712eb8aa506922a4ebc27596134603061bb8c1eafed7db8ffecbc3ff",
       "label": "3"
     },
     {
-      "id": "b175",
+      "id": "b103",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4646,15 +2920,15 @@
         "19"
       ],
       "markdown_lines": [
-        533,
-        533
+        324,
+        324
       ],
       "text_source": "native",
       "sha256": "67a8b78079c6c69f14d4859ab443e93690cc2a298e8f8e3dcd27a37f9615b773",
       "label": "4"
     },
     {
-      "id": "b176",
+      "id": "b104",
       "kind": "footnote",
       "section_id": "subtopic1-h2",
       "pdf_pages": [
@@ -4666,15 +2940,15 @@
         "19"
       ],
       "markdown_lines": [
-        535,
-        535
+        326,
+        326
       ],
       "text_source": "native",
       "sha256": "16d0bed67f58d04a23f82056325d63546bbe071cd8150a1dc46a55eafed4f04e",
       "label": "5"
     },
     {
-      "id": "b177",
+      "id": "b105",
       "kind": "paragraph",
       "section_id": "subtopic1-h3",
       "pdf_pages": [
@@ -4686,14 +2960,14 @@
         "20"
       ],
       "markdown_lines": [
-        543,
-        543
+        334,
+        334
       ],
       "text_source": "native",
       "sha256": "36be633a48bc1047cc3cecc40810760c3f27c257e2c05d4591efb4b81f571e25"
     },
     {
-      "id": "b178",
+      "id": "b106",
       "kind": "footnote",
       "section_id": "subtopic1-h3",
       "pdf_pages": [
@@ -4705,15 +2979,15 @@
         "20"
       ],
       "markdown_lines": [
-        545,
-        545
+        336,
+        336
       ],
       "text_source": "native",
       "sha256": "d8f7bd69245226ddcfad16f406942e632452d79a816330adf72ddcf3e081ab61",
       "label": "1"
     },
     {
-      "id": "b179",
+      "id": "b107",
       "kind": "paragraph",
       "section_id": "subtopic1-h3-h1",
       "pdf_pages": [
@@ -4725,14 +2999,14 @@
         "20"
       ],
       "markdown_lines": [
-        551,
-        551
+        342,
+        342
       ],
       "text_source": "repaired",
       "sha256": "a4def99eb46117d0002c59b6be1a1e2fc5adcf7df65822d14d99c5d978c8a26d"
     },
     {
-      "id": "b180",
+      "id": "b108",
       "kind": "footnote",
       "section_id": "subtopic1-h3-h1",
       "pdf_pages": [
@@ -4744,34 +3018,15 @@
         "20"
       ],
       "markdown_lines": [
-        553,
-        553
+        344,
+        344
       ],
       "text_source": "native",
       "sha256": "6d7b52753303296f4d6f097c00b6940bde9439be259a83d5c101111f3b806d79",
       "label": "2"
     },
     {
-      "id": "b181",
-      "kind": "paragraph",
-      "section_id": "subtopic2",
-      "pdf_pages": [
-        21,
-        21
-      ],
-      "printed_pages": [
-        "21",
-        "21"
-      ],
-      "markdown_lines": [
-        561,
-        561
-      ],
-      "text_source": "native",
-      "sha256": "c3807e23165d70d9f7386c603cf01f3f6b09db17930186d1dbe5478ee9b9794e"
-    },
-    {
-      "id": "b182",
+      "id": "b109",
       "kind": "paragraph",
       "section_id": "subtopic2-h1",
       "pdf_pages": [
@@ -4783,14 +3038,14 @@
         "21"
       ],
       "markdown_lines": [
-        567,
-        567
+        356,
+        356
       ],
       "text_source": "native",
       "sha256": "f08a181a69627bdad394f26956070e052fa3281093384b726ca525dcc8e05ef2"
     },
     {
-      "id": "b183",
+      "id": "b110",
       "kind": "footnote",
       "section_id": "subtopic2-h1",
       "pdf_pages": [
@@ -4802,15 +3057,15 @@
         "21"
       ],
       "markdown_lines": [
-        569,
-        569
+        358,
+        358
       ],
       "text_source": "native",
       "sha256": "2ffc4a5d01c52e8a8175b7c473f8f7cb2dfe96370e1c53750d42300939c59300",
       "label": "1"
     },
     {
-      "id": "b184",
+      "id": "b111",
       "kind": "paragraph",
       "section_id": "subtopic2-h2",
       "pdf_pages": [
@@ -4822,14 +3077,14 @@
         "21"
       ],
       "markdown_lines": [
-        575,
-        575
+        364,
+        364
       ],
       "text_source": "native",
       "sha256": "a3eb3c90411f7caddf45524f944df97a733a4d7b6e4f4f385f69384241df7fcf"
     },
     {
-      "id": "b185",
+      "id": "b112",
       "kind": "footnote",
       "section_id": "subtopic2-h2",
       "pdf_pages": [
@@ -4841,17 +3096,17 @@
         "21"
       ],
       "markdown_lines": [
-        577,
-        577
+        366,
+        366
       ],
       "text_source": "native",
       "sha256": "0ddf008d7a6c1c1578e076b38e71cd2ad9acca187282036f6868d465251747d2",
       "label": "2"
     },
     {
-      "id": "b186",
+      "id": "b113",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4861,35 +3116,16 @@
         "22"
       ],
       "markdown_lines": [
-        585,
-        585
-      ],
-      "text_source": "native",
-      "sha256": "55a083ffc878ec553157bea68bc563df0b078a617e17cd2a15df71c78587e448"
-    },
-    {
-      "id": "b187",
-      "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h1",
-      "pdf_pages": [
-        22,
-        22
-      ],
-      "printed_pages": [
-        "22",
-        "22"
-      ],
-      "markdown_lines": [
-        591,
-        591
+        378,
+        378
       ],
       "text_source": "native",
       "sha256": "f0a75729edcb2910f17a13ddda8dd7fb3828b20aff5a7ed4a04ec36b46f5097f"
     },
     {
-      "id": "b188",
+      "id": "b114",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4899,16 +3135,16 @@
         "22"
       ],
       "markdown_lines": [
-        593,
-        593
+        380,
+        380
       ],
       "text_source": "native",
       "sha256": "99da05967a961a1cd494eaa4a128cb7d8eb589f2f1efb3a06a33d0c0aa5c4aa9"
     },
     {
-      "id": "b189",
+      "id": "b115",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4918,16 +3154,16 @@
         "22"
       ],
       "markdown_lines": [
-        595,
-        595
+        382,
+        382
       ],
       "text_source": "repaired",
       "sha256": "1690990ca90c2b0cb73ab0f8818ed707c49a38edaddc2d4033c3c77d3078157e"
     },
     {
-      "id": "b190",
+      "id": "b116",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4937,17 +3173,17 @@
         "22"
       ],
       "markdown_lines": [
-        597,
-        597
+        384,
+        384
       ],
       "text_source": "native",
       "sha256": "74e1159a9acb5b110d111a3c6803acacb8fe2e3e4617529b235c66e2bae0d597",
       "label": "1"
     },
     {
-      "id": "b191",
+      "id": "b117",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4957,17 +3193,17 @@
         "22"
       ],
       "markdown_lines": [
-        599,
-        599
+        386,
+        386
       ],
       "text_source": "native",
       "sha256": "38b7a75230b0792075fb8e94ce0590299778c1e84179c7c5c406891718baeda6",
       "label": "2"
     },
     {
-      "id": "b192",
+      "id": "b118",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "pdf_pages": [
         22,
         22
@@ -4977,17 +3213,17 @@
         "22"
       ],
       "markdown_lines": [
-        601,
-        601
+        388,
+        388
       ],
       "text_source": "native",
       "sha256": "5b7d499f58a7c5c125d303f563ce2c78bfbb34487bcde850e3b22234898a6ef8",
       "label": "3"
     },
     {
-      "id": "b193",
+      "id": "b119",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "pdf_pages": [
         23,
         23
@@ -4997,16 +3233,16 @@
         "23"
       ],
       "markdown_lines": [
-        609,
-        609
+        396,
+        396
       ],
       "text_source": "native",
       "sha256": "9b0f29c41f300bb3dc7610ec03f60892cf695f5799ff750d2839f7f23eb4ebd4"
     },
     {
-      "id": "b194",
+      "id": "b120",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "pdf_pages": [
         23,
         23
@@ -5016,16 +3252,16 @@
         "23"
       ],
       "markdown_lines": [
-        611,
-        611
+        398,
+        398
       ],
       "text_source": "native",
       "sha256": "b672896300559ee253c387cca9f4b198cec3ef455cd76549218a6bd74bdbcdb6"
     },
     {
-      "id": "b195",
+      "id": "b121",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "pdf_pages": [
         23,
         23
@@ -5035,17 +3271,17 @@
         "23"
       ],
       "markdown_lines": [
-        613,
-        613
+        400,
+        400
       ],
       "text_source": "native",
       "sha256": "95f59df29e9f0783ed87351f686731e81762c52edefdc113eeebda8d0a11f1b3",
       "label": "1"
     },
     {
-      "id": "b196",
+      "id": "b122",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "pdf_pages": [
         23,
         23
@@ -5055,17 +3291,17 @@
         "23"
       ],
       "markdown_lines": [
-        615,
-        615
+        402,
+        402
       ],
       "text_source": "native",
       "sha256": "0239cd8cf5db54a862f4b214c496413954027eec2a02e7edae8db487949c71ea",
       "label": "2"
     },
     {
-      "id": "b197",
+      "id": "b123",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -5075,16 +3311,16 @@
         "23"
       ],
       "markdown_lines": [
-        621,
-        621
+        408,
+        408
       ],
       "text_source": "repaired",
       "sha256": "9b73645123daba83031a104d4359fbfc144582181237257628735faa71a31495"
     },
     {
-      "id": "b198",
+      "id": "b124",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -5094,16 +3330,16 @@
         "23"
       ],
       "markdown_lines": [
-        623,
-        623
+        410,
+        410
       ],
       "text_source": "repaired",
       "sha256": "55fa967f43ff904e3255bfbea5101d97bbc7a2d844e77eb5e95a70f1eaf28fc3"
     },
     {
-      "id": "b199",
+      "id": "b125",
       "kind": "paragraph",
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -5113,16 +3349,16 @@
         "23"
       ],
       "markdown_lines": [
-        625,
-        625
+        412,
+        412
       ],
       "text_source": "native",
       "sha256": "ac17ef5efaeb91db7606b77cc4f30fb4543c9fe48c1f448b185a08a27e95e7d4"
     },
     {
-      "id": "b200",
+      "id": "b126",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -5132,17 +3368,17 @@
         "23"
       ],
       "markdown_lines": [
-        627,
-        627
+        414,
+        414
       ],
       "text_source": "native",
       "sha256": "50cd3a2f03300fd05fd4789c5cf34d80a46c6e5e20f8d1b24b49fd132afd78cc",
       "label": "3"
     },
     {
-      "id": "b201",
+      "id": "b127",
       "kind": "footnote",
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "pdf_pages": [
         23,
         23
@@ -5152,8 +3388,8 @@
         "23"
       ],
       "markdown_lines": [
-        629,
-        629
+        416,
+        416
       ],
       "text_source": "native",
       "sha256": "59e15c4996e196ec010b75c0408fff362718e55c804a34c6f240d02904f5224c",
@@ -5166,14 +3402,14 @@
       "id": "11-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b106",
+      "block_id": "b36",
       "pdf_page": 11,
       "referenced": true,
       "reference_page": 11,
-      "section_id": "subtopic4",
+      "section_id": "h3",
       "markdown_lines": [
-        353,
-        353
+        144,
+        144
       ]
     },
     {
@@ -5181,14 +3417,14 @@
       "id": "18-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b160",
+      "block_id": "b88",
       "pdf_page": 18,
       "referenced": true,
       "reference_page": 18,
       "section_id": "subtopic1-h1",
       "markdown_lines": [
-        497,
-        497
+        288,
+        288
       ]
     },
     {
@@ -5196,14 +3432,14 @@
       "id": "18-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b161",
+      "block_id": "b89",
       "pdf_page": 18,
       "referenced": true,
       "reference_page": 18,
       "section_id": "subtopic1-h1",
       "markdown_lines": [
-        499,
-        499
+        290,
+        290
       ]
     },
     {
@@ -5211,14 +3447,14 @@
       "id": "18-3",
       "label": "3",
       "source_mark": "(3 )",
-      "block_id": "b165",
+      "block_id": "b93",
       "pdf_page": 18,
       "referenced": true,
       "reference_page": 18,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        511,
-        511
+        302,
+        302
       ]
     },
     {
@@ -5226,14 +3462,14 @@
       "id": "18-4",
       "label": "4",
       "source_mark": "(4 )",
-      "block_id": "b166",
+      "block_id": "b94",
       "pdf_page": 18,
       "referenced": true,
       "reference_page": 18,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        513,
-        513
+        304,
+        304
       ]
     },
     {
@@ -5241,14 +3477,14 @@
       "id": "19-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b172",
+      "block_id": "b100",
       "pdf_page": 19,
       "referenced": true,
       "reference_page": 19,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        527,
-        527
+        318,
+        318
       ]
     },
     {
@@ -5256,14 +3492,14 @@
       "id": "19-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b173",
+      "block_id": "b101",
       "pdf_page": 19,
       "referenced": true,
       "reference_page": 19,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        529,
-        529
+        320,
+        320
       ]
     },
     {
@@ -5271,14 +3507,14 @@
       "id": "19-3",
       "label": "3",
       "source_mark": "(3 )",
-      "block_id": "b174",
+      "block_id": "b102",
       "pdf_page": 19,
       "referenced": true,
       "reference_page": 19,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        531,
-        531
+        322,
+        322
       ]
     },
     {
@@ -5286,14 +3522,14 @@
       "id": "19-4",
       "label": "4",
       "source_mark": "(4 )",
-      "block_id": "b175",
+      "block_id": "b103",
       "pdf_page": 19,
       "referenced": true,
       "reference_page": 19,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        533,
-        533
+        324,
+        324
       ]
     },
     {
@@ -5301,14 +3537,14 @@
       "id": "5",
       "label": "5",
       "source_mark": "(5 )",
-      "block_id": "b176",
+      "block_id": "b104",
       "pdf_page": 19,
       "referenced": true,
       "reference_page": 19,
       "section_id": "subtopic1-h2",
       "markdown_lines": [
-        535,
-        535
+        326,
+        326
       ]
     },
     {
@@ -5316,14 +3552,14 @@
       "id": "20-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b178",
+      "block_id": "b106",
       "pdf_page": 20,
       "referenced": true,
       "reference_page": 20,
       "section_id": "subtopic1-h3",
       "markdown_lines": [
-        545,
-        545
+        336,
+        336
       ]
     },
     {
@@ -5331,14 +3567,14 @@
       "id": "20-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b180",
+      "block_id": "b108",
       "pdf_page": 20,
       "referenced": true,
       "reference_page": 20,
       "section_id": "subtopic1-h3-h1",
       "markdown_lines": [
-        553,
-        553
+        344,
+        344
       ]
     },
     {
@@ -5346,14 +3582,14 @@
       "id": "21-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b183",
+      "block_id": "b110",
       "pdf_page": 21,
       "referenced": true,
       "reference_page": 21,
       "section_id": "subtopic2-h1",
       "markdown_lines": [
-        569,
-        569
+        358,
+        358
       ]
     },
     {
@@ -5361,14 +3597,14 @@
       "id": "21-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b185",
+      "block_id": "b112",
       "pdf_page": 21,
       "referenced": true,
       "reference_page": 21,
       "section_id": "subtopic2-h2",
       "markdown_lines": [
-        577,
-        577
+        366,
+        366
       ]
     },
     {
@@ -5376,14 +3612,14 @@
       "id": "22-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b190",
+      "block_id": "b116",
       "pdf_page": 22,
       "referenced": true,
       "reference_page": 22,
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "markdown_lines": [
-        597,
-        597
+        384,
+        384
       ]
     },
     {
@@ -5391,14 +3627,14 @@
       "id": "22-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b191",
+      "block_id": "b117",
       "pdf_page": 22,
       "referenced": true,
       "reference_page": 22,
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "markdown_lines": [
-        599,
-        599
+        386,
+        386
       ]
     },
     {
@@ -5406,14 +3642,14 @@
       "id": "22-3",
       "label": "3",
       "source_mark": "(3 )",
-      "block_id": "b192",
+      "block_id": "b118",
       "pdf_page": 22,
       "referenced": true,
       "reference_page": 22,
-      "section_id": "subtopic3-dup2-h1",
+      "section_id": "subtopic3-h1",
       "markdown_lines": [
-        601,
-        601
+        388,
+        388
       ]
     },
     {
@@ -5421,14 +3657,14 @@
       "id": "23-1",
       "label": "1",
       "source_mark": "(1 )",
-      "block_id": "b195",
+      "block_id": "b121",
       "pdf_page": 23,
       "referenced": true,
       "reference_page": 23,
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "markdown_lines": [
-        613,
-        613
+        400,
+        400
       ]
     },
     {
@@ -5436,14 +3672,14 @@
       "id": "23-2",
       "label": "2",
       "source_mark": "(2 )",
-      "block_id": "b196",
+      "block_id": "b122",
       "pdf_page": 23,
       "referenced": true,
       "reference_page": 23,
-      "section_id": "subtopic3-dup2-h2",
+      "section_id": "subtopic3-h2",
       "markdown_lines": [
-        615,
-        615
+        402,
+        402
       ]
     },
     {
@@ -5451,14 +3687,14 @@
       "id": "23-3",
       "label": "3",
       "source_mark": "(3 )",
-      "block_id": "b200",
+      "block_id": "b126",
       "pdf_page": 23,
       "referenced": true,
       "reference_page": 23,
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "markdown_lines": [
-        627,
-        627
+        414,
+        414
       ]
     },
     {
@@ -5466,14 +3702,14 @@
       "id": "23-4",
       "label": "4",
       "source_mark": "(4 )",
-      "block_id": "b201",
+      "block_id": "b127",
       "pdf_page": 23,
       "referenced": true,
       "reference_page": 23,
-      "section_id": "subtopic3-dup2-h2-h1",
+      "section_id": "subtopic3-h2-h1",
       "markdown_lines": [
-        629,
-        629
+        416,
+        416
       ]
     }
   ],
@@ -5514,43 +3750,122 @@
     "gaps": 0,
     "ocr_words": 0,
     "repaired_words": 0,
-    "corrections": []
+    "corrections": [],
+    "transcriptions": [
+      {
+        "page": 1,
+        "lines": [
+          "قضاء",
+          "الجمعية العلمية القضائية السعودية",
+          "الدراسات القضائية (105)",
+          "الحماية القضائية للمتضرر في القضاء الإداري السعودي",
+          "دعوى التعويض أنموذجا",
+          "دراسة تأصيلية متبعة بتطبيقات قضائية",
+          "تأليف",
+          "أنس بن عايد الجمعة"
+        ],
+        "basis": "front cover, read from the page image; the text layer holds only «105»",
+        "file": "judicial-protection.yaml",
+        "mode": "replace-page",
+        "applied": 8
+      },
+      {
+        "page": 2,
+        "lines": [
+          "الطبعة الأولى",
+          "1447هـ - 2026م",
+          "جميع الحقوق محفوظة"
+        ],
+        "basis": "colophon (edition, date, rights statement in calligraphy), read from the page image",
+        "file": "judicial-protection.yaml",
+        "mode": "before",
+        "applied": 3
+      },
+      {
+        "page": 2,
+        "lines": [
+          "قضاء",
+          "الجمعية العلمية القضائية السعودية",
+          "مركز قضاء للبحوث والدراسات"
+        ],
+        "basis": "publisher block under the logo (calligraphy), read from the page image",
+        "file": "judicial-protection.yaml",
+        "mode": "before",
+        "applied": 3
+      },
+      {
+        "page": 3,
+        "lines": [
+          "الجمعية العلمية القضائية السعودية",
+          "الدراسات القضائية (105)",
+          "الحماية القضائية للمتضرر في القضاء الإداري السعودي",
+          "دعوى التعويض أنموذجا",
+          "دراسة تأصيلية متبعة بتطبيقات قضائية",
+          "تأليف",
+          "أنس بن عايد الجمعة"
+        ],
+        "basis": "title page, read from the page image; the text layer holds only «105»",
+        "file": "judicial-protection.yaml",
+        "mode": "replace-page",
+        "applied": 7
+      },
+      {
+        "page": 10,
+        "lines": [
+          "مركز قضاء للبحوث والدراسات"
+        ],
+        "basis": "signature of the foreword (calligraphy), read from the page image",
+        "file": "judicial-protection.yaml",
+        "mode": "before",
+        "applied": 1
+      }
+    ]
   },
   "furniture": {
-    "lines_removed": 82,
+    "lines_removed": 184,
     "by_rule": {
+      "hidden-text": 141,
       "repeated-furniture": 26,
-      "page-number": 17,
-      "source-contents": 39
+      "page-number": 17
     }
   },
   "quality": {
     "summary": {
       "pages": 24,
       "status": {
-        "review": 4,
+        "transcribed": 2,
+        "review": 2,
         "unchecked": 1,
         "verified": 17,
         "blank": 2
       },
       "text_source": {
-        "native": 9,
+        "transcribed": 2,
+        "mixed": 2,
         "native-repaired": 13,
+        "native": 5,
         "empty": 2
       },
       "ocr_word_agreement": 0.936,
       "ocr_checked_pages": 24,
       "ocr_models": "default",
-      "sections": 33,
+      "sections": 20,
       "footnotes": 21,
       "footnotes_without_reference": 0,
       "tables": 0,
       "second_reader_pages": 17,
-      "open_structure_findings": 76,
+      "open_structure_findings": 60,
       "typography": {
         "body_size": 15.5,
         "footnote_size_ratio": 0.879,
-        "heading_face_lines": 3
+        "heading_face_lines": 12,
+        "heading_lines_merged": 5,
+        "contents_pages": [
+          5,
+          6,
+          7,
+          8
+        ]
       }
     },
     "how_to_read": {
@@ -5559,6 +3874,7 @@
       "unchecked": "native text layer, not compared with OCR",
       "review": "OCR confirms fewer than 85% of the words, or unreadable ink was found (⟦?⟧)",
       "ocr": "the page has no usable text layer; its text is OCR (marked ⟦OCR⟧ in the Markdown)",
+      "transcribed": "the page's text is only drawn (calligraphy, artwork); it was transcribed from the page image (marked ⟦TRANSCRIBED⟧; see repairs.transcriptions)",
       "blank": "no text on the page"
     }
   },

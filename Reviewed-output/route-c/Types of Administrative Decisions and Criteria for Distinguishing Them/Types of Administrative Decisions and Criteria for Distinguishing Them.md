@@ -9,14 +9,14 @@ schema: "book-bundle/structure-v3"
 index: "structure.json"
 converter: "book-convert 3.0.0"
 normalizations: ["Unicode NFC", "bidi control characters removed", "Western digits", "decorative tatweel removed", "paragraph lines joined", "page furniture removed (running headers/footers, page numbers, watermarks)", "footnotes as Markdown footnotes", "impossible diacritics removed", "mis-mapped font glyphs repaired (listed in structure.json repairs)"]
-markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "12/3, 74-77": "numbers joined by / or - keep the PDF's stored character order, which displays exactly as printed in a right-to-left view; read the groups right to left as printed"}
+markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧": "text that is only drawn on the page (calligraphy, artwork), transcribed from the page image and recorded in config/corrections; not from the PDF text layer", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "12/3, 74-77": "numbers joined by / or - keep the PDF's stored character order, which displays exactly as printed in a right-to-left view; read the groups right to left as printed"}
 ---
 
 <div dir="rtl">
 
 # Types of Administrative Decisions and Criteria for Distinguishing Them
 
-> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، و⟦?⟧ موضع لم تُقرأ حروفه، ووسوم ‎page‎ تحدد بداية كل صفحة من ملف PDF ورقمها المطبوع. هذه الملاحظة والفهرس الآتي من إعداد المستودع لا من نص المصدر.
+> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، وما بين ⟦TRANSCRIBED⟧ و⟦/TRANSCRIBED⟧ نص مرسوم في الصفحة (خط أو زخرفة) نُسخ من صورتها، و⟦?⟧ موضع لم تُقرأ حروفه، ووسوم ‎page‎ تحدد بداية كل صفحة من ملف PDF ورقمها المطبوع. هذه الملاحظة والفهرس الآتي من إعداد المستودع لا من نص المصدر.
 
 - [المقدمة](#h1)
 - [أما بعد](#h2)

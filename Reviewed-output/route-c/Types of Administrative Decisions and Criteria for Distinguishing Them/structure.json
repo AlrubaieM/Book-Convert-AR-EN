@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "e7fccc53e1770822d6339926abd3c5d0dfe00b2fc1dd356950e60a0c5411c857",
+    "code_sha256": "9a168cd2861ddc75ef05beb22f87c2310c580313711ed20b3c5540d88f27013f",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -37,8 +37,8 @@
   },
   "markdown": {
     "file": "Types of Administrative Decisions and Criteria for Distinguishing Them.md",
-    "sha256": "e17389357d90042d8d2159f4c57e698dbef4f7df5b0212b7135d83a5ea79d3a9",
-    "bytes": 114919,
+    "sha256": "5cd88207edf55d74c646adad94daee5bbceafa95a135b262e153896bdef08e7c",
+    "bytes": 115261,
     "lines": 631,
     "line_endings": "LF",
     "encoding": "UTF-8"
@@ -8386,7 +8386,8 @@
         "file": "types-of-administrative-decisions.yaml",
         "applied": 1
       }
-    ]
+    ],
+    "transcriptions": []
   },
   "furniture": {
     "lines_removed": 152,
@@ -8418,7 +8419,9 @@
       "typography": {
         "body_size": 16.0,
         "footnote_size_ratio": 0.665,
-        "heading_face_lines": 20
+        "heading_face_lines": 20,
+        "heading_lines_merged": 0,
+        "contents_pages": []
       }
     },
     "how_to_read": {
@@ -8427,6 +8430,7 @@
       "unchecked": "native text layer, not compared with OCR",
       "review": "OCR confirms fewer than 85% of the words, or unreadable ink was found (⟦?⟧)",
       "ocr": "the page has no usable text layer; its text is OCR (marked ⟦OCR⟧ in the Markdown)",
+      "transcribed": "the page's text is only drawn (calligraphy, artwork); it was transcribed from the page image (marked ⟦TRANSCRIBED⟧; see repairs.transcriptions)",
       "blank": "no text on the page"
     }
   },

@@ -68,6 +68,11 @@ uv run scripts/correct.py check 'config\corrections\my-book.yaml' --pdf 'C:\Book
 uv run scripts/book.py convert 'C:\Books\كتاب.pdf' --title-en 'My Book' --force
 ```
 
+Text that is only drawn (a calligraphic title page, a signature) can be transcribed from the page
+image in the same file under `supplied` (`page`, `lines`, `basis`, and `replace_page: true` or
+`before: <text on the page>`), with `title_ar` and `authors`; it is emitted between
+`⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` (see `config/corrections/judicial-protection.yaml`).
+
 Font-wide defects belong in `config/glyph-profiles.yaml` instead (single glyphs, or word-start
 glyph sequences such as the AXt «ل + إ + لا» → «للإ» rule).
 

@@ -94,14 +94,79 @@ def apply_profile(line: dict, rules: list[dict]) -> tuple[dict, Counter]:
     return copy, used
 
 
+def load_book_data(folder: Path, source_sha256: str, only: str | None = None) -> dict:
+    """Everything a book's correction files (config/corrections/*.yaml) give for this exact source.
+
+    Keys: corrections (find/replace), supplied (transcriptions of text that is only drawn, e.g. a
+    calligraphic title page), title_ar, authors. Files whose source_sha256 differs are ignored.
+    """
+    result = {"corrections": [], "supplied": [], "title_ar": None, "authors": []}
+    for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
+        if only and path.name != only:
+            continue
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if data.get("source_sha256") != source_sha256:
+            continue
+        result["corrections"] += [{**item, "file": path.name} for item in data.get("corrections", [])]
+        for item in data.get("supplied", []):
+            if not isinstance(item.get("lines"), list) or not item.get("page") or not item.get("basis"):
+                raise ValueError(f"{path.name}: each supplied entry needs page, lines and basis")
+            result["supplied"].append({**item, "file": path.name})
+        result["title_ar"] = data.get("title_ar") or result["title_ar"]
+        result["authors"] += [a for a in data.get("authors", []) if a not in result["authors"]]
+    return result
+
+
 def load_corrections(folder: Path, source_sha256: str) -> list[dict]:
     """Book-specific final corrections (config/corrections/*.yaml) bound to the source SHA-256."""
-    found = []
-    for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        if data.get("source_sha256") == source_sha256:
-            found += [{**item, "file": path.name} for item in data.get("corrections", [])]
-    return found
+    return load_book_data(folder, source_sha256)["corrections"]
+
+
+def apply_supplied(pages: list[dict], supplied: list[dict], body_size: float) -> list[dict]:
+    """Add transcribed lines for text that exists only as drawing (marked ⟦TRANSCRIBED⟧ in the Markdown).
+
+    replace_page: the page's text layer is replaced (it held only fragments such as a lone «105»);
+    before: the lines go just above the first line containing that text; otherwise at the page end.
+    """
+    report = []
+    for item in supplied:
+        page = next((p for p in pages if p["number"] == item["page"]), None)
+        if page is None:
+            report.append({**_brief(item), "applied": 0})
+            continue
+        # Slightly off the body size, so these synthetic lines never shift the body-text calibration
+        # (column edges, paragraph gaps) that structure.assemble learns from real body lines.
+        size, step = round(body_size + 1.0, 1), body_size * 2.5
+        anchor_at = None
+        if item.get("replace_page"):
+            for line in page["lines"]:
+                line.update(hidden=True, replaced_by_transcription=True, text="")
+            top = page["height"] * 0.15
+        elif item.get("before"):
+            anchor_at = next((n for n, l in enumerate(page["lines"]) if item["before"] in l["text"]), None)
+            if anchor_at is None:
+                report.append({**_brief(item), "applied": 0})
+                continue
+            top = page["lines"][anchor_at]["top"] - step * len(item["lines"])
+        else:
+            top = max([l["bottom"] for l in page["lines"] if not l.get("hidden")] or [page["height"] * 0.15]) + step
+        new = []
+        for n, text in enumerate(item["lines"]):
+            y = top + n * step
+            width = min(page["width"] * 0.8, len(text) * size * 0.45)
+            new.append({"text": ud.normalize("NFC", text), "x0": (page["width"] - width) / 2,
+                        "x1": (page["width"] + width) / 2, "top": y, "bottom": y + size, "baseline": y + size,
+                        "size": size, "font": "TRANSCRIBED", "bold": False, "glyphs": [], "logical_glyphs": [],
+                        "source": "supplied", "basis": item["basis"]})
+        at = anchor_at if anchor_at is not None else len(page["lines"])
+        page["lines"][at:at] = new
+        report.append({**_brief(item), "applied": len(new)})
+    return report
+
+
+def _brief(item: dict) -> dict:
+    return {"page": item["page"], "lines": item["lines"], "basis": item["basis"], "file": item["file"],
+            "mode": "replace-page" if item.get("replace_page") else "before" if item.get("before") else "end"}
 
 
 def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:

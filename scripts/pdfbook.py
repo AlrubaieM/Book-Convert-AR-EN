@@ -246,6 +246,7 @@ def guess_title(pages: list[dict], metadata: dict) -> str | None:
                 run.append(line)
         text = " ".join(l["text"] for l in run).strip()
         if 4 <= len(text) <= 200:
+            page["title_page"] = True  # cover lines here are not section headings (typography_cues skips it)
             return text
     return None
 
@@ -298,7 +299,83 @@ def typography_cues(pages: list[dict]) -> dict:
             if _label(line["text"]) or line["text"].rstrip().endswith(":"):
                 line["font_cue"] = True
                 marked += 1
-    return {"body_size": body, "footnote_size_ratio": round(ratio, 3), "heading_face_lines": marked}
+                continue
+            centred = abs((line["x0"] + line["x1"]) / 2 - page["width"] / 2) < page["width"] * 0.06
+            if (centred and not page.get("title_page") and line["size"] >= body * 0.95 and len(line["text"]) <= 60
+                    and line["top"] > page["height"] * 0.1 and len(re.findall("[ء-ي]", line["text"])) >= 4
+                    and families[family] / total < 0.05):
+                line["font_cue"] = True  # a short centred line in a title-only face («مقدمة الجمعية»)
+                marked += 1
+    merged = merge_heading_lines(pages)
+    return {"body_size": body, "footnote_size_ratio": round(ratio, 3), "heading_face_lines": marked,
+            "heading_lines_merged": merged}
+
+
+def merge_heading_lines(pages: list[dict]) -> int:
+    """Join a two-line title into its first line («المطلب الأول» / «الحماية القضائية»).
+
+    The next line joins when it is set in the same typeface family, is centred on the same axis,
+    starts within 1.6 line heights, is short, and is not itself a division label or a footnote.
+    The joined line is hidden (its text emptied) so it is not emitted twice; the words are joined
+    with a space, as paragraph lines are.
+    """
+    from structure import MARK, _label
+
+    merged = 0
+    for page in pages:
+        if page.get("title_page"):
+            continue  # the book's title page: its lines are cover lines, joined by the v17 title rule
+        shown = visible(page)
+        head = None
+        for line, nxt in zip(shown, shown[1:]):
+            line = head if head is not None and line.get("merged_into_previous") else line
+            head = None
+            if not line.get("font_cue") or line.get("hidden") or nxt.get("hidden") or nxt.get("font_cue") and _label(nxt["text"]):
+                continue
+            fam = lambda l: Counter(_family(g.get("font", "")) for g in l.get("glyphs", []) if g.get("text", "").strip())  # noqa: E731
+            a, b = fam(line), fam(nxt)
+            if not a or not b or a.most_common(1)[0][0] != b.most_common(1)[0][0]:
+                continue
+            axis = lambda l: (l["x0"] + l["x1"]) / 2  # noqa: E731
+            if abs(axis(line) - axis(nxt)) > page["width"] * 0.04:
+                continue
+            if nxt["top"] - line["bottom"] > 1.6 * max(line["size"], nxt["size"]) or len(nxt["text"]) > 80:
+                continue
+            if _label(nxt["text"]) or MARK.match(nxt["text"]) or nxt["text"].rstrip().endswith((".", "؛")):
+                continue
+            if line["text"].rstrip().endswith(":") or re.search(r"\d\s*$", nxt["text"]) or "فهرس" in line["text"]:
+                continue  # a label line, a contents entry (ends with a page number), or a contents heading
+            line["text"] = line["text"].rstrip() + " " + nxt["text"].strip()
+            line["x0"], line["x1"] = min(line["x0"], nxt["x0"]), max(line["x1"], nxt["x1"])
+            line["bottom"] = max(line["bottom"], nxt["bottom"])
+            line["merged_heading_lines"] = line.get("merged_heading_lines", 1) + 1
+            nxt.update(hidden=True, merged_into_previous=True, text="")
+            head = line  # a third title line may follow
+            merged += 1
+    return merged
+
+
+def hide_contents_pages(pages: list[dict]) -> list[int]:
+    """Hide the book's own printed table of contents, including pages that continue it without a header.
+
+    A page is a contents page when at least 6 of its lines, and at least half of them, are entries
+    ending in a page number. The index in structure.json replaces it (v17 removes the page that
+    carries the «فهرس» header; continuation pages were missed). Running headers and folios in the
+    top and bottom bands are not counted.
+    """
+    hidden = []
+    band = lambda l, page: page["height"] * 0.1 < l["top"] < page["height"] * 0.9  # noqa: E731
+    for page in pages:
+        # layout.enrich splits an entry from its page number when it sees a column gutter: test the unsplit lines
+        source = [l for l in page.get("unsplit_lines") or page["lines"]
+                  if not l.get("hidden") and l["text"].strip() and band(l, page)]
+        entries = [l for l in source if re.search("[ء-ي].*\\s\\d{1,4}\\s*$", l["text"])]
+        if len(entries) >= 6 and len(entries) >= 0.5 * len(source):
+            for line in visible(page):
+                if band(line, page):
+                    line.update(hidden=True, contents_entry=True)
+            hidden.append(page["number"])
+    return hidden
 
 
 def parse_page_labels(ranges: list[str]) -> dict[int, str]:
@@ -332,7 +409,8 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 
 
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
-                title_ar: str | None = None, corrections: list[dict] | None = None) -> dict:
+                title_ar: str | None = None, corrections: list[dict] | None = None,
+                supplied: list[dict] | None = None) -> dict:
     """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
@@ -453,10 +531,19 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         if correction_report:
             for page in pages:  # gaps that a correction resolved no longer count
                 page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
+        body_size = Counter(round(l.get("size", 0), 1) for p in pages for l in visible(p)).most_common(1)
+        supplied_report = textfix.apply_supplied(pages, supplied or [], body_size[0][0] if body_size else 12)
+        transcribed = {item["page"] for item in supplied_report if item["applied"]}
+        for item in supplied_report:
+            if not item["applied"]:
+                log(f"  transcription not placed (page or anchor text not found): page {item['page']} in {item['file']}")
+        for page in pages:
+            if page["number"] in transcribed:
+                page["likely_missing_text"] = False  # the drawn text is now transcribed
         # 7. tables, columns, image text; then structure
         log("Finding tables, columns and image text…")
         enriched = enrich(source, {"pages": pages, "issues": []}, tools, work_dir / "image-ocr",
-                          skip_ocr_pages=set(scanned) | {p["number"] for p in pages if p.get("ocr_page")},
+                          skip_ocr_pages=set(scanned) | transcribed | {p["number"] for p in pages if p.get("ocr_page")},
                           ocr_psm=6)
         for before, after in zip(pages, enriched["pages"], strict=True):
             for key_name in ("reader", "ocr_words_inserted", "gaps", "ocr_lines_added", "ocr_missing",
@@ -466,12 +553,19 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
             sources = {line.get("source", "native") for line in shown}
             partial = any(line.get("partial_ocr") for line in shown)
             after["text_source"] = ("empty" if not shown else "ocr" if sources == {"ocr"} else
-                                    "mixed" if "ocr" in sources or partial else
+                                    "transcribed" if sources == {"supplied"} else
+                                    "mixed" if sources & {"ocr", "supplied"} or partial else
                                     "native-repaired" if any(l.get("repaired") for l in shown) else "native")
-        title = title_ar or guess_title(enriched["pages"], metadata)
+        detected_title = guess_title(enriched["pages"], metadata)
+        title = title_ar or detected_title
         log("Finding headings, footnotes and page furniture…")
+        contents_pages = hide_contents_pages(enriched["pages"])
         cues = typography_cues(enriched["pages"])
-        config = {"title_ar": title or "", "source_files": [], "articles_require_strong": True,
+        cues["contents_pages"] = contents_pages
+        # Only a title read from the pages drives the v17 title/cover detection: a supplied title can match a
+        # later section title (e.g. «تعريف الحماية القضائية للمتضرر…» on p.17) and pull every earlier page
+        # into the cover.
+        config = {"title_ar": detected_title or "", "source_files": [], "articles_require_strong": True,
                   "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True}
         assembled = assemble(config, enriched["pages"], {})
         detected = parse_page_labels(assembled.get("page_labels", []))
@@ -500,6 +594,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "mark_fixes": mark_fixes,
         "mark_log": mark_log,
         "corrections": correction_report,
+        "supplied": supplied_report,
         "ocr_word_log": word_log,
         "ocr_unavailable": tools is None and ocr_mode != "none",
         "typography": cues,

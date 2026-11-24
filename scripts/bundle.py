@@ -168,7 +168,7 @@ def validate_bundle(path: Path) -> list[str]:
 
 
 def _plain(text: str) -> str:
-    text = re.sub(r"\[\^[^\]]+\]|⟦/?OCR⟧", "", text)
+    text = re.sub(r"\[\^[^\]]+\]|⟦/?(?:OCR|TRANSCRIBED)⟧", "", text)
     return re.sub(r"\s+", " ", text).strip(" :–-")
 
 

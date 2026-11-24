@@ -11,6 +11,7 @@ CONTROLS = re.compile("[­؜​-‏‪-‮⁠⁦-⁩﻿]")
 TATWEEL = re.compile("(?<=[ء-غف-يً-ْ])ـ+(?=[ء-غف-ي])")
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 OCR_OPEN, OCR_CLOSE, GAP = "⟦OCR⟧", "⟦/OCR⟧", "⟦?⟧"
+TR_OPEN, TR_CLOSE = "⟦TRANSCRIBED⟧", "⟦/TRANSCRIBED⟧"
 
 
 def normalize(text: str) -> str:
@@ -55,7 +56,9 @@ def block_start(text: str) -> str:
 
 def plain_title(text: str) -> str:
     """Title for the index: no footnote references, no OCR markers, single spaces."""
-    text = re.sub(r"\[\^[^\]\s]+\]", "", text).replace(OCR_OPEN, "").replace(OCR_CLOSE, "")
+    text = re.sub(r"\[\^[^\]\s]+\]", "", text)
+    for marker in (OCR_OPEN, OCR_CLOSE, TR_OPEN, TR_CLOSE):
+        text = text.replace(marker, "")
     return re.sub(r"\s+", " ", text).strip(" :–-")
 
 
