@@ -53,3 +53,13 @@ supplied:
     lines:
       - مركز قضاء للبحوث والدراسات
     basis: signature of the foreword (calligraphy), read from the page image
+
+# Heading decisions the rules cannot make (role: body | heading; level 2-6 optional).
+headings:
+  - page: 17
+    text: التمهيد
+    role: heading
+    level: 2
+    basis: >-
+      «التمهيد (المفاهيم الأساسية)…» is a part title on its own page, a sibling of «المقدمة» and the
+      chapters, not a subsection of «المقدمة».

@@ -214,6 +214,38 @@ class HeadingAndPageTests(unittest.TestCase):
         self.assertEqual(pdfbook.hide_contents_pages([contents, body]), [6])
         self.assertTrue(all(l["hidden"] for l in contents["lines"]))
 
+    def test_plan_items_and_front_labels_are_demoted(self):
+        body = dict(font="mylotus", size=15.5)
+        plan = {"number": 13, "width": 480, "height": 680, "lines": [
+            text_line("خطة البحث:", 86, x0=351, x1=411, bold=True, **body),
+            text_line("الفصل الأول: الإطار الفقهي والنظامي لدعوى التعويض", 440, x0=68, x1=391, bold=True, **body),
+            text_line("وفيه مبحثان:", 501, x0=332, x1=391, **body)]}
+        end = {"number": 14, "width": 480, "height": 680, "lines": [
+            text_line("الخاتمة:", 449, x0=352, x1=391, bold=True, **body)]}
+        real = {"number": 15, "width": 480, "height": 680, "lines": [
+            text_line("الفصل الأول: الإطار الفقهي", 300, x0=170, x1=310, bold=True, **body)]}  # centred
+        colophon = {"number": 2, "width": 480, "height": 680, "lines": [
+            text_line("للنشر والتوزيع وطلبات النسخ:", 414, x0=177, x1=305, size=14.0, bold=True, font="mylotus")]}
+        result = pdfbook.demote_plan_and_front_labels([colophon, plan, end, real], 15.5)
+        self.assertEqual(result, {"plan_items_demoted": 2, "front_labels_demoted": 1})
+        self.assertFalse(plan["lines"][1]["bold"])
+        self.assertFalse(end["lines"][0]["bold"])
+        self.assertTrue(real["lines"][0]["bold"])  # the real, centred chapter heading stays
+        self.assertTrue(plan["lines"][0]["bold"])  # «خطة البحث:» itself stays a heading
+        self.assertFalse(colophon["lines"][0]["bold"])
+
+    def test_heading_overrides_become_decisions(self):
+        page = {"number": 17, "width": 480, "height": 680, "lines": [text_line("التمهيد (المفاهيم الأساسية)", 314),
+                                                                     text_line("نص", 400)]}
+        overrides = [{"page": 17, "text": "التمهيد", "role": "heading", "level": 2, "file": "f"},
+                     {"page": 17, "text": "نص", "role": "body", "file": "f"},
+                     {"page": 3, "text": "غائب", "role": "body", "file": "f"}]
+        decisions, report = pdfbook.heading_overrides([page], overrides)
+        self.assertEqual(decisions["17:0"]["role"], "heading")
+        self.assertEqual(decisions["17:1"], {"role": "body"})
+        self.assertEqual(page["lines"][0]["heading_level"], 2)
+        self.assertEqual([r["applied"] for r in report], [1, 1, 0])
+
     def test_supplied_transcription_replaces_or_inserts_lines(self):
         pages = [{"number": 1, "width": 480, "height": 680, "lines": [text_line("105", 140)]},
                  {"number": 2, "width": 480, "height": 680, "lines": [text_line("للنشر والتوزيع", 414)]}]

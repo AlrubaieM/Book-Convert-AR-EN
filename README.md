@@ -51,27 +51,40 @@ Git for Windows puts on PATH is skipped), Tesseract with `ara` and `script/Arabi
 or the bundled `pypandoc-binary`). `BOOK_TESSERACT`, `BOOK_PDFTOTEXT` and
 `TESSDATA_PREFIX` override the search.
 
-### Fixing the last mistakes of a book
+### Fixing a hard PDF (`scripts/correct.py`)
 
-Some fonts leave a few wrong words that no automatic rule can safely fix (a letter missing from
-the text layer, `⟦?⟧` inside a printed word). Draft corrections, check each one against the page
-image, then keep the file in `config/corrections/` (it is bound to the PDF's SHA-256 and applied
-last, after every automatic repair; never to `⟦OCR⟧` text):
+Some PDFs keep a few mistakes that no automatic rule can safely fix: a letter missing from the
+text layer, `⟦?⟧` inside a printed word, a bold plan item taken for a heading, a calligraphic
+title page with no text. Each book gets one correction file in `config/corrections/`, bound to
+the PDF's SHA-256 and applied by `book.py` on every conversion, after all automatic repairs
+(never to `⟦OCR⟧` text). `correct.py` drafts it; you check every entry against the page image.
 
 ```powershell
+uv run scripts/correct.py init 'output\My Book'
+```
+```powershell
 uv run scripts/correct.py suggest 'output\My Book'
+```
+```powershell
+uv run scripts/correct.py headings 'output\My Book'
 ```
 ```powershell
 uv run scripts/correct.py check 'config\corrections\my-book.yaml' --pdf 'C:\Books\كتاب.pdf'
 ```
 ```powershell
-uv run scripts/book.py convert 'C:\Books\كتاب.pdf' --title-en 'My Book' --force
+uv run scripts/correct.py rebuild 'output\My Book'
 ```
 
-Text that is only drawn (a calligraphic title page, a signature) can be transcribed from the page
-image in the same file under `supplied` (`page`, `lines`, `basis`, and `replace_page: true` or
-`before: <text on the page>`), with `title_ar` and `authors`; it is emitted between
-`⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` (see `config/corrections/judicial-protection.yaml`).
+- `init` creates the correction file; `suggest` and `headings` write drafts to the bundle's
+  `_support/` (entries marked `review: true`); copy the checked entries into the correction file.
+- The file holds `corrections` (`page`, `find`, `replace`), `headings` (`page`, `text`,
+  `role: body | heading`, optional `level: 2-6`), `supplied` (text that is only drawn,
+  transcribed from the page image: `page`, `lines`, `basis`, and `replace_page: true` or
+  `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `title_ar`
+  and `authors`. Examples: `config/corrections/types-of-administrative-decisions.yaml`,
+  `config/corrections/judicial-protection.yaml`.
+- `rebuild` finds the source PDF by its SHA-256 (in `input/`, or `--input DIR`) and converts it
+  again into the same bundle. Everything applied is listed in `structure.json → repairs`.
 
 Font-wide defects belong in `config/glyph-profiles.yaml` instead (single glyphs, or word-start
 glyph sequences such as the AXt «ل + إ + لا» → «للإ» rule).

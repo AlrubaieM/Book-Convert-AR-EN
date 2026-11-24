@@ -355,6 +355,85 @@ def merge_heading_lines(pages: list[dict]) -> int:
     return merged
 
 
+PLAN_TITLE = re.compile(r"^(?:ال)?(?:خطه|تقسيم|هيكل|منهج تقسيم)(?: (?:ال)?(?:بحث|دراسه|رساله|كتاب))?\s*:?$")
+
+
+def demote_plan_and_front_labels(pages: list[dict], body_size: float) -> dict:
+    """Stop two kinds of lines from becoming headings.
+
+    - Plan lists: after a «خطة البحث:» line, the plan names the chapters and sections to come
+      («الفصل الأول: …», «الخاتمة:») often in bold. Those lines are plan items, not headings,
+      until the plan ends: at a blank page, a title-face or display-size line, a line that repeats
+      a plan item (the real heading), or after 4 pages.
+    - Front-matter labels: a line ending in «:» on a page with no body-size text (a colophon such
+      as «للنشر والتوزيع وطلبات النسخ:») is a label, not a section.
+    """
+    from structure import TITLED, _label, key
+
+    plan_items = labels = 0
+    for start, page in enumerate(pages):
+        lines = visible(page)
+        at = next((n for n, l in enumerate(lines) if PLAN_TITLE.match(key(l["text"]).strip())), None)
+        if at is None:
+            continue
+        seen = set()
+        stop = False
+        for offset, other in enumerate(pages[start:start + 4]):
+            region = lines[at + 1:] if offset == 0 else visible(other)
+            if offset and not region:
+                break  # a blank page ends the plan
+            for line in region:
+                k = key(line["text"]).rstrip(" :.")
+                margins = (line["x0"], other["width"] - line["x1"])
+                centred = abs(margins[0] - margins[1]) < 15 and line["x1"] - line["x0"] < other["width"] * 0.6
+                if line.get("font_cue") or centred or line.get("size", 0) >= body_size * 1.15 or k in seen:
+                    stop = True  # a real heading (title face, centred, display size, or repeating a plan item)
+                    break
+                if _label(line["text"]):
+                    seen.add(k)
+                if _label(line["text"]) or k in TITLED or line["text"].rstrip().endswith(":"):
+                    if line.get("bold") or line.get("font_cue"):
+                        line.update(bold=False, font_cue=False, plan_item=True)
+                        plan_items += 1
+            if stop:
+                break
+    for page in pages:
+        lines = visible(page)
+        body = [l for l in lines if abs(l.get("size", 0) - body_size) < 0.8 and l.get("source") != "supplied"]
+        if len(body) > 1:
+            continue
+        for line in lines:
+            if line["text"].rstrip().endswith(":") and not _label(line["text"]) and (line.get("bold") or line.get("font_cue")):
+                line.update(bold=False, font_cue=False, front_label=True)
+                labels += 1
+    return {"plan_items_demoted": plan_items, "front_labels_demoted": labels}
+
+
+def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, list[dict]]:
+    """Book-specific heading decisions from a correction file, as structure.assemble decisions.
+
+    Each override names a page, a text the line contains, and role «body» (not a heading) or
+    «heading» (force a heading; optional level 2-6 is kept as the unit level by the renderer).
+    """
+    decisions, report = {}, []
+    for item in overrides:
+        page = next((p for p in pages if p["number"] == item["page"]), None)
+        hits = [n for n, l in enumerate(page["lines"]) if not l.get("hidden") and item["text"] in l["text"]] if page else []
+        for n in hits:
+            line = page["lines"][n]
+            if item["role"] == "body":
+                line.update(bold=False, font_cue=False, heading_override="body")
+                decisions[f"{item['page']}:{n}"] = {"role": "body"}
+            else:
+                line["heading_override"] = "heading"
+                if item.get("level"):
+                    line["heading_level"] = int(item["level"])
+                decisions[f"{item['page']}:{n}"] = {"role": "heading", "heading": {
+                    "kind": "division", "code": "h", "ordinal": False}}
+        report.append({**{k: item.get(k) for k in ("page", "text", "role", "basis", "file")}, "applied": len(hits)})
+    return decisions, report
+
+
 def hide_contents_pages(pages: list[dict]) -> list[int]:
     """Hide the book's own printed table of contents, including pages that continue it without a header.
 
@@ -410,7 +489,7 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
                 title_ar: str | None = None, corrections: list[dict] | None = None,
-                supplied: list[dict] | None = None) -> dict:
+                supplied: list[dict] | None = None, headings: list[dict] | None = None) -> dict:
     """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
@@ -562,12 +641,22 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         contents_pages = hide_contents_pages(enriched["pages"])
         cues = typography_cues(enriched["pages"])
         cues["contents_pages"] = contents_pages
+        cues.update(demote_plan_and_front_labels(enriched["pages"], cues["body_size"]))
+        decisions, heading_report = heading_overrides(enriched["pages"], headings or [])
+        for item in heading_report:
+            if not item["applied"]:
+                log(f"  heading override not applied (text not found): page {item['page']} {item['text']!r}")
         # Only a title read from the pages drives the v17 title/cover detection: a supplied title can match a
         # later section title (e.g. «تعريف الحماية القضائية للمتضرر…» on p.17) and pull every earlier page
         # into the cover.
         config = {"title_ar": detected_title or "", "source_files": [], "articles_require_strong": True,
                   "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True}
-        assembled = assemble(config, enriched["pages"], {})
+        assembled = assemble(config, enriched["pages"], decisions)
+        for unit in assembled["units"]:  # levels fixed by a correction file
+            first = (unit.get("heading_lines") or [None])[0]
+            line = enriched["pages"][unit["page"] - 1]["lines"][first] if first is not None else {}
+            if line.get("heading_level"):
+                unit["level"] = line["heading_level"]
         detected = parse_page_labels(assembled.get("page_labels", []))
         labels, label_sources = printed_labels(doc, detected)
         page_count = len(doc)
@@ -595,6 +684,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "mark_log": mark_log,
         "corrections": correction_report,
         "supplied": supplied_report,
+        "heading_overrides": heading_report,
         "ocr_word_log": word_log,
         "ocr_unavailable": tools is None and ocr_mode != "none",
         "typography": cues,

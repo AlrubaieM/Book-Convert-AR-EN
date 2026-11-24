@@ -62,7 +62,7 @@
       ]
     },
     "short-line-paragraph-break": {
-      "count": 26,
+      "count": 27,
       "examples": [
         {
           "pdf_page": 1,
@@ -111,6 +111,11 @@
         },
         {
           "pdf_page": 2,
+          "line": 3,
+          "text": "للنشر والتوزيع وطلبات النسخ:"
+        },
+        {
+          "pdf_page": 2,
           "line": 5,
           "text": "الجمعية العلمية القضائية السعودية"
         },
@@ -132,11 +137,6 @@
         {
           "pdf_page": 2,
           "line": 10,
-          "text": ""
-        },
-        {
-          "pdf_page": 2,
-          "line": 12,
           "text": ""
         }
       ]
@@ -439,6 +439,6 @@
       "after": "بالامتناع"
     }
   ],
-  "seconds": 5.1,
+  "seconds": 4.9,
   "ocr_errors": {}
 }

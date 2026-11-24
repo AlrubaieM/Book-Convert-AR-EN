@@ -590,6 +590,26 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
   - A supplied or user-given title no longer drives the v17 cover detection. It had matched the part title on page 17 and moved pages 1–17 into the cover.
   - Supplied lines no longer shift the body-text calibration.
 - **Checks:** Moral damage and Types are unchanged. All 5 bundles validate, the rerun is byte-identical, and 153 tests pass (3 new).
-- **Still open in Judicial:**
+- **Still open in Judicial at that point (fixed in the next follow-up):**
   - «للنشر والتوزيع وطلبات النسخ:» on the colophon is a heading.
   - Two plan items under «خطة البحث» on pages 13–14 («الفصل الأول…», «الفصل الثاني…») are headings, because they are bold division labels.
+
+### Follow-up: remaining Judicial false headings fixed, reusable fix tool
+
+- **Plan lists:** after a «خطة البحث:» line, bold division labels and «الخاتمة:» are plan items, not headings.
+  - **Where the plan ends:** at a blank page, a title-face, centred or display-size line, a repeat of a plan item, or after 4 pages.
+  - **Judicial:** «الفصل الأول…», «الفصل الثاني…» and «الخاتمة:» on pages 13–15 are no longer headings.
+  - **Moral damage:** its plan (and the real, centred headings after it) is unchanged.
+- **Front-matter labels:** a bold line ending in «:» on a page with no body text is a label, not a section («للنشر والتوزيع وطلبات النسخ:» on the colophon).
+- **Heading overrides in correction files:** `headings: [{page, text, role: body | heading, level}]`. Judicial uses one to keep the part title «التمهيد…» at level 2. Applied overrides are listed in `repairs.heading_overrides`.
+- **`scripts/correct.py` is now the reusable uv tool for this type of PDF:**
+  - `init` creates a book's correction file;
+  - `suggest` drafts text corrections;
+  - `headings` drafts heading overrides;
+  - `check` validates the file against its PDF;
+  - `rebuild` re-converts the bundle from its source, found by SHA-256.
+  - On the previous Judicial bundle, `headings` flags all 9 false headings: 7 from the contents pages and 2 plan items. It flags none on the current bundles.
+- **Result:**
+  - **Judicial:** 16 sections, all real headings.
+  - **Moral damage and Types:** unchanged.
+  - **Checks:** all bundles validate, the rerun is byte-identical, and 155 tests pass.

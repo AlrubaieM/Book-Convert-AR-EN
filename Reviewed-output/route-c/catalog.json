@@ -1,6 +1,6 @@
 {
   "schema": "book-bundle/catalog-v1",
-  "generated": "2026-11-24T13:35:47Z",
+  "generated": "2026-11-24T14:00:36Z",
   "books": [
     {
       "folder": "Compensation for Moral Damage under the Civil Transactions Law",
@@ -38,7 +38,9 @@
           "footnote_size_ratio": 0.663,
           "heading_face_lines": 3,
           "heading_lines_merged": 0,
-          "contents_pages": []
+          "contents_pages": [],
+          "plan_items_demoted": 2,
+          "front_labels_demoted": 0
         }
       },
       "converter": "3.0.0",
@@ -77,7 +79,7 @@
       "markdown": "Judicial Protection for Injured Parties in Saudi Administrative Justice/Judicial Protection for Injured Parties in Saudi Administrative Justice.md",
       "structure": "Judicial Protection for Injured Parties in Saudi Administrative Justice/structure.json",
       "pages": 24,
-      "sections": 20,
+      "sections": 16,
       "footnotes": 21,
       "quality": {
         "pages": 24,
@@ -98,12 +100,12 @@
         "ocr_word_agreement": 0.936,
         "ocr_checked_pages": 24,
         "ocr_models": "default",
-        "sections": 20,
+        "sections": 16,
         "footnotes": 21,
         "footnotes_without_reference": 0,
         "tables": 0,
         "second_reader_pages": 17,
-        "open_structure_findings": 60,
+        "open_structure_findings": 61,
         "typography": {
           "body_size": 15.5,
           "footnote_size_ratio": 0.879,
@@ -114,7 +116,9 @@
             6,
             7,
             8
-          ]
+          ],
+          "plan_items_demoted": 5,
+          "front_labels_demoted": 1
         }
       },
       "converter": "3.0.0",
@@ -157,7 +161,9 @@
           "footnote_size_ratio": 0.665,
           "heading_face_lines": 20,
           "heading_lines_merged": 0,
-          "contents_pages": []
+          "contents_pages": [],
+          "plan_items_demoted": 0,
+          "front_labels_demoted": 0
         }
       },
       "converter": "3.0.0",

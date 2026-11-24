@@ -2,23 +2,36 @@
 # requires-python = ">=3.12"
 # dependencies = ["pyyaml==6.0.3"]
 # ///
-"""Find leftover text-layer mistakes in a converted PDF bundle and draft a correction file.
+"""Fix what the automatic converter leaves in a hard PDF: wrong words, wrong headings, drawn-only text.
 
-Some PDFs (for example books set in the AXt «Arabic XT» fonts) still carry a few wrong words
-after the automatic repairs: a letter missing from the text layer, a ligature read the wrong
-way, or ⟦?⟧ inside a clearly printed word. This script lists such words with their PDF page
-and writes a correction file bound to the book's SHA-256. You check each entry against the
-page image (the bundle's _support/pages or the PDF), keep or edit it, and then either
+Some PDFs (books set in the AXt «Arabic XT» fonts, calligraphic covers, plan lists in bold) still
+carry a few mistakes after the automatic repairs. Each book gets one correction file in
+config/corrections/, bound to the PDF's SHA-256 and applied by scripts/book.py on every
+conversion, after all automatic repairs. It can hold:
 
-    copy the file to config/corrections/  (applied on every later conversion), or
-    uv run scripts/book.py convert BOOK.pdf --corrections FILE.yaml --force
+  corrections   exact find/replace in the text (a letter missing from the text layer, ⟦?⟧ in a word)
+  headings      role body (not a heading) or role heading (+ level 2-6) for a line
+  supplied      lines transcribed from the page image for text that is only drawn (marked ⟦TRANSCRIBED⟧)
+  title_ar, authors
 
-Corrections run last, after every automatic repair, and are listed in structure.json
-(repairs.corrections) with how often each one applied.
+Typical session (check every drafted entry against the page image before keeping it):
+
+  uv run scripts/correct.py init     "output/My Book"        # creates config/corrections/my-book.yaml
+  uv run scripts/correct.py suggest  "output/My Book"        # draft text corrections
+  uv run scripts/correct.py headings "output/My Book"        # draft heading overrides
+  (copy the checked entries into the correction file, delete 'review: true')
+  uv run scripts/correct.py check    config/corrections/my-book.yaml --pdf "C:/Books/book.pdf"
+  uv run scripts/correct.py rebuild  "output/My Book"        # convert again with the corrections
+
+Everything applied is reported in structure.json (repairs.corrections, repairs.transcriptions,
+repairs.heading_overrides) with how often it applied.
 
 Commands:
-  suggest BUNDLE [-o FILE]   write a draft correction file (entries marked review: true)
-  check FILE --pdf PDF       confirm the file is bound to that PDF and every entry is well formed
+  init BUNDLE                    create the book's correction file if it does not exist
+  suggest BUNDLE [-o FILE]       draft text corrections (entries marked review: true)
+  headings BUNDLE [-o FILE]      draft heading overrides for headings that look wrong
+  check FILE --pdf PDF           confirm the file is bound to that PDF and every entry is well formed
+  rebuild BUNDLE [--input DIR]   convert the bundle's source PDF again (found by SHA-256), replacing it
 """
 
 from __future__ import annotations
@@ -32,6 +45,7 @@ import sys
 
 import yaml
 
+ROOT = Path(__file__).resolve().parents[1]
 LETTER = "ء-غف-ي"
 MARKS = "ً-ْٰ"
 WORD = re.compile(f"[{LETTER}{MARKS}ـ⟦⟧?]+")
@@ -94,19 +108,126 @@ def suggest(bundle: Path) -> dict:
             "corrections": entries}
 
 
+PLAN = re.compile(r"^(?:ال)?(?:خط[ةه]|تقسيم)(?: (?:ال)?(?:بحث|دراس[ةه]))?\s*:?$")
+
+
+def headings(bundle: Path) -> dict:
+    """Flag headings that are probably not section headings, and draft «role: body» overrides.
+
+    Signals: a heading on a page with no other text of its own, a heading that ends with a page
+    number (a contents entry), a heading inside a «خطة البحث» section (a plan item), a heading
+    whose section holds no text before the next heading, or the same title twice.
+    """
+    data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
+    sections, blocks = data["sections"], data["blocks"]
+    md_path = bundle / data["markdown"]["file"]
+    lines = md_path.read_text(encoding="utf-8").split("\n") if md_path.is_file() else []
+
+    def length(block):
+        a, b = block["markdown_lines"]
+        return len(re.sub(r"<a [^>]*></a>", "", " ".join(lines[a - 1:b])).strip()) if lines else 999
+
+    own = {s["id"]: [b for b in blocks if b["section_id"] == s["id"] and b["kind"] in ("paragraph", "verse", "table")]
+           for s in sections}
+    titles = [s["title"] for s in sections]
+    entries = []
+    plan_parent = None
+    for s in sections:
+        reasons = []
+        if PLAN.match(s["title"].strip()):
+            plan_parent = s
+            continue
+        page = (s.get("pdf_pages") or [0])[0] or 0
+        plan_page = (plan_parent.get("pdf_pages") or [0])[0] if plan_parent else None
+        short_only = bool(own[s["id"]]) and all(length(b) < 80 for b in own[s["id"]])
+        listed = plan_parent and any(s["title"] in " ".join(lines[b["markdown_lines"][0] - 1:b["markdown_lines"][1]])
+                                     for b in own[plan_parent["id"]])  # the plan names it: the real heading
+        if plan_parent and not listed and (s.get("parent_id") == plan_parent["id"]
+                                           or (plan_page and plan_page <= page <= plan_page + 3 and short_only)):
+            reasons.append("follows «خطة البحث» with only short plan lines under it: a plan item")
+        if re.search(r"\s\d{1,4}$", s["title"]):
+            reasons.append("ends with a page number: a contents entry")
+        if titles.count(s["title"]) > 1:
+            reasons.append("the same title appears more than once")
+        if not own[s["id"]] and not any(t.get("parent_id") == s["id"] for t in sections):
+            reasons.append("no text of its own before the next heading")
+        if re.search(r":$", s["title"]) and not own[s["id"]]:
+            reasons.append("a label ending in «:» with nothing under it")
+        if reasons:
+            page = (s.get("pdf_pages") or [None])[0]
+            entries.append({"page": page, "text": s["title"][:40], "role": "body", "review": True,
+                            "basis": "proposed by correct.py headings: " + "; ".join(reasons),
+                            "current_level": s["level"]})
+    return {"source_sha256": data["document"]["source"]["sha256"],
+            "source_file": data["document"]["source"]["file_name"],
+            "note": ("Draft. Keep only entries that are really not headings (role: body), or change role to "
+                     "'heading' and add 'level: 2-6' to force a heading; remove 'review: true'; copy the "
+                     "entries under 'headings:' in the book's correction file."),
+            "headings": entries}
+
+
+def init(bundle: Path, folder: Path) -> Path:
+    """Create the book's correction file (config/corrections/<bundle folder>.yaml) if it does not exist."""
+    data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
+    slug = re.sub(r"[^a-z0-9]+", "-", bundle.name.lower()).strip("-")[:60] or "book"
+    path = folder / f"{slug}.yaml"
+    if path.exists():
+        return path
+    folder.mkdir(parents=True, exist_ok=True)
+    source = data["document"]["source"]
+    path.write_text(
+        f"# Corrections for «{data['document']['title']}». Applied by scripts/book.py after every automatic\n"
+        "# repair, only to the PDF with this SHA-256. Check every entry against the page image.\n\n"
+        f"source_sha256: {source['sha256']}\nsource_file: {source['file_name']}\n"
+        "# title_ar: \n# authors: []\n\n"
+        "corrections: []   # {page, find, replace, basis}      draft: correct.py suggest\n"
+        "headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings\n"
+        "supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text\n",
+        encoding="utf-8", newline="\n")
+    return path
+
+
+def rebuild(bundle: Path, inputs: list[Path], corrections: Path | None) -> int:
+    """Convert the bundle's source again (found by SHA-256 in the input folders), replacing the bundle."""
+    import subprocess
+
+    data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
+    digest = data["document"]["source"]["sha256"]
+    source = next((p for folder in inputs for p in sorted(folder.glob("*.pdf"))
+                   if sha256(p.read_bytes()).hexdigest() == digest), None)
+    if source is None:
+        print(f"source PDF with SHA-256 {digest[:12]}… not found in {', '.join(map(str, inputs))}")
+        return 1
+    command = ["uv", "run", "--script", str(Path(__file__).with_name("book.py")), "convert", str(source),
+               "-o", str(bundle.parent), "--title-en", bundle.name, "--force"]
+    if corrections:
+        command += ["--corrections", str(corrections)]
+    return subprocess.run(command, check=False).returncode
+
+
 def check(path: Path, pdf: Path) -> list[str]:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     digest = sha256(pdf.read_bytes()).hexdigest()
     problems = []
     if data.get("source_sha256") != digest:
         problems.append(f"source_sha256 does not match {pdf.name} ({digest[:12]}…)")
-    for n, item in enumerate(data.get("corrections", []), 1):
+    for n, item in enumerate(data.get("corrections") or [], 1):
         if not isinstance(item, dict) or not item.get("find") or "replace" not in item:
-            problems.append(f"entry {n}: needs 'find' and 'replace'")
+            problems.append(f"correction {n}: needs 'find' and 'replace'")
         elif item.get("review"):
-            problems.append(f"entry {n} ({item['find']}): still marked review: true")
+            problems.append(f"correction {n} ({item['find']}): still marked review: true")
         elif item["find"] == item["replace"]:
-            problems.append(f"entry {n} ({item['find']}): replace is the same as find")
+            problems.append(f"correction {n} ({item['find']}): replace is the same as find")
+    for n, item in enumerate(data.get("headings") or [], 1):
+        if not isinstance(item, dict) or not item.get("page") or not item.get("text") or item.get("role") not in ("body", "heading"):
+            problems.append(f"heading {n}: needs page, text and role body|heading")
+        elif item.get("review"):
+            problems.append(f"heading {n} ({item['text']}): still marked review: true")
+        elif item.get("level") is not None and not 2 <= int(item["level"]) <= 6:
+            problems.append(f"heading {n} ({item['text']}): level must be 2-6")
+    for n, item in enumerate(data.get("supplied") or [], 1):
+        if not isinstance(item, dict) or not item.get("page") or not isinstance(item.get("lines"), list) or not item.get("basis"):
+            problems.append(f"supplied {n}: needs page, lines (a list) and basis")
     return problems
 
 
@@ -117,17 +238,35 @@ def main(argv=None) -> int:
     s = sub.add_parser("suggest")
     s.add_argument("bundle", type=Path)
     s.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/corrections-draft.yaml)")
+    h = sub.add_parser("headings")
+    h.add_argument("bundle", type=Path)
+    h.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/headings-draft.yaml)")
+    i = sub.add_parser("init")
+    i.add_argument("bundle", type=Path)
+    i.add_argument("--folder", type=Path, default=ROOT / "config" / "corrections")
+    r = sub.add_parser("rebuild")
+    r.add_argument("bundle", type=Path)
+    r.add_argument("--input", type=Path, action="append", default=[], help="folder(s) holding the source PDF "
+                                                                           "(default: input/)")
+    r.add_argument("--corrections", type=Path, help="a correction file outside config/corrections")
     c = sub.add_parser("check")
     c.add_argument("file", type=Path)
     c.add_argument("--pdf", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.command == "suggest":
-        draft = suggest(args.bundle)
-        out = args.output or args.bundle / "_support" / "corrections-draft.yaml"
+    if args.command in ("suggest", "headings"):
+        draft = suggest(args.bundle) if args.command == "suggest" else headings(args.bundle)
+        name = "corrections-draft.yaml" if args.command == "suggest" else "headings-draft.yaml"
+        out = args.output or args.bundle / "_support" / name
         out.write_text(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8",
                        newline="\n")
-        print(f"{len(draft['corrections'])} candidate corrections → {out}")
+        count = len(draft["corrections"] if args.command == "suggest" else draft["headings"])
+        print(f"{count} candidate {'corrections' if args.command == 'suggest' else 'heading overrides'} → {out}")
         return 0
+    if args.command == "init":
+        print(init(args.bundle, args.folder))
+        return 0
+    if args.command == "rebuild":
+        return rebuild(args.bundle, args.input or [ROOT / "input"], args.corrections)
     problems = check(args.file, args.pdf)
     for problem in problems:
         print("PROBLEM", problem)

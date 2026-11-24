@@ -100,7 +100,7 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
     Keys: corrections (find/replace), supplied (transcriptions of text that is only drawn, e.g. a
     calligraphic title page), title_ar, authors. Files whose source_sha256 differs are ignored.
     """
-    result = {"corrections": [], "supplied": [], "title_ar": None, "authors": []}
+    result = {"corrections": [], "supplied": [], "headings": [], "title_ar": None, "authors": []}
     for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
         if only and path.name != only:
             continue
@@ -112,6 +112,10 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
             if not isinstance(item.get("lines"), list) or not item.get("page") or not item.get("basis"):
                 raise ValueError(f"{path.name}: each supplied entry needs page, lines and basis")
             result["supplied"].append({**item, "file": path.name})
+        for item in data.get("headings", []):
+            if item.get("role") not in ("body", "heading") or not item.get("page") or not item.get("text"):
+                raise ValueError(f"{path.name}: each headings entry needs page, text and role body|heading")
+            result["headings"].append({**item, "file": path.name})
         result["title_ar"] = data.get("title_ar") or result["title_ar"]
         result["authors"] += [a for a in data.get("authors", []) if a not in result["authors"]]
     return result
