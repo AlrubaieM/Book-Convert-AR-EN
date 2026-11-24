@@ -355,6 +355,127 @@ def merge_heading_lines(pages: list[dict]) -> int:
     return merged
 
 
+def _colour(glyph: dict):
+    value = glyph.get("color")
+    return tuple(round(v, 2) for v in value) if isinstance(value, (list, tuple)) else value
+
+
+def split_run_in_headings(pages: list[dict]) -> int:
+    """Split a run-in heading from the text that follows it on the same line.
+
+    «الفرع الثالث: إيقاف تنفيذ القرار الإداري: إن الأصل في …» prints the heading in a colour of
+    its own and the body text after it. When a line starts with a division label, its first
+    colour run is not the book's body colour and ends with «:», the line is split in two: the
+    heading line and a body line that keeps the rest (same position, so reading order holds).
+    """
+    from structure import _label
+
+    colours = Counter(_colour(g) for p in pages for l in visible(p) for g in l.get("glyphs", []) if g.get("text", "").strip())
+    body_colour = colours.most_common(1)[0][0] if colours else None
+    split = 0
+    for page in pages:
+        if page.get("tables"):
+            continue  # tables refer to line positions on the page; leave such pages as they are
+        out = []
+        for line in page["lines"]:
+            glyphs = line.get("logical_glyphs") or []
+            if line.get("hidden") or not glyphs or not _label(line["text"]):
+                out.append(line)
+                continue
+            first = _colour(glyphs[0])
+            cut = next((n for n, g in enumerate(glyphs) if g.get("text", "").strip() and _colour(g) != first), None)
+            head_text = glyphvote.line_text(glyphs[:cut]) if cut else ""
+            if not cut or first == body_colour or not head_text.endswith(":"):
+                out.append(line)
+                continue
+            head, rest = glyphs[:cut], glyphs[cut:]
+            rest_text = glyphvote.line_text(rest)
+            # a plan item («المطلب الأول: ركن القرار الإداري.») has a short title after the label; a run-in
+            # heading is followed by the start of a paragraph
+            if len(rest_text) < 35 or re.search(r"[.؛]\s*$", rest_text) or not re.search("[ء-ي]{2}", rest_text):
+                out.append(line)
+                continue
+            box = lambda gs: (min(g["x0"] for g in gs), max(g["x1"] for g in gs))  # noqa: E731
+            hx0, hx1 = box(head)
+            rx0, rx1 = box([g for g in rest if g.get("text", "").strip()] or rest)
+            out.append({**line, "text": head_text, "glyphs": [g for g in line["glyphs"] if any(g is h for h in head)],
+                        "logical_glyphs": head, "x0": hx0, "x1": hx1, "run_in_heading": True})
+            out.append({**line, "text": rest_text, "glyphs": [g for g in line["glyphs"] if any(g is r for r in rest)],
+                        "logical_glyphs": rest, "x0": rx0, "x1": rx1, "top": line["top"] + 0.01,
+                        "bold": False, "run_in_body": True})
+            split += 1
+        page["lines"] = out
+    return split
+
+
+def hide_repeated_band_text(pages: list[dict]) -> int:
+    """Hide navigation text repeated in the top or bottom band of many pages («فهرس الموضوعات» tabs).
+
+    structure.assemble removes repeated furniture only when position and style match exactly;
+    a tab a pixel lower on one page, or on a page it classifies differently, stays. Text that
+    appears in the same band on at least 3 pages and 30 % of all pages is hidden everywhere.
+    """
+    from structure import key
+
+    bands = Counter()
+    for page in pages:
+        for line in visible(page):
+            band = "top" if line["top"] < page["height"] * 0.1 else "bottom" if line["top"] > page["height"] * 0.9 else None
+            if band and re.search("[ء-ي]{3}", line["text"]):
+                bands[(band, key(line["text"]))] += 1
+    repeated = {k for k, n in bands.items() if n >= max(3, 0.3 * len(pages))}
+    hidden, slots = 0, []
+    for page in pages:
+        for line in visible(page):
+            band = "top" if line["top"] < page["height"] * 0.1 else "bottom" if line["top"] > page["height"] * 0.9 else None
+            if band and (band, key(line["text"])) in repeated:
+                line.update(hidden=True, band_furniture=True)
+                slots.append((round(line["size"], 1), line["top"]))
+                hidden += 1
+    # Variants of the same furniture (a footer with one word changed) sit in the same slot and size:
+    # hide them too, or they would lose the repeats structure.assemble matches variants against.
+    for page in pages:
+        for line in visible(page):
+            band = line["top"] < page["height"] * 0.1 or line["top"] > page["height"] * 0.9
+            if band and any(abs(line["size"] - s) < 0.2 and abs(line["top"] - t) <= max(line["size"], 8) for s, t in slots):
+                line.update(hidden=True, band_furniture=True)
+                hidden += 1
+    return hidden
+
+
+CODED = re.compile("[ۀ-ۿݐ-ݿࢠ-ࣿ]")
+
+
+def mark_glyph_coded_runs(pages: list[dict]) -> int:
+    """Replace runs of glyph codes from Quranic fonts with ⟦?⟧.
+
+    Fonts such as the KFGQPC/QCF Quran fonts map each word glyph to an arbitrary code point
+    (Persian, Kurdish or Urdu letters such as «ۆ ۈ ۋ ې» that never occur in Arabic). A line with
+    three or more such tokens holds a verse the text layer cannot give; the coded tokens become
+    one ⟦?⟧ so the page goes to review, and a correction file can supply the verse.
+    """
+    marked = 0
+    for page in pages:
+        for n, line in enumerate(page["lines"]):
+            if line.get("hidden"):
+                continue
+            text = line["text"]
+            hits = [m.start() for m in CODED.finditer(text)]
+            letters = len(re.findall(r"\w", text))
+            if len(hits) < 3 or len(hits) < 0.15 * letters:
+                continue
+            start, end = hits[0], hits[-1] + 1
+            # the coded span runs to the edges of its words; brackets, marks and note numbers stay outside it
+            while start > 0 and text[start - 1] not in " ﴿(«":
+                start -= 1
+            while end < len(text) and text[end] not in " ﴾)»." and not text[end].isdigit():
+                end += 1
+            page["lines"][n] = {**line, "text": text[:start] + GAP + text[end:], "gap": True, "glyph_coded": True,
+                                "glyphs": [], "logical_glyphs": [], "native_text": text}
+            marked += 1
+    return marked
+
+
 PLAN_TITLE = re.compile(r"^(?:ال)?(?:خطه|تقسيم|هيكل|منهج تقسيم)(?: (?:ال)?(?:بحث|دراسه|رساله|كتاب))?\s*:?$")
 
 
@@ -410,7 +531,7 @@ def demote_plan_and_front_labels(pages: list[dict], body_size: float) -> dict:
 
 
 def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, list[dict]]:
-    """Book-specific heading decisions from a correction file, as structure.assemble decisions.
+    """Book-specific heading decisions from a correction file, as structure.assemble decisions (text = line start).
 
     Each override names a page, a text the line contains, and role «body» (not a heading) or
     «heading» (force a heading; optional level 2-6 is kept as the unit level by the renderer).
@@ -418,7 +539,9 @@ def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, l
     decisions, report = {}, []
     for item in overrides:
         page = next((p for p in pages if p["number"] == item["page"]), None)
-        hits = [n for n, l in enumerate(page["lines"]) if not l.get("hidden") and item["text"] in l["text"]] if page else []
+        # the override names the start of the line (a heading's own words), unless contains: true
+        match = (lambda t: item["text"] in t) if item.get("contains") else (lambda t: t.strip().startswith(item["text"]))
+        hits = [n for n, l in enumerate(page["lines"]) if not l.get("hidden") and match(l["text"])] if page else []
         for n in hits:
             line = page["lines"][n]
             if item["role"] == "body":
@@ -602,14 +725,12 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
             page["ocr_words_inserted"], page["gaps"], page["ocr_lines_added"] = inserted, gaps, added
             stats[number] = {"compared": agree["compared"], "matched": agree["matched"],
                              "repaired_words": agree["repaired_words"], "ocr_error": ocr.get(number, {}).get("error")}
-        # 6. final, book-specific corrections (after every automatic repair)
-        correction_report = textfix.apply_corrections(pages, corrections or [])
-        for item in correction_report:
-            if not item["applied"]:
-                log(f"  correction not applied (text not found): {item['find']!r} in {item['file']}")
-        if correction_report:
-            for page in pages:  # gaps that a correction resolved no longer count
+        coded_lines = mark_glyph_coded_runs(pages)
+        if coded_lines:
+            for page in pages:
                 page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
+        # 6. book-specific transcriptions of drawn-only text (the find/replace corrections run later, once
+        #    no step rebuilds line text from glyphs any more)
         body_size = Counter(round(l.get("size", 0), 1) for p in pages for l in visible(p)).most_common(1)
         supplied_report = textfix.apply_supplied(pages, supplied or [], body_size[0][0] if body_size else 12)
         transcribed = {item["page"] for item in supplied_report if item["applied"]}
@@ -639,8 +760,22 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         title = title_ar or detected_title
         log("Finding headings, footnotes and page furniture…")
         contents_pages = hide_contents_pages(enriched["pages"])
+        band_hidden = hide_repeated_band_text(enriched["pages"])
+        run_in = split_run_in_headings(enriched["pages"])
+        # final, book-specific corrections: after every automatic repair and every step that rebuilds a
+        # line's text from its glyphs (layout column splits, run-in heading splits)
+        correction_report = textfix.apply_corrections(enriched["pages"], corrections or [])
+        for item in correction_report:
+            if not item["applied"]:
+                log(f"  correction not applied (text not found): {item['find']!r} in {item['file']}")
+        if correction_report:
+            for page in enriched["pages"]:  # gaps that a correction resolved no longer count
+                page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
+                shown = visible(page)
+                if any(l.get("partial_transcribed") for l in shown) and page.get("text_source") in ("native", "native-repaired"):
+                    page["text_source"] = "mixed"
         cues = typography_cues(enriched["pages"])
-        cues["contents_pages"] = contents_pages
+        cues.update(contents_pages=contents_pages, band_furniture_hidden=band_hidden, run_in_headings_split=run_in)
         cues.update(demote_plan_and_front_labels(enriched["pages"], cues["body_size"]))
         decisions, heading_report = heading_overrides(enriched["pages"], headings or [])
         for item in heading_report:
@@ -685,6 +820,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "corrections": correction_report,
         "supplied": supplied_report,
         "heading_overrides": heading_report,
+        "glyph_coded_lines": coded_lines,
         "ocr_word_log": word_log,
         "ocr_unavailable": tools is None and ocr_mode != "none",
         "typography": cues,

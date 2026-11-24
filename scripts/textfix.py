@@ -55,10 +55,12 @@ def _sequence_hits(word: list[dict], rule: dict) -> bool:
     seq = rule["sequence"]
     if len(word) <= len(seq) - 1 or not all(rule["pattern"].search(font_family(g)) for g in word[:len(seq)]):
         return False
+    if rule.get("whole_word") and len(word) != len(seq):
+        return False
     if [ud.normalize("NFC", g["text"]) for g in word[:len(seq)]] != [ud.normalize("NFC", t) for t in seq]:
         return False
     rest = "".join(g["text"] for g in word[len(seq):])
-    if len(LETTERS.findall(rest)) < rule.get("min_letters_after", 1):
+    if len(LETTERS.findall(rest)) < rule.get("min_letters_after", 0 if rule.get("whole_word") else 1):
         return False
     return not (rule.get("not_followed_by") and re.match(rule["not_followed_by"], rest))
 
@@ -190,10 +192,16 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
                 if line.get("hidden") or line.get("source") == "ocr" or item["find"] not in line["text"]:
                     continue
                 count += line["text"].count(item["find"])
-                page["lines"][i] = {**line, "text": line["text"].replace(item["find"], item["replace"]),
-                                    "repaired": True, "corrected": True}
+                replacement = item["replace"]
+                if item.get("transcribed"):  # read from the page image, not from the text layer: marked as such
+                    replacement = f"⟦TRANSCRIBED⟧{replacement}⟦/TRANSCRIBED⟧"
+                page["lines"][i] = {**line, "text": line["text"].replace(item["find"], replacement),
+                                    "repaired": True, "corrected": True,
+                                    "partial_transcribed": bool(item.get("transcribed")) or line.get("partial_transcribed", False),
+                                    "gap": "⟦?⟧" in line["text"].replace(item["find"], replacement)}
         report.append({"find": item["find"], "replace": item["replace"], "page": item.get("page"),
-                       "basis": item.get("basis"), "file": item["file"], "applied": count})
+                       "transcribed": bool(item.get("transcribed")), "basis": item.get("basis"),
+                       "file": item["file"], "applied": count})
     return report
 
 

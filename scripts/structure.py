@@ -378,7 +378,7 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
         if art:
             r['heading']=dict(kind='article',number=art[0],suffix=art[1],instrument=r['instrument'],
                               repeated_display=bool(re.search(r'\(\s*مكرره\s*\)',clean)))
-        elif label and strong and r['size']>=level_sizes[label[0]]-.6:
+        elif label and strong and (r['size']>=level_sizes[label[0]]-.6 or (config.get('heading_font_cue') and r.get('font_cue'))):
             r['heading']=dict(kind='division',code=label[0],number=label[1],rank=label[2])
         elif label:
             r['plan']=True

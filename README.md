@@ -77,8 +77,9 @@ uv run scripts/correct.py rebuild 'output\My Book'
 
 - `init` creates the correction file; `suggest` and `headings` write drafts to the bundle's
   `_support/` (entries marked `review: true`); copy the checked entries into the correction file.
-- The file holds `corrections` (`page`, `find`, `replace`), `headings` (`page`, `text`,
-  `role: body | heading`, optional `level: 2-6`), `supplied` (text that is only drawn,
+- The file holds `corrections` (`page`, `find`, `replace`; `transcribed: true` marks a
+  replacement read from the page image, e.g. a verse in a Quranic glyph font), `headings`
+  (`page`, `text` = the start of the line, `role: body | heading`, optional `level: 2-6`), `supplied` (text that is only drawn,
   transcribed from the page image: `page`, `lines`, `basis`, and `replace_page: true` or
   `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `title_ar`
   and `authors`. Examples: `config/corrections/types-of-administrative-decisions.yaml`,

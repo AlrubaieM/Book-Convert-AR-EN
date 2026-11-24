@@ -93,7 +93,7 @@ def _source(line: dict | None) -> str:
         return "ocr"
     if line.get("source") == "supplied":
         return "transcribed"
-    if line.get("partial_ocr"):
+    if line.get("partial_ocr") or line.get("partial_transcribed"):
         return "mixed"  # the line itself carries ⟦OCR⟧ markers around the replaced words
     if line.get("gap"):
         return "gap"
@@ -274,10 +274,17 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
         pending = sorted((b for b in unit["blocks"] if b.get("kind") == "footnote"),
                          key=lambda f: (f["page"], f.get("reference_order", 10 ** 9)))
 
-        def flush_notes(before_page=None):
-            """Write the footnotes of pages already finished, so each note stays inside its own page's lines."""
-            while pending and (before_page is None or pending[0]["page"] < before_page):
-                write_note(pending.pop(0))
+        def flush_notes(before_page=None, hold=frozenset()):
+            """Write the footnotes of pages already finished, so each note stays inside its own page's lines.
+
+            Notes whose reference mark is in the block about to be written (``hold``) wait until after it,
+            so a definition never comes before its reference.
+            """
+            for note in [n for n in pending if before_page is None or n["page"] < before_page]:
+                if note["label_id"] in hold:
+                    continue
+                pending.remove(note)
+                write_note(note)
 
         def write_note(f):
             segments = _note_segments(f, rows)
@@ -301,7 +308,8 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
                 continue
             # notes of every page this block reaches beyond: written before it, so they stay in their page's lines
             last_page = max([r["page"] for r in b.get("line_refs", [])] + [b.get("page") or 0])
-            flush_notes(last_page)
+            held = {n["label_id"] for n in pending if f"[^{n['label_id']}]" in (b.get("text") or "")}
+            flush_notes(last_page, held)
             if kind == "table":
                 out.pages_to(b["page"])
                 lines = out.block(_table(b))
@@ -327,6 +335,8 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
             if item["text_source"] in ("ocr", "mixed"):
                 objects.append({"kind": "ocr-text", "block_id": item["id"], "pdf_pages": item["pdf_pages"],
                                 "section_id": section_id, "markdown_lines": list(lines)})
+            if held:
+                flush_notes(last_page + 1, frozenset())  # the held notes, right after their reference
         flush_notes()
     out.pages_to(model["page_count"])
     out.blank()

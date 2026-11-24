@@ -234,6 +234,36 @@ class HeadingAndPageTests(unittest.TestCase):
         self.assertTrue(plan["lines"][0]["bold"])  # «خطة البحث:» itself stays a heading
         self.assertFalse(colophon["lines"][0]["bold"])
 
+    def test_run_in_heading_is_split_by_colour_but_plan_items_are_not(self):
+        def coloured(text, colour, x):
+            return [{"text": c, "font": "AXtManal", "gid": 1, "color": colour, "x0": x - n, "x1": x - n + 1,
+                     "top": 100, "bottom": 116} for n, c in enumerate(text)]
+        gold, black = (0.24, 0.38, 0.92, 0.02), (1.0,)
+        body = [text_line("نص المتن الأسود الطويل " * 3, 200 + n, font="AXtManal") for n in range(5)]
+        for line in body:
+            for g in line["glyphs"]:
+                g["color"] = black
+        glyphs = coloured("الفرع الثالث: إيقاف التنفيذ:", gold, 400) + coloured(" إن الأصل في القرار الإداري أن يكون نافذاً من تاريخ صدوره", black, 370)
+        runin = {**text_line("x", 100), "text": "".join(g["text"] for g in glyphs), "glyphs": glyphs, "logical_glyphs": glyphs}
+        plan_glyphs = coloured("الفرع الأول:", gold, 400) + coloured(" القرار الإيجابي.", black, 388)
+        plan = {**text_line("x", 130), "text": "".join(g["text"] for g in plan_glyphs), "glyphs": plan_glyphs,
+                "logical_glyphs": plan_glyphs}
+        page = {"number": 26, "width": 480, "height": 680, "lines": [runin, plan, *body]}
+        self.assertEqual(pdfbook.split_run_in_headings([page]), 1)
+        self.assertEqual(page["lines"][0]["text"], "الفرع الثالث: إيقاف التنفيذ:")
+        self.assertTrue(page["lines"][1]["text"].startswith("إن الأصل"))
+        self.assertEqual(page["lines"][2]["text"], "الفرع الأول: القرار الإيجابي.")
+
+    def test_repeated_band_text_and_glyph_coded_verses(self):
+        pages = [{"number": n, "width": 480, "height": 680, "lines": [
+            text_line("نص المتن", 300), text_line("فهرس الموضوعات", 660 + (n == 3), size=14.0)]} for n in range(1, 6)]
+        self.assertEqual(pdfbook.hide_repeated_band_text(pages), 5)
+        self.assertFalse(pages[0]["lines"][0].get("hidden"))
+        page = {"number": 11, "width": 480, "height": 680,
+                "lines": [text_line("قال تعالى: ﴿ۆ ۆ ۈ ۈ ۇٴ ۋ ۋ ۅ﴾(1).", 300)]}
+        self.assertEqual(pdfbook.mark_glyph_coded_runs([page]), 1)
+        self.assertEqual(page["lines"][0]["text"], "قال تعالى: ﴿⟦?⟧﴾(1).")
+
     def test_heading_overrides_become_decisions(self):
         page = {"number": 17, "width": 480, "height": 680, "lines": [text_line("التمهيد (المفاهيم الأساسية)", 314),
                                                                      text_line("نص", 400)]}

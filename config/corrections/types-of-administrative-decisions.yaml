@@ -20,3 +20,12 @@ corrections:
   - {page: 35, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
   - {page: 36, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
   - {page: 37, find: "رف⟦?⟧ضه", replace: "رفضه", basis: "printed «رفضه.»"}
+  # Verification round 3 (page images): lam-alef and stray-letter defects no font rule can fix safely.
+  - {find: "أولً:", replace: "أولاً:", basis: "printed «أولاً:» (9 run-in labels, pp. 14-35)"}
+  - {page: 12, find: "العتراف", replace: "الاعتراف", basis: "printed «الاعتراف»"}
+  - {page: 12, find: "تصرف الدارة", replace: "تصرف الادارة", basis: "printed «الادارة» (no hamza in this word)"}
+  - {page: 16, find: "ألن المادة", replace: "لأن المادة", basis: "printed «لأن المادة ١٣»"}
+  - {page: 25, find: "إحدثه", replace: "إحداثه", basis: "printed «إحداثه»"}
+  - {find: "إلغاؤوه", replace: "إلغاؤه", basis: "printed «إلغاؤه» (pp. 27, 36)"}
+  - {page: 36, find: "إل أنه", replace: "إلا أنه", basis: "printed «إلا أنه نظراً»"}
+  - {page: 34, find: "⟦OCR⟧الخامسس:⟦/OCR⟧", replace: "الخامس:", basis: "printed «الفرع الخامس:»; OCR doubled the sin"}

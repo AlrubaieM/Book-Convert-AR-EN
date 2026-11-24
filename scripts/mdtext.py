@@ -18,6 +18,7 @@ def normalize(text: str) -> str:
     """The v17 normalisations: NFC, no bidi controls, Western digits, no decorative tatweel, single spaces."""
     text = CONTROLS.sub("", text).translate(DIGITS)
     text = TATWEEL.sub("", ud.normalize("NFC", text))
+    text = re.sub("ـ{2,}", "ـ", text)  # a stretched abbreviation kashida («بـــ») keeps one tatweel
     return re.sub(r"[ \t ]+", " ", text).strip()
 
 

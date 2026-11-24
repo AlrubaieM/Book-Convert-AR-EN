@@ -1,6 +1,6 @@
 {
   "schema": "book-bundle/catalog-v1",
-  "generated": "2026-11-24T14:00:36Z",
+  "generated": "2026-11-24T14:35:53Z",
   "books": [
     {
       "folder": "Compensation for Moral Damage under the Civil Transactions Law",
@@ -32,13 +32,15 @@
         "footnotes_without_reference": 0,
         "tables": 0,
         "second_reader_pages": 0,
-        "open_structure_findings": 18,
+        "open_structure_findings": 17,
         "typography": {
           "body_size": 16.0,
           "footnote_size_ratio": 0.663,
           "heading_face_lines": 3,
           "heading_lines_merged": 0,
           "contents_pages": [],
+          "band_furniture_hidden": 42,
+          "run_in_headings_split": 0,
           "plan_items_demoted": 2,
           "front_labels_demoted": 0
         }
@@ -92,9 +94,9 @@
         },
         "text_source": {
           "transcribed": 2,
-          "mixed": 2,
+          "mixed": 3,
           "native-repaired": 13,
-          "native": 5,
+          "native": 4,
           "empty": 2
         },
         "ocr_word_agreement": 0.936,
@@ -102,14 +104,14 @@
         "ocr_models": "default",
         "sections": 16,
         "footnotes": 21,
-        "footnotes_without_reference": 0,
+        "footnotes_without_reference": 1,
         "tables": 0,
         "second_reader_pages": 17,
         "open_structure_findings": 61,
         "typography": {
           "body_size": 15.5,
           "footnote_size_ratio": 0.879,
-          "heading_face_lines": 12,
+          "heading_face_lines": 11,
           "heading_lines_merged": 5,
           "contents_pages": [
             5,
@@ -117,6 +119,8 @@
             7,
             8
           ],
+          "band_furniture_hidden": 18,
+          "run_in_headings_split": 0,
           "plan_items_demoted": 5,
           "front_labels_demoted": 1
         }
@@ -135,7 +139,7 @@
       "markdown": "Types of Administrative Decisions and Criteria for Distinguishing Them/Types of Administrative Decisions and Criteria for Distinguishing Them.md",
       "structure": "Types of Administrative Decisions and Criteria for Distinguishing Them/structure.json",
       "pages": 38,
-      "sections": 13,
+      "sections": 22,
       "footnotes": 44,
       "quality": {
         "pages": 38,
@@ -150,18 +154,20 @@
         "ocr_word_agreement": 0.902,
         "ocr_checked_pages": 38,
         "ocr_models": "default",
-        "sections": 13,
+        "sections": 22,
         "footnotes": 44,
-        "footnotes_without_reference": 0,
+        "footnotes_without_reference": 1,
         "tables": 0,
         "second_reader_pages": 0,
-        "open_structure_findings": 104,
+        "open_structure_findings": 96,
         "typography": {
           "body_size": 16.0,
           "footnote_size_ratio": 0.665,
-          "heading_face_lines": 20,
+          "heading_face_lines": 22,
           "heading_lines_merged": 0,
           "contents_pages": [],
+          "band_furniture_hidden": 76,
+          "run_in_headings_split": 4,
           "plan_items_demoted": 0,
           "front_labels_demoted": 0
         }

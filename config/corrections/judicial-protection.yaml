@@ -55,6 +55,7 @@ supplied:
     basis: signature of the foreword (calligraphy), read from the page image
 
 # Heading decisions the rules cannot make (role: body | heading; level 2-6 optional).
+# `text` is the start of the line (add contains: true to match anywhere in it).
 headings:
   - page: 17
     text: التمهيد
@@ -63,3 +64,31 @@ headings:
     basis: >-
       «التمهيد (المفاهيم الأساسية)…» is a part title on its own page, a sibling of «المقدمة» and the
       chapters, not a subsection of «المقدمة».
+  # Verification round 3 (page images): under «التمهيد» the plan says «وفيه ثلاثة مطالب», and each
+  # مطلب has أولًا / ثانيًا / ثالثًا subheadings in one style.
+  - {page: 18, text: "المطلب الأول", role: heading, level: 3, basis: "an مطلب of التمهيد (plan p.13)"}
+  - {page: 21, text: "المطلب الثاني", role: heading, level: 3, basis: "an مطلب of التمهيد (plan p.13)"}
+  - {page: 22, text: "المطلب الثالث", role: heading, level: 3, basis: "an مطلب of التمهيد (plan p.13)"}
+  - {page: 18, text: "أولًا: الحماية", role: heading, level: 4, basis: "«أولًا: الحماية:», same style as its siblings"}
+  - {page: 18, text: "ثانيًا: القضاء والقضاء", role: heading, level: 4, basis: "«ثانيًا», same style as «أولًا»"}
+  - {page: 20, text: "القضاء الإداري اصطلاح", role: heading, level: 5, basis: "a subheading of «ثانيًا: القضاء والقضاء الإداري»"}
+  - {page: 20, text: "ثالثاً: تعريف الحماية", role: heading, level: 4, basis: "«ثالثاً», printed in the same style as «أولًا» and «ثانيًا»"}
+  - {page: 21, text: "أولًا: الضرر لغة", role: heading, level: 4, basis: "«أولًا» under المطلب الثاني"}
+  - {page: 21, text: "ثانياً: تعريف الضرر", role: heading, level: 4, basis: "«ثانياً» under المطلب الثاني"}
+  - {page: 22, text: "أولًا: تعريف الدعوى", role: heading, level: 4, basis: "«أولًا» under المطلب الثالث"}
+  - {page: 23, text: "ثانياً تعريف التعويض", role: heading, level: 4, basis: "«ثانياً» under المطلب الثالث"}
+  - {page: 23, text: "ثالثاً: تعريف دعوى", role: heading, level: 4, basis: "«ثالثاً», same style as «ثانياً»"}
+
+corrections:
+  # Surat An-Nisa 4:58, printed in a Quranic font whose glyphs the PDF maps to unrelated letters
+  # («﴿ۆ ۆ ۈ…﴾»); transcribed from the page image, one entry per printed line (letters only).
+  - page: 11
+    find: "﴿⟦?⟧"
+    replace: "﴿إن الله يأمركم أن تؤدوا الأمانات إلى أهلها وإذا حكمتم بين"
+    transcribed: true
+    basis: "first printed line of An-Nisa 4:58, read from the page image"
+  - page: 11
+    find: "⟦?⟧﴾"
+    replace: "الناس أن تحكموا بالعدل إن الله نعما يعظكم به إن الله كان سميعا بصيرا (58)﴾"
+    transcribed: true
+    basis: "second printed line of An-Nisa 4:58, with its verse number 58, read from the page image"

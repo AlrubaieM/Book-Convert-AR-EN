@@ -613,3 +613,53 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
   - **Judicial:** 16 sections, all real headings.
   - **Moral damage and Types:** unchanged.
   - **Checks:** all bundles validate, the rerun is byte-identical, and 155 tests pass.
+
+### Verification round 3 (all five books) and fixes
+
+The workflow re-checked every claimed error against the page images with a second agent (10 agents in total).
+
+**Page text.** 27 PDF pages, 4,281 words compared word by word:
+
+| Book | Words | Confirmed text issues | Of those, inside marked ⟦OCR⟧ text |
+|---|---|---|---|
+| Moral damage | 1,180 | 1 (a space before «:» that is in the PDF's text layer; kept verbatim) | 0 |
+| Judicial | 606 | 3 | 0 |
+| Types | 2,495 | 14 | 5 |
+
+**Whole-book structure audits** (every section against the page images) also found:
+- **Judicial:** heading levels under «التمهيد», a Quran verse stored as glyph codes, and a page tab left in the text.
+- **Types:** 10 missed «الفرع …» headings, and 2 headings that swallowed the body text after them.
+- **Moral damage:** one footnote definition placed before its reference.
+- **DOCX/MD:** the bundles were clean.
+
+**Fixed generically (engine):**
+- **Heading-face lines in a smaller size.** A short label line in a heading typeface is a heading even when it is smaller than the largest line with the same label. Types gains «الفرع الأول: مراحل إصدار القرار الإداري», «الفرع الثاني: القرار الضمني» and the rest (13 → 22 sections).
+- **Run-in headings.** A heading printed in its own colour at the start of a paragraph line is split from the text after it («الفرع الثالث: إيقاف تنفيذ القرار الإداري:» | «إن الأصل …»). Plan items with a short title are not split.
+- **Repeated navigation text.** Text repeated in the top or bottom band of many pages (the «فهرس الموضوعات» tab), and variants in the same slot, are page furniture.
+- **Quranic glyph codes.** Glyph codes from Quranic fonts («﴿ۆ ۆ ۈ…﴾») become `⟦?⟧`, so the page goes to `review` instead of `verified`.
+- **Footnote order.** A footnote definition never comes before the paragraph that holds its reference.
+- **Tatweel.** A stretched abbreviation kashida («بـــ») keeps a single tatweel.
+- **Whole-word AXt rules.** The free-standing «ل» → «لا» and «إل» → «إلا» (a one-letter word «ل» and the word «إل» do not exist).
+- **Correction ordering.** Corrections now run after every step that rebuilds a line from its glyphs, so they can no longer be lost.
+
+**Fixed per book (correction files, each entry checked against the page image):**
+- **Types:**
+  - «أولً:» → «أولاً:» ×9;
+  - «العتراف», «الدارة», «ألن المادة», «إحدثه», «إلغاؤوه» ×2, «إل أنه»;
+  - «⟦OCR⟧الخامسس:⟦/OCR⟧» → «الخامس:».
+- **Judicial:**
+  - An-Nisa 4:58 transcribed from the page image (marked ⟦TRANSCRIBED⟧).
+  - Heading levels: التمهيد 2 › المطالب 3 › أولًا/ثانيًا/ثالثًا 4 › «القضاء الإداري اصطلاحًا» 5.
+  - Correction files gained `transcribed: true` for find/replace text read from the image, and heading overrides now match the start of a line.
+
+**Results:**
+- **Types:** none of those wrong words remain, 22 sections, 37 of 38 pages verified.
+- **Judicial:** the verse is present and marked; the tab and extra tatweels are gone.
+- **Moral damage:** only footnote definitions moved after their references; the text is unchanged.
+- **Checks:** all bundles validate, the rerun is byte-identical, and 157 tests pass.
+
+**Still open:**
+- OCR text inside ⟦OCR⟧ in Types footnotes (case numbers and dates); it is always marked.
+- Number groups such as «10/1415/2هـ» keep the PDF's stored order.
+- A few paragraph boundaries are merged or split at line ends.
+- The colophon's contact columns are joined into one line («m@qadha.org.sa/qadha_ksa»).

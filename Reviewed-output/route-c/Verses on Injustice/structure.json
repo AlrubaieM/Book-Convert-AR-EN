@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "beb3c9a035ef30aaab38d2d19dbae88407e36f7f125c5e2c0ca5429aca9d5cc1",
+    "code_sha256": "cfe95c3ac2725ebdb729f763af60b9d38baf7ba8d1098eee1e08164d3573672d",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",

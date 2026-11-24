@@ -9,16 +9,6 @@
     }
   ],
   "structure_findings": {
-    "furniture-variant": {
-      "count": 1,
-      "examples": [
-        {
-          "pdf_page": 2,
-          "line": 24,
-          "text": "واتساب/ 0508909385 الإيميل/ Alrubaahmad@gmail.com القصيم/ بريدة"
-        }
-      ]
-    },
     "short-line-paragraph-break": {
       "count": 14,
       "examples": [
@@ -133,6 +123,6 @@
   "ocr_unavailable": false,
   "ocr_word_replacements": [],
   "diacritic_changes": [],
-  "seconds": 3.6,
+  "seconds": 3.9,
   "ocr_errors": {}
 }

@@ -67,3 +67,18 @@ rules:
     text: ""
     basis: >-
       Decorative ornament fonts (زخارف): the glyphs are title ornaments, not text («][» in Judicial).
+  # AXt fonts also map the lam-alef ligature of the free-standing word «لا» to a bare «ل».
+  # A one-letter word «ل» and the word «إل» do not exist in Arabic, so only whole words match.
+  - font: '^AXt'
+    sequence: ["ل"]
+    text: ["لا"]
+    whole_word: true
+    basis: >-
+      Types (AXtManal): «ل يمكن», «ل يخضع», «أن ل توافق» print «لا يمكن», «لا يخضع», «أن لا توافق»
+      (verification round 3, page images).
+  - font: '^AXt'
+    sequence: ["إ", "ل"]
+    text: ["إ", "لا"]
+    whole_word: true
+    basis: >-
+      Types (AXtManal): «إل أنه» prints «إلا أنه» (verification round 3).

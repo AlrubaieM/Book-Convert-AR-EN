@@ -51,16 +51,6 @@
         }
       ]
     },
-    "contents-classification": {
-      "count": 1,
-      "examples": [
-        {
-          "pdf_page": 17,
-          "line": 3,
-          "text": "فهرس الموضوعات"
-        }
-      ]
-    },
     "short-line-paragraph-break": {
       "count": 27,
       "examples": [
@@ -188,6 +178,16 @@
           "pdf_page": 21,
           "line": 7,
           "text": "المضرة وهي خلاف المنفعة[^21-1]"
+        }
+      ]
+    },
+    "unpaired-footnote": {
+      "count": 1,
+      "examples": [
+        {
+          "pdf_page": 11,
+          "line": 19,
+          "text": "سورة النساء: 58."
         }
       ]
     },
@@ -439,6 +439,6 @@
       "after": "بالامتناع"
     }
   ],
-  "seconds": 4.9,
+  "seconds": 5.1,
   "ocr_errors": {}
 }
