@@ -1,6 +1,6 @@
 {
   "schema": "book-bundle/catalog-v1",
-  "generated": "2026-11-24T11:52:47Z",
+  "generated": "2026-11-24T13:18:30Z",
   "books": [
     {
       "folder": "Compensation for Moral Damage under the Civil Transactions Law",
@@ -124,14 +124,14 @@
       "quality": {
         "pages": 38,
         "status": {
-          "verified": 28,
-          "review": 10
+          "verified": 37,
+          "review": 1
         },
         "text_source": {
           "native-repaired": 17,
           "mixed": 21
         },
-        "ocr_word_agreement": 0.899,
+        "ocr_word_agreement": 0.902,
         "ocr_checked_pages": 38,
         "ocr_models": "default",
         "sections": 13,

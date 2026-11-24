@@ -371,9 +371,11 @@ def apply(line: dict, rules: dict[tuple, dict]) -> tuple[dict, list[tuple]]:
                 i += 2
                 continue
         single = ident_of([g])
-        if single in rules:
-            g["repaired_from"], g["text"] = g["text"], reading_with_marks(g["text"], rules[single]["text"])
-            used.append(single)
+        bare = ((single[0][0], single[0][1], "".join(c for c in g["text"] if ud.category(c) != "Mn")),)
+        hit = single if single in rules else bare if bare in rules and bare != single else None
+        if hit:  # «لً» uses the rule learned for «ل»; its own diacritics are carried over
+            g["repaired_from"], g["text"] = g["text"], reading_with_marks(g["text"], rules[hit]["text"])
+            used.append(hit)
         i += 1
     if not used:
         return line, []

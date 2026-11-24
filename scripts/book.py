@@ -100,7 +100,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
     repairs = {"learned_glyphs": learned, "profile_glyphs": profile, "diacritics": dict(model["mark_fixes"]),
                "ocr_lines": sum(p["ocr_lines"] for p in pages), "gaps": sum(p["gaps"] for p in pages),
                "ocr_words": sum(p["ocr_words_inserted"] for p in pages),
-               "repaired_words": sum(p["repaired_words"] for p in pages)}
+               "repaired_words": sum(p["repaired_words"] for p in pages),
+               "corrections": model["corrections"]}
     if model["ocr_unavailable"] and any(p["status"] == "review" and p["text_source"] in ("ocr", "empty") for p in pages):
         print("WARNING: Tesseract is not available, so scanned pages kept only the PDF's own OCR layer or no text; "
               "run `book.py doctor`.", file=sys.stderr)
@@ -148,7 +149,9 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
 
 def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None = None, authors=(),
             ocr: str = "auto", reader: str = "auto", page_images: str = "review", force: bool = False,
-            heading_pattern: str | None = None) -> Path:
+            heading_pattern: str | None = None, corrections_file: Path | None = None) -> Path:
+    """``corrections_file``: extra YAML of final text corrections; files in config/corrections/
+    whose source_sha256 matches the input are always applied."""
     kind = KINDS.get(source.suffix.lower())
     if kind is None:
         raise ValueError(f"Unsupported input type: {source.suffix}")
@@ -165,8 +168,17 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
         import pdfbook
         import render
 
+        import textfix
+
+        corrections = textfix.load_corrections(ROOT / "config" / "corrections", info["sha256"])
+        if corrections_file is not None:
+            extra_items = textfix.load_corrections(corrections_file.parent, info["sha256"])
+            corrections += [c for c in extra_items if c["file"] == corrections_file.name and c not in corrections]
+            if not any(c["file"] == corrections_file.name for c in extra_items):
+                raise ValueError(f"{corrections_file.name}: its source_sha256 does not match {source.name}")
         with TemporaryDirectory(prefix=".book-") as temp:
-            model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar)
+            model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar,
+                                        corrections=corrections)
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,
                                             markdown_name=markdown_name)
         info["page_count"] = model["page_count"]
@@ -224,7 +236,7 @@ def cmd_convert(args) -> int:
     title = english_title(source, args.title_en, load_titles())
     convert(source, args.output.resolve(), title_en=title, title_ar=args.title_ar, authors=args.author,
             ocr=args.ocr, reader=args.reader, page_images=args.page_images, force=args.force,
-            heading_pattern=args.heading_pattern)
+            heading_pattern=args.heading_pattern, corrections_file=args.corrections)
     return 0
 
 
@@ -287,6 +299,9 @@ def main(argv=None) -> int:
     c.add_argument("--title-ar", help="Arabic title, when it cannot be read from the book")
     c.add_argument("--author", action="append", default=[], help="author name; repeat for several")
     c.add_argument("--heading-pattern", help="DOCX only: regular expression for paragraphs that are headings")
+    c.add_argument("--corrections", type=Path,
+                   help="PDF only: YAML of final text corrections bound to this PDF's SHA-256 "
+                        "(see scripts/correct.py); config/corrections/*.yaml are applied automatically")
     common(c)
     c.set_defaults(func=cmd_convert)
     a = sub.add_parser("convert-all", help="convert every PDF/DOCX/MD in a folder")

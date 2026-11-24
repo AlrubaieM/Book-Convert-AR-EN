@@ -6,8 +6,38 @@
 # Fields: font (regular expression on the font name without its subset prefix),
 #         gid (optional), from (exact current text) or char (a code point the text contains),
 #         text (the reading; "" drops the glyph), basis (why the rule is correct).
+# Sequence rules instead give `sequence` (the glyph texts at the start of a word, in one font
+# family) and `text` (one reading per glyph); `min_letters_after` and `not_followed_by`
+# (a regular expression on the rest of the word) keep real words safe.
 
 rules:
+  # AXt (Arabic XT) fonts, e.g. AXtManal: «للإدارة» is drawn as ل + hamza letter + a «لا» glyph,
+  # so the text layer reads «لإلادارة», «لألافراد», «لآلات…». The word-initial ل is the
+  # preposition, the «لا» glyph is the article's lam with a stray alef. The real «إلا» has
+  # no leading ل, and «لألاء» (word-final ء) is excluded.
+  - font: '^AXt'
+    sequence: ["ل", "إ", "لا"]
+    text: ["ل", "ل", "إ"]
+    min_letters_after: 1
+    not_followed_by: "ء(?![ء-ي])"
+    basis: >-
+      Types of Administrative Decisions (AXtManal): «لإلادارة» ×9, «لإلافصاح», «لإلالغاء» print
+      «للإدارة», «للإفصاح», «للإلغاء» (checked against the page images, verification round 2).
+  - font: '^AXt'
+    sequence: ["ل", "أ", "لا"]
+    text: ["ل", "ل", "أ"]
+    min_letters_after: 1
+    not_followed_by: "ء(?![ء-ي])"
+    basis: >-
+      Same font defect: «لألافراد», «لألانظمة», «لألاسباب», «لألامر» print «للأفراد», «للأنظمة»,
+      «للأسباب», «للأمر».
+  - font: '^AXt'
+    sequence: ["ل", "آ", "لا"]
+    text: ["ل", "ل", "آ"]
+    min_letters_after: 1
+    not_followed_by: "ء(?![ء-ي])"
+    basis: >-
+      Same font defect with alef madda («للآثار»).
   - font: '^SakkalMajalla(-Bold)?$'
     gid: 1493
     from: "لَّلِّ"

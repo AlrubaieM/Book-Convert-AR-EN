@@ -1,0 +1,22 @@
+# Final text corrections for «أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره» (AXtManal fonts).
+# Applied by scripts/book.py after every automatic repair, only to this exact PDF (source_sha256).
+# Drafted with `uv run scripts/correct.py suggest <bundle>`, then each entry was checked against the
+# printed page (crops of the words at 200 dpi; verification round 2 for pages 11 and 20).
+# `find` is the text as the bundle had it (⟦?⟧ = ink the converter could not read).
+
+source_sha256: 7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513
+source_file: أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf
+corrections:
+  - {page: 5, find: "ال⟦?⟧ضكل", replace: "الشكل", basis: "printed «الشكل» (AXt glyph pair not learned)"}
+  - {page: 8, find: "إالى", replace: "إلى", basis: "printed «إلى»: stray alef after hamza in the bold heading font"}
+  - {page: 8, find: "ال⟦?⟧صمني", replace: "الضمني", basis: "printed «القرار الضمني»"}
+  - {page: 8, find: "وينق⟦?⟧صم", replace: "وينقسم", basis: "printed «وينقسم القرار»"}
+  - {page: 11, find: "فاعتب", replace: "فاعتبر", basis: "printed «فاعتبر»; the ر is missing from the text layer"}
+  - {page: 11, find: "الستجابة", replace: "الاستجابة", basis: "printed «الاستجابة»; lam-alef glyph mapped to ل"}
+  - {page: 14, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
+  - {page: 16, find: "الستقالة", replace: "الاستقالة", basis: "printed «الاستقالة»; lam-alef glyph mapped to ل"}
+  - {page: 20, find: "سنو⟦?⟧ضحها", replace: "سنوضحها", basis: "printed «سنوضحها»"}
+  - {page: 26, find: "الق⟦?⟧ضاء", replace: "القضاء", basis: "printed «إليه القضاء.»"}
+  - {page: 35, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
+  - {page: 36, find: "الق⟦?⟧ضية", replace: "القضية", basis: "printed «في القضية رقم»"}
+  - {page: 37, find: "رف⟦?⟧ضه", replace: "رفضه", basis: "printed «رفضه.»"}

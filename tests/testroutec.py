@@ -142,6 +142,45 @@ class TextFixTests(unittest.TestCase):
         self.assertEqual(textfix.apply_profile(icon, rules)[0]["text"], "")
 
 
+class AXtSequenceAndCorrectionTests(unittest.TestCase):
+    def setUp(self):
+        self.rules = textfix.load_profile(ROOT / "config" / "glyph-profiles.yaml")
+
+    def test_lam_hamza_lam_alef_becomes_double_lam(self):
+        for hamza, rest, expected in (("إ", [("د", 50), ("ا", 42), ("ر", 52), ("ة", 102)], "للإدارة"),
+                                      ("أ", [("ف", 65), ("ر", 120), ("ا", 42), ("د", 50)], "للأفراد")):
+            line = word_line([("ل", 68), (hamza, 40), ("لا", 201), *rest], font="MRWWOY+AXtManal")
+            fixed, used = textfix.apply_profile(line, self.rules)
+            self.assertEqual(fixed["text"], expected)
+            self.assertEqual(sum(used.values()), 1)
+
+    def test_real_words_are_left_alone(self):
+        for word in ([("إ", 40), ("لا", 201)],                      # «إلا»
+                     [("ل", 68), ("أ", 38), ("لا", 201), ("ء", 9)],  # «لألاء»
+                     [("ل", 68), ("إ", 40), ("لا", 201)]):           # nothing after the ligature
+            line = word_line(word, font="AXtManal")
+            self.assertEqual(textfix.apply_profile(line, self.rules)[0]["text"], line["text"])
+        other_font = word_line([("ل", 68), ("إ", 40), ("لا", 201), ("د", 50)], font="SakkalMajalla")
+        self.assertEqual(textfix.apply_profile(other_font, self.rules)[0]["text"], other_font["text"])
+
+    def test_final_corrections_are_bound_and_reported(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "book.yaml").write_text(
+                'source_sha256: "' + "a" * 64 + '"\ncorrections:\n'
+                '  - {page: 2, find: "فاعتب", replace: "فاعتبر"}\n  - {find: "غير موجود", replace: "x"}\n',
+                encoding="utf-8")
+            self.assertEqual(textfix.load_corrections(folder, "b" * 64), [])
+            items = textfix.load_corrections(folder, "a" * 64)
+        pages = [{"number": 1, "lines": [{"text": "فاعتب"}]},
+                 {"number": 2, "lines": [{"text": "الفكرة فاعتب في"}, {"text": "فاعتب", "source": "ocr"}]}]
+        report = textfix.apply_corrections(pages, items)
+        self.assertEqual([r["applied"] for r in report], [1, 0])
+        self.assertEqual(pages[1]["lines"][0]["text"], "الفكرة فاعتبر في")
+        self.assertEqual(pages[0]["lines"][0]["text"], "فاعتب")      # other page untouched
+        self.assertEqual(pages[1]["lines"][1]["text"], "فاعتب")      # OCR text never corrected
+
+
 class PageLabelTests(unittest.TestCase):
     def test_parse_assembler_ranges(self):
         self.assertEqual(pdfbook.parse_page_labels(["1-3 = 48-50", "5 = 52"]),

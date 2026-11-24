@@ -3,71 +3,8 @@
     {
       "pdf_page": 2,
       "status": "review",
-      "ocr_agreement": 0.84,
-      "gaps": 0,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 5,
-      "status": "review",
-      "ocr_agreement": 0.883,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 8,
-      "status": "review",
-      "ocr_agreement": 0.875,
-      "gaps": 2,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 14,
-      "status": "review",
-      "ocr_agreement": 0.899,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 20,
-      "status": "review",
-      "ocr_agreement": 0.925,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 26,
-      "status": "review",
-      "ocr_agreement": 0.845,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 33,
-      "status": "review",
       "ocr_agreement": 0.846,
       "gaps": 0,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 35,
-      "status": "review",
-      "ocr_agreement": 0.901,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 36,
-      "status": "review",
-      "ocr_agreement": 0.885,
-      "gaps": 1,
-      "ocr_lines": 0
-    },
-    {
-      "pdf_page": 37,
-      "status": "review",
-      "ocr_agreement": 0.92,
-      "gaps": 1,
       "ocr_lines": 0
     }
   ],
@@ -183,7 +120,7 @@
         {
           "pdf_page": 30,
           "line": 8,
-          "text": "والدافع وراء ضرورة تحصن تلك القرارات هو استقرار الأوضاع والمراكز النظامية لألافراد،"
+          "text": "والدافع وراء ضرورة تحصن تلك القرارات هو استقرار الأوضاع والمراكز النظامية للأفراد،"
         }
       ]
     },
@@ -193,7 +130,7 @@
         {
           "pdf_page": 2,
           "line": 9,
-          "text": "هذا التعريف لم يلقَ قبولً لدى بعض ممن كتب في القرار الإداري، فقد تم نقده من قبلهم،"
+          "text": "هذا التعريف لم يلقَ قبولاً لدى بعض ممن كتب في القرار الإداري، فقد تم نقده من قبلهم،"
         },
         {
           "pdf_page": 6,
@@ -423,7 +360,7 @@
         {
           "pdf_page": 14,
           "line": 19,
-          "text": "الحكم في الق⟦?⟧ضية رقم ٢/٥6٣٠/س لعام 14٣6هـ الصادر من محكمة الاستئناف الإدارية بديوان المظالم حكم غير منشور."
+          "text": "الحكم في القضية رقم ٢/٥6٣٠/س لعام 14٣6هـ الصادر من محكمة الاستئناف الإدارية بديوان المظالم حكم غير منشور."
         }
       ]
     }
@@ -741,6 +678,6 @@
     }
   ],
   "diacritic_changes": [],
-  "seconds": 90.7,
+  "seconds": 61.5,
   "ocr_errors": {}
 }

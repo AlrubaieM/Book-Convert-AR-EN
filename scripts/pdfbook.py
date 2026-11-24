@@ -332,7 +332,8 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 
 
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
-                title_ar: str | None = None) -> dict:
+                title_ar: str | None = None, corrections: list[dict] | None = None) -> dict:
+    """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
     profile = textfix.load_profile(ROOT / "config" / "glyph-profiles.yaml")
@@ -444,6 +445,14 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
             page["ocr_words_inserted"], page["gaps"], page["ocr_lines_added"] = inserted, gaps, added
             stats[number] = {"compared": agree["compared"], "matched": agree["matched"],
                              "repaired_words": agree["repaired_words"], "ocr_error": ocr.get(number, {}).get("error")}
+        # 6. final, book-specific corrections (after every automatic repair)
+        correction_report = textfix.apply_corrections(pages, corrections or [])
+        for item in correction_report:
+            if not item["applied"]:
+                log(f"  correction not applied (text not found): {item['find']!r} in {item['file']}")
+        if correction_report:
+            for page in pages:  # gaps that a correction resolved no longer count
+                page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
         # 7. tables, columns, image text; then structure
         log("Finding tables, columns and image text…")
         enriched = enrich(source, {"pages": pages, "issues": []}, tools, work_dir / "image-ocr",
@@ -490,6 +499,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "profile_uses": profile_hits,
         "mark_fixes": mark_fixes,
         "mark_log": mark_log,
+        "corrections": correction_report,
         "ocr_word_log": word_log,
         "ocr_unavailable": tools is None and ocr_mode != "none",
         "typography": cues,

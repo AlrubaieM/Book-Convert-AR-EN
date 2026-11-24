@@ -537,10 +537,7 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
 
 ### Known limits (honest list)
 
-- **Types:**
-  - «لإلادارة» / «لألافراد» (11 places) remain. The glyph pair is also correct in «إلا», so no safe automatic rule exists; a per-book profile rule would fix it.
-  - «قبولً», «فاعتب», «الستجابة» (1 each) remain, and one `⟦?⟧` sits inside the clearly printed «رفضه».
-  - OCR inside `⟦OCR⟧` can be wrong, especially numbers in footnotes; it is always marked.
+- **Types:** fixed in a follow-up (see "Follow-up" below). OCR inside `⟦OCR⟧` can still be wrong, especially numbers in footnotes; it is always marked.
 - **Calligraphic or vector-drawn text** (title pages, signatures) is not in the text layer. Its page gets status `review` when OCR sees much more ink-text than the text layer has.
 - **Structure:**
   - Some two-line titles are split (heading + plain line).
@@ -555,3 +552,17 @@ Before Step 4, the PDF bundles had 0 sections, 0 footnotes and no printed labels
 - Step 4 notes, probe scripts and both workflow results: `Reviewed-output/_review-work/step4/`.
 - The determinism check: `Reviewed-output/_checks/route-c-determinism/`.
 - Caches: `work/cache/readers/` and `work/cache/ocr-words/`, both git-ignored.
+
+### Follow-up: remaining Types errors fixed
+
+- **«لإلادارة», «لألافراد» and the same pattern (17 words in total):**
+  - **Cause:** AXt fonts draw «للإدارة» as ل + hamza letter + a «لا» glyph.
+  - **Fix:** a word-start glyph-sequence rule in [config/glyph-profiles.yaml](config/glyph-profiles.yaml) turns ل + أ/إ/آ + «لا» into «للأ/للإ/للآ».
+  - **Safety:** it applies only in AXt fonts and only when letters follow. The real «إلا» (24 in Types) has no leading ل and is untouched; «لألاء» is excluded.
+- **«قبولً» → «قبولاً»:** a learned glyph reading now also applies to the same glyph carrying a diacritic, and the diacritic is kept.
+- **Final correction pass, for mistakes no rule can fix (a letter missing from the text layer, ink the converter could not read):**
+  - **Draft:** `uv run scripts/correct.py suggest <bundle>` lists suspicious words with their pages and writes a draft file.
+  - **Book file:** each entry is checked against the page image and saved in [config/corrections/](config/corrections/), bound to the PDF's SHA-256.
+  - **Applied last:** `book.py` applies it after every automatic repair, never to OCR-marked text, and reports each entry in `repairs.corrections`.
+  - **Types:** 13 verified corrections, among them «فاعتبر», «الاستجابة», «الاستقالة», «رفضه», «القضية», «الشكل».
+- **Result for Types:** `correct.py suggest` finds nothing left. 37 of 38 pages are now `verified` (was 28). 150 tests pass and the rerun is byte-identical.
