@@ -169,6 +169,10 @@ def headings(bundle: Path) -> dict:
 def init(bundle: Path, folder: Path) -> Path:
     """Create the book's correction file (config/corrections/<bundle folder>.yaml) if it does not exist."""
     data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
+    digest = data["document"]["source"]["sha256"]
+    for existing in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:  # one file per book, found by hash
+        if (yaml.safe_load(existing.read_text(encoding="utf-8")) or {}).get("source_sha256") == digest:
+            return existing
     slug = re.sub(r"[^a-z0-9]+", "-", bundle.name.lower()).strip("-")[:60] or "book"
     path = folder / f"{slug}.yaml"
     if path.exists():

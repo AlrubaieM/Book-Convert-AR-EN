@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "cfe95c3ac2725ebdb729f763af60b9d38baf7ba8d1098eee1e08164d3573672d",
+    "code_sha256": "b8c545a473fa8b681b272ce4c087f41bda12bbd604b83e1d2f21042a62ee8e00",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -31,8 +31,8 @@
   },
   "markdown": {
     "file": "Verses on Injustice.md",
-    "sha256": "b9edc9afca564ee0eb60b1843698a77f85e700f50f157f434e9ae2c7ac897131",
-    "bytes": 50465,
+    "sha256": "5788fc8a253f36a6dd00d6adfe76a57beabb8d6a09f511de6efe5f4fbecd9bd8",
+    "bytes": 50056,
     "lines": 458,
     "line_endings": "LF",
     "encoding": "UTF-8"
@@ -358,7 +358,7 @@
         41
       ],
       "text_source": "native",
-      "sha256": "92d0d60041e87427b459d4a97fdb65953fb983766ae9f5e708343ecbd9bb3555"
+      "sha256": "d13cdc954373491e4380923bc5bbed934aa3d9044c249764475fc172c074ca2c"
     },
     {
       "id": "b4",
@@ -371,7 +371,7 @@
         91
       ],
       "text_source": "native",
-      "sha256": "eeb4b6e7adb548373d43933b607000686ff9fb1bdda60ef6ab63ef9fb6c03da1"
+      "sha256": "d4a43fb29c04aa63ed67eca6f7481f4a21f66232a79f65dc6127b24a2589dd3b"
     },
     {
       "id": "b5",
@@ -384,7 +384,7 @@
         115
       ],
       "text_source": "native",
-      "sha256": "1cb23bcfe847bb49c49ce9160b9c57c1e14f27e88b1adfafb29cc5cd2a618ae8"
+      "sha256": "ccfa2080f58dd060b4c0f4b1a94d4b86e7ef01720300be9fb3b8c4ecb709a0b3"
     },
     {
       "id": "b6",
@@ -397,7 +397,7 @@
         171
       ],
       "text_source": "native",
-      "sha256": "46e833590f456370e2f5a36f9549276b391b2e79ee41a6ed4509437502aa2f95"
+      "sha256": "32769e40d52492bcbfff68a19970a3af6bb3f369a79709ff5dcb70885973bf2f"
     },
     {
       "id": "b7",
@@ -410,7 +410,7 @@
         195
       ],
       "text_source": "native",
-      "sha256": "7306d0ef8162ac5df84eee3c5e0041afb7e99b2a154c471281933b568e852cbb"
+      "sha256": "b85660024c19dc71e65a882fbe59261ba163277736976292f4ecaec597ae15ee"
     },
     {
       "id": "b8",
@@ -423,7 +423,7 @@
         257
       ],
       "text_source": "native",
-      "sha256": "59a422d878f686c16d72ef6b424136e5e0710b4a6f0c5797e19bc012afaab68d"
+      "sha256": "5ab036340bc935f51464431135dde9c74896b058909551db052c0eca887f40ce"
     },
     {
       "id": "b9",
@@ -436,7 +436,7 @@
         285
       ],
       "text_source": "native",
-      "sha256": "5d92cb54c9a899537555464c7e5c23f638acf3216c391cfaeebddc0bfdf97468"
+      "sha256": "eadc9f1b00386dcd43d9098189c2c1fd9bc51665e1b8f1dafc29e7223a607f4c"
     },
     {
       "id": "b10",
@@ -449,7 +449,7 @@
         327
       ],
       "text_source": "native",
-      "sha256": "65fed856e2ea91d8f20ae55f83d3b406e95161efac744c1867e0cffaa9d4f296"
+      "sha256": "d6442f18724a96c170944f4a7b349ae8d87495e8e8bba738aa74aff984349c8c"
     },
     {
       "id": "b11",
@@ -462,7 +462,7 @@
         361
       ],
       "text_source": "native",
-      "sha256": "9b9d581552321e9141ceb411d065f1018c20ec7e5d19e9eccce577566ab7bcb8"
+      "sha256": "967fee571b633691c9540e757609492e08b2081b11f4aabdd4b5d28ff6d9ac32"
     },
     {
       "id": "b12",
@@ -475,7 +475,7 @@
         395
       ],
       "text_source": "native",
-      "sha256": "95028645a8ae3a79d3ccf5bddde555e143978edaae81187ed0db95b033b39e34"
+      "sha256": "28b48b81b1266c07202c50de7a9c84cc9cb31a5a383d9288c5f939205cd0378c"
     },
     {
       "id": "b13",
@@ -488,7 +488,7 @@
         425
       ],
       "text_source": "native",
-      "sha256": "27f05aa650d72a64fab576f4c042e088f180c0881fa1cf9f2b9faa22f0c0f7e2"
+      "sha256": "b3cfaa20d0898abacd95c1611c75be6c0ee9c235631dda365be42a600cf962ec"
     },
     {
       "id": "b14",
@@ -501,7 +501,7 @@
         458
       ],
       "text_source": "native",
-      "sha256": "ab33bfef3c4b531da2fe59abd775eda72208b7ffa9a1561b6355775a975436fe"
+      "sha256": "7fac6392cbd479ef36cb9bf0f6f7280dad8b35054becfd216facad802fd83378"
     }
   ],
   "objects": [],
@@ -519,7 +519,8 @@
       "sections": 20,
       "blocks": 14,
       "footnotes": 0,
-      "heading_source": "markdown"
+      "heading_source": "markdown",
+      "digits_folded_to_western": 409
     },
     "how_to_read": {
       "citation": "no printed pages: cite the section title and block id"

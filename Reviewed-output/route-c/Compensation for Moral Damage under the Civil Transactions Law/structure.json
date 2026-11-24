@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "cfe95c3ac2725ebdb729f763af60b9d38baf7ba8d1098eee1e08164d3573672d",
+    "code_sha256": "b8c545a473fa8b681b272ce4c087f41bda12bbd604b83e1d2f21042a62ee8e00",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -37,8 +37,8 @@
   },
   "markdown": {
     "file": "Compensation for Moral Damage under the Civil Transactions Law.md",
-    "sha256": "27c2bc722f7505bc43abbc260c808b6b71abe95c00848c90005481b669271ce0",
-    "bytes": 38677,
+    "sha256": "74e2b0d1ef45da9ce13b05a6a9f9f997bf943cc6e2303b048b6c5e37dd0cfc08",
+    "bytes": 38676,
     "lines": 382,
     "line_endings": "LF",
     "encoding": "UTF-8"
@@ -3167,6 +3167,7 @@
     "repaired_words": 1,
     "corrections": [],
     "transcriptions": [],
+    "layout": {},
     "heading_overrides": []
   },
   "furniture": {

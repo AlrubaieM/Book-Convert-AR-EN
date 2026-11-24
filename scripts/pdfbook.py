@@ -159,6 +159,63 @@ def _line_box(line: dict) -> list[float]:
     return [line["x0"], line["top"], line["x1"], line["bottom"]]
 
 
+NUMBER_GLYPH = re.compile(r"[0-9٠-٩۰-۹]")
+NUMBER_SEPARATOR = set("/.-:")
+
+
+def printed_order(line: dict) -> tuple[dict, dict]:
+    """Two layout fixes on a native line, decided from glyph positions only.
+
+    - Number groups whose stored order is scrambled («10/1415/2» for a group printed «1415/2/10»)
+      are put in printed order: a run of digits and / . - : without spaces displays left to right in
+      any bidi-aware view, so the glyphs sorted left to right give the text that looks exactly as
+      printed. This is the convention of the hand-reviewed v17 sample («44/1470», «(77/3)»). Only
+      runs that start and end with a digit and contain a separator are touched; a run already in
+      printed order is unchanged.
+    - Two items printed in separate columns but read as one line («m@qadha.org.sa/qadha_ksa») get
+      a space where the gap between neighbouring glyphs is at least 4 times the type size.
+    """
+    glyphs = line.get("logical_glyphs") or []
+    counts = {"number_groups": 0, "column_gaps": 0}
+    if len(glyphs) < 3:
+        return line, counts
+    copy = deepcopy(line)
+    glyphs = copy.get("logical_glyphs")
+    n = 0
+    while n < len(glyphs):
+        if not NUMBER_GLYPH.fullmatch(glyphs[n]["text"] or "x"):
+            n += 1
+            continue
+        end = n
+        while end + 1 < len(glyphs) and (NUMBER_GLYPH.fullmatch(glyphs[end + 1]["text"] or "x")
+                                         or glyphs[end + 1]["text"] in NUMBER_SEPARATOR):
+            end += 1
+        while end > n and glyphs[end]["text"] in NUMBER_SEPARATOR:
+            end -= 1
+        run = glyphs[n:end + 1]
+        if any(g["text"] in NUMBER_SEPARATOR for g in run):
+            # printed order: the glyphs left to right, which is how a digit run with / . - : displays
+            texts = [g["text"] for g in sorted(run, key=lambda g: (g["x0"], g["x1"]))]
+            if len(texts) == len(run) and texts != [g["text"] for g in run]:
+                for glyph, text in zip(run, texts):
+                    glyph["repaired_from"] = glyph.get("repaired_from", glyph["text"])
+                    glyph["text"] = text
+                counts["number_groups"] += 1
+        n = end + 1
+    size = line.get("size") or 12
+    for a, b in zip(glyphs, glyphs[1:]):
+        if not a["text"].strip() or not b["text"].strip() or a["text"].endswith(" "):
+            continue
+        gap = max(b["x0"] - a["x1"], a["x0"] - b["x1"])
+        if gap >= 4 * size:
+            a["text"] = a["text"] + " "
+            counts["column_gaps"] += 1
+    if not any(counts.values()):
+        return line, counts
+    copy["text"] = glyphvote.line_text(glyphs)
+    return copy, counts
+
+
 def ocr_patch(line: dict, words: list[dict]) -> tuple[dict, int, int, list[dict]]:
     """Replace only the unreadable words of a native line.
 
@@ -178,6 +235,17 @@ def ocr_patch(line: dict, words: list[dict]) -> tuple[dict, int, int, list[dict]
         if not any(glyphvote.unreadable(g["text"]) for g in word):
             continue
         native = "".join(g["text"] for g in word)
+        if sum(c.isdigit() for c in native) >= 2:
+            # Dates, case and page numbers: the text layer's digits are right and OCR digits are not.
+            # Keep the native word; an unreadable glyph after «ه» is the kashida of the Hijri «هـ».
+            for n, g in enumerate(word):
+                if glyphvote.unreadable(g["text"]):
+                    g["repaired_from"] = g["text"]
+                    after_ha = n and word[n - 1]["text"].endswith("ه")
+                    g["text"] = "ـ" if after_ha else glyphvote.UNREADABLE.sub(GAP, g["text"])
+                    n_gap += 0 if after_ha else 1
+            log_items.append({"native": native, "ocr": None, "kept_native_digits": True})
+            continue
         found = glyphvote.ocr_for(glyphvote.box(word), words) if words else []
         text = normalize_ocr(" ".join(w["text"] for w in found)).strip() if found else ""
         for g in word:
@@ -191,7 +259,8 @@ def ocr_patch(line: dict, words: list[dict]) -> tuple[dict, int, int, list[dict]
         for g in word[1:]:
             g["text"] = ""
         log_items.append({"native": native, "ocr": text or None})
-    if not n_ocr and not n_gap:  # unreadable text outside any word (rare): mark it
+    kept = any(item.get("kept_native_digits") for item in log_items)
+    if not n_ocr and not n_gap and not kept:  # unreadable text outside any word (rare): mark it
         copy["text"] = glyphvote.UNREADABLE.sub(GAP, copy["text"])
         return {**copy, "gap": True}, 0, 1, [{"native": line["text"], "ocr": None}]
     copy["text"] = glyphvote.line_text(glyphs)
@@ -675,6 +744,15 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                 if used:
                     page["lines"][i] = new
                     repairs.update(used)
+        layout_fixes = Counter()
+        for page in pages:
+            for i, line in enumerate(page["lines"]):
+                if line.get("hidden"):
+                    continue
+                new, counts = printed_order(line)
+                if any(counts.values()):
+                    page["lines"][i] = new
+                    layout_fixes.update(counts)
         # 5. unreadable words → OCR words (marked) or ⟦?⟧; impossible diacritics; text only OCR sees
         stats, word_log, mark_log = {}, [], []
         for page in pages:
@@ -785,7 +863,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         # later section title (e.g. «تعريف الحماية القضائية للمتضرر…» on p.17) and pull every earlier page
         # into the cover.
         config = {"title_ar": detected_title or "", "source_files": [], "articles_require_strong": True,
-                  "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True}
+                  "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True,
+                  "list_continuation": True}
         assembled = assemble(config, enriched["pages"], decisions)
         for unit in assembled["units"]:  # levels fixed by a correction file
             first = (unit.get("heading_lines") or [None])[0]
@@ -821,6 +900,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "supplied": supplied_report,
         "heading_overrides": heading_report,
         "glyph_coded_lines": coded_lines,
+        "layout_fixes": layout_fixes,
         "ocr_word_log": word_log,
         "ocr_unavailable": tools is None and ocr_mode != "none",
         "typography": cues,

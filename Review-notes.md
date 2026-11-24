@@ -663,3 +663,29 @@ The workflow re-checked every claimed error against the page images with a secon
 - Number groups such as «10/1415/2هـ» keep the PDF's stored order.
 - A few paragraph boundaries are merged or split at line ends.
 - The colophon's contact columns are joined into one line («m@qadha.org.sa/qadha_ksa»).
+
+### Follow-up: the remaining open issues fixed
+
+- **Numbers inside OCR text (Types footnotes):**
+  - **Cause:** the text layer had the right digits. Only the kashida of the Hijri «هـ» was an unreadable glyph, yet the whole word was sent to OCR.
+  - **Fix:** a word with two or more digits now keeps its native digits; an unreadable glyph right after «ه» becomes «ـ», and any other becomes `⟦?⟧`.
+  - **Result:** 14 dates and case numbers are now correct («1397هـ-1399هـ», «730/ت/1411/1هـ», «1427/1/26هـ», «1430هـ» …). OCR-inserted words in Types dropped from 49 to 35.
+- **Number groups in scrambled order:**
+  - **Cause:** some AXt lines store a group in an order that is neither the printed one nor its reverse («10/1415/2» for a group printed «1415/2/10»).
+  - **Fix:** a run of digits and / . - : without spaces that starts and ends with a digit is now written in printed order. That is the glyphs left to right, which a right-to-left view displays exactly as printed, the convention of the hand-reviewed v17 sample («44/1470», «(77/3)»).
+  - **Result:** groups already in printed order are unchanged, so Moral damage and Judicial do not change. Types: 23 groups corrected.
+- **Western digits only, everywhere:**
+  - The Markdown-source book now converts its 409 Arabic-Indic digits too («[النساء: 40]»); `quality.summary.digits_folded_to_western` reports the count.
+  - Footnote `source_mark` values are Western.
+  - `validate` now rejects any bundle whose Markdown still holds an Arabic-Indic digit.
+- **Paragraph breaks at list items:** a wrapped list item («- المطلب الثالث: … ودعوى» / «التعويض.», «1. …» items) is now one paragraph. Judicial's plan items and Types' recommendations (previously split at every printed line) are fixed.
+- **Columns read as one line:** a space now goes where neighbouring glyphs are 4 or more type sizes apart («m@qadha.org.sa /qadha_ksa»).
+- **`scripts/fix-pdf.py`:** one uv command for a hard PDF.
+  - Converts it, finds or creates its correction file by SHA-256, and drafts text and heading fixes.
+  - Lists the pages to look at.
+  - Running it again after you copy the checked entries rebuilds with them.
+- **Checks:** all bundles validate, and 159 tests pass.
+
+**Still not handled automatically:**
+- A few paragraph boundaries that are not list items, e.g. three printed paragraphs merged on Types p8. They are rare and need a book-specific look.
+- OCR text for words whose text layer is unreadable and that hold no digits (always marked ⟦OCR⟧).

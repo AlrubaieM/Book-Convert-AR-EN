@@ -14,7 +14,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schema" / "structure-v3.schema.json"
 CONVERTER = {"name": "book-convert", "version": "3.0.0", "route": "C-hybrid"}
-CODE_FILES = ("book.py", "booktools.py", "bundle.py", "correct.py", "glyphvote.py", "layout.py", "markdowntext.py", "mdtext.py",
+CODE_FILES = ("book.py", "booktools.py", "bundle.py", "correct.py", "fix-pdf.py", "glyphvote.py", "layout.py", "markdowntext.py", "mdtext.py",
               "ocr.py", "ocrreview.py", "ocrwords.py", "paintcoverage.py", "pdfbook.py", "primaryreader.py",
               "render.py", "scanlayer.py", "secondreader.py", "structure.py", "textbook.py", "textfix.py")
 
@@ -129,6 +129,9 @@ def validate_bundle(path: Path) -> list[str]:
             if group in ("sections", "blocks") and item.get("id"):
                 ids[item["id"]] += 1
     errors += [f"duplicate id {i}" for i, n in ids.items() if n > 1]
+    eastern = re.findall("[٠-٩۰-۹]", raw.decode("utf-8"))
+    if eastern:
+        errors.append(f"Markdown has {len(eastern)} Arabic-Indic digits (bundles use Western digits only)")
     for block in data.get("blocks", []):
         a, b = block["markdown_lines"]
         text = "\n".join(lines[a - 1:b])

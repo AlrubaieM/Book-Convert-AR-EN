@@ -5,7 +5,7 @@
     "name": "book-convert",
     "version": "3.0.0",
     "route": "C-hybrid",
-    "code_sha256": "cfe95c3ac2725ebdb729f763af60b9d38baf7ba8d1098eee1e08164d3573672d",
+    "code_sha256": "b8c545a473fa8b681b272ce4c087f41bda12bbd604b83e1d2f21042a62ee8e00",
     "tools": {
       "pymupdf": "1.28.2",
       "pdfplumber": "0.11.10",
@@ -1204,7 +1204,8 @@
       "sections": 41,
       "blocks": 44,
       "footnotes": 0,
-      "heading_source": "repeated-label"
+      "heading_source": "repeated-label",
+      "digits_folded_to_western": 0
     },
     "how_to_read": {
       "citation": "no printed pages: cite the section title and block id"

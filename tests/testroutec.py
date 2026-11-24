@@ -264,6 +264,34 @@ class HeadingAndPageTests(unittest.TestCase):
         self.assertEqual(pdfbook.mark_glyph_coded_runs([page]), 1)
         self.assertEqual(page["lines"][0]["text"], "قال تعالى: ﴿⟦?⟧﴾(1).")
 
+    def test_number_groups_follow_printed_order_and_column_gaps_get_a_space(self):
+        def glyph_at(text, x, font="AXtManal"):
+            return {"text": text, "font": font, "gid": 1, "x0": x, "x1": x + 5, "top": 100, "bottom": 112}
+        # stored «10/1415/2», printed left to right as «1415/2/10»
+        xs = {"1": [10, 15], "4": [20], "5": [25]}
+        printed = "1415/2/10"
+        glyphs = [glyph_at(c, 10 + 5 * n) for n, c in enumerate(printed)]
+        stored = [glyphs[i] for i in (7, 8, 6, 0, 1, 2, 3, 4, 5)]  # «10» «/» «1415» «/» «2» order, scrambled
+        line = {"text": "".join(g["text"] for g in stored), "size": 12, "glyphs": stored, "logical_glyphs": stored}
+        fixed, counts = pdfbook.printed_order(line)
+        self.assertEqual(fixed["text"], printed)
+        self.assertEqual(counts["number_groups"], 1)
+        same, counts = pdfbook.printed_order({**line, "logical_glyphs": glyphs, "glyphs": glyphs, "text": printed})
+        self.assertEqual(counts["number_groups"], 0)
+        a = [glyph_at(c, 10 + 5 * n, "Avenir") for n, c in enumerate("m@q.sa")]
+        b = [glyph_at(c, 120 + 5 * n, "Avenir") for n, c in enumerate("/ksa")]
+        fixed, counts = pdfbook.printed_order({"text": "m@q.sa/ksa", "size": 9, "glyphs": a + b, "logical_glyphs": a + b})
+        self.assertEqual(fixed["text"], "m@q.sa /ksa")
+        self.assertEqual(counts["column_gaps"], 1)
+
+    def test_number_words_keep_native_digits_instead_of_ocr(self):
+        word = [{"text": c, "font": "AXtManal", "gid": 1, "x0": 100 - 5 * n, "x1": 105 - 5 * n, "top": 100,
+                 "bottom": 112} for n, c in enumerate("1411/1ه�.")]
+        line = {"text": "1411/1ه�.", "glyphs": word, "logical_glyphs": word}
+        ocr = [{"text": "ها571.", "conf": 50, "bbox": [55, 100, 105, 112], "line": [1, 1, 1]}]
+        fixed, n_ocr, n_gap, _ = pdfbook.ocr_patch(line, ocr)
+        self.assertEqual((fixed["text"], n_ocr, n_gap), ("1411/1هـ.", 0, 0))
+
     def test_heading_overrides_become_decisions(self):
         page = {"number": 17, "width": 480, "height": 680, "lines": [text_line("التمهيد (المفاهيم الأساسية)", 314),
                                                                      text_line("نص", 400)]}

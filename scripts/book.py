@@ -101,7 +101,7 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
                "ocr_lines": sum(p["ocr_lines"] for p in pages), "gaps": sum(p["gaps"] for p in pages),
                "ocr_words": sum(p["ocr_words_inserted"] for p in pages),
                "repaired_words": sum(p["repaired_words"] for p in pages),
-               "corrections": model["corrections"], "transcriptions": model["supplied"],
+               "corrections": model["corrections"], "transcriptions": model["supplied"], "layout": dict(model["layout_fixes"]),
                "heading_overrides": model["heading_overrides"]}
     if model["ocr_unavailable"] and any(p["status"] == "review" and p["text_source"] in ("ocr", "empty") for p in pages):
         print("WARNING: Tesseract is not available, so scanned pages kept only the PDF's own OCR layer or no text; "
@@ -217,7 +217,8 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
                  "furniture": {}, "outline": [],
                  "quality": {"summary": {"sections": len(index["sections"]), "blocks": len(index["blocks"]),
                                          "footnotes": sum(o["kind"] == "footnote" for o in index["objects"]),
-                                         "heading_source": index.get("heading_source")},
+                                         "heading_source": index.get("heading_source"),
+                                         "digits_folded_to_western": index.get("digits_folded", 0)},
                              "how_to_read": {"citation": "no printed pages: cite the section title and block id"}}}
     structure = {
         "schema": "book-bundle/structure-v3", "schema_version": 3, "converter": converter,

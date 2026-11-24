@@ -7,7 +7,7 @@ from hashlib import sha256
 import html
 import re
 
-from mdtext import (GAP, OCR_CLOSE, OCR_OPEN, TR_CLOSE, TR_OPEN, block_start, escape, normalize, plain_title,
+from mdtext import (DIGITS, GAP, OCR_CLOSE, OCR_OPEN, TR_CLOSE, TR_OPEN, block_start, escape, normalize, plain_title,
                     yaml_value)
 
 SCHEMA_ID = "https://example.invalid/book-bundle/structure-v3.schema.json"
@@ -18,8 +18,8 @@ LEGEND = {
                                  "page image and recorded in config/corrections; not from the PDF text layer"),
     '<a id="page-N">': "start of PDF page N; data-printed-page is the number printed on that page",
     "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed",
-    "12/3, 74-77": ("numbers joined by / or - keep the PDF's stored character order, which displays exactly as "
-                    "printed in a right-to-left view; read the groups right to left as printed"),
+    "1415/2/10, 74-77": ("number groups joined by / . - : are written exactly as printed, left to right, so they "
+                         "display as on the page; read the groups right to left as the page does"),
 }
 NOTE_AR = ("> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، "
            "وما بين ⟦TRANSCRIBED⟧ و⟦/TRANSCRIBED⟧ نص مرسوم في الصفحة (خط أو زخرفة) نُسخ من صورتها، "
@@ -297,7 +297,7 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
             pages = [f["page"], f.get("end_page", f["page"])]
             item = record("footnote", lines, pages, [source], section_id, {"label": f.get("label")})
             objects.append({"kind": "footnote", "id": label, "label": f.get("label"),
-                            "source_mark": f.get("source_label"), "block_id": item["id"],
+                            "source_mark": (f.get("source_label") or "").translate(DIGITS) or None, "block_id": item["id"],
                             "pdf_page": f["page"], "referenced": bool(f.get("mark_location")),
                             "reference_page": f["mark_location"][0] if f.get("mark_location") else None,
                             "section_id": section_id, "markdown_lines": list(lines)})

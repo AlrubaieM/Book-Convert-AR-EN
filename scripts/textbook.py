@@ -231,9 +231,12 @@ def render_md(source: Path, *, title_ar: str | None, title_en: str) -> tuple[str
     text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     if not text.endswith("\n"):
         text += "\n"
+    # Western digits only, as in every bundle (the only change to the Markdown source besides LF).
+    folded = sum(1 for c in text if "٠" <= c <= "٩" or "۰" <= c <= "۹")
+    text = text.translate(DIGITS)
     sections, blocks, objects = index_markdown(text)
     first = next((s["title"] for s in sections if s["level"] == 1), None)
     title = title_ar or first or ud.normalize("NFC", source.stem)
     title_source = "option" if title_ar else "first-heading" if first else "file-name"
     return text, {"title": title, "title_source": title_source, "sections": sections, "blocks": blocks,
-                  "objects": objects, "pages": [], "heading_source": "markdown"}
+                  "objects": objects, "pages": [], "heading_source": "markdown", "digits_folded": folded}

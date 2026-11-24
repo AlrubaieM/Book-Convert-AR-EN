@@ -674,6 +674,11 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
             terminal=bool(re.search(r'[.:؛!؟]["»”\])]*$',previous['text']))
             full=previous['x0']<=left+column_width*.05
             join=not(short or indent or vertical>line_gap*1.5 or size_change or terminal and not full)
+            if (not join and config.get('list_continuation') and not terminal and not size_change
+                    and vertical<=line_gap*1.5 and target[-1].get('list_item')):
+                # A list item that wraps: its second line is indented under the item's text (a hanging
+                # indent), which the paragraph rule reads as a new paragraph.
+                join=True
             if short and not terminal: issue('short-line-paragraph-break',r)
             if full and (terminal or size_change) and join: issue('paragraph-boundary',r)
             if join and not same_page: issue('cross-page-paragraph-join',r,previous_page=previous['page'])
@@ -689,6 +694,8 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
         else:
             b=block(r)
             b['text']=text
+            if config.get('list_continuation') and re.match(r'^(?:[-–•]\s|\d{1,3}\s*[-–.)]\s|\(\d{1,3}\)\s|[أبجدهوزحطي]\s*[-–)]\s)',text):
+                b['list_item']=True
             if verse:
                 b['hemistich_separator']='…'
                 b['hemistichs']=verse

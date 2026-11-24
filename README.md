@@ -51,7 +51,19 @@ Git for Windows puts on PATH is skipped), Tesseract with `ara` and `script/Arabi
 or the bundled `pypandoc-binary`). `BOOK_TESSERACT`, `BOOK_PDFTOTEXT` and
 `TESSDATA_PREFIX` override the search.
 
-### Fixing a hard PDF (`scripts/correct.py`)
+### Fixing a hard PDF in one command (`scripts/fix-pdf.py`)
+
+```powershell
+uv run scripts/fix-pdf.py 'C:\Books\كتاب.pdf' --title-en 'My Book'
+```
+
+It converts the book, finds or creates its correction file in `config/corrections/`, writes
+draft text and heading fixes to `output\My Book\_support\`, and lists the pages to look at.
+Check the drafts against the page images, copy the right entries into the correction file, and
+run the same command again to rebuild with them. The steps it runs are also available one by
+one in `scripts/correct.py`:
+
+### Fixing a hard PDF step by step (`scripts/correct.py`)
 
 Some PDFs keep a few mistakes that no automatic rule can safely fix: a letter missing from the
 text layer, `⟦?⟧` inside a printed word, a bold plan item taken for a heading, a calligraphic

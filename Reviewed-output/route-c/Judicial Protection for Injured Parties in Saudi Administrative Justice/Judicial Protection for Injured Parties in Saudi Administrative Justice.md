@@ -9,7 +9,7 @@ schema: "book-bundle/structure-v3"
 index: "structure.json"
 converter: "book-convert 3.0.0"
 normalizations: ["Unicode NFC", "bidi control characters removed", "Western digits", "decorative tatweel removed", "paragraph lines joined", "page furniture removed (running headers/footers, page numbers, watermarks)", "footnotes as Markdown footnotes", "impossible diacritics removed", "mis-mapped font glyphs repaired (listed in structure.json repairs)"]
-markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧": "text that is only drawn on the page (calligraphy, artwork), transcribed from the page image and recorded in config/corrections; not from the PDF text layer", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "12/3, 74-77": "numbers joined by / or - keep the PDF's stored character order, which displays exactly as printed in a right-to-left view; read the groups right to left as printed"}
+markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not from the PDF text layer); check against the page image before quoting", "⟦?⟧": "ink that could not be read", "⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧": "text that is only drawn on the page (calligraphy, artwork), transcribed from the page image and recorded in config/corrections; not from the PDF text layer", "<a id=\"page-N\">": "start of PDF page N; data-printed-page is the number printed on that page", "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed", "1415/2/10, 74-77": "number groups joined by / . - : are written exactly as printed, left to right, so they display as on the page; read the groups right to left as the page does"}
 ---
 
 <div dir="rtl">
@@ -71,7 +71,7 @@ markers: {"⟦OCR⟧ … ⟦/OCR⟧": "text read by OCR from the page image (not
 
 qadha.org.sa/ar/books @qdha
 
-m@qadha.org.sa/qadha\_ksa
+m@qadha.org.sa /qadha\_ksa
 
 966538999887 /qadha.ksa
 
@@ -165,9 +165,7 @@ m@qadha.org.sa
 
 \- المطلب الثاني: الضرر والمتضرر.
 
-\- المطلب الثالث: تعريف الدعوى الإدارية والتعويض ودعوى
-
-التعويض.
+\- المطلب الثالث: تعريف الدعوى الإدارية والتعويض ودعوى التعويض.
 
 الفصل الأول: الإطار الفقهي والنظامي لدعوى التعويض وأهميتها وخصائصها وشروط قبولها:
 
@@ -191,13 +189,9 @@ m@qadha.org.sa
 
 \- المطلب الأول: أهمية دعوى التعويض في قضاء ديوان المظالم.
 
-\- المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان
+\- المطلب الثاني: خصائص دعوى التعويض في قضاء ديوان المظالم.
 
-المظالم.
-
-\- المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان
-
-المظالم.
+\- المطلب الثالث: شروط قبول دعوى التعويض في قضاء ديوان المظالم.
 
 الفصل الثاني: أركان المسؤولية الإدارية في دعوى التعويض:
 
@@ -227,17 +221,11 @@ m@qadha.org.sa
 
 \- المطلب الأول: مفهوم العلاقة السببية.
 
-\- المطلب الثاني: نقض الرابطة السببية والسبب الأجنبي في
+\- المطلب الثاني: نقض الرابطة السببية والسبب الأجنبي في المسؤولية الإدارية.
 
-المسؤولية الإدارية.
+\- المطلب الثالث: المسؤولية الإدارية القائمة على تحمل المخاطر (التبعة) دون خطأ.
 
-\- المطلب الثالث: المسؤولية الإدارية القائمة على تحمل المخاطر
-
-(التبعة) دون خطأ.
-
-\- المطلب الرابع: ضوابط تقدير التعويض وسلطة المحكمة في
-
-تقديره.
+\- المطلب الرابع: ضوابط تقدير التعويض وسلطة المحكمة في تقديره.
 
 الخاتمة:
 
