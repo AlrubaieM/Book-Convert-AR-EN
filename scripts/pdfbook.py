@@ -863,6 +863,17 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         # 3. OCR word pass
         unreadable_pages = {p["number"] for p in pages if any(glyphvote.unreadable(l["text"]) for l in visible(p))}
         empty_pages = {p["number"] for p in pages if not visible(p)}
+        # A text layer whose fonts have no usable Unicode map (old Word «print to PDF» exports) reads as control
+        # codes and symbols. Such a page has no native text worth repairing: its text is the OCR of the page.
+        garbled = set()
+        for page in pages:
+            lines = [l for l in visible(page) if l["text"].strip()]
+            if (page["number"] not in scanned and len(lines) >= 3
+                    and sum(glyphvote.unreadable(l["text"]) for l in lines) / len(lines) >= 0.6):
+                garbled.add(page["number"])
+        if garbled:
+            log(f"  {len(garbled)} pages have a garbled text layer (no usable Unicode map): their text is read by OCR")
+            scanned = set(scanned) | garbled
         must = unreadable_pages | empty_pages | scanned
         selected = choose_ocr_pages(doc, pages, ocr_mode, must) if tools else set()
         ocr = {}
@@ -1003,6 +1014,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         contents_pages = hide_contents_pages(enriched["pages"])
         band_hidden = hide_repeated_band_text(enriched["pages"])
         run_in = split_run_in_headings(enriched["pages"])
+        for page in enriched["pages"]:  # a running header that was hidden as furniture is not page text: its gaps do not count
+            page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
         # final, book-specific corrections: after every automatic repair and every step that rebuilds a
         # line's text from its glyphs (layout column splits, run-in heading splits)
         correction_report = textfix.apply_corrections(enriched["pages"], corrections or [])

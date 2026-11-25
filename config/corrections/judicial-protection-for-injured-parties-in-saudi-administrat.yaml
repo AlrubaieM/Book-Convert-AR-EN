@@ -1,0 +1,27 @@
+# Corrections for «Judicial Protection for Injured Parties in Saudi Administrative Justice». Applied by scripts/book.py after every automatic
+# repair, only to the PDF with this SHA-256. Check every entry against the page image.
+
+source_sha256: 4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004
+source_file: الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf
+# title_ar: 
+# authors: []
+
+corrections:      # {page, find, replace, basis}      draft: correct.py suggest
+  - page: 11
+    find: "﴾"
+    replace: "إِنَّ ٱللَّهَ يَأۡمُرُكُمۡ أَن تُؤَدُّواْ ٱلۡأَمَٰنَٰتِ إِلَىٰٓ أَهۡلِهَا وَإِذَا حَكَمۡتُم بَيۡنَ ٱلنَّاسِ أَن تَحۡكُمُواْ بِٱلۡعَدۡلِۚ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓۗ إِنَّ ٱللَّهَ كَانَ سَمِيعَۢا بَصِيرٗا 58﴾"
+    basis: "Quran 4:58 drawn in the per-page Quran font AQS087 (no text layer); typed from the page image, checked word by word"
+  - page: 27
+    find: "﴿"
+    replace: "﴿وَدَاوُۥدَ وَسُلَيۡمَٰنَ إِذۡ يَحۡكُمَانِ فِي ٱلۡحَرۡثِ إِذۡ نَفَشَتۡ فِيهِ غَنَمُ ٱلۡقَوۡمِ وَكُنَّا"
+    basis: "Quran 21:78 first line, drawn in the Quran font AQS328Regular (no text layer); typed from the page image; the verse continues on page 28"
+  - page: 28
+    find: "﴾"
+    replace: "لِحُكۡمِهِمۡ شَٰهِدِينَ 78 فَفَهَّمۡنَٰهَا سُلَيۡمَٰنَۚ وَكُلًّا ءَاتَيۡنَا حُكۡمٗا وَعِلۡمٗاۚ وَسَخَّرۡنَا مَعَ دَاوُۥدَ ٱلۡجِبَالَ يُسَبِّحۡنَ وَٱلطَّيۡرَۚ وَكُنَّا فَٰعِلِينَ 79﴾"
+    basis: "Quran 21:78-79 lines 2-3 and end, drawn in the Quran font AQS328Regular; typed from the page image"
+  - {page: 33, find: "المظالم(()", replace: "المظالم(1)", basis: "heading footnote mark printed (1); the raised digit was lost, leaving (()"}
+  - {page: 36, find: "المظالم(()", replace: "المظالم(1)", basis: "same: printed (1) after the heading"}
+  - {page: 38, find: "المظالم(()", replace: "المظالم(1)", basis: "same: printed (1) after the heading"}
+headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
+paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
+supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text

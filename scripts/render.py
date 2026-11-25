@@ -365,6 +365,9 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
         st = stats.get(page, {})
         agreement = round(st["matched"] / st["compared"], 3) if st.get("compared", 0) >= 5 else None
         source_kind = p.get("text_source") or "native"
+        # unreadable ink that is really in this page's output; a hidden running header that was removed
+        # as furniture is not page text, so its gaps must not make the page a «review» page
+        p = {**p, "gaps": "\n".join(out_lines[start - 1:max(start, end)]).count("⟦?⟧")}
         status = ("review" if p.get("ocr_missing") or p.get("likely_missing_text") else
                   "blank" if source_kind == "empty" else "ocr" if source_kind == "ocr" else
                   "transcribed" if source_kind == "transcribed" else

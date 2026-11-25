@@ -1,0 +1,26 @@
+# Corrections for «أسس الملازمة القضائية في المحاكم الجزائية                                                                      عادل المنيع – القاضي بالمحكمة الجزائية». Applied by scripts/book.py after every automatic
+# repair, only to the PDF with this SHA-256. Check every entry against the page image.
+
+source_sha256: ce1233e7268ef1533ecb9e53f7b14b709d47843939777b71bcc5f8d254f9c997
+source_file: أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf
+# title_ar: 
+# authors: []
+
+corrections: []   # {page, find, replace, basis}      draft: correct.py suggest
+headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
+paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
+supplied:         # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text
+  - page: 11
+    replace_page: true
+    lines:
+      - "كيف تنشأ القضية الجنائية"
+      - "بلاغ أو قبض من جهة رسمية"
+      - "يتم سماع الأقوال الأولية وغالبا أن يكون لدى الشرطة أو المكافحة"
+      - "النيابة العامة"
+      - "ترى النيابة إقامة الدعوى العامة لوجود أدلة ضد المتهم"
+      - "ترى النيابة حفظ التحقيق بالحق العام، وللمدعي بالحق الخاص التقدم للمحكمة بعد تزويده برقم أمر الحفظ"
+      - "تنظر المحكمة في القضية سواء أكان حقا عاما أو خاصا، وتصدر حكمها"
+      - "تيكتسب الحكم القطعية بعدم تقديم الاعتراض أو تصديق الاستئناف"
+      - "الإمارة"
+      - "تنفيذ الحكم"
+    basis: "flowchart drawn in a font whose alef reads as ئ (النيئبة العئمة); text typed from the page image in top-to-bottom order"

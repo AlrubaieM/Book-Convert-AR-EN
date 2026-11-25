@@ -1,0 +1,12 @@
+# Corrections for «مراجعة: مصادر الالتزام». Applied by scripts/book.py after every automatic
+# repair, only to the PDF with this SHA-256. Check every entry against the page image.
+
+source_sha256: 1e577ef190c6af6992c18a2f47cc6fa99ec65b83a9a0b744a9d0cd590065a34e
+source_file: خرائط مصادر الالتزام القانونية.pdf
+# title_ar: 
+# authors: []
+
+corrections: []   # {page, find, replace, basis}      draft: correct.py suggest
+headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
+paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
+supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text

@@ -14,12 +14,23 @@ OCR_OPEN, OCR_CLOSE, GAP = "⟦OCR⟧", "⟦/OCR⟧", "⟦?⟧"
 TR_OPEN, TR_CLOSE = "⟦TRANSCRIBED⟧", "⟦/TRANSCRIBED⟧"
 
 
-def normalize(text: str) -> str:
-    """The v17 normalisations: NFC, no bidi controls, Western digits, no decorative tatweel, single spaces."""
+def _normalize_base(text: str) -> str:
+    """NFC, no bidi controls, Western digits, no decorative tatweel, single spaces."""
     text = CONTROLS.sub("", text).translate(DIGITS)
     text = TATWEEL.sub("", ud.normalize("NFC", text))
     text = re.sub("ـ{2,}", "ـ", text)  # a stretched abbreviation kashida («بـــ») keeps one tatweel
     return re.sub(r"[ \t ]+", " ", text).strip()
+
+
+# Justified text sometimes leaves a word's last letter a space away («القانو ن», «تكو ن», «العقو د»). A one-letter
+# word that can only end a word (ن ة د ر ز ذ ى ي ء ئ ؤ) is never a word of its own, so the letter is put back.
+# A list marker («ي)», «ن-», «د.» for «دكتور») is followed by punctuation and is left alone.
+DETACHED_FINAL = re.compile("(?<=[ء-ي][ء-ي]) ([ندرزذةىيءئؤ])(?![ء-يً-ْ.\\-)\\]:/\\d])")
+
+
+def normalize(text: str) -> str:
+    """The v17 normalisations (see _normalize_base) and a word's detached last letter put back."""
+    return DETACHED_FINAL.sub(r"\1", _normalize_base(text))
 
 
 def _escape_plain(text: str) -> str:
