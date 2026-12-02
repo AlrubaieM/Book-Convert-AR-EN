@@ -459,7 +459,7 @@ class BundleTests(unittest.TestCase):
 
     def test_write_validate_and_refuse_overwrite(self):
         with TemporaryDirectory() as temp:
-            target = Path(temp) / "Book"
+            target = Path(temp) / "out" / "Book"  # support files go to <temp>/out-support
             bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure())
             self.assertEqual(bundle.validate_bundle(target), [])
             self.assertNotIn(b"\r", (target / "Book.md").read_bytes())
@@ -470,7 +470,7 @@ class BundleTests(unittest.TestCase):
 
     def test_validation_catches_bad_lines_and_hashes(self):
         with TemporaryDirectory() as temp:
-            target = Path(temp) / "Book"
+            target = Path(temp) / "out" / "Book"  # support files go to <temp>/out-support
             bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure())
             data = json.loads((target / "structure.json").read_text(encoding="utf-8"))
             data["blocks"] = [{"id": "b1", "kind": "paragraph", "section_id": None, "markdown_lines": [1, 9],
@@ -478,6 +478,21 @@ class BundleTests(unittest.TestCase):
             (target / "structure.json").write_text(json.dumps(data), encoding="utf-8")
             errors = bundle.validate_bundle(target)
             self.assertTrue(any("outside" in e for e in errors), errors)
+
+    def test_bundle_holds_only_vault_files_and_support_goes_outside(self):
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "out" / "Book"
+            bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure(), review={"x": 1},
+                                support={"pages/page-0001.png": b"png"})
+            self.assertEqual(sorted(p.name for p in target.iterdir()), ["Book.md", "structure.json"])
+            support = bundle.support_dir(target)
+            self.assertEqual(support, (Path(temp) / "out-support" / "Book").resolve())
+            self.assertTrue((support / "review.json").is_file() and (support / "pages" / "page-0001.png").is_file())
+            bundle.write_bundle(target, "Book.md", "# كتاب\n", self._structure(), force=True)
+            self.assertEqual(list(support.iterdir()), [])  # the replaced bundle's support files go with it
+
+    def test_project_output_support_root(self):
+        self.assertEqual(bundle.support_root(ROOT / "output"), ROOT / "work" / "support")
 
     def test_crlf_markdown_is_rejected(self):
         with TemporaryDirectory() as temp, self.assertRaises(ValueError):
@@ -491,7 +506,7 @@ class MoralDamageGoldenTests(unittest.TestCase):
 
         sample = ROOT / "tests" / "fixtures" / "samples" / "Moral-damage-compensation.pdf"
         with TemporaryDirectory() as temp:
-            path = book.convert(sample, Path(temp), title_en="Moral damage", page_images="none")
+            path = book.convert(sample, Path(temp) / "out", title_en="Moral damage", page_images="none")
             self.assertEqual(bundle.validate_bundle(path), [])
             text = (path / "Moral damage.md").read_text(encoding="utf-8")
             data = json.loads((path / "structure.json").read_text(encoding="utf-8"))

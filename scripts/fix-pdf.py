@@ -13,12 +13,12 @@
 Run 1 converts the book (route C), creates its correction file in config/corrections/ (bound to
 the PDF's SHA-256), and writes three drafts beside the bundle:
 
-    output/My Book/_support/corrections-draft.yaml   suspicious words (wrong ligatures, ⟦?⟧ in words)
-    output/My Book/_support/headings-draft.yaml      headings that look wrong (plan items, contents …)
-    output/My Book/_support/paragraphs-draft.yaml    paragraph breaks or joins that look wrong
+    work/support/My Book/corrections-draft.yaml   suspicious words (wrong ligatures, ⟦?⟧ in words)
+    work/support/My Book/headings-draft.yaml      headings that look wrong (plan items, contents …)
+    work/support/My Book/paragraphs-draft.yaml    paragraph breaks or joins that look wrong
 
 It also lists the pages to look at (status review / ocr / transcribed). Check each drafted entry
-against the page image (output/My Book/_support/pages/), copy the ones that are right into the
+against the page image (work/support/My Book/pages/), copy the ones that are right into the
 correction file (corrections:, headings:, paragraphs:, supplied: for drawn-only text such as a calligraphic
 title page), then run the same command again: run 2 converts with the corrections, checks the
 file, and drafts again, so you see what is still left. Nothing in a draft is applied until you copy it.
@@ -34,6 +34,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bundle import support_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,7 +71,8 @@ def main(argv=None) -> int:
                                 ("headings-draft.yaml", correct.headings, "headings"),
                                 ("paragraphs-draft.yaml", correct.paragraphs, "paragraphs")):
         draft = function(bundle)
-        path = bundle / "_support" / name
+        path = support_dir(bundle) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8",
                         newline="\n")
         drafts[key] = (len(draft[key]), path)

@@ -9,7 +9,8 @@
     uv run steps/6-apply-corrections.py "C:/Books"        # PDFs kept outside input/
 
 Runs step 1 and step 5 (stops if a tool is missing or a correction file has a problem), then step 2 (only books whose correction
-file or converter changed are converted again), step 3 and step 4, and rewrites RUN-REPORT.md.
+file or converter changed are converted again), step 3, step 4 and step 7 (the vault files), and rewrites
+work/support/RUN-REPORT.md.
 The applied entries and how often each matched are listed in structure.json → repairs.
 """
 
@@ -33,11 +34,12 @@ def main(argv=None) -> int:
     converted = c.convert_books(inputs, output)
     validated = c.validate_books(output)
     drafts = c.draft_fixes(c.bundles(output))
-    report = c.write_report(output, converted, validated, drafts, True, by="steps/6-apply-corrections.py")
+    vault = c.build_vault(output)
+    report = c.write_report(output, converted, validated, drafts, True, by="steps/6-apply-corrections.py", vault=vault)
     c.heading("report")
     print(f"  {report}")
     failed = ([r for r in converted if not r["ok"]] + [r for r in validated if not r["ok"]]
-              + [d for d in drafts if d["errors"]])
+              + [d for d in drafts if d["errors"]] + ([] if vault["ok"] else [vault]))
     print(f"\n{sum(r['action'] == 'converted' for r in converted)} converted again; "
           f"{len(validated) - sum(not r['ok'] for r in validated)} of {len(validated)} bundles valid")
     return 1 if failed else 0

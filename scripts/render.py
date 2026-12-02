@@ -179,7 +179,9 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
     rows = {(p["number"], i): line for p in model["pages"] for i, line in enumerate(p["lines"])}
     texts = {(c["page"], c["line"]): c["text"] for c in A["classification"]}
     title_rows = sorted(A.get("title_lines", []), key=lambda r: (r["page"], r["line"]))
-    if model.get("title_from_corrections"):  # a checked title beats lines detected on the page
+    if model.get("title_given"):  # a title given with --title-ar (config/titles-ar.yaml) beats all others
+        title, title_source = normalize(model["title_ar"]), "option"
+    elif model.get("title_from_corrections"):  # a checked title beats lines detected on the page
         title, title_source = normalize(model["title_ar"]), "correction-file"
     elif title_rows:
         title, title_source = normalize(" ".join(r["text"] for r in title_rows)), "title-lines"

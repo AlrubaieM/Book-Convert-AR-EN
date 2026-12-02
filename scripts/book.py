@@ -186,6 +186,7 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
                 for key_name in ("corrections", "supplied", "headings", "paragraphs", "authors"):
                     book_data[key_name] += extra_data[key_name]
                 book_data["title_ar"] = extra_data["title_ar"] or book_data["title_ar"]
+        given_title = bool(title_ar)  # --title-ar (config/titles-ar.yaml): checked by a person
         title_ar = title_ar or book_data["title_ar"]
         authors = list(authors) or book_data["authors"]
         with TemporaryDirectory(prefix=".book-") as temp:
@@ -193,6 +194,7 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
                                         corrections=book_data["corrections"], supplied=book_data["supplied"],
                                         headings=book_data["headings"], paragraphs=book_data["paragraphs"])
         model["title_from_corrections"] = bool(book_data["title_ar"]) and title_ar == book_data["title_ar"]
+        model["title_given"] = given_title
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,
                                             markdown_name=markdown_name)
         info["page_count"] = model["page_count"]
@@ -305,7 +307,7 @@ def main(argv=None) -> int:
                        help="OCR check: auto = every page up to 120 pages, else 40 sampled + problem pages")
         p.add_argument("--reader", choices=("auto", "primary", "second"), default="auto")
         p.add_argument("--page-images", choices=("review", "all", "none"), default="review",
-                       help="PNG page images in _support/pages (default: pages that need review or are OCR)")
+                       help="PNG page images in the support folder (work/support/<title>/pages) (default: pages that need review or are OCR)")
         p.add_argument("--force", action="store_true", help="replace an existing bundle of the same title")
 
     c = sub.add_parser("convert", help="convert one book")

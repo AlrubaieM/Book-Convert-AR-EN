@@ -1,0 +1,120 @@
+# Law-Books Vault: Guide
+
+This guide is for people. It explains what the vault folder holds, how to give it to any AI, and
+how to find, read and cite a passage yourself, with or without an embedding (semantic) search.
+The AI's own rules are in `AI-INSTRUCTIONS.md` in the same folder.
+
+## 1. The vault folder
+
+The vault is the folder `output` of the conversion project. Copy that whole folder wherever you
+need it; nothing in it depends on the project.
+
+| File | What it is | Needed for |
+|---|---|---|
+| `<Title>/<Title>.md` | one book's text, word for word, with page and section anchors | reading and quoting |
+| `<Title>/structure.json` | the book's index: sections, pages, paragraphs, footnotes, each with its lines in the `.md` | finding and citing |
+| `catalog.json` | the list of all books | choosing a book |
+| `chunks.jsonl` | the books cut into passages, each with its citation | embedding search |
+| `vault.py` | search, read and cite tool | quick use, by you or an AI |
+| `AI-INSTRUCTIONS.md` | the rules an AI must follow | giving to the AI |
+| `VAULT-GUIDE.pdf` | this guide | you |
+
+Nothing else belongs in the vault. Page images, draft fixes and the run report stay in the
+project (`work/support/`). Do not edit the books: each book's index holds the SHA-256 of its text,
+and `vault.py check` reports any change.
+
+## 2. Giving the vault to an AI
+
+Whatever AI you use, it needs two things:
+
+1. **The rules:** give it `AI-INSTRUCTIONS.md` first (paste it, attach it, or set it as the
+   system or project instructions).
+2. **The books**, in one of three ways:
+   - **The whole folder**, when the AI can open files or run commands (a coding assistant, a
+     desktop app with file access, a local agent). It then uses `vault.py` or reads the files.
+   - **Single books**, when the AI only takes uploads: attach the book's `.md` and its
+     `structure.json` together, plus `catalog.json`.
+   - **An embedding index**, when you have a retrieval system: load `chunks.jsonl` (section 5).
+
+Ask the AI to quote word for word and to cite the book, section and page. A good answer looks like:
+
+> «... the quoted Arabic sentence ...»
+>
+> «مبادئ علم القانون» (Principles of Legal Science), الوحدة الأولى › القانون, PDF p. 7
+> [Principles of Legal Science/Principles of Legal Science.md: lines 279-288]
+
+## 3. Reading the text
+
+- `⟦OCR⟧ … ⟦/OCR⟧`: read by OCR from the page image. Likely right, but check before you rely on it.
+- `⟦?⟧`: ink that could not be read.
+- `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`: typed from the page image (covers, calligraphy, Quran verses).
+- `[^5-2]` is a footnote reference; the note itself is the line `[^5-2]: …`.
+- Page status (in `structure.json` → `pages`): `verified` (OCR agrees with the text layer),
+  `unchecked` (text layer, not compared), `review` (low agreement or unreadable ink), `ocr` (no
+  usable text layer), `transcribed`, `blank`. Treat `review`, `ocr` and `transcribed` with care.
+- Numbers are Western digits; dates and article numbers are written left to right as printed.
+
+## 4. Without embeddings: find and cite by hand
+
+You need Python 3.10+ or [uv](https://docs.astral.sh/uv/). Open a terminal in the vault folder.
+
+### 4.1 With vault.py
+
+| To | Run |
+|---|---|
+| list the books | `uv run vault.py list` |
+| see a book's details | `uv run vault.py info "Principles"` |
+| see its contents | `uv run vault.py toc "Principles" --depth 2` |
+| search all books | `uv run vault.py search "الضرر المعنوي"` |
+| search one book | `uv run vault.py search "حسن النية" --book "Good Faith"` |
+| search a phrase | `uv run vault.py search '"عقد البيع"'` |
+| read a section | `uv run vault.py read "Principles" --section h1-h3` |
+| read a PDF page | `uv run vault.py read "Principles" --page 21` |
+| read lines | `uv run vault.py read "Principles" --lines 279-288` |
+| get a citation | `uv run vault.py cite "Principles" 281` |
+| check the vault | `uv run vault.py check` |
+
+A book can be named by its English title, its Arabic title, part of either, or its number in
+`list`. Search ignores diacritics and the usual spelling variants (أ إ آ → ا, ى/ي, ة/ه). Every
+result ends with its citation; copy it under your quote. A citation that ends with
+`UNCERTAIN` points at a page or text that must be checked against the page image.
+
+### 4.2 With the files only
+
+1. Open `catalog.json` and find the book.
+2. Open the book's `.md` in a text editor that shows line numbers (VS Code, Notepad++), and search
+   for the words.
+3. Note the line number. In `structure.json`, find the entry under `pages` whose `markdown_lines`
+   contain that line: its `pdf_page` is the page, `printed_label` the number printed on it.
+4. Under `sections`, the entry whose `markdown_lines` contain the line (the deepest one) is the
+   section; its `parent_id` leads to the chapter.
+5. Cite: «Arabic title» (English title), section path, PDF page (printed page), file and lines.
+
+## 5. With embeddings: semantic search
+
+Semantic search finds passages by meaning, not only by exact words. Any embedding tool or vector
+database can use `chunks.jsonl`; it needs no conversion.
+
+1. **Load** `chunks.jsonl`: one JSON object per line.
+2. **Embed** for each line the text `context` + a blank line + `text`. Choose an embedding model
+   that handles Arabic well (a multilingual model).
+3. **Store** the vector with the line's `id` and its `citation` object as metadata.
+4. **Search:** embed the question, take the closest chunks (5 to 10 is a good start).
+5. **Answer:** give the AI the retrieved `text`s with their `citation.text`, and
+   `AI-INSTRUCTIONS.md`. It quotes from the texts and cites with the citations.
+6. **Check:** open the cited lines in the `.md` (or `vault.py read … --lines …`) to confirm the
+   quote and its context.
+
+Each chunk is one or more whole paragraphs of a single section (at most about 2,500 characters);
+footnotes and tables are chunks of their own. Rebuild after the books change:
+`uv run vault.py chunks`, then embed again.
+
+Keyword search (section 4) and semantic search work well together: semantic search finds the
+topic, keyword search finds every place a term is used.
+
+## 6. Keeping the vault clean
+
+- Convert or correct books in the project, never in the vault. The project's steps rebuild the
+  vault files (`uv run steps/7-build-vault.py`, also run by steps 0 and 6).
+- `uv run vault.py check` must print `OK`. It lists any file that does not belong.
+- To move the vault, copy the whole folder; keep each book's `.md` and `structure.json` together.
