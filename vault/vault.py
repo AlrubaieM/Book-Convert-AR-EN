@@ -51,7 +51,8 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "AI-INSTRUCTIONS.md", "VAULT-GUIDE.pdf")
+VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md",
+               "VAULT-GUIDE.pdf")
 UNCERTAIN_STATUS = ("review", "ocr", "transcribed")
 STATUS_RANK = {"blank": 0, "verified": 1, "unchecked": 2, "review": 3, "ocr": 4, "transcribed": 5}
 MARKER = re.compile(r"⟦/?(?:OCR|TRANSCRIBED)⟧|⟦\?⟧")

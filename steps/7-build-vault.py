@@ -13,7 +13,10 @@ The vault holds only:
     chunks.jsonl                                  passages with citations, for embedding tools
     vault.db                                      SQLite: books, sections, pages, passages, article
                                                   references, full-text indexes (only changed books are written)
-    vault.py                                      search / read / cite tool (uv run vault.py --help)
+    vault.py                                      search / read / cite / articles tool (uv run vault.py --help)
+    vault_mcp.py                                  the same as an MCP server (uv run vault_mcp.py)
+    llms.txt, INDEX.md, <Title>/README.md,        for an AI with file access only (e.g. Filesystem MCP)
+    <Title>/parts/part-NNN.md
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
     VAULT-GUIDE.pdf                               the same, for a person
 
