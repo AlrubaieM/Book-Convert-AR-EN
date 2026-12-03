@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["mcp>=2.3,<3"]
+# dependencies = ["mcp>=2.3,<3", "fastembed>=0.7,<1", "numpy>=1.26"]
 # ///
 """MCP server for the Arabic law-books vault: search, read, cite and find articles from any MCP client
 (Claude Desktop, Claude Code, Cursor, VS Code, …). Read-only; it never changes the vault.
@@ -209,6 +209,43 @@ def vault_sql(query: Annotated[str, Field(description="One read-only SELECT on v
               limit: Annotated[int, Field(ge=1, le=1000)] = 200) -> dict:
     """Run one read-only SQL query on the vault database (for counts, lists and joins the other tools do not give)."""
     return _call(V.query_sql, vault(), query, limit)
+
+
+_EMBED = None
+
+
+def embedder():
+    """vault_embed.py, loaded on first use (meaning search needs vectors.db and a local model)."""
+    global _EMBED
+    if _EMBED is None:
+        spec = importlib.util.spec_from_file_location("vault_embed", HERE / "vault_embed.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _EMBED = module
+    return _EMBED
+
+
+@mcp.tool(annotations=READ_ONLY)
+def vault_semantic_search(
+        question: Annotated[str, Field(description="A question or description in Arabic or English; the words "
+                                                   "need not appear in the books")],
+        books: Books = None,
+        mode: Annotated[str, Field(description="hybrid (meaning + words, best), semantic (meaning only) or words",
+                                   pattern="^(hybrid|semantic|words)$")] = "hybrid",
+        k: Annotated[int, Field(ge=1, le=30)] = 8) -> dict:
+    """Find passages by meaning, also when they use other words than the question (needs vectors.db:
+    `uv run vault_embed.py build`). Each hit is a chunk of whole paragraphs with its citation; read the
+    cited lines with vault_read before quoting. Use vault_search for exact words and vault_articles for
+    article numbers."""
+    if not (ROOT / "vectors.db").is_file():
+        raise ToolError("meaning search is not set up for this vault (no vectors.db): run "
+                        "`uv run vault_embed.py build` in the vault folder, or use vault_search")
+    e = embedder()
+    try:
+        hits = e.search(ROOT, question, mode=mode, books=books, k=k)
+    except V.VaultError as exc:
+        raise ToolError(str(exc)) from None
+    return {"returned": len(hits), "hits": hits}
 
 
 @mcp.tool(annotations=READ_ONLY)

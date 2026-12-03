@@ -512,7 +512,7 @@ def build_vault(output: Path) -> dict:
     catalog = run_script("book.py", "catalog", output, "--input", INPUT, capture=True)  # the books there now
     if catalog.returncode:
         result["errors"].append(f"catalog.json: {last_error(catalog)}")
-    for name in ("vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
+    for name in ("vault.py", "vault_mcp.py", "vault_embed.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
         shutil.copyfile(VAULT / name, output / name)
     guide = run_script("vault-guide.py", VAULT / "VAULT-GUIDE.md", output / "VAULT-GUIDE.pdf", capture=True)
     if guide.returncode:
@@ -529,6 +529,14 @@ def build_vault(output: Path) -> dict:
               f"(written {len(result['db']['written'])}, unchanged {result['db']['kept']})")
     except (ValueError, KeyError):
         result["errors"].append(f"vault.db: {last_error(db)}")
+    if (output / "vectors.db").is_file():  # meaning search was set up: keep its vectors current
+        vectors = run_script(output / "vault_embed.py", "--vault", output, "build", "--json", capture=True)
+        try:
+            result["vectors"] = json.loads(vectors.stdout.strip().splitlines()[-1])
+            print(f"  vectors.db: {result['vectors']['chunks']} chunks ({result['vectors']['model']}); "
+                  f"embedded {result['vectors']['embedded']}, removed {result['vectors']['removed']}")
+        except (ValueError, KeyError, IndexError):
+            result["errors"].append(f"vectors.db: {last_error(vectors)}")
     layout = run_script(output / "vault.py", "--vault", output, "layout", "--json", capture=True)
     try:
         result["layout"] = json.loads(layout.stdout)

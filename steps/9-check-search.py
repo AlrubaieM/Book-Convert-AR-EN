@@ -127,6 +127,20 @@ def main(argv=None) -> int:
         print(f"  FAILED {case['tool']} «{what}»: expected «{case['expect']}» in {case['book']}"
               + (f" ({case['error']})" if case.get("error") else ""))
     ok = not failed and not problems
+    if (output / "vectors.db").is_file():
+        c.heading("meaning search (vectors.db)")
+        result = c.run_script(output / "vault_embed.py", "--vault", output, "eval", args.cases, "--k", k,
+                              "--json", capture=True)
+        try:
+            scores = json.loads(result.stdout.strip().splitlines()[-1])
+            for name, row in scores.items():
+                field, mode = name.split("/")
+                label = "English questions" if field == "question" else "Arabic queries"
+                print(f"  {label:<18} {mode:<9} " + "   ".join(f"{key} {value:.2f}" if isinstance(value, float)
+                                                             else f"{key} {value}" for key, value in row.items()))
+        except (ValueError, IndexError):
+            print(f"  FAILED: {c.last_error(result)}")
+            ok = False
     if args.mcp:
         c.heading("MCP server")
         ok = check_mcp(output) and ok

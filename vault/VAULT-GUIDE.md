@@ -20,6 +20,7 @@ need it; nothing in it depends on the project.
 | `vault.db` | SQLite database of every passage, section, page and article reference, with full-text search | SQL and fast search |
 | `vault.py` | search, read, cite and article tool | quick use, by you or an AI |
 | `vault_mcp.py` | the same tools as an MCP server | AI apps that take MCP servers |
+| `vault_embed.py`, `vectors.db` | meaning search with a free local model (`vectors.db` once built) | questions in your own words |
 | `AI-INSTRUCTIONS.md` | the rules an AI must follow | giving to the AI |
 | `CASE-ANALYSIS.md` | the method for analysing a legal case with the books | giving to the AI |
 | `VAULT-GUIDE.pdf` | this guide | you |
@@ -105,8 +106,22 @@ result ends with its citation; copy it under your quote. A citation that ends wi
 
 ## 5. With embeddings: semantic search
 
-Semantic search finds passages by meaning, not only by exact words. Any embedding tool or vector
-database can use `chunks.jsonl`; it needs no conversion.
+Semantic search finds passages by meaning, not only by exact words.
+
+**Built in.** In the project run `uv run steps/11-build-embeddings.py` once. It downloads a free
+multilingual model (about 2 GB, kept in your user folder) and writes `vectors.db` into the vault;
+nothing leaves your computer. Then:
+
+| To | Run |
+|---|---|
+| ask in your own words | `uv run vault_embed.py search "هل يعوض عن الضرر النفسي؟"` |
+| meaning only | `uv run vault_embed.py search "…" --mode semantic` |
+| check the vectors | `uv run vault_embed.py check` |
+
+After you add a book, step 7 updates the vectors by itself (only the new chunks are embedded).
+AI apps reach it through the MCP tool `vault_semantic_search`.
+
+**Your own tool.** Any embedding tool or vector database can use `chunks.jsonl`; it needs no conversion.
 
 1. **Load** `chunks.jsonl`: one JSON object per line.
 2. **Embed** for each line the text `context` + a blank line + `text`. Choose an embedding model
@@ -142,7 +157,16 @@ fetches its one package the first time. Use the full path of the file in your va
 Then ask, for example: «ابحث في المكتبة عن التعويض عن الضرر المعنوي واقتبس النص مع الإحالة», or
 «Analyse this case with the vault, following CASE-ANALYSIS.md: …».
 
-## 7. Keeping the vault clean
+## 7. Upload packs (apps that only take files)
+
+For Claude Projects, ChatGPT Projects or GPTs, NotebookLM and Gemini Gems, run in the project
+`uv run steps/10-export-packs.py`. It writes `exports/<app>/` outside the vault: the books word for
+word, with a citation tag before every passage (`[PDF p. 21 · printed p. 19 · lines 519-523]`,
+`UNCERTAIN` for OCR text), cut or grouped to the app's file limits, plus `00-INSTRUCTIONS`,
+`instructions-short.txt` (paste into the app's instructions) and `README.txt` (how to upload). The
+limits are in `config/export-packs.json`; change them there if an app changes them.
+
+## 8. Keeping the vault clean
 
 - Convert or correct books in the project, never in the vault. The project's steps rebuild the
   vault files (`uv run steps/7-build-vault.py`, also run by steps 0 and 6).
