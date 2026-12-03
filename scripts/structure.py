@@ -24,6 +24,55 @@ def mark_label(match):
     return str(int(value)) if value.isdecimal() else value
 
 
+# Words a bracketed number follows when it is not a footnote mark: «المادة (12)», «رقم (5)», «ص (3)».
+NOT_A_MARK_BEFORE = re.compile(r'(?:ماد[ةه]|المواد|مواد|رقم|م/|فقر[ةه]|البند|بند|مرسوم|ص|صفح[ةه]|الجزء|ج|سور[ةه]|آي[ةه]|اي[ةه])\s*$')
+
+
+def link_plain_marks(footnotes,units,row_lookup,referenced):
+    """Link the notes no raised mark was found for: a footnote numbered N on page P whose only
+    candidate on P is a full-size «(N)» glued to the word, quote or bracket before it («…المعلوماتية(1)،»,
+    «»(1)», a heading ending «…(1)») and not an article, decree or page number. The mark becomes the
+    note's reference in the paragraph or heading and in its source line, so the Markdown links it."""
+    for f in footnotes:
+        if f.get('mark_location') or not str(f.get('label','')).isdecimal():
+            continue
+        pattern=re.compile(r'(?<=[^\s\d(\[])\(\s*(?:'+f['label']+'|'+f['label'].translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))+r')\s*\)')
+        found=[]
+        for unit in units:
+            if unit.get('page')==f['page']:
+                for m in pattern.finditer(unit.get('title','')):
+                    if not NOT_A_MARK_BEFORE.search(unit['title'][:m.start()]):
+                        found.append(('title',unit,m))
+            for b in unit.get('blocks',[]):
+                if b.get('kind')!='paragraph':
+                    continue
+                pages={b['page']}|{ref['page'] for ref in b.get('line_refs',[])}
+                if f['page'] not in pages:
+                    continue
+                for m in pattern.finditer(b['text']):
+                    if not NOT_A_MARK_BEFORE.search(b['text'][:m.start()]):
+                        found.append(('block',b,m))
+        if len(found)!=1:
+            continue
+        kind,owner,m=found[0]
+        token='[^'+f['label_id']+']'
+        mark=m.group(0)
+        if kind=='title':
+            owner['title']=owner['title'][:m.start()]+token+owner['title'][m.end():]
+        else:
+            owner['text']=owner['text'][:m.start()]+token+owner['text'][m.end():]
+            refs=owner.get('line_refs') or [dict(page=owner['page'],line=i) for i in owner.get('lines',[])]
+            rows=[row_lookup.get((ref['page'],ref['line'])) for ref in refs]
+            holders=[row for row in rows if row is not None and pattern.search(row['text'])]
+            if len(holders)==1:  # keep the source line equal to the paragraph text
+                holders[0]['text']=pattern.sub(token,holders[0]['text'],count=1)
+        f['reference_mark']=mark
+        f['reference_order']=sum(referenced.values())
+        f['mark_location']=(f['page'],f['lines'][0])
+        f['plain_mark']=True
+        referenced[(f['page'],f['label'])]+=1
+
+
 def key(text):
     text=''.join(c for c in ud.normalize('NFC',text) if not ud.category(c).startswith('M') and c!='ـ')
     text=text.translate(str.maketrans('أإآٱىة','اااايه'))
@@ -710,6 +759,7 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
             target.append(b)
         unit['end_page']=r['page']
         previous=None if verse else r
+    link_plain_marks(footnotes,units,row_lookup,referenced)
     for f in sorted(footnotes,key=lambda f:f.get('reference_order',float('inf'))):
         location=f.get('mark_location',(f['page'],f['lines'][0]))
         matching=[u for u in units if (u['page'],min(u.get('heading_lines',[0])))<=location]

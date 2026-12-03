@@ -30,3 +30,14 @@ corrections:
   regex: true
   basis: '#60, p. 11: the Latin part of the same side watermark («@Mojebd», visible on the p. 11 page image) left
     two one-letter lines, «d» and «o», before «Invitation letter». (audit 2026-12-03; 2 match(es) counted)'
+glyphs:
+- font: Dubai
+  gid: 687
+  text: في
+  basis: 'Ligature «في» that the Dubai font maps to a space and its own cmap does not cover, so «في» was missing
+    from the text (61 uses, pp. 2-7). Crops checked 2026-12-04: p. 2 «المختصين في المنشأة», p. 3 «المنصوص
+    عليها في نظام العمل».'
+- font: Dubai
+  gid: 678
+  text: بي
+  basis: 'Ligature «بي» mapped to a space (1 use): p. 4 crop shows «إنذار كتابي من».'

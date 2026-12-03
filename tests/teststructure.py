@@ -308,3 +308,29 @@ class CivilFixtureTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+
+
+class PlainFootnoteMarkTests(unittest.TestCase):
+    def test_a_full_size_mark_glued_to_a_word_links_its_note(self):
+        from collections import Counter
+        from scripts.structure import link_plain_marks
+        note = dict(page=5, lines=[9], label='1', label_id='5-1', text='المرجع')
+        other = dict(page=5, lines=[10], label='2', label_id='5-2', text='مرجع آخر')
+        row = dict(page=5, index=1, text='الجرائم المعلوماتية(1)، وفق المادة (2) من النظام')
+        block = dict(kind='paragraph', page=5, lines=[1], text=row['text'])
+        unit = dict(page=5, title='عنوان', blocks=[block])
+        referenced = Counter()
+        link_plain_marks([note, other], [unit], {(5, 1): row}, referenced)
+        self.assertEqual(block['text'], 'الجرائم المعلوماتية[^5-1]، وفق المادة (2) من النظام')
+        self.assertEqual(row['text'], block['text'])  # the source line keeps step with the paragraph
+        self.assertEqual(note['mark_location'], (5, 9))
+        self.assertNotIn('mark_location', other)  # «المادة (2)» is an article number, not a mark
+        self.assertEqual(referenced[(5, '1')], 1)
+
+    def test_two_candidates_on_the_page_link_nothing(self):
+        from collections import Counter
+        from scripts.structure import link_plain_marks
+        note = dict(page=3, lines=[9], label='1', label_id='1', text='م')
+        block = dict(kind='paragraph', page=3, lines=[1], text='أولا(1) وثانيا(1)')
+        link_plain_marks([note], [dict(page=3, title='', blocks=[block])], {}, Counter())
+        self.assertNotIn('mark_location', note)
