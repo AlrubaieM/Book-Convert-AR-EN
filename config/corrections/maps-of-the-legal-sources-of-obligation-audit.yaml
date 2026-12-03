@@ -205,3 +205,9 @@ corrections:
     مذكوارً→مذكورًا). All 30 word-final matches are this error. The 7 correct «…رًا» words (اعتبارًا, آثارًا, عقارًا,
     ضارًا, استقرارًا) do not match. The p.8 image shows مظهرًا and تعبيرًا; p.25 shows ضررًا, صادرًا and قاصرًا.
     (audit 2026-12-03; 30 match(es) counted)'
+- find: ^\s*[نيىقارلو]{1,2}\s*$
+  replace: ''
+  regex: true
+  basis: '#42/#48: a PDF line holding only one or two detached final letters («ن», «نن», «ي», «ى», «ق», «ل», «ر»,
+    «و», «ا») cut from a neighbouring word (the words themselves are fixed by the whole-word entries above); 265 such
+    lines, 15 of them made into headings. Removed. (2026-12-04)'
