@@ -3,6 +3,8 @@
 Date: 2026-11-24. Reviewer: Claude Code (Opus 5.5).
 Scope: Steps 1-3 of the review task. No project code was changed. Step 4 (fixes) waits for your command.
 
+> **Note (2026-12-03):** the `Reviewed-output/` folder named below was removed after the full book set was converted into `output/` (the vault). It is still in git history: `git show cdbaf56:Reviewed-output/...` or `git checkout cdbaf56 -- Reviewed-output`.
+
 Goal used as the yardstick, in your words: *"make scripts uv python that convert Arabic pdf word books into structured single md + json for structure json is the important and only way + index. That help ai to read and cite it. Verbatims"*.
 
 ---
