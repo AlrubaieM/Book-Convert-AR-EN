@@ -17,6 +17,12 @@ Run from anywhere with uv (no packages needed; plain `python vault.py …` works
     uv run vault.py read  "Principles" --block b120        # one paragraph / footnote / table
     uv run vault.py cite  "Principles" 281                 # the citation for a Markdown line (or 279-288)
     uv run vault.py chunks                                 # rebuild chunks.jsonl (for embeddings)
+    uv run vault.py db                                     # write / update vault.db (SQLite + full-text)
+    uv run vault.py sql "SELECT title, pages FROM books"   # any read-only SQL on vault.db
+    uv run vault.py articles                               # the laws whose articles the books cite
+    uv run vault.py articles 120 --law "المعاملات المدنية"    # every passage citing article 120 of that law
+    uv run vault.py topics "الضرر المعنوي"                    # sections on a topic, in every book
+    uv run vault.py related "Principles" --block b120      # passages elsewhere citing the same articles
     uv run vault.py check                                  # verify every book's hashes and the vault's files
 
 Add --json to any command for machine-readable output. A BOOK is its folder name, English title,
@@ -44,7 +50,7 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.py", "AI-INSTRUCTIONS.md", "VAULT-GUIDE.pdf")
+VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "AI-INSTRUCTIONS.md", "VAULT-GUIDE.pdf")
 UNCERTAIN_STATUS = ("review", "ocr", "transcribed")
 STATUS_RANK = {"blank": 0, "verified": 1, "unchecked": 2, "review": 3, "ocr": 4, "transcribed": 5}
 MARKER = re.compile(r"⟦/?(?:OCR|TRANSCRIBED)⟧|⟦\?⟧")
@@ -317,7 +323,7 @@ def snippet(text: str, needles: list[str], width: int = 110) -> str:
 
 
 def search(vault: Vault, query: str, books: list[Book], *, any_word: bool = False, limit: int = 20,
-           kinds: set[str] | None = None) -> list[dict]:
+           kinds: set[str] | None = None, spans: dict[str, set] | None = None) -> list[dict]:
     phrases, words = parse_query(query)
     if not phrases and not words:
         raise VaultError("empty query")
@@ -327,6 +333,8 @@ def search(vault: Vault, query: str, books: list[Book], *, any_word: bool = Fals
         for item in passages(book):
             kind, first, last, section, text = item[:5]
             if kinds and kind not in kinds:
+                continue
+            if spans is not None and (first, last) not in spans.get(book.folder, ()):
                 continue
             folded = normalize(text)
             if not folded or any(p not in folded for p in phrases):
@@ -391,6 +399,561 @@ def build_chunks(vault: Vault, max_chars: int = 2500):
         chunk = flush()
         if chunk:
             yield chunk
+
+
+# ---------------------------------------------------------------- database (vault.db)
+
+DB_NAME = "vault.db"
+DB_SCHEMA = 3  # raise when the tables or what goes in them change: every book is written again
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS books (
+    book_id INTEGER PRIMARY KEY, folder TEXT UNIQUE NOT NULL, title TEXT, title_en TEXT, kind TEXT,
+    source_file TEXT, source_sha256 TEXT, pages INTEGER, sections INTEGER, footnotes INTEGER,
+    markdown TEXT, structure TEXT, markdown_sha256 TEXT, fingerprint TEXT);
+CREATE TABLE IF NOT EXISTS sections (
+    book_id INTEGER NOT NULL, section_id TEXT NOT NULL, parent_id TEXT, level INTEGER, title TEXT,
+    title_norm TEXT, path TEXT, first_line INTEGER, last_line INTEGER, pdf_first INTEGER, pdf_last INTEGER,
+    citation TEXT, PRIMARY KEY (book_id, section_id));
+CREATE TABLE IF NOT EXISTS pages (
+    book_id INTEGER NOT NULL, pdf_page INTEGER NOT NULL, printed_label TEXT, status TEXT,
+    first_line INTEGER, last_line INTEGER, PRIMARY KEY (book_id, pdf_page));
+CREATE TABLE IF NOT EXISTS passages (
+    passage_id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL, block_id TEXT, kind TEXT, section_id TEXT,
+    section_path TEXT, first_line INTEGER, last_line INTEGER, pdf_first INTEGER, pdf_last INTEGER,
+    printed_first TEXT, printed_last TEXT, page_status TEXT, markers TEXT, uncertain INTEGER, text TEXT,
+    norm TEXT, citation TEXT);
+CREATE INDEX IF NOT EXISTS passages_book ON passages (book_id, first_line);
+CREATE TABLE IF NOT EXISTS articles (
+    book_id INTEGER NOT NULL, passage_id INTEGER NOT NULL, article INTEGER NOT NULL, label TEXT,
+    law TEXT, law_key TEXT, law_resolved TEXT, resolved_from TEXT, raw TEXT);
+CREATE INDEX IF NOT EXISTS articles_number ON articles (article, law_resolved);
+CREATE INDEX IF NOT EXISTS articles_passage ON articles (passage_id);
+CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts USING fts5(
+    norm, content='passages', content_rowid='passage_id', tokenize='unicode61 remove_diacritics 0');
+CREATE VIRTUAL TABLE IF NOT EXISTS passages_tri USING fts5(
+    norm, content='passages', content_rowid='passage_id', tokenize='trigram');
+CREATE VIEW IF NOT EXISTS v_passages AS
+    SELECT p.passage_id, b.folder AS book, b.title, b.title_en, p.kind, p.block_id, p.section_path,
+           p.pdf_first, p.pdf_last, p.printed_first, p.printed_last, p.first_line, p.last_line,
+           p.uncertain, p.text, p.citation
+    FROM passages p JOIN books b USING (book_id);
+CREATE VIEW IF NOT EXISTS v_articles AS
+    SELECT a.article, a.label, a.law, a.law_key, a.law_resolved, a.resolved_from, a.raw, b.folder AS book, b.title, p.passage_id, p.kind,
+           p.pdf_first, p.first_line, p.last_line, p.uncertain, p.citation, p.text
+    FROM articles a JOIN passages p USING (passage_id) JOIN books b ON b.book_id = a.book_id;
+CREATE VIEW IF NOT EXISTS v_sections AS
+    SELECT b.folder AS book, b.title, b.title_en, s.section_id, s.level, s.title AS section, s.path,
+           s.pdf_first, s.pdf_last, s.first_line, s.last_line, s.citation
+    FROM sections s JOIN books b USING (book_id);
+"""
+
+# -- article references («المادة (12) من نظام …»): read on lightly folded text that keeps brackets
+LIGHT = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ـ": None, "‏": None,
+                       "‎": None, **{d: str(i) for i, d in enumerate("٠١٢٣٤٥٦٧٨٩")},
+                       **{d: str(i) for i, d in enumerate("۰۱۲۳۴۵۶۷۸۹")}, "﴾": "(", "﴿": ")",
+                       **{chr(c): None for c in DIACRITICS}})
+UNITS = {"الاول": 1, "الاولي": 1, "الحادي": 1, "الحاديه": 1, "الثاني": 2, "الثانيه": 2, "الثالث": 3,
+         "الثالثه": 3, "الرابع": 4, "الرابعه": 4, "الخامس": 5, "الخامسه": 5, "السادس": 6, "السادسه": 6,
+         "السابع": 7, "السابعه": 7, "الثامن": 8, "الثامنه": 8, "التاسع": 9, "التاسعه": 9, "العاشر": 10,
+         "العاشره": 10}
+TENS = {"العشرون": 20, "العشرين": 20, "الثلاثون": 30, "الثلاثين": 30, "الاربعون": 40, "الاربعين": 40,
+        "الخمسون": 50, "الخمسين": 50, "الستون": 60, "الستين": 60, "السبعون": 70, "السبعين": 70,
+        "الثمانون": 80, "الثمانين": 80, "التسعون": 90, "التسعين": 90}
+HUNDREDS = {"الماىه": 100, "المايه": 100, "المائه": 100, "المئه": 100, "المائتين": 200, "المايتين": 200,
+            "المئتين": 200, "المائتان": 200, "الثلاثمائه": 300, "الثلاثمايه": 300, "الاربعمائه": 400,
+            "الاربعمايه": 400, "الخمسمائه": 500, "الخمسمايه": 500, "الستمائه": 600, "الستمايه": 600,
+            "السبعمائه": 700, "السبعمايه": 700, "الثمانمائه": 800, "الثمانمايه": 800, "التسعمائه": 900,
+            "التسعمايه": 900, "الالف": 1000}
+ARTICLE_WORD = re.compile(r"(?<![\w])(?:و|ف)?(?:ب|ل|ك)?(?:ال|ل)?(ماده|مواد)(?![\w])")
+ORDINAL_WORD = r"(?:و?ال\w+|عشره|عشر|بعد)"
+ITEM = re.compile(r"\s*(?:رقم\s*:?\s*)?(?:[()\[\]]{1,2}\s*([^()\[\]\n]{1,90}?)\s*[()\[\]]{1,2}"
+                  r"|(\d{1,4}(?:\s*/\s*(?:\d{1,4}|[ء-ي](?!\w)))*)(?![\d\w])"
+                  rf"|({ORDINAL_WORD}(?:\s+{ORDINAL_WORD}){{0,7}}))")
+LIST_SEP = re.compile(r"\s*(?:،|,|-|–|و|او|الى|إلى)\s*")
+LAW = re.compile(r"\s*(?:\S+\s+){0,4}?(?:من|في|ب)\s*((?:هذا|ذلك|هذه|تلك)\s+(?:النظام|القانون|اللائحه|الماده)"
+                 r"|(?:ال)?(?:نظام|قانون|لائحه|دستور|مدونه|اتفاقيه|قواعد|ادله|مرسوم|امر|قرار|انظمه|لوائح)"
+                 r"[^،.؛:\n()\[\]\"“”«»؟!]{0,80})")
+LAW_STOP = re.compile(r"\s(?:الصادر|الصادره|وتاريخ|بتاريخ|رقم|المعدل|و?الماده|و?المواد|و?بالماده|حيث|التي|الذي|"
+                      r"والتي|والذي|ان|علي|عن|مع|في|اذ|اذا|بان|سالف|السالف|المشار|انف|انفا|الا|اما|فقد|وقد|قد|"
+                      r"لا|لم|كما|ثم|وهو|وهي|هو|هي|فان|لعام|عام|لسنه|سنه|ص|و?نصت|و?نص|و?نصها|نصه|ما|المتضمن|"
+                      r"المتضمنه|الفقره|فقره|لاجل|بحقه|وتقابل|حاليا|وذلك|ذلك|بشان|المذكور|المذكوره|السابق|"
+                      r"الملغي|قبل|بعد|تقرير|لتقرير|جاء|ينص|تنص|يقضي|تقضي|فيما|بما|بموجب|و?يقابلها|و?تقابلها|مثلا|انه|انها)"
+                      r"(?=\s|$)")
+SAME_LAW = re.compile(r"^\s*منه(?![\w])")
+
+
+def ordinal_value(words: list[str]) -> int | None:
+    """«الثالثه والاربعون بعد المائه» → 143 (words already lightly folded)."""
+    total, seen, after = 0, False, False
+    for word in words:
+        w = word[1:] if word.startswith("و") and word[1:] in {**UNITS, **TENS, **HUNDREDS} else word
+        if w == "بعد":
+            after = True
+            continue
+        if w in ("عشر", "عشره") and seen:
+            total += 10
+        elif w in UNITS and not after:
+            total += UNITS[w]
+            seen = True
+        elif w in TENS and not after:
+            total += TENS[w]
+            seen = True
+        elif w in HUNDREDS:
+            total += HUNDREDS[w]
+            seen = True
+        else:
+            return None
+    return total or None
+
+
+def _numbers(content: str) -> list[tuple[int, str]]:
+    """The article numbers in a bracket or after the word: «41-40-39», «14/30», «السابعه والستين»."""
+    content = content.strip()
+    one = r"\d{1,4}(?:\s*/\s*(?:\d{1,4}|[ء-ي](?!\w)))*"  # 12, 14/30, 1/8/ب
+    if re.fullmatch(rf"{one}(?:\s*(?:[،,\-–».؛]|و|او)\s*{one})*", content):
+        labels = [re.sub(r"\s+", "", m) for m in re.findall(one, content)]
+        return [(int(label.split("/")[0]), label) for label in labels]
+    value = ordinal_value(content.split())
+    return [(value, content)] if value else []
+
+
+def find_articles(text: str) -> list[dict]:
+    """Article references in a passage: [{article, label, law, raw}]. `law` is as written («نظام
+    المعاملات المدنيه», «هذا النظام»), «منه» when the text says «منه» (the law named just before), or None."""
+    t = re.sub(r"[ \t]+", " ", MARKER.sub(" ", FOOTNOTE_REF.sub("", text)).translate(LIGHT))
+    found = []
+    for m in ARTICLE_WORD.finditer(t):
+        plural, pos, items = m.group(1) == "مواد", m.end(), []
+        while True:
+            item = ITEM.match(t, pos)
+            if not item:
+                break
+            if item.group(3) is not None:  # words: only ordinals count
+                words = item.group(3).split()
+                value = None
+                for n in range(len(words), 0, -1):  # longest run of words that reads as an ordinal
+                    value = ordinal_value(words[:n])
+                    if value:
+                        words = words[:n]
+                        break
+                if not value:
+                    break
+                items.append((value, " ".join(words)))
+                pos = item.start(3) + len(" ".join(words)) if t.startswith(" ".join(words), item.start(3)) \
+                    else item.end()
+            else:
+                numbers = _numbers(item.group(1) if item.group(1) is not None else item.group(2))
+                if not numbers:
+                    break
+                items += numbers
+                pos = item.end()
+            if not plural:
+                more = re.match(r"\s*(?:و|او)\s*(?=[()\[\]])", t[pos:])  # «المادة (502) و(547)»
+                if not more:
+                    break
+                pos += more.end()
+                continue
+            sep = LIST_SEP.match(t, pos)
+            if not sep or not ITEM.match(t, sep.end()):
+                break
+            pos = sep.end()
+        if not items:
+            continue
+        rest = t[pos:pos + 140]
+        law = None
+        if SAME_LAW.match(rest):
+            law = "منه"
+        else:
+            lm = LAW.match(rest)
+            if lm:
+                name = lm.group(1).strip()
+                this = re.match(r"(?:هذا|ذلك|هذه|تلك)\s+\S+", name)  # «من ذلك النظام»: keep as written
+                law = this.group(0) if this else LAW_STOP.split(" " + name + " ")[0].strip()
+                law = " ".join(law.split()[:7]) or None
+        raw = t[m.start():pos].strip()
+        for value, label in items:
+            if 0 < value < 5000:
+                found.append({"article": value, "label": label, "law": law, "raw": raw})
+    return found
+
+
+def law_key(law: str | None) -> str | None:
+    if not law:
+        return None
+    key = normalize(law)
+    return re.sub(r"\s+(?:السعودي|السعوديه|الجديد|الحالي)$", "", key) or None
+
+
+GENERIC_LAWS = {"هذا النظام", "ذلك النظام", "هذه اللايحه", "تلك اللايحه", "هذا القانون", "ذلك القانون", "النظام",
+                "القانون", "اللايحه", "نظام", "قانون", "لايحه", "منه", "هذه الماده", "تلك الماده", "هذا الماده"}
+LAW_IN_TITLE = re.compile(r"(?:ال)?(?:نظام|قانون|لائحه|اللائحه التنفيذيه ل(?:ل|)نظام)\s+[^،.؛:\n()\[\]\"“”«»؟!›]{2,80}")
+
+
+def law_in(text: str) -> str | None:
+    """The first law named in a heading or title: «… في نظام المعاملات المدنية السعودي» → its key."""
+    m = LAW_IN_TITLE.search(text.translate(LIGHT))
+    if not m:
+        return None
+    name = " ".join(LAW_STOP.split(" " + m.group(0).strip() + " ")[0].split()[:6])
+    key = law_key(name)
+    return key if key and key not in GENERIC_LAWS else None
+
+
+def resolve_law(ref: dict, path: list[str], title: str) -> tuple[str | None, str | None]:
+    """(law key, where it came from): the law the text names; for «هذا النظام», «منه» or no name, the
+    law named in the nearest section heading, else in the book's title (marked so)."""
+    key = law_key(ref["law"])
+    if key and key not in GENERIC_LAWS:
+        return key, "text"
+    for heading in reversed(path):
+        found = law_in(heading)
+        if found:
+            return found, "section heading"
+    found = law_in(title)
+    return (found, "book title") if found else (None, None)
+
+
+def _book_fingerprint(book: Book) -> str:
+    digest = sha256(f"schema {DB_SCHEMA}\n".encode())
+    digest.update(book.markdown_path.read_bytes())
+    digest.update(book.structure_path.read_bytes())
+    digest.update(json.dumps(book.entry, sort_keys=True, ensure_ascii=False).encode())
+    return digest.hexdigest()
+
+
+def db_path(vault: Vault) -> Path:
+    return vault.root / DB_NAME
+
+
+def open_db(vault: Vault, *, write: bool = False):
+    import sqlite3
+    path = db_path(vault)
+    if write:
+        con = sqlite3.connect(path)
+        con.execute("PRAGMA journal_mode=DELETE")
+        con.executescript(SCHEMA_SQL)
+        return con
+    if not path.is_file():
+        raise VaultError(f"{path.name} not found: build it with `vault.py db`")
+    return sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+
+
+def _write_book(con, book: Book, book_id: int) -> int:
+    data = book.data
+    con.execute("INSERT INTO books VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        book_id, book.folder, book.title, book.title_en, book.entry.get("kind"),
+        book.entry.get("source_file") or data["document"]["source"].get("file_name"),
+        book.entry.get("source_sha256"), book.entry.get("pages"), book.entry.get("sections"),
+        book.entry.get("footnotes"), book.markdown_file, book.entry["structure"], data["markdown"]["sha256"],
+        _book_fingerprint(book)))
+    for s in data.get("sections", []):
+        c = book.citation(*s["markdown_lines"], section=s, text="")
+        title = plain_title(s.get("title"))
+        con.execute("INSERT INTO sections VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            book_id, s["id"], s.get("parent_id"), s["level"], title, normalize(title), " › ".join(c["section_path"]),
+            *s["markdown_lines"], *(c["pdf_pages"] or (None, None)), c["text"]))
+    for p in data.get("pages", []):
+        lines = p.get("markdown_lines") or (None, None)
+        con.execute("INSERT INTO pages VALUES (?,?,?,?,?,?)", (book_id, p["pdf_page"], p.get("printed_label"),
+                                                              p.get("status"), *lines))
+    count = 0
+    for item in passages(book):
+        kind, first, last, section, text = item[:5]
+        if not text.strip():
+            continue
+        c = book.citation(first, last, section=section, text=text)
+        pdf = c["pdf_pages"] or (None, None)
+        printed = c["printed_pages"] or (None, None)
+        cur = con.execute("INSERT INTO passages (book_id, block_id, kind, section_id, section_path, first_line,"
+                          " last_line, pdf_first, pdf_last, printed_first, printed_last, page_status, markers,"
+                          " uncertain, text, norm, citation) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                              book_id, item[5] if len(item) > 5 else None, kind, c["section_id"],
+                              PATH_SEP.join(c["section_path"]), first, last, *pdf, *printed,
+                              ",".join(c["page_status"]), ",".join(c["markers"]), int(c["uncertain"]),
+                              text, normalize(text), c["text"]))
+        count += 1
+        for ref in find_articles(text):
+            resolved, source = resolve_law(ref, c["section_path"][:-1] if kind == "heading" else c["section_path"],
+                                           book.title)
+            con.execute("INSERT INTO articles VALUES (?,?,?,?,?,?,?,?,?)", (
+                book_id, cur.lastrowid, ref["article"], ref["label"], ref["law"], law_key(ref["law"]), resolved,
+                source, ref["raw"]))
+    return count
+
+
+PATH_SEP = " › "
+CITATION_COLUMNS = ("b.folder, b.title, b.title_en, b.markdown, p.section_id, p.section_path, p.pdf_first, p.pdf_last,"
+                    " p.printed_first, p.printed_last, p.first_line, p.last_line, p.page_status, p.markers,"
+                    " p.uncertain, p.citation")
+
+
+def row_citation(row) -> dict:
+    """The citation dict (as Book.citation gives it) from the CITATION_COLUMNS of a passages row."""
+    (book, title, title_en, md, section_id, path, pdf_a, pdf_b, pr_a, pr_b, first, last, statuses, markers,
+     uncertain, text) = row
+    return {"book": book, "title": title, "title_en": title_en, "section_id": section_id,
+            "section_path": path.split(PATH_SEP) if path else [],
+            "pdf_pages": [pdf_a, pdf_b] if pdf_a is not None else None,
+            "printed_pages": [pr_a, pr_b] if pr_a is not None else None, "markdown_file": md,
+            "markdown_lines": [first, last], "page_status": statuses.split(",") if statuses else [],
+            "markers": markers.split(",") if markers else [], "uncertain": bool(uncertain), "text": text}
+
+
+def build_db(vault: Vault, only: list[Book] | None = None, *, everything: bool = False) -> dict:
+    """Write or update vault.db: one row per book, section, page and passage (with its citation),
+    full-text indexes and the article references. Books whose files did not change are kept.
+    A database with an older layout (DB_SCHEMA), or one that cannot be read, is written anew."""
+    import sqlite3
+    path = db_path(vault)
+    if path.is_file():
+        try:
+            old = sqlite3.connect(path)
+            try:
+                schema = old.execute("SELECT value FROM meta WHERE key = 'schema'").fetchone()
+            finally:
+                old.close()
+        except sqlite3.Error:
+            schema = None
+        if not schema or schema[0] != str(DB_SCHEMA):
+            path.unlink()
+    con = open_db(vault, write=True)
+    try:
+        stored = {row[1]: (row[0], row[2]) for row in con.execute("SELECT book_id, folder, fingerprint FROM books")}
+        schema = dict(con.execute("SELECT key, value FROM meta")).get("schema")
+        everything = everything or schema != str(DB_SCHEMA)
+        wanted = {b.folder for b in vault.books}
+        changed, kept, removed = [], [], []
+        with con:
+            for folder, (book_id, _) in stored.items():
+                if folder not in wanted or everything:
+                    for table in ("articles", "passages", "pages", "sections", "books"):
+                        con.execute(f"DELETE FROM {table} WHERE book_id = ?", (book_id,))
+                    if folder not in wanted:
+                        removed.append(folder)
+            stored = {} if everything else {f: v for f, v in stored.items() if f in wanted}
+            next_id = max((v[0] for v in stored.values()), default=0) + 1
+            for book in vault.books:
+                if only is not None and book.folder not in {b.folder for b in only} and book.folder in stored:
+                    kept.append(book.folder)
+                    continue
+                old = stored.get(book.folder)
+                if old and old[1] == _book_fingerprint(book):
+                    kept.append(book.folder)
+                    continue
+                if old:
+                    book_id = old[0]
+                    for table in ("articles", "passages", "pages", "sections", "books"):
+                        con.execute(f"DELETE FROM {table} WHERE book_id = ?", (book_id,))
+                else:
+                    book_id, next_id = next_id, next_id + 1
+                _write_book(con, book, book_id)
+                changed.append(book.folder)
+            if changed or removed or everything:
+                con.execute("INSERT INTO passages_fts(passages_fts) VALUES ('rebuild')")
+                con.execute("INSERT INTO passages_tri(passages_tri) VALUES ('rebuild')")
+            con.execute("INSERT OR REPLACE INTO meta VALUES ('schema', ?)", (str(DB_SCHEMA),))
+            con.execute("INSERT OR REPLACE INTO meta VALUES ('normalize', ?)",
+                        ("vault.py normalize(): no diacritics or tatweel; أ إ آ ٱ → ا, ى → ي, ة → ه, ؤ → و, ئ → ي;"
+                         " punctuation → space; lower case",))
+        if changed or removed:
+            con.execute("VACUUM")
+        counts = {t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+                  for t in ("books", "sections", "pages", "passages", "articles")}
+    finally:
+        con.close()
+    return {"file": str(db_path(vault)), "written": changed, "kept": len(kept), "removed": removed, **counts}
+
+
+def db_problems(vault: Vault) -> list[str]:
+    """vault.db must hold exactly the vault's books, each written from its current files."""
+    path = db_path(vault)
+    if not path.is_file():
+        return [f"{DB_NAME}: missing from the vault (run `vault.py db`)"]
+    try:
+        con = open_db(vault)
+        try:
+            stored = dict(con.execute("SELECT folder, fingerprint FROM books"))
+            schema = dict(con.execute("SELECT key, value FROM meta")).get("schema")
+        finally:
+            con.close()
+    except Exception as exc:  # noqa: BLE001  (a broken database is a problem to report, not a crash)
+        return [f"{DB_NAME}: cannot be read ({exc}); run `vault.py db --all`"]
+    problems = [] if schema == str(DB_SCHEMA) else [f"{DB_NAME}: old layout; run `vault.py db --all`"]
+    for book in vault.books:
+        if book.folder not in stored:
+            problems.append(f"{DB_NAME}: {book.folder} is not in it (run `vault.py db`)")
+        elif stored[book.folder] != _book_fingerprint(book):
+            problems.append(f"{DB_NAME}: {book.folder} changed since it was written (run `vault.py db`)")
+    problems += [f"{DB_NAME}: {f} is no longer in the vault (run `vault.py db`)"
+                 for f in stored if f not in {b.folder for b in vault.books}]
+    return problems
+
+
+def db_fresh(vault: Vault) -> bool:
+    """vault.db exists and is newer than catalog.json and every book's files (cheap; check() is exact)."""
+    path = db_path(vault)
+    if not path.is_file():
+        return False
+    built = path.stat().st_mtime
+    files = [vault.root / "catalog.json"] + [f for b in vault.books for f in (b.markdown_path, b.structure_path)]
+    return all(f.is_file() and f.stat().st_mtime <= built for f in files)
+
+
+def db_search(vault: Vault, query: str, books: list[Book], *, any_word: bool = False, limit: int = 20,
+              kinds: set[str] | None = None) -> list[dict]:
+    """The same results as search(), found through vault.db's indexes (fast on large vaults)."""
+    phrases, words = parse_query(query)
+    if not phrases and not words:
+        raise VaultError("empty query")
+    con = open_db(vault)
+    try:
+        quote = lambda s: '"' + s.replace('"', '""') + '"'  # noqa: E731
+        parts = [quote(t) for t in phrases if len(t) >= 3]  # a phrase must always appear
+        if any_word:  # one of the words is enough: filter only when every word is indexable
+            if words and all(len(w) >= 3 for w in words):
+                parts.append("(" + " OR ".join(quote(w) for w in words) + ")")
+        else:
+            parts += [quote(w) for w in words if len(w) >= 3]
+        match = " AND ".join(parts) or None
+        sql = "SELECT p.passage_id FROM passages p JOIN books b USING (book_id) WHERE 1=1"
+        params: list = []
+        if match:
+            sql += " AND p.passage_id IN (SELECT rowid FROM passages_tri WHERE passages_tri MATCH ?)"
+            params.append(match)
+        folders = {b.folder for b in books}
+        if len(folders) != len(vault.books):
+            sql += f" AND b.folder IN ({','.join('?' * len(folders))})"
+            params += sorted(folders)
+        ids = {r[0] for r in con.execute(sql, params)}
+        rows = con.execute(f"SELECT b.folder, p.first_line, p.last_line, p.block_id FROM passages p JOIN books b"
+                           f" USING (book_id) WHERE p.passage_id IN ({','.join('?' * len(ids))})", sorted(ids)) \
+            if ids else []
+        wanted = {(f, a, z) for f, a, z, _ in rows}
+    finally:
+        con.close()
+    by_folder = {}
+    for folder, first, last in wanted:
+        by_folder.setdefault(folder, set()).add((first, last))
+    chosen = [b for b in books if b.folder in by_folder]
+    return [h for h in search(vault, query, chosen, any_word=any_word, limit=0, kinds=kinds,
+                              spans=by_folder)][:limit or None]
+
+
+def query_sql(vault: Vault, sql: str, limit: int = 200) -> dict:
+    """Run one read-only SELECT on vault.db."""
+    if not re.match(r"\s*(?:SELECT|WITH|PRAGMA\s+table_info|EXPLAIN)\b", sql, re.I):
+        raise VaultError("only SELECT (or WITH …) queries are allowed; the vault is read-only")
+    con = open_db(vault)
+    try:
+        cur = con.execute(sql)
+        columns = [d[0] for d in cur.description or []]
+        rows = cur.fetchmany(limit + 1)
+    except Exception as exc:  # noqa: BLE001
+        raise VaultError(f"SQL error: {exc}") from None
+    finally:
+        con.close()
+    return {"columns": columns, "rows": [list(r) for r in rows[:limit]], "truncated": len(rows) > limit}
+
+
+# ---------------------------------------------------------------- legal index (articles, topics, related)
+
+def articles(vault: Vault, *, article: int | None = None, law: str | None = None, books: list[Book] | None = None,
+             limit: int = 50) -> dict:
+    """Without `article`: the laws and how often their articles are cited. With it: every passage
+    that cites that article (of laws matching `law`, a part of the law's name), with its citation."""
+    con = open_db(vault)
+    try:
+        where, params = [], []
+        if books is not None and len(books) != len(vault.books):
+            where.append(f"b.folder IN ({','.join('?' * len(books))})")
+            params += [b.folder for b in books]
+        if law:
+            where.append("a.law_resolved LIKE ?")
+            params.append(f"%{normalize(law)}%")
+        if article is None:
+            sql = ("SELECT coalesce(a.law_resolved, '(law not named)'), count(*), count(DISTINCT a.article),"
+                   " count(DISTINCT b.folder) FROM articles a JOIN books b USING (book_id)"
+                   + (" WHERE " + " AND ".join(where) if where else "")
+                   + " GROUP BY 1 ORDER BY 2 DESC LIMIT ?")
+            rows = con.execute(sql, [*params, limit]).fetchall()
+            return {"laws": [{"law": r[0], "references": r[1], "articles": r[2], "books": r[3]} for r in rows]}
+        where.append("a.article = ?")
+        params.append(article)
+        sql = (f"SELECT DISTINCT a.label, coalesce(a.law_resolved || CASE WHEN a.resolved_from != 'text' THEN"
+               f" ' (from the ' || a.resolved_from || ')' ELSE '' END, a.law), p.kind, p.text, {CITATION_COLUMNS}"
+               " FROM articles a JOIN passages p USING (passage_id) JOIN books b ON b.book_id = a.book_id"
+               " WHERE " + " AND ".join(where) + " ORDER BY b.book_id, p.first_line LIMIT ?")
+        rows = con.execute(sql, [*params, limit]).fetchall()
+    finally:
+        con.close()
+    return {"article": article, "law": law, "passages": [
+        {"label": r[0], "law": r[1], "kind": r[2], "snippet": snippet(r[3], [normalize(r[0])]),
+         "citation": row_citation(r[4:])} for r in rows]}
+
+
+def topics(vault: Vault, query: str, books: list[Book] | None = None, limit: int = 50) -> list[dict]:
+    """Sections whose heading holds every word of the query, in every book."""
+    words = normalize(query).split()
+    if not words:
+        raise VaultError("empty query")
+    con = open_db(vault)
+    try:
+        sql = ("SELECT b.folder, s.section_id, s.level, s.title, s.path, s.citation FROM sections s"
+               " JOIN books b USING (book_id) WHERE " + " AND ".join("s.title_norm LIKE ?" for _ in words))
+        params = [f"%{w}%" for w in words]
+        if books is not None and len(books) != len(vault.books):
+            sql += f" AND b.folder IN ({','.join('?' * len(books))})"
+            params += [b.folder for b in books]
+        rows = con.execute(sql + " ORDER BY b.book_id, s.first_line LIMIT ?", [*params, limit]).fetchall()
+    finally:
+        con.close()
+    return [{"book": r[0], "section_id": r[1], "level": r[2], "title": r[3], "path": r[4], "citation": r[5]}
+            for r in rows]
+
+
+def related(vault: Vault, book: Book, *, block: str | None = None, line: int | None = None,
+            limit: int = 20) -> dict:
+    """Passages elsewhere in the vault that cite the same articles as one passage, then sections in
+    other books whose heading matches this passage's section heading."""
+    con = open_db(vault)
+    try:
+        if block:
+            row = con.execute("SELECT p.passage_id, p.section_id FROM passages p JOIN books b USING (book_id)"
+                              " WHERE b.folder = ? AND p.block_id = ?", (book.folder, block)).fetchone()
+        else:
+            row = con.execute("SELECT p.passage_id, p.section_id FROM passages p JOIN books b USING (book_id)"
+                              " WHERE b.folder = ? AND p.first_line <= ? AND p.last_line >= ? AND p.kind != 'heading'"
+                              " ORDER BY p.last_line - p.first_line LIMIT 1", (book.folder, line, line)).fetchone()
+        if not row:
+            raise VaultError(f"{book.folder}: no passage {'block ' + block if block else 'at line ' + str(line)}")
+        pid, section_id = row
+        refs = con.execute("SELECT DISTINCT article, law_resolved, label FROM articles WHERE passage_id = ?",
+                           (pid,)).fetchall()
+        same = []
+        for number, key, label in refs:
+            sql = (f"SELECT DISTINCT a.law_resolved, p.text, {CITATION_COLUMNS} FROM articles a"
+                   " JOIN passages p USING (passage_id) JOIN books b ON b.book_id = a.book_id"
+                   " WHERE a.article = ? AND p.passage_id != ?")
+            params: list = [number, pid]
+            if key:
+                sql += " AND a.law_resolved = ?"
+                params.append(key)
+            for r in con.execute(sql + " LIMIT ?", [*params, limit]):
+                same.append({"article": label, "law": r[0], "snippet": snippet(r[1], [normalize(label)]),
+                             "citation": row_citation(r[2:])})
+        heading = con.execute("SELECT title_norm FROM sections s JOIN books b USING (book_id)"
+                              " WHERE b.folder = ? AND s.section_id = ?", (book.folder, section_id)).fetchone()
+        near = []
+        if heading and heading[0]:
+            words = [w for w in heading[0].split() if len(w) > 2][:6]
+            if words:
+                near = [r for r in topics(vault, " ".join(words), limit=limit) if r["book"] != book.folder]
+    finally:
+        con.close()
+    return {"articles": [{"article": r[2], "law": r[1]} for r in refs], "same_articles": same[:limit],
+            "similar_sections": near}
 
 
 # ---------------------------------------------------------------- reading
@@ -482,6 +1045,8 @@ def check(vault: Vault) -> list[str]:
     for same in sources.values():
         if len(same) > 1:
             problems.append(f"the same source file is in {len(same)} books: {', '.join(same)} (keep one)")
+    if (vault.root / DB_NAME).is_file():  # a missing database is already reported above
+        problems += db_problems(vault)
     return problems
 
 
@@ -519,6 +1084,7 @@ def main(argv=None) -> int:
     p.add_argument("--any", action="store_true", help="a passage needs only one of the words")
     p.add_argument("--kind", action="append", help="only these passage kinds: heading, paragraph, footnote, table …")
     p.add_argument("--limit", type=int, default=20, help="most hits to show (0: all; default 20)")
+    p.add_argument("--scan", action="store_true", help="read the books instead of vault.db (same results, slower)")
     p = command("read", "a section, page, line range or block, with its citation and footnotes")
     p.add_argument("book")
     g = p.add_mutually_exclusive_group(required=True)
@@ -534,6 +1100,28 @@ def main(argv=None) -> int:
     p = command("chunks", "write chunks.jsonl: passages with citations, ready for any embedding tool")
     p.add_argument("--out", type=Path, help="default: <vault>/chunks.jsonl")
     p.add_argument("--max-chars", type=int, default=2500)
+    p = command("db", "write or update vault.db (SQLite: books, sections, pages, passages, articles, full-text)")
+    p.add_argument("--book", action="append", help="only this book (repeat for several); others are kept")
+    p.add_argument("--all", action="store_true", help="write every book again")
+    p = command("sql", "run one read-only SELECT on vault.db (tables: books, sections, pages, passages, articles;"
+                       " views: v_passages, v_articles, v_sections)")
+    p.add_argument("query")
+    p.add_argument("--limit", type=int, default=200)
+    p = command("articles", "article references: the laws cited, or every passage citing one article")
+    p.add_argument("article", nargs="?", type=int, help="the article number (omit: the list of laws)")
+    p.add_argument("--law", help="part of the law's name, e.g. «المعاملات المدنية»")
+    p.add_argument("--book", action="append")
+    p.add_argument("--limit", type=int, default=50)
+    p = command("topics", "sections whose heading holds these words, in every book")
+    p.add_argument("query", nargs="+")
+    p.add_argument("--book", action="append")
+    p.add_argument("--limit", type=int, default=50)
+    p = command("related", "passages elsewhere citing the same articles, and similar sections in other books")
+    p.add_argument("book")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--block")
+    g.add_argument("--line", type=int)
+    p.add_argument("--limit", type=int, default=20)
     command("check", "verify hashes and that the vault holds only vault files")
     args = parser.parse_args(argv)
 
@@ -575,7 +1163,8 @@ def main(argv=None) -> int:
                                        + (f", p. {r['pdf_pages'][0]}" if r["pdf_pages"] else "")
                                        + f", lines {r['markdown_lines'][0]}-{r['markdown_lines'][1]}]" for r in rows))
         elif args.command == "search":
-            hits = search(vault, " ".join(args.query), vault.select(args.book), any_word=args.any,
+            finder = search if args.scan or not db_fresh(vault) else db_search
+            hits = finder(vault, " ".join(args.query), vault.select(args.book), any_word=args.any,
                           limit=args.limit, kinds=set(args.kind) if args.kind else None)
             emit(args, hits, "\n\n".join(f"{i}. [{h['kind']}] {h['snippet']}\n   {h['citation']['text']}"
                                          for i, h in enumerate(hits, 1)) or "no passage found")
@@ -599,6 +1188,40 @@ def main(argv=None) -> int:
                     handle.write(json.dumps(chunk, ensure_ascii=False) + "\n")
                     count += 1
             emit(args, {"file": str(out), "chunks": count}, f"{count} chunks → {out}")
+        elif args.command == "db":
+            result = build_db(vault, vault.select(args.book) if args.book else None, everything=args.all)
+            emit(args, result, f"{result['books']} books, {result['sections']} sections, {result['pages']} pages, "
+                               f"{result['passages']} passages, {result['articles']} article references → "
+                               f"{result['file']} (written {len(result['written'])}, unchanged {result['kept']}"
+                               + (f", removed {len(result['removed'])}" if result["removed"] else "") + ")")
+        elif args.command == "sql":
+            result = query_sql(vault, args.query, args.limit)
+            body = ["\t".join(result["columns"])] + ["\t".join("" if v is None else str(v) for v in r)
+                                                    for r in result["rows"]]
+            emit(args, result, "\n".join(body) + ("\n… (more rows: raise --limit)" if result["truncated"] else ""))
+        elif args.command == "articles":
+            result = articles(vault, article=args.article, law=args.law,
+                              books=vault.select(args.book) if args.book else None, limit=args.limit)
+            if args.article is None:
+                text = "\n".join(f"{r['references']:>5} references, {r['articles']:>4} articles, {r['books']:>2} books"
+                                 f"  {r['law']}" for r in result["laws"])
+            else:
+                text = "\n\n".join(f"{i}. [{h['label']}{' — ' + h['law'] if h['law'] else ''}] {h['snippet']}\n"
+                                    f"   {h['citation']['text']}" for i, h in enumerate(result["passages"], 1)) \
+                    or "no passage cites this article"
+            emit(args, result, text or "no article references")
+        elif args.command == "topics":
+            rows = topics(vault, " ".join(args.query), vault.select(args.book) if args.book else None, args.limit)
+            emit(args, rows, "\n".join(f"{r['book']} [{r['section_id']}]: {r['path']}\n   {r['citation']}"
+                                       for r in rows) or "no section heading matches")
+        elif args.command == "related":
+            result = related(vault, vault.find(args.book), block=args.block, line=args.line, limit=args.limit)
+            text = ["articles cited here: " + (", ".join(f"{a['article']} ({a['law'] or 'law not named'})"
+                                                         for a in result["articles"]) or "none")]
+            text += [f"- [{h['article']}] {h['snippet']}\n  {h['citation']['text']}" for h in result["same_articles"]]
+            text += ["similar sections:"] + [f"- {r['book']}: {r['path']}\n  {r['citation']}"
+                                             for r in result["similar_sections"]]
+            emit(args, result, "\n".join(text))
         elif args.command == "check":
             problems = check(vault)
             emit(args, {"ok": not problems, "books": len(vault.books), "problems": problems},

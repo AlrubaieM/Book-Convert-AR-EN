@@ -11,6 +11,8 @@ The vault holds only:
     <Title>/<Title>.md, <Title>/structure.json   each book: the text and its index
     catalog.json                                  the list of books
     chunks.jsonl                                  passages with citations, for embedding tools
+    vault.db                                      SQLite: books, sections, pages, passages, article
+                                                  references, full-text indexes (only changed books are written)
     vault.py                                      search / read / cite tool (uv run vault.py --help)
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
     VAULT-GUIDE.pdf                               the same, for a person

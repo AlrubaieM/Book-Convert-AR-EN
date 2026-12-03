@@ -1,4 +1,4 @@
-"""vault/vault.py: search, read, cite, chunks and check on a two-page sample book."""
+"""vault/vault.py: search, read, cite, chunks, database, article index and check on a two-page sample book."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ MARKDOWN = """# كتاب التجربة
 
 يقوم الالتزام على أركانٍ ثلاثة[^1-1].
 
-[^1-1]: انظر: كتاب المصادر، ص 10.
+[^1-1]: انظر: كتاب المصادر، ص 10، والمادة الثالثة من هذا النظام.
 
 <a id="page-2" data-printed-page="6"></a>
 
@@ -39,7 +39,7 @@ MARKDOWN = """# كتاب التجربة
 
 ### التعويض عن الضرر
 
-يُستحق التعويض عن الضرر المعنوي ⟦OCR⟧متى ثبت⟦/OCR⟧ وقوعه.
+يُستحق التعويض عن الضرر المعنوي ⟦OCR⟧متى ثبت⟦/OCR⟧ وقوعه وفق المادة (120) من نظام المعاملات المدنية.
 """
 
 
@@ -134,6 +134,7 @@ class VaultTests(unittest.TestCase):
         self.assertIn("chunks.jsonl: missing from the vault", vault.check(self.vault))
         for name in ("chunks.jsonl", "AI-INSTRUCTIONS.md", "VAULT-GUIDE.pdf"):
             (self.root / name).write_text("", encoding="utf-8")
+        vault.build_db(self.vault)
         self.assertEqual(vault.check(self.vault), [])
         (self.root / "notes.txt").write_text("x", encoding="utf-8")
         md = self.root / "Test Book" / "Test Book.md"
@@ -141,6 +142,7 @@ class VaultTests(unittest.TestCase):
         problems = vault.check(vault.Vault(self.root))
         self.assertTrue(any("notes.txt" in p for p in problems), problems)
         self.assertTrue(any("edited" in p for p in problems), problems)
+        self.assertTrue(any("vault.db: Test Book changed" in p for p in problems), problems)
 
     def test_lines_outside_the_book_are_refused(self):
         self.assertEqual(self.run_cli("cite", "1", "0")[0], 2)
@@ -165,6 +167,50 @@ class VaultTests(unittest.TestCase):
         code, out = self.run_cli("cite", "1", "9")
         self.assertEqual(code, 0)
         self.assertIn("PDF p. 1 (printed p. 5)", out)
+
+    def test_find_articles_reads_numbers_ordinals_lists_and_laws(self):
+        found = lambda text: [(r["article"], r["label"], r["law"]) for r in vault.find_articles(text)]  # noqa: E731
+        self.assertEqual(found("طبقاً للمادة (120) من نظام المعاملات المدنية السعودي"),
+                         [(120, "120", "نظام المعاملات المدنيه السعودي")])
+        self.assertEqual(found("المادة )السابعة والستين بعد المائة( من هذا النظام"),
+                         [(167, "السابعه والستين بعد المائه", "هذا النظام")])
+        self.assertEqual([a for a, _, _ in found("المواد (41-40-39) من نظام الأسلحة، والمادة (50) من ذلك النظام.")],
+                         [41, 40, 39, 50])
+        self.assertEqual(found("وفق المادة (13/ ب) من نظام ديوان المظالم الصادر بالمرسوم")[0][1:],
+                         ("13/ب", "نظام ديوان المظالم"))
+        self.assertEqual(found("المادة الحادية عشرة"), [(11, "الحاديه عشره", None)])
+        self.assertEqual(found("المادة 16 منه")[0][2], "منه")
+        self.assertEqual(found("في المادة المدنية والمادة 1971م"), [])
+        self.assertEqual(vault.law_key("نظام المعاملات المدنية السعودي"), "نظام المعاملات المدنيه")
+
+    def test_database_matches_scan_search_and_indexes_articles(self):
+        result = vault.build_db(self.vault)
+        self.assertEqual((result["books"], result["written"]), (1, ["Test Book"]))
+        self.assertEqual(vault.build_db(self.vault)["written"], [])  # unchanged books are kept
+        for query in ("التعويض الضرر", '"أركان ثلاثة"', "حق", "الالتزام التعويض"):
+            for any_word in (False, True):
+                scan = vault.search(self.vault, query, self.vault.books, any_word=any_word)
+                fast = vault.db_search(self.vault, query, self.vault.books, any_word=any_word)
+                self.assertEqual([h["citation"] for h in scan], [h["citation"] for h in fast], query)
+        hits = vault.articles(self.vault, article=120, law="المعاملات المدنية")["passages"]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["citation"]["markdown_lines"], [19, 19])
+        self.assertEqual(hits[0]["citation"], self.vault.books[0].citation(19, 19, text=hits[0]["citation"]["text"])
+                         | {"text": hits[0]["citation"]["text"]})
+        laws = {r["law"]: r["references"] for r in vault.articles(self.vault)["laws"]}
+        self.assertEqual(laws, {"نظام المعاملات المدنيه": 1, "(law not named)": 1})  # «هذا النظام» in a book on no law
+        self.assertEqual([t["section_id"] for t in vault.topics(self.vault, "الضرر")], ["s1-1"])
+        self.assertEqual(vault.query_sql(self.vault, "SELECT count(*) FROM books")["rows"], [[1]])
+        with self.assertRaises(vault.VaultError):
+            vault.query_sql(self.vault, "DELETE FROM books")
+
+    def test_law_comes_from_heading_or_title_when_the_text_does_not_name_it(self):
+        self.assertEqual(vault.resolve_law({"law": "هذا النظام"}, ["أحكام عامة"], "شرح نظام المعاملات المدنية"),
+                         ("نظام المعاملات المدنيه", "book title"))
+        self.assertEqual(vault.resolve_law({"law": None}, ["المواد في نظام الإثبات السعودي"], "كتاب"),
+                         ("نظام الاثبات", "section heading"))
+        self.assertEqual(vault.resolve_law({"law": "نظام العمل"}, [], "شرح نظام المعاملات المدنية"),
+                         ("نظام العمل", "text"))
 
 
 if __name__ == "__main__":

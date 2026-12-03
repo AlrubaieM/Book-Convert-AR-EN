@@ -503,7 +503,7 @@ def migrate_support(output: Path) -> list[str]:
 
 def build_vault(output: Path) -> dict:
     """Step 7: make the output folder a clean vault: only the books (Markdown + structure.json),
-    catalog.json, chunks.jsonl, vault.py, AI-INSTRUCTIONS.md and VAULT-GUIDE.pdf."""
+    catalog.json, chunks.jsonl, vault.db, vault.py, AI-INSTRUCTIONS.md and VAULT-GUIDE.pdf."""
     heading("7 build the vault")
     result = {"moved": migrate_support(output), "errors": [], "chunks": None, "problems": []}
     for line in result["moved"]:
@@ -521,13 +521,20 @@ def build_vault(output: Path) -> dict:
         result["chunks"] = json.loads(chunks.stdout)["chunks"]
     except (ValueError, KeyError):
         result["errors"].append(f"chunks.jsonl: {last_error(chunks)}")
+    db = run_script(output / "vault.py", "--vault", output, "db", "--json", capture=True)
+    try:
+        result["db"] = json.loads(db.stdout)
+        print(f"  vault.db: {result['db']['passages']} passages, {result['db']['articles']} article references "
+              f"(written {len(result['db']['written'])}, unchanged {result['db']['kept']})")
+    except (ValueError, KeyError):
+        result["errors"].append(f"vault.db: {last_error(db)}")
     check = run_script(output / "vault.py", "--vault", output, "check", "--json", capture=True)
     try:
         result["problems"] = json.loads(check.stdout)["problems"]
     except (ValueError, KeyError):
         result["errors"].append(f"vault check: {last_error(check)}")
     result["ok"] = not result["errors"] and not result["problems"]
-    print(f"  {len(bundles(output))} books, {result['chunks']} chunks, vault.py, AI-INSTRUCTIONS.md, VAULT-GUIDE.pdf")
+    print(f"  {len(bundles(output))} books, {result['chunks']} chunks, vault.db, vault.py, AI-INSTRUCTIONS.md, VAULT-GUIDE.pdf")
     for line in result["errors"] + result["problems"]:
         print(f"  PROBLEM {line}")
     if result["ok"]:
