@@ -18,6 +18,7 @@ The vault holds only:
     llms.txt, INDEX.md, <Title>/README.md,        for an AI with file access only (e.g. Filesystem MCP)
     <Title>/parts/part-NNN.md
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
+    CASE-ANALYSIS.md                              the method for analysing a legal case with the books
     VAULT-GUIDE.pdf                               the same, for a person
 
 Everything else (page images, draft fixes, review data, step state, RUN-REPORT.md) lives in

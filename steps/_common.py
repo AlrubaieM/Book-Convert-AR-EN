@@ -504,7 +504,7 @@ def migrate_support(output: Path) -> list[str]:
 def build_vault(output: Path) -> dict:
     """Step 7: make the output folder a clean vault: only the books (Markdown + structure.json),
     catalog.json, chunks.jsonl, vault.db, vault.py, vault_mcp.py, the browsing files (llms.txt, INDEX.md,
-    each book's README.md and parts/), AI-INSTRUCTIONS.md and VAULT-GUIDE.pdf."""
+    each book's README.md and parts/), AI-INSTRUCTIONS.md, CASE-ANALYSIS.md and VAULT-GUIDE.pdf."""
     heading("7 build the vault")
     result = {"moved": migrate_support(output), "errors": [], "chunks": None, "problems": []}
     for line in result["moved"]:
@@ -512,7 +512,7 @@ def build_vault(output: Path) -> dict:
     catalog = run_script("book.py", "catalog", output, "--input", INPUT, capture=True)  # the books there now
     if catalog.returncode:
         result["errors"].append(f"catalog.json: {last_error(catalog)}")
-    for name in ("vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md"):
+    for name in ("vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
         shutil.copyfile(VAULT / name, output / name)
     guide = run_script("vault-guide.py", VAULT / "VAULT-GUIDE.md", output / "VAULT-GUIDE.pdf", capture=True)
     if guide.returncode:
@@ -543,7 +543,7 @@ def build_vault(output: Path) -> dict:
         result["errors"].append(f"vault check: {last_error(check)}")
     result["ok"] = not result["errors"] and not result["problems"]
     print(f"  {len(bundles(output))} books, {result['chunks']} chunks, vault.db, vault.py, vault_mcp.py, "
-          "AI-INSTRUCTIONS.md, VAULT-GUIDE.pdf")
+          "AI-INSTRUCTIONS.md, CASE-ANALYSIS.md, VAULT-GUIDE.pdf")
     for line in result["errors"] + result["problems"]:
         print(f"  PROBLEM {line}")
     if result["ok"]:
