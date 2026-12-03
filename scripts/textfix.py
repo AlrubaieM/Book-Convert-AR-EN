@@ -288,7 +288,15 @@ def fix_brackets(text: str) -> str:
     if "(" not in text or ")" not in text or _balanced(text) is not False or not re.search("[ء-ي]", text):
         return text
     swapped = text.translate(str.maketrans("()", ")("))
-    return swapped if _balanced(swapped) else text
+    if _balanced(swapped):
+        return swapped
+    # A line that also holds a pair printed the right way round («)عقود المشاركة( … (68845)»): turn only
+    # the single pairs that open with «)» after a space or at the line start and close with «(»,
+    # holding Arabic text that neither starts nor ends with a space («(الخطأ)و(الضرر)» has none).
+    return MIRRORED_PAIR.sub(lambda m: "(" + m.group(1) + ")", text)
+
+
+MIRRORED_PAIR = re.compile(r"(?:(?<=\s)|^)\)(?=\S)([^()\n]{0,80}?[ء-ي0-9][^()\n]{0,80}?)(?<=\S)\(")
 
 
 def fix_marks(text: str) -> tuple[str, Counter, list]:

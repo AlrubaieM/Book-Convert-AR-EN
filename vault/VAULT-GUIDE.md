@@ -60,7 +60,8 @@ Ask the AI to quote word for word and to cite the book, section and page. A good
 - Page status (in `structure.json` → `pages`): `verified` (OCR agrees with the text layer),
   `unchecked` (text layer, not compared), `review` (low agreement or unreadable ink), `ocr` (no
   usable text layer), `transcribed`, `blank`. Treat `review`, `ocr` and `transcribed` with care.
-- Numbers are Western digits; dates and article numbers are written left to right as printed.
+- Numbers are Western digits; dates and article numbers joined by / . : are written left to right as
+  printed; ranges joined by a hyphen are in reading order («ص 74-77»: pages 74 to 77).
 
 ## 4. Without embeddings: find and cite by hand
 
