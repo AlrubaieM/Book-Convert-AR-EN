@@ -68,7 +68,6 @@ or `--all` to convert every book again.
 | 8 | `uv run steps/8-add-book.py "<file>"` | adds ONE book start to finish: steps 1 and 5 for it, 2, 3, 4 for that book only, then 7 (`--title-en`, `--again`, `--ocr`); refuses a folder or an empty argument |
 | 9 | `uv run steps/9-check-search.py` | asks the test questions in `config/search-eval.json` (one or more per book) and reports hit@1, hit@5 and MRR; `--mcp` also starts `vault_mcp.py` and calls each tool |
 | 10 | `uv run steps/10-export-packs.py` | upload packs for Claude Projects, ChatGPT Projects/GPTs, NotebookLM and Gemini Gems in `exports/<app>/` (outside the vault): every passage with a citation tag, cut or grouped to each app's limits (`config/export-packs.json`), with instructions and upload notes; `--pack <name>` for one |
-| 11 | `uv run steps/11-build-embeddings.py` | sets up meaning search: embeds every chunk with a free local model into `output/vectors.db` (first run downloads the model, about 2 GB); afterwards step 7 keeps it current, step 9 scores it, and `vault_embed.py search` / the MCP tool `vault_semantic_search` use it |
 
 Each script prints its own help with `--help`. Common options:
 - `-o <folder>` (steps 0, 2, 3, 4, 6, 7): the output folder. The default is `output/`. For another
@@ -116,7 +115,6 @@ or delete them.
 | `vault.db` | SQLite: books, sections, pages, passages (text + citation), article references, full-text indexes |
 | `vault.py` | search, read, cite, articles, topics, related and SQL tool: `uv run output/vault.py --help` |
 | `vault_mcp.py` | the same tools as a read-only MCP server (`uv run output/vault_mcp.py`) |
-| `vault_embed.py` + `vectors.db` | meaning search with a free local model; `vectors.db` exists after step 11 |
 | `AI-INSTRUCTIONS.md` | the rules any AI follows to search, read and cite (give it to the AI first) |
 | `CASE-ANALYSIS.md` | the method an AI follows to analyse a legal case with the books |
 | `VAULT-GUIDE.pdf` | the same for people: plugging the vault into an AI (MCP, files, embeddings) |

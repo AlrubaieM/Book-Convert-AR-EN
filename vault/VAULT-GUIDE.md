@@ -20,7 +20,6 @@ need it; nothing in it depends on the project.
 | `vault.db` | SQLite database of every passage, section, page and article reference, with full-text search | SQL and fast search |
 | `vault.py` | search, read, cite and article tool | quick use, by you or an AI |
 | `vault_mcp.py` | the same tools as an MCP server | AI apps that take MCP servers |
-| `vault_embed.py`, `vectors.db` | meaning search with a free local model (`vectors.db` once built) | questions in your own words |
 | `AI-INSTRUCTIONS.md` | the rules an AI must follow | giving to the AI |
 | `CASE-ANALYSIS.md` | the method for analysing a legal case with the books | giving to the AI |
 | `VAULT-GUIDE.pdf` | this guide | you |
@@ -106,22 +105,8 @@ result ends with its citation; copy it under your quote. A citation that ends wi
 
 ## 5. With embeddings: semantic search
 
-Semantic search finds passages by meaning, not only by exact words.
-
-**Built in.** In the project run `uv run steps/11-build-embeddings.py` once. It downloads a free
-multilingual model (about 2 GB, kept in your user folder) and writes `vectors.db` into the vault;
-nothing leaves your computer. Then:
-
-| To | Run |
-|---|---|
-| ask in your own words | `uv run vault_embed.py search "هل يعوض عن الضرر النفسي؟"` |
-| meaning only | `uv run vault_embed.py search "…" --mode semantic` |
-| check the vectors | `uv run vault_embed.py check` |
-
-After you add a book, step 7 updates the vectors by itself (only the new chunks are embedded).
-AI apps reach it through the MCP tool `vault_semantic_search`.
-
-**Your own tool.** Any embedding tool or vector database can use `chunks.jsonl`; it needs no conversion.
+Semantic search finds passages by meaning, not only by exact words. The vault builds no
+embeddings itself; if you use an embedding tool or vector database, it can load `chunks.jsonl`.
 
 1. **Load** `chunks.jsonl`: one JSON object per line.
 2. **Embed** for each line the text `context` + a blank line + `text`. Choose an embedding model

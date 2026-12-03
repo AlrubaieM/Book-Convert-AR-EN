@@ -27,9 +27,6 @@ CALLS = [
 
 
 async def main(server: str) -> int:
-    from pathlib import Path
-    if (Path(server).parent / "vectors.db").is_file():  # meaning search is set up: call it too
-        CALLS.append(("vault_semantic_search", {"question": "Is moral damage compensated?", "k": 3}))
     params = StdioServerParameters(command="uv", args=["run", "--script", server])
     failures = 0
     async with stdio_client(params) as (read, write):

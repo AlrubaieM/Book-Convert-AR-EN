@@ -51,9 +51,8 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "vault_embed.py",
-               "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
-OPTIONAL_FILES = ("vectors.db",)  # built only on request (vault_embed.py build): meaning search
+VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md",
+               "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
 UNCERTAIN_STATUS = ("review", "ocr", "transcribed")
 STATUS_RANK = {"blank": 0, "verified": 1, "unchecked": 2, "review": 3, "ocr": 4, "transcribed": 5}
 MARKER = re.compile(r"⟦/?(?:OCR|TRANSCRIBED)⟧|⟦\?⟧")
@@ -1232,7 +1231,7 @@ def check(vault: Vault) -> list[str]:
             problems.append(f"{book.folder}: files that do not belong in the vault: {', '.join(extra)}")
     folders = {b.folder for b in vault.books}
     for p in sorted(vault.root.iterdir()):
-        if p.name not in folders and p.name not in VAULT_FILES + LAYOUT_ROOT + OPTIONAL_FILES:
+        if p.name not in folders and p.name not in VAULT_FILES + LAYOUT_ROOT:
             problems.append(f"{p.name}: does not belong in the vault")
     for name in VAULT_FILES:
         if not (vault.root / name).is_file():
@@ -1246,39 +1245,7 @@ def check(vault: Vault) -> list[str]:
     if (vault.root / DB_NAME).is_file():  # a missing database is already reported above
         problems += db_problems(vault)
     problems += layout_problems(vault)
-    problems += vector_problems(vault)
     return problems
-
-
-def vector_problems(vault: Vault) -> list[str]:
-    """vectors.db (optional) must hold a current vector for every chunk; vault_embed.py holds the rule."""
-    path = vault.root / "vectors.db"
-    if not path.is_file():
-        return []
-    import sqlite3
-    try:
-        con = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
-        try:
-            model = (con.execute("SELECT value FROM meta WHERE key = 'model'").fetchone() or [None])[0]
-            stored = dict(con.execute("SELECT chunk_id, sha FROM vectors"))
-        finally:
-            con.close()
-    except sqlite3.Error as exc:
-        return [f"vectors.db: cannot be read ({exc}); run `vault_embed.py build --all`"]
-    chunks_file = vault.root / "chunks.jsonl"
-    if not model or not chunks_file.is_file():
-        return ["vectors.db: no model or no chunks.jsonl; run `vault_embed.py build --all`"]
-    stale = 0
-    with open(chunks_file, encoding="utf-8") as handle:
-        ids = set()
-        for line in handle:
-            chunk = json.loads(line)
-            ids.add(chunk["id"])
-            text = chunk["context"] + "\n\n" + MARKER.sub(" ", chunk["text"])
-            stale += stored.get(chunk["id"]) != sha256((model + "\n" + text).encode("utf-8")).hexdigest()
-    extra = len(set(stored) - ids)
-    return ([f"vectors.db: {stale} chunks have no current vector (run `vault_embed.py build`)"] if stale else []) + \
-           ([f"vectors.db: {extra} vectors of chunks that are gone (run `vault_embed.py build`)"] if extra else [])
 
 
 # ---------------------------------------------------------------- output

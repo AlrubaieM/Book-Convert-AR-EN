@@ -18,7 +18,6 @@ where it is printed. Follow these rules whenever you answer from this vault.
 | `vault.db` | SQLite database: books, sections, pages, passages (text and citation), article references, full-text indexes |
 | `vault.py` | a tool that searches, reads, cites and finds articles (`uv run vault.py --help`; plain `python vault.py` works too) |
 | `vault_mcp.py` | the same tools as an MCP server (`uv run vault_mcp.py`) |
-| `vault_embed.py`, `vectors.db` | meaning search with a local model (`vectors.db` exists once it is built) |
 | `CASE-ANALYSIS.md` | the method for analysing a legal case with these books |
 | `VAULT-GUIDE.pdf` | the guide for people |
 
@@ -80,8 +79,7 @@ the official text of a law, which may have been amended since.
 
 **With an MCP client.** `vault_mcp.py` gives the same tools (`vault_search`, `vault_read`,
 `vault_cite`, `vault_articles`, `vault_topics`, `vault_related`, `vault_toc`, `vault_sql`,
-`vault_list_books`, `vault_book_info`, `vault_semantic_search`, `vault_instructions`). Every result
-carries its citation.
+`vault_list_books`, `vault_book_info`, `vault_instructions`). Every result carries its citation.
 
 **With SQL.** Open `vault.db` read-only. Tables: `books`, `sections`, `pages`, `passages` (`text`
 word for word, `norm` the search form, `citation`, `uncertain`), `articles` (`article`, `law`,
@@ -117,14 +115,7 @@ from what you read.
 
 ## 4. With embeddings: semantic search over `chunks.jsonl`
 
-**Built in (local, free).** When the vault holds `vectors.db`, meaning search is ready:
-`uv run vault_embed.py search "سؤالك أو وصف المسألة"` (or the MCP tool `vault_semantic_search`).
-It finds passages that use other words than the question, and questions in English. The default
-`hybrid` mode joins meaning and word search; `--mode semantic` or `--mode words` uses one. Hits are
-chunks (below) with citations; read the cited lines before quoting. Without `vectors.db`, run
-`uv run vault_embed.py build` once (downloads a free model, then works offline).
-
-**Your own vector store.** Use this when the books are loaded into another retrieval system.
+Use this when the books are loaded into a vector store or retrieval system.
 
 Each line of `chunks.jsonl` is one passage:
 

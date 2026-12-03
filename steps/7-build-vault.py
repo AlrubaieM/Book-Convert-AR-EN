@@ -15,7 +15,6 @@ The vault holds only:
                                                   references, full-text indexes (only changed books are written)
     vault.py                                      search / read / cite / articles tool (uv run vault.py --help)
     vault_mcp.py                                  the same as an MCP server (uv run vault_mcp.py)
-    vault_embed.py (+ vectors.db after step 11)   meaning search with a local model; kept current here
     llms.txt, INDEX.md, <Title>/README.md,        for an AI with file access only (e.g. Filesystem MCP)
     <Title>/parts/part-NNN.md
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
