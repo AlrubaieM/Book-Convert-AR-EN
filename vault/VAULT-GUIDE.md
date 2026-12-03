@@ -60,7 +60,8 @@ Ask the AI to quote word for word and to cite the book, section and page. A good
 - Page status (in `structure.json` → `pages`): `verified` (OCR agrees with the text layer),
   `unchecked` (text layer, not compared), `review` (low agreement or unreadable ink), `ocr` (no
   usable text layer), `transcribed`, `blank`. Treat `review`, `ocr` and `transcribed` with care.
-- Numbers are Western digits; dates and article numbers are written left to right as printed.
+- Numbers are Western digits; dates and article numbers joined by / . : are written left to right as
+  printed; ranges joined by a hyphen are in reading order («ص 74-77»: pages 74 to 77).
 
 ## 4. Without embeddings: find and cite by hand
 
@@ -105,8 +106,8 @@ result ends with its citation; copy it under your quote. A citation that ends wi
 
 ## 5. With embeddings: semantic search
 
-Semantic search finds passages by meaning, not only by exact words. Any embedding tool or vector
-database can use `chunks.jsonl`; it needs no conversion.
+Semantic search finds passages by meaning, not only by exact words. The vault builds no
+embeddings itself; if you use an embedding tool or vector database, it can load `chunks.jsonl`.
 
 1. **Load** `chunks.jsonl`: one JSON object per line.
 2. **Embed** for each line the text `context` + a blank line + `text`. Choose an embedding model
@@ -142,7 +143,16 @@ fetches its one package the first time. Use the full path of the file in your va
 Then ask, for example: «ابحث في المكتبة عن التعويض عن الضرر المعنوي واقتبس النص مع الإحالة», or
 «Analyse this case with the vault, following CASE-ANALYSIS.md: …».
 
-## 7. Keeping the vault clean
+## 7. Upload packs (apps that only take files)
+
+For Claude Projects, ChatGPT Projects or GPTs, NotebookLM and Gemini Gems, run in the project
+`uv run steps/10-export-packs.py`. It writes `exports/<app>/` outside the vault: the books word for
+word, with a citation tag before every passage (`[PDF p. 21 · printed p. 19 · lines 519-523]`,
+`UNCERTAIN` for OCR text), cut or grouped to the app's file limits, plus `00-INSTRUCTIONS`,
+`instructions-short.txt` (paste into the app's instructions) and `README.txt` (how to upload). The
+limits are in `config/export-packs.json`; change them there if an app changes them.
+
+## 8. Keeping the vault clean
 
 - Convert or correct books in the project, never in the vault. The project's steps rebuild the
   vault files (`uv run steps/7-build-vault.py`, also run by steps 0 and 6).

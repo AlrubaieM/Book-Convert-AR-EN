@@ -9,6 +9,7 @@ import re
 
 from mdtext import (DIGITS, GAP, OCR_CLOSE, OCR_OPEN, TR_CLOSE, TR_OPEN, block_start, escape, normalize, plain_title,
                     yaml_value)
+from textfix import fix_brackets
 
 SCHEMA_ID = "https://example.invalid/book-bundle/structure-v3.schema.json"
 LEGEND = {
@@ -18,8 +19,8 @@ LEGEND = {
                                  "page image and recorded in config/corrections; not from the PDF text layer"),
     '<a id="page-N">': "start of PDF page N; data-printed-page is the number printed on that page",
     "[^id]": "footnote reference; its text [^id]: … follows the paragraphs of the page where the note is printed",
-    "1415/2/10, 74-77": ("number groups joined by / . - : are written exactly as printed, left to right, so they "
-                         "display as on the page; read the groups right to left as the page does"),
+    "1415/2/10, 74-77": ("number groups joined by / . : are written as printed, left to right, so they display as "
+                         "on the page; ranges and lists joined by a hyphen are in reading order (74-77: from 74 to 77)"),
 }
 NOTE_AR = ("> ملاحظة المستودع: هذا الملف منقول بنصه من المصدر. ما بين ⟦OCR⟧ و⟦/OCR⟧ قُرئ آليًا من صورة الصفحة، "
            "وما بين ⟦TRANSCRIBED⟧ و⟦/TRANSCRIBED⟧ نص مرسوم في الصفحة (خط أو زخرفة) نُسخ من صورتها، "
@@ -166,7 +167,8 @@ def _table(block: dict) -> str:
             if cell is None:
                 continue
             spans = "".join(f' {k}="{cell[k]}"' for k in ("rowspan", "colspan") if cell.get(k, 1) > 1)
-            text = html.escape(normalize(safe_refs(cell.get("text", "")))).replace("\n", "<br>")
+            cell_text = "\n".join(fix_brackets(line) for line in cell.get("text", "").split("\n"))
+            text = html.escape(normalize(safe_refs(cell_text))).replace("\n", "<br>")
             out.append(f"<{tag}{spans}>{text}</{tag}>")
         out.append("</tr>")
     out.append("</table>")

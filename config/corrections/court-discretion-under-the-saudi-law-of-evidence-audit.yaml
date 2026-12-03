@@ -1,0 +1,104 @@
+# «سلطة المحكمة التقديرية في نظام الإثبات السعودي» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 13c9b64a5d0c1cc6847af444cbd8bc70d32c167a57b20023fbf1016bf70e18e7
+source_file: سلطة المحكمة التقديرية في نظام الإثبات السعودي.pdf
+glyphs:
+- font: mylotus
+  gid: 188
+  text: '1'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ١ on pp. 8, 9, 10 (footnote marks)
+    and p. 11 (list number «١-»). The same gid in mylotus-Bold is already mapped to ''1''.'
+- font: mylotus
+  gid: 189
+  text: '2'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ٢ on pp. 8, 9, 10 (footnote marks,
+    and «(١٢/ ٢٣٥)» on p. 8) and p. 11 (list number «٢-»). mylotus-Bold gid 189 = ''2''.'
+- font: mylotus
+  gid: 190
+  text: '3'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ٣ on pp. 8, 9, 10 (footnote marks)
+    and p. 14 (list number «٣-»). mylotus-Bold gid 190 = ''3''.'
+- font: mylotus
+  gid: 53
+  text: ما
+  basis: '#22/#23/#24/#30: the glyph draws the «ما» ligature but the text layer gives only «ا». Crops on pp. 5,
+    6, 9, 10, 12, 16, 21, 23, 25, 27, 31, 34, 42, 54, 59 (35 uses checked) all show «ما»: عما، حكماً، بما، فيما،
+    سماع، استكمال، يمارس، استعمال، يتماشى، مهمات، مقيماً، بكليهما، منهما، أعمال.'
+- font: mylotus-Bold
+  gid: 53
+  text: ما
+  basis: '#22/#23: the same «ما» ligature in the bold font, read as «ا». Crops on pp. 12 (عما), 15, 16 and 17 (فيما)
+    all show «ما».'
+- font: mylotus
+  gid: 80
+  text: شر
+  basis: '#29: the glyph draws the «شر» ligature but the text layer gives only «ر» (عرة، برط، المروعة، بنر). Crops
+    on pp. 5, 6, 10, 11, 22, 30, 33, 58, 59, 60, 61 all show «شر»: وتشرّف، الشرعية، المشروعة، مشروعة، بشرط، وعشرين،
+    عشرة، العشرين.'
+- font: mylotus
+  gid: 70
+  text: بر
+  basis: '#29: the glyph draws the «بر» ligature but the text layer gives only «ر» (معتر، للخرة، مرر). Crops on
+    pp. 14, 27, 34, 35, 36, 56 show «بر»: معتبر، خبراته، للخبرة، الخبرة، الجبرية، خبراء.'
+- font: mylotus
+  gid: 77
+  text: لي
+  basis: '#29: the glyph draws the «لي» ligature but the text layer gives only «ي» («يي» for يلي). Crops on p. 5
+    (تجلّي), p. 18 (يلي:) and p. 37 (مما يلي:) all show «لي».'
+- font: mylotus
+  gid: 146
+  text: سر
+  basis: 'Same ligature fault: the glyph draws «سر» but the text layer gives «ر» (يري، تري، الرية، الر). Crops on
+    pp. 14, 17, 42, 47 show «سر»: يسري، السرية، تسري، السر، بالسرية، بسرية.'
+- font: mylotus
+  gid: 150
+  text: ضر
+  basis: 'Same ligature fault: the glyph draws «ضر» but the text layer gives «ر» (يحر، محر، المحر). Crops on pp.
+    11, 12, 13, 19 show «ضر»: يحضر، محضر، المحضر. The OCR vote learned this only in part: «يحر» and «المحر» (29×)
+    remain in the Markdown.'
+- font: mylotus-Bold
+  gid: 149
+  text: ضر
+  basis: The «ضر» ligature in the bold font, given as «ر». Crops on p. 11 (يحضر), p. 12 (محضر) and p. 27 (محضر)
+    all show «ضر».
+- font: mylotus
+  gid: 319
+  text: ضي
+  basis: 'Same ligature fault: the glyph draws «ضي» but the text layer gives «ي» (يقي، يقتي). Crops on p. 9 (يقضي),
+    p. 30 (يقضي), p. 48 and p. 51 (يقتضي) all show «ضي».'
+corrections:
+- find: التقديريت
+  replace: التقديرية
+  whole_word: true
+  basis: '#20: Fanan heading glyphs 202+207 are mapped correctly to «ية» in the text layer. The converter''s OCR
+    vote then learned «ية→يت» from bad OCR («التقديرينّ»), as listed in structure.json repairs.learned_glyphs. Crops
+    on pp. 9-12 show «التقديرية» with ة. A glyph entry cannot fix this (see not_fixed). No real word «التقديريت»
+    exists. (audit 2026-12-03; 74 match(es) counted)'
+- find: المحكمت
+  replace: المحكمة
+  whole_word: true
+  basis: '#21: the same wrong OCR vote on Fanan glyphs 189+207 («مة→مت»). The page shows «المحكمة»: «سلطة المحكمة
+    التقديرية في هذه المادة», cropped on pp. 9 and 10. «المحكمت» is not a word. (audit 2026-12-03; 72 match(es)
+    counted)'
+- find: الحاديت
+  replace: الحادية
+  whole_word: true
+  basis: '#25: the same wrong vote on Fanan glyphs 202+207 in article headings («المادة الحادية عشرة …»), confirmed
+    on p. 11 and also in the TOC. «الحاديت» is not a word. (audit 2026-12-03; 22 match(es) counted)'
+- find: لِها
+  replace: لها
+  basis: '#26: mylotus gid 52 is the «له» ligature. Its text layer is «لِه», with a kasra the glyph does not draw.
+    Crops on pp. 9, 14, 19, 20, 23, 24, 28, 31 show plain «لها», «ولها» and «قبولها» with no kasra. The substring
+    occurs only through this glyph: 20 uses, 20 matches. No glyph entry is possible: the converter compares glyph
+    readings with diacritics removed («لِه» = «له»), so a reading «له» changes nothing, and reading_with_marks would
+    keep the kasra anyway. The p. 6 use «وأعدلِهِم» is «لِهِم» and is not matched. (audit 2026-12-03; 20 match(es)
+    counted)'
+- find: اليء
+  replace: الشيء
+  whole_word: true
+  basis: 'mylotus gid 86 draws the «شي» ligature but is read as «ي». All 4 uses are «الشيء» on p. 9, all cropped:
+    «مبلغ الشيء», «قدر الشيء», «مقدار الشيء», «كمية الشيء». A glyph entry is not allowed because all uses are on
+    one page. «اليء» is not an Arabic word. (audit 2026-12-03; 4 match(es) counted)'

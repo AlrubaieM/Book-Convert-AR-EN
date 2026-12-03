@@ -67,6 +67,7 @@ or `--all` to convert every book again.
 | 7 | `uv run steps/7-build-vault.py` | makes `output/` a clean vault: moves support files out, adds `vault.py`, `vault_mcp.py`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, rebuilds `chunks.jsonl`, `vault.db` (only changed books), `llms.txt`, `INDEX.md` and each book's `README.md` and `parts/`, checks that nothing else is there |
 | 8 | `uv run steps/8-add-book.py "<file>"` | adds ONE book start to finish: steps 1 and 5 for it, 2, 3, 4 for that book only, then 7 (`--title-en`, `--again`, `--ocr`); refuses a folder or an empty argument |
 | 9 | `uv run steps/9-check-search.py` | asks the test questions in `config/search-eval.json` (one or more per book) and reports hit@1, hit@5 and MRR; `--mcp` also starts `vault_mcp.py` and calls each tool |
+| 10 | `uv run steps/10-export-packs.py` | upload packs for Claude Projects, ChatGPT Projects/GPTs, NotebookLM and Gemini Gems in `exports/<app>/` (outside the vault): every passage with a citation tag, cut or grouped to each app's limits (`config/export-packs.json`), with instructions and upload notes; `--pack <name>` for one |
 
 Each script prints its own help with `--help`. Common options:
 - `-o <folder>` (steps 0, 2, 3, 4, 6, 7): the output folder. The default is `output/`. For another

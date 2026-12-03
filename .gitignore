@@ -18,3 +18,4 @@ work/review/*-primary.json
 work/review/*-second.json
 Reviewed-output/_checks/
 work/support/
+/exports/

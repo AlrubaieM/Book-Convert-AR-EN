@@ -1,0 +1,40 @@
+# «سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 2a5e9467ac1058ea85345ab589e9aa794d5accb7b109980b7f9647331acfaaeb
+source_file: سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي.pdf
+glyphs:
+- font: mylotus
+  gid: 189
+  text: '2'
+  basis: 'Footnote-reference and list digit ٢ mapped to «(» (37 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 13,
+    14 all show ٢: superscript refs «(٢)» on pp. 8-10 and list numbers «٢.» on pp. 12 and 14. mylotus-Bold gid 189
+    is already mapped to 2, and the true «(» is a different glyph (gid 8). Bound to this PDF''s subset.'
+- font: mylotus
+  gid: 190
+  text: '3'
+  basis: 'Footnote-reference and list digit ٣ mapped to «(» (19 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 14,
+    15 all show ٣: superscript refs «(٣)» on pp. 8-10 and list numbers «٣.» on pp. 12 and 15. mylotus-Bold gid 190
+    is already mapped to 3, and the true «(» is gid 8. Bound to this PDF''s subset.'
+corrections:
+- page: 9
+  find: ﴾(?=[^،\n]{0,12}، و)
+  replace: إنا أنزلناه في ليلة القدر﴾
+  regex: true
+  transcribed: true
+  basis: Al-Qadr 97:1 is printed in the AQS Quran font, which has no usable text layer, so the line holds only an
+    empty «﴿ ﴾(1)». The verse was read from the page-9 image at 300 dpi. Following the judicial-protection precedent,
+    only the letters are kept (no harakat). The verse-end marker ١ is left out so it is not taken for the footnote
+    ref (1) that follows. The insertion goes before the closing ﴾, which starts the second printed line «﴾(1)، والقدر…».
+    (audit 2026-12-03; 1 match(es) counted)
+- page: 9
+  find: ﴾(?=[^،\n]{0,12}، أ)
+  replace: وما قدروا الله حق قدره﴾
+  regex: true
+  transcribed: true
+  basis: Al-An'am 6:91 / Az-Zumar 39:67 (footnote 2), printed in the AQS Quran font and lost (an empty «﴿ ﴾»). Read
+    from the page-9 image at 300 dpi; the page shows «وَمَا قَدَرُواْ ٱللَّهَ / حَقَّ قَدۡرِهِۦٓ», given as letters
+    only. The insertion goes before the closing ﴾ of the line «﴾(2)، أي ما عظموه…». (audit 2026-12-03; 1 match(es)
+    counted)

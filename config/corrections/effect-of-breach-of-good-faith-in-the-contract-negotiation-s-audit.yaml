@@ -1,0 +1,41 @@
+# «أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 5e2167c80a267e091648e1ffb5bd7e4172e8be97d8b5a1f0f205e5d5f2f99c0c
+source_file: ‎أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد.pdf
+glyphs:
+- font: mylotus
+  gid: 188
+  text: '1'
+  basis: '#54: Arabic-Indic one (١) stored as «(». Crops at 400 dpi on pp. 8 «(١)», 9 «١/», 10 «(١)» all show ١.
+    The mylotus-Bold subset maps its gid 188 to «1» on p. 60.'
+- font: mylotus
+  gid: 189
+  text: '2'
+  basis: '#54: Arabic-Indic two (٢) stored as «(». Crops on pp. 8 «١٩٦٢م», 9 «٢/», 10 «٢٥» all show ٢.'
+- font: mylotus
+  gid: 190
+  text: '3'
+  basis: '#54: Arabic-Indic three (٣) stored as «(». Crops on pp. 8 «(٣)», 9 «١٩٣», 10 «٣/» all show ٣. The mylotus-Bold
+    subset maps its gid 190 to «3» on p. 60.'
+- font: mylotus
+  gid: 191
+  text: '4'
+  basis: '#54: Arabic-Indic four (٤) stored as «(». Crops on pp. 8 «٢٤٠», 11 «١٤», 13 «٢٠١٤» all show ٤.'
+- font: mylotus
+  gid: 7
+  text: )
+  basis: '#54: the closing bracket, stored as «(» 194x and as «)» 37x. On the crops of pp. 8, 9, 10 «(١)» it is
+    always the visually left bracket, which is the logical close in RTL. gid 8, the visually right one, is the logical
+    «(» and stays as it is. Pairing check over all 209 mylotus rows: gid 7 is always left of its gid 8, and the
+    only 4 unpaired rows (pp. 28, 31) are brackets that wrap across lines. Totals match: 231 gid 7 against 231 gid
+    8.'
+corrections:
+- find: اليء
+  replace: الشيء
+  whole_word: true
+  basis: '#64: the «ش» was lost from the «شي» ligature. The 3 occurrences are «وحسنت اليء تحسيناً», «لفعل اليء والقيام
+    به» and «طبيعة اليء محل العقد». «اليء» is not an Arabic word, and no occurrence is in ⟦OCR⟧ text. (audit 2026-12-03;
+    3 match(es) counted)'

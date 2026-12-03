@@ -187,6 +187,23 @@ def _brief(item: dict) -> dict:
             "mode": "replace-page" if item.get("replace_page") else "before" if item.get("before") else "end"}
 
 
+WORD_EDGE_BEFORE = r"(?<![\wؐ-ًؚ-ٰٟۖ-ۭ])"
+WORD_EDGE_AFTER = r"(?![\wؐ-ًؚ-ٰٟۖ-ۭ])"
+
+
+def correction_pattern(item: dict) -> re.Pattern | None:
+    """The pattern of one correction: `regex: true` takes `find` as a regular expression (`replace`
+    may use \\1); otherwise `find` is literal text, found also when stretched by tatweel («بالرفـــض»
+    by «بالرفض»), and `whole_word: true` matches it only as a whole word («با» but not «الباب»)."""
+    if item.get("regex"):
+        return re.compile(item["find"])
+    letters = item["find"].replace("ـ", "")
+    if not letters:
+        return None
+    body = "ـ*".join(re.escape(c) for c in letters)
+    return re.compile(WORD_EDGE_BEFORE + body + WORD_EDGE_AFTER if item.get("whole_word") else body)
+
+
 def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
     """Replace exact text in final page lines; return a report with how often each correction applied.
 
@@ -197,9 +214,7 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
     report = []
     for item in corrections:
         count = 0
-        # Kashida (tatweel) only stretches a word: «بالرفـــض» is found by «بالرفض».
-        letters = item["find"].replace("ـ", "")
-        pattern = re.compile("ـ*".join(re.escape(c) for c in letters)) if letters else None
+        pattern = correction_pattern(item)
         for page in pages:
             if item.get("page") and page["number"] != item["page"]:
                 continue
@@ -209,7 +224,10 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
                 replacement = item["replace"]
                 if item.get("transcribed"):  # read from the page image, not from the text layer: marked as such
                     replacement = f"⟦TRANSCRIBED⟧{replacement}⟦/TRANSCRIBED⟧"
-                text, n = pattern.subn(lambda _m: replacement, line["text"])
+                if item.get("regex"):
+                    text, n = pattern.subn(lambda m, r=replacement: m.expand(r), line["text"])
+                else:
+                    text, n = pattern.subn(lambda _m, r=replacement: r, line["text"])
                 count += n
                 page["lines"][i] = {**line, "text": text, "repaired": True, "corrected": True,
                                     "partial_transcribed": bool(item.get("transcribed")) or line.get("partial_transcribed", False),
@@ -218,6 +236,67 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
                        "transcribed": bool(item.get("transcribed")), "basis": item.get("basis"),
                        "file": item["file"], "applied": count})
     return report
+
+
+def _balanced(text: str) -> bool | None:
+    """True if the round brackets nest properly, False if not, None if there are none."""
+    depth, seen = 0, False
+    for char in text:
+        if char in "()":
+            seen = True
+            depth += 1 if char == "(" else -1
+            if depth < 0:
+                return False
+    return depth == 0 if seen else None
+
+
+HYPHEN_NUMBERS = re.compile(r"(?<![\d/:])(?<!\d\.)\d{1,4}(?:[ \t]?[-–][ \t]?\d{1,4})+(?![\d/:]|\.\d)")
+
+
+def _reading_order(match: re.Match) -> str:
+    numbers = re.findall(r"\d+", match.group(0))
+    values = [int(n) for n in numbers]
+    if all(a > b for a, b in zip(values, values[1:])):  # «62-60», «41-40-39»: laid out right to left
+        parts = re.split(r"(\d+)", match.group(0))
+        it = iter(reversed(numbers))
+        return "".join(next(it) if p.isdigit() else p for p in parts)
+    return match.group(0)
+
+
+def fix_layout_text(text: str) -> str:
+    """Two text-layer faults of right-to-left lines, fixed on the line text.
+
+    - U+FFEF is no character at all: fonts that map the final «ى» after a non-joining letter to it
+      give «الدعو￯» for «الدعوى»; it becomes «ى».
+    - Arabic-Indic numbers joined by a hyphen do not form one left-to-right run (a hyphen joins only
+      Western digits), so a range printed «ص٦٠-٦٢» is laid out «٦٢-٦٠» and the text layer, read left to
+      right, gives «62-60». A hyphen-joined sequence that runs strictly downward is a range or list laid
+      out right to left: it is put back in reading order («60-62», «39-40-41»). Rising sequences and
+      sequences joined by / . : (which do display left to right) are left as they are.
+    """
+    if "￯" in text:
+        text = text.replace("￯", "ى")
+    if re.search("[ء-ي]", text) and ("-" in text or "–" in text):
+        text = HYPHEN_NUMBERS.sub(_reading_order, text)
+    return text
+
+
+def fix_brackets(text: str) -> str:
+    """Mirror round brackets that the PDF's text layer stored the wrong way round in Arabic text
+    («)الفصل الأول(» → «(الفصل الأول)»): only when the line's brackets do not nest as written but
+    nest exactly once swapped, and the line holds Arabic letters."""
+    if "(" not in text or ")" not in text or _balanced(text) is not False or not re.search("[ء-ي]", text):
+        return text
+    swapped = text.translate(str.maketrans("()", ")("))
+    if _balanced(swapped):
+        return swapped
+    # A line that also holds a pair printed the right way round («)عقود المشاركة( … (68845)»): turn only
+    # the single pairs that open with «)» after a space or at the line start and close with «(»,
+    # holding Arabic text that neither starts nor ends with a space («(الخطأ)و(الضرر)» has none).
+    return MIRRORED_PAIR.sub(lambda m: "(" + m.group(1) + ")", text)
+
+
+MIRRORED_PAIR = re.compile(r"(?:(?<=\s)|^)\)(?=\S)([^()\n]{0,80}?[ء-ي0-9][^()\n]{0,80}?)(?<=\S)\(")
 
 
 def fix_marks(text: str) -> tuple[str, Counter, list]:

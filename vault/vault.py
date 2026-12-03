@@ -51,8 +51,8 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md",
-               "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
+VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AGENTS.md", "CLAUDE.md",
+               "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
 UNCERTAIN_STATUS = ("review", "ocr", "transcribed")
 STATUS_RANK = {"blank": 0, "verified": 1, "unchecked": 2, "review": 3, "ocr": 4, "transcribed": 5}
 MARKER = re.compile(r"⟦/?(?:OCR|TRANSCRIBED)⟧|⟦\?⟧")
@@ -572,13 +572,42 @@ def find_articles(text: str) -> list[dict]:
             if lm:
                 name = lm.group(1).strip()
                 this = re.match(r"(?:هذا|ذلك|هذه|تلك)\s+\S+", name)  # «من ذلك النظام»: keep as written
-                law = this.group(0) if this else LAW_STOP.split(" " + name + " ")[0].strip()
-                law = " ".join(law.split()[:7]) or None
+                law = this.group(0) if this else law_name(LAW_STOP.split(" " + name + " ")[0])
         raw = t[m.start():pos].strip()
         for value, label in items:
             if 0 < value < 5000:
                 found.append({"article": value, "label": label, "law": law, "raw": raw})
     return found
+
+
+NAME_LINKS = {"امام", "ديوان", "مجلس", "شوري", "هيئه", "هييه"}  # words inside law names that lack «ال»
+NAME_STOPS = {"الي", "التي", "الذي", "الا", "الان", "المورخ", "المؤرخ", "المذكور", "المذكوره", "المشار", "السالف",
+              "الصادر", "الصادره", "المعدل", "المعدله", "الاتي", "الاسباب"}
+
+
+def law_name(text: str) -> str | None:
+    """A law's name from the words after «من»: the head word («نظام», «القانون», «اللائحه التنفيذيه …»)
+    and the words that belong to the name, which (after the first) start with «ال», «وال», «لل» or «ل…»
+    («لنظام»), or are linking nouns («امام ديوان»); the first word may also be a construct noun or a
+    number (Algerian «القانون 90 10»). It stops at the first word that is not part of a name."""
+    words = text.split()
+    if not words:
+        return None
+    out = [words[0]]
+    for i, w in enumerate(words[1:8], 1):
+        if w in NAME_STOPS:
+            break
+        definite = re.match(r"(?:و?ال|لل|ل(?=نظام|قانون|لايحه|لائحه))\w", w)
+        number = re.fullmatch(r"\d{1,4}", w) and (i == 1 or out[-1].isdigit())
+        # after a word without «ال» (the head «نظام», or «مكافحه» in «نظام مكافحه غسل الاموال») comes its
+        # construct partner, which may lack «ال» too, but is not a particle-prefixed word («ونصها»)
+        construct = (not re.match(r"(?:و?ال|لل)", out[-1]) and not out[-1].isdigit()
+                     and not re.match(r"[وفبكل]", w) and not w.isdigit())
+        if definite or w in NAME_LINKS or number or construct:
+            out.append(w)
+        else:
+            break
+    return " ".join(out)
 
 
 def law_key(law: str | None) -> str | None:
@@ -598,8 +627,7 @@ def law_in(text: str) -> str | None:
     m = LAW_IN_TITLE.search(text.translate(LIGHT))
     if not m:
         return None
-    name = " ".join(LAW_STOP.split(" " + m.group(0).strip() + " ")[0].split()[:6])
-    key = law_key(name)
+    key = law_key(law_name(LAW_STOP.split(" " + m.group(0).strip() + " ")[0]))
     return key if key and key not in GENERIC_LAWS else None
 
 
@@ -962,7 +990,7 @@ def related(vault: Vault, book: Book, *, block: str | None = None, line: int | N
 
 PART_BYTES = 60_000  # a part is about 10-15 thousand tokens: one read for an AI with file access only
 PAGE_ANCHOR = re.compile(r'<a id="page-(\d+)"')
-LAYOUT_ROOT = ("llms.txt", "INDEX.md")
+LAYOUT_ROOT = ("llms.txt", "INDEX.md", "index.json")
 BOOK_FILES = ("README.md", "parts")
 
 
@@ -1097,13 +1125,14 @@ def build_layout(vault: Vault) -> dict:
         rows.append((book, len(spans), q))
     index = ["# Arabic law-books vault: index", "",
              "Every book here is converted word for word from its source, with an index of its sections, "
-             "pages, paragraphs and footnotes. Read [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) first: how to "
+             "pages, paragraphs and footnotes. Agents: read [AGENTS.md](AGENTS.md) first. "
+             "[AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) has the full rules: how to "
              "quote and cite, and how to flag uncertain text. [CASE-ANALYSIS.md](CASE-ANALYSIS.md) is the "
              "method for analysing a legal case with these books.", "",
              "Ways in: `vault.py` (search, read, cite, articles, topics: `uv run vault.py --help`), `vault.db` "
              "(SQLite with full-text search; tables books, sections, pages, passages, articles), "
-             "`vault_mcp.py` (the same as an MCP server), `chunks.jsonl` (for embeddings), or plain files: "
-             "each book's `README.md`, then its `parts/`.", "",
+             "`vault_mcp.py` (the same as an MCP server), `index.json` (books, sections, article index), "
+             "`chunks.jsonl` (passages with citations), or plain files: each book's `README.md`, then its `parts/`.", "",
              "| # | Book | Arabic title | Source | Pages | Sections | Parts | Page status |",
              "|---|---|---|---|---|---|---|---|"]
     for book, parts, q in rows:
@@ -1116,21 +1145,77 @@ def build_layout(vault: Vault) -> dict:
             "footnotes, for exact quotation with citations (book, section, PDF and printed page, Markdown lines).",
             "", "Rules: quote word for word, cite every quote, flag text marked ⟦OCR⟧, ⟦?⟧ or ⟦TRANSCRIBED⟧.", "",
             "## Start here", "",
+            "- [AGENTS.md](AGENTS.md): the agent guide: rules, ways in (MCP, commands, SQL, files), SQL recipes",
             "- [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md): how to search, quote and cite",
             "- [CASE-ANALYSIS.md](CASE-ANALYSIS.md): method for analysing a legal case with the vault",
             "- [INDEX.md](INDEX.md): every book with its status", "- [catalog.json](catalog.json): the same as JSON",
+            "- [index.json](index.json): books, sections, parts and the article index in one JSON file",
             "", "## Books", ""]
     llms += [f"- [{b.title_en}]({_md_link(b.folder + '/README.md')}): «{b.title}», "
              f"{b.entry.get('kind')}{', ' + str(b.entry.get('pages')) + ' pages' if b.entry.get('pages') else ''}, "
              f"{parts} part(s)" for b, parts, _ in rows]
     llms += ["", "## Optional", "",
              "- [vault.db](vault.db): SQLite with full-text search (`uv run vault.py sql \"SELECT …\"`)",
-             "- [chunks.jsonl](chunks.jsonl): passages with citations, for embeddings",
+             "- [chunks.jsonl](chunks.jsonl): passages with citations, for your own retrieval tools",
              "- [vault.py](vault.py): search / read / cite / articles / topics tool",
              "- [vault_mcp.py](vault_mcp.py): MCP server over the same tools"]
     written += _write_if_changed(vault.root / "INDEX.md", "\n".join(index) + "\n")
     written += _write_if_changed(vault.root / "llms.txt", "\n".join(llms) + "\n")
+    written += _write_if_changed(vault.root / "index.json", json.dumps(json_index(vault), ensure_ascii=False,
+                                                                        indent=1) + "\n")
     return {"books": len(rows), "parts": parts_total, "files_written": written}
+
+
+def json_index(vault: Vault) -> dict:
+    """index.json: one file an AI can load to find anything without SQL or tools: every book, its
+    sections (id, level, title, PDF pages, Markdown lines, the part file that holds the heading) and,
+    from vault.db, the article index (law → article → the passages citing it)."""
+    books = []
+    for book in vault.books:
+        spans = part_spans(book)
+        sections = []
+        for s in book.data.get("sections", []):
+            line = s.get("heading_line") or s["markdown_lines"][0]
+            part = next((n for n, (a, z) in enumerate(spans, 1) if a <= line <= z), 1)
+            pages = book.pages_between(*s["markdown_lines"])
+            sections.append({"id": s["id"], "parent": s.get("parent_id"), "level": s["level"],
+                             "title": plain_title(s.get("title")), "lines": s["markdown_lines"],
+                             "pdf_pages": [pages[0]["pdf_page"], pages[-1]["pdf_page"]] if pages else None,
+                             "part": f"parts/part-{part:03}.md"})
+        q = book.data.get("quality", {}).get("summary") or {}
+        books.append({"number": book.number, "folder": book.folder, "title": book.title, "title_en": book.title_en,
+                      "kind": book.entry.get("kind"), "source_file": book.entry.get("source_file"),
+                      "pages": book.entry.get("pages"), "page_status": q.get("status"),
+                      "markdown": book.markdown_file, "structure": book.entry["structure"],
+                      "readme": f"{book.folder}/README.md",
+                      "parts": [{"file": f"{book.folder}/parts/part-{n:03}.md", "lines": [a, z]}
+                                for n, (a, z) in enumerate(spans, 1)],
+                      "sections": sections})
+    laws: dict = {}
+    if db_path(vault).is_file():
+        con = open_db(vault)
+        try:
+            rows = con.execute("SELECT coalesce(a.law_resolved, '(law not named)'), a.resolved_from, a.article,"
+                               " a.label, b.folder, p.first_line, p.last_line, p.pdf_first, p.uncertain"
+                               " FROM articles a JOIN passages p USING (passage_id) JOIN books b ON b.book_id = a.book_id"
+                               " ORDER BY 1, a.article, b.book_id, p.first_line").fetchall()
+        finally:
+            con.close()
+        for law, source, number, label, folder, a, z, pdf, uncertain in rows:
+            refs = laws.setdefault(law, {}).setdefault(str(number), [])
+            ref = {"book": folder, "lines": [a, z], "pdf_page": pdf, "as_written": label}
+            if source and source != "text":
+                ref["law_from"] = source
+            if uncertain:
+                ref["uncertain"] = True
+            if ref not in refs:
+                refs.append(ref)
+    return {"schema": "law-vault-index/1",
+            "about": "Every book, its sections and parts, and the article index (law → article → passages). "
+                     "Lines are the book's Markdown lines; read them, quote word for word and cite "
+                     "(see AI-INSTRUCTIONS.md). law_from: the text did not name the law; it was taken from "
+                     "the section heading or the book title.",
+            "books": books, "articles": laws}
 
 
 def layout_problems(vault: Vault) -> list[str]:

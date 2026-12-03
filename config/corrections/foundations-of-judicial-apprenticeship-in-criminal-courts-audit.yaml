@@ -1,0 +1,55 @@
+# «أسس الملازمة القضائية في المحاكم الجزائية                                                                      عادل المنيع – القاضي بالمحكمة الجزائية» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: ce1233e7268ef1533ecb9e53f7b14b709d47843939777b71bcc5f8d254f9c997
+source_file: أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf
+corrections:
+- find: تحَ(?![ًٌٍَُِّْ])
+  replace: تح
+  regex: true
+  basis: '#57: TraditionalArabic gid 354 is the stacked «تح» ligature. Its ToUnicode is «تَ», so a fatha with no
+    drawing gets stuck after ح. Crops on pp. 3 (تحديثها), 4 (تحصى), 7 (تحفظ) and 56 show no vowel mark. The lookahead
+    leaves out the Quran verse on p. 3 («تحَْكُمُواْ», a fatha followed by a sukun), which is left for #63. (audit
+    2026-12-03; 39 match(es) counted)'
+- find: ناَ
+  replace: نا
+  basis: '#58: TraditionalArabic gid 685 is the «نا» ligature, mapped «نَ». Crops on pp. 7 (الزنا), 9 (البيانات)
+    and 10 (للبيانات) show no fatha. Arabic never puts a fatha on alif, so every «ناَ» in this book is false (الزناَ,
+    البياناَت, عدواناَ, ناَصر, يكوناَن …). (audit 2026-12-03; 22 match(es) counted)'
+- find: مكانًَ
+  replace: مكاناً
+  whole_word: true
+  basis: '#58: the same «نا» ligature (gid 685) followed by a fathatan comes out as «مكانًَ» (p. 32 line 855, p.
+    60 line 1601). The alif is lost and a false fatha is added. The page reads «مكاناً», written in the book''s
+    usual order with fathatan after alif («اً» 32x against «ًا» 3x). (audit 2026-12-03; 2 match(es) counted)'
+- find: سمَ
+  replace: سم
+  basis: '#59: TraditionalArabic gid 361 is the stacked «سم» ligature, mapped «سَ». Crops on pp. 9 (سماعها, سماع),
+    13 (اسمه) and 28 (سماع) show no fatha. The hits are سمَاع 7, سمَاعها, سمَاعه, اسمَه، , الرسمَية ×3 and وأسمَاء
+    ×3. None of them is a real fatha on م. (audit 2026-12-03; 16 match(es) counted)'
+- find: يَمرون
+  replace: يأمرون
+  whole_word: true
+  basis: '#62: TraditionalArabic gid 1001 is the «يأ» ligature, mapped «يَ». The p. 54 crop reads «يأمرون بالقسط».
+    (audit 2026-12-03; 1 match(es) counted)'
+- find: يَمر
+  replace: يأمر
+  whole_word: true
+  basis: '#62: gid 1001 «يأ» ligature. The p. 33 crop reads «مالم يأمر القاضي». (audit 2026-12-03; 1 match(es) counted)'
+- find: يَمن
+  replace: يأمن
+  whole_word: true
+  basis: '#62: gid 1001 «يأ» ligature. The p. 49 crops read «على وجه يأمن معه» and «يأمن منه». (audit 2026-12-03;
+    2 match(es) counted)'
+- find: ويَخذه
+  replace: ويأخذه
+  whole_word: true
+  basis: '#62: gid 1001 «يأ» ligature. The p. 49 crop reads «يأمن منه ويأخذه إلى». (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: يَخذ
+  replace: يأخذ
+  whole_word: true
+  basis: '#62: gid 1001 «يأ» ligature (p. 49, line 1376). The word is the same as the p. 49 «يأخذه» crop, and «يَخذ»
+    is not an Arabic word. (audit 2026-12-03; 1 match(es) counted)'

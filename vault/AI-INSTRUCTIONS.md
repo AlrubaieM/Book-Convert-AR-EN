@@ -42,8 +42,11 @@ together: the Markdown has the words, `structure.json` says where each word is p
    `vault.py` marks these citations `UNCERTAIN`.
 5. **Footnotes** are `[^id]` in the text; their wording is the line `[^id]: …`, printed after the
    paragraphs of the page where the note is printed. Cite a footnote with its own page.
-6. **Numbers** are Western digits. Groups joined by `/ . - :` (dates, article numbers) are written
-   exactly as printed, left to right.
+6. **Numbers** are Western digits. Groups joined by `/ . :` (dates, article numbers such as
+   «14/30») are written as printed, left to right. A range or list joined by a hyphen is in reading
+   order: «ص 74-77» is pages 74 to 77, «المواد (39-40-41)». A footnote's volume/page reference
+   keeps its printed left-to-right form: «(198/2)» is printed «(٢/ ١٩٨)», volume 2, page 198. When
+   the order matters, read the page (`vault.py read --page N`) and say how you read it.
 7. **Never edit the vault.** Each Markdown file's SHA-256 is in its `structure.json`; an edited
    file no longer matches its index (`vault.py check` finds it).
 

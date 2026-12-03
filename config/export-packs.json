@@ -1,0 +1,33 @@
+{
+  "about": "Upload packs written by steps/10-export-packs.py into exports/<pack>/ (outside the vault), for AI apps that only take uploaded files. Limits checked 2026-12-03 from each vendor's help pages; vendors change them, so edit the numbers here if an upload is refused. tokens are estimated as characters / 2.5 (Arabic); words as space-separated words.",
+  "packs": {
+    "claude-projects": {
+      "app": "Claude Projects (claude.ai): Project knowledge",
+      "max_files": 200, "max_bytes": 30000000, "max_words": null, "max_tokens": null, "extension": ".md",
+      "one_book_per_file": true,
+      "source": "https://support.claude.com/en/articles/8241126 (30 MB per file in Projects; file count limited only by the project's capacity)",
+      "how": "Create a project, paste instructions-short.txt into the project instructions, then add every file of a set (00-INSTRUCTIONS.md first) to the project knowledge."
+    },
+    "chatgpt-projects": {
+      "app": "ChatGPT Projects and custom GPTs",
+      "max_files": 20, "max_bytes": 512000000, "max_words": null, "max_tokens": 2000000, "extension": ".md",
+      "one_book_per_file": false,
+      "source": "https://help.openai.com/en/articles/8555545 (Plus 25 files per project, Pro/Business 40, Free 5; custom GPTs 20 files; 2M tokens per text file); 20 files keeps one set usable in both",
+      "how": "Create a project (or a GPT), paste instructions-short.txt into its instructions, then upload every file of one set."
+    },
+    "notebooklm": {
+      "app": "NotebookLM (Gemini Notebook)",
+      "max_files": 50, "max_bytes": 200000000, "max_words": 500000, "max_tokens": null, "extension": ".md",
+      "one_book_per_file": true,
+      "source": "https://support.google.com/notebooklm/answer/16269187 (50 sources per notebook on the standard plan; 500,000 words or 200 MB per source)",
+      "how": "Create a notebook, add every file of one set as a source, and paste instructions-short.txt into Configure chat (custom style)."
+    },
+    "gemini-gems": {
+      "app": "Gemini Gems (Knowledge)",
+      "max_files": 10, "max_bytes": 100000000, "max_words": null, "max_tokens": null, "extension": ".txt",
+      "one_book_per_file": false,
+      "source": "https://support.google.com/gemini/answer/14903178 and the Workspace update of 2024-11-12 (10 knowledge files per Gem, 100 MB each)",
+      "how": "Create a Gem, paste instructions-short.txt into its instructions, and add the files of one set under Knowledge."
+    }
+  }
+}
