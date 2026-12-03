@@ -1,0 +1,34 @@
+# «ورقة عمل: كتابة اللوائح والمذكرات» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 3d90ce0fdbd79b9373fbd3337cf096cb7674a8ae2a4e20bd252ae1c7384d9a78
+source_file: ورقة عمل_ كتابة اللوائح والمذكرات.pdf
+corrections:
+- find: أٔ
+  replace: أ
+  basis: '#61: in the bold quoted passage on pp. 7–8 (Arabic Typesetting font), the separate hamza glyph gid 531
+    (mapped to a space) is turned into U+0654 after «أ». The p. 7 page image reads «أن», «أما», «أو», «يُخطأ», and
+    the p. 8 image reads «الخطأ», «أن», «أسباب», «أيُّ». In this book U+0654 occurs only in this paragraph (line
+    288). (audit 2026-12-03; 12 match(es) counted)'
+- find: لٔحكام
+  replace: لأحكام
+  whole_word: true
+  basis: '#61: the gid 1185 «لأ» ligature is mapped to «ل», and the hamza becomes U+0654. The p. 7 crop and page
+    image read «خاضع لأحكام نظامية». (audit 2026-12-03; 1 match(es) counted)'
+- find: الٔربع
+  replace: الأربع
+  whole_word: true
+  basis: '#61: the p. 8 page image reads «على هذه الأربع». The lam-alef-hamza here also lost its alif, as in «لٔحكام».
+    (audit 2026-12-03; 1 match(es) counted)'
+- find: القرأٓنية
+  replace: القرآنية
+  whole_word: true
+  basis: '#61: the madda glyph gid 530 is turned into U+0653 after «أ». The p. 7 page image reads «النصوص القرآنية».
+    (audit 2026-12-03; 1 match(es) counted)'
+- find: نلقاعدة
+  replace: للقاعدة
+  whole_word: true
+  basis: '#61: the second line of the p. 7 passage starts «للقاعدة على الواقعة» (page image zoomed at 250 dpi).
+    «نلقاعدة» is not a word. (audit 2026-12-03; 1 match(es) counted)'

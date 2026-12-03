@@ -1,0 +1,648 @@
+# «منهجية تحليل النصوص القانونية» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: e9c6841dae0263aaf0bd9185eba69763d1cd730a105f3e7a05880b5c1bdd8f37
+source_file: منهجية تحليل النصوص القانونية.pdf
+corrections:
+- find: المطلب الثانين
+  replace: المطلب الثاني
+  whole_word: true
+  basis: stray ن of «نص» stuck to «الثاني»; p.75 crop shows «المطلب الثاني». Heading + TOC copy. (audit 2026-12-03;
+    2 match(es) counted)
+- find: الفرع الأولي
+  replace: الفرع الأول
+  whole_word: true
+  basis: stray ي of «اللغوي» stuck to «الأول» in the heading «الفرع الأول التعريف اللغوي…». Heading + TOC copy.
+    PDF text stream has «الأولي» 0x. (audit 2026-12-03; 2 match(es) counted)
+- find: القانو الإدار
+  replace: القانون الإداري
+  whole_word: true
+  basis: both final letters dropped (an orphan «ني» line comes just before). One of the law branches. Must run before
+    «القانو». (audit 2026-12-03; 1 match(es) counted)
+- find: القانو الدستور
+  replace: القانون الدستوري
+  whole_word: true
+  basis: both final letters dropped (an orphan «ني» line comes just before). Must run before «القانو». (audit 2026-12-03;
+    1 match(es) counted)
+- find: القانو التجار
+  replace: القانون التجاري
+  whole_word: true
+  basis: both final letters dropped (an orphan «ني» line comes just before). Must run before «القانو». (audit 2026-12-03;
+    1 match(es) counted)
+- find: القانو العضو
+  replace: القانون العضوي
+  whole_word: true
+  basis: both final letters dropped (an orphan «ني» line comes just before). Must run before «القانو». (audit 2026-12-03;
+    1 match(es) counted)
+- find: ق طر
+  replace: طرق
+  whole_word: true
+  basis: 'the orphan ق of «طرق» sits before the word: 3 headings («طرق الطعن…») + their 3 TOC copies. Must run before
+    «طر». (audit 2026-12-03; 6 match(es) counted)'
+- find: طر
+  replace: طرق
+  whole_word: true
+  basis: «طر» is not a word. All 28 uses mean «طرق» (PDF text stream has طرق 25x). The 28 includes the 6 «ق طر»
+    above, so this applies 22 times after that entry. (audit 2026-12-03; 28 match(es) counted)
+- find: القانو
+  replace: القانون
+  whole_word: true
+  basis: not a word. PDF text stream has القانون 294x; p.75 crop shows «القانون المدني». The 19 includes the 4 phrase
+    entries above, so this applies 15 times after them. (audit 2026-12-03; 19 match(es) counted)
+- find: قانو
+  replace: قانون
+  whole_word: true
+  basis: 'final ن dropped. PDF stream: قانون 125x, قانو 0x. (audit 2026-12-03; 6 match(es) counted)'
+- find: والقانو
+  replace: والقانون
+  whole_word: true
+  basis: 'final ن dropped. PDF stream: والقانون 22x. (audit 2026-12-03; 2 match(es) counted)'
+- find: التطر
+  replace: التطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: التطرق 6x, التطر 0x. (audit 2026-12-03; 6 match(es) counted)'
+- find: نتطر
+  replace: نتطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: نتطرق 6x, نتطر 0x. (audit 2026-12-03; 6 match(es) counted)'
+- find: وطر
+  replace: وطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: وطرق 5x, وطر 0x. (audit 2026-12-03; 5 match(es) counted)'
+- find: الطر
+  replace: الطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: الطرق 3x, الطر 0x. (audit 2026-12-03; 3 match(es) counted)'
+- find: والطر
+  replace: والطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: والطرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: ولطر
+  replace: ولطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: ولطرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: يتطر
+  replace: يتطرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: يتطرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: اللغو
+  replace: اللغوي
+  whole_word: true
+  basis: 'final ي dropped in heading «التعريف اللغوي والإصطلاحي» + TOC copy. PDF stream: اللغو 0x. (audit 2026-12-03;
+    2 match(es) counted)'
+- find: المتو
+  replace: المتون
+  whole_word: true
+  basis: 'final ن dropped in heading «مدرسة الشرح على المتون» + TOC copy. PDF stream: المتون 7x. (audit 2026-12-03;
+    2 match(es) counted)'
+- find: مضمو
+  replace: مضمون
+  whole_word: true
+  basis: 'final ن dropped in heading «تحليل مضمون النص» + TOC copy. PDF stream: مضمون 7x. (audit 2026-12-03; 2 match(es)
+    counted)'
+- find: القر
+  replace: القرن
+  whole_word: true
+  basis: '«في القرن الثامن عشر / السادس». PDF stream: القرن 2x, القر 0x. (audit 2026-12-03; 2 match(es) counted)'
+- find: المقار
+  replace: المقارن
+  whole_word: true
+  basis: '«القانون المقارن». PDF stream: المقارن 2x, المقار 0x. (audit 2026-12-03; 2 match(es) counted)'
+- find: اقتر
+  replace: اقترن
+  whole_word: true
+  basis: 'final ن dropped. PDF stream: اقترن 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: تقتر
+  replace: تقترن
+  whole_word: true
+  basis: p.20 crop shows «لابد أن تقترن بجزاء»; the trace has ن 1pt off the baseline. (audit 2026-12-03; 1 match(es)
+    counted)
+- find: يقتر
+  replace: يقترن
+  whole_word: true
+  basis: '«لما يقترن به من جزاء». PDF stream: يقترن 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: مستشر
+  replace: مستشرق
+  whole_word: true
+  basis: 'Alfred von Kremer «مستشرق نمساوي». PDF stream: مستشرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: فالفر
+  replace: فالفرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: فالفرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الفوار
+  replace: الفوارق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: الفوارق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: فر
+  replace: فرق
+  whole_word: true
+  basis: '«هل هناك ثمة فرق بين تحليل النص والتعليق». PDF stream: فرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: يفر
+  replace: يفرق
+  whole_word: true
+  basis: 'final ق dropped. PDF stream: يفرق 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: ودو
+  replace: ودون
+  whole_word: true
+  basis: '«ودون التطرق بالضرورة». PDF stream: ودون 2x. (audit 2026-12-03; 1 match(es) counted)'
+- find: المنطو
+  replace: المنطوق
+  whole_word: true
+  basis: 'heading «الفرع الرابع المنطوق» (p.90 trace: ق raised 1pt). PDF stream: المنطوق 6x. (audit 2026-12-03;
+    1 match(es) counted)'
+- find: ويجر
+  replace: ويجري
+  whole_word: true
+  basis: '«ويجري في الفقه والقانون تقسيم». PDF stream: ويجري 3x. (audit 2026-12-03; 1 match(es) counted)'
+- find: رز الله
+  replace: رزق الله
+  whole_word: true
+  basis: 'the expert''s name «رزق الله». PDF stream: رزق 1x. Its ق was pushed to the start of the line («ق 2009/11/03»).
+    (audit 2026-12-03; 1 match(es) counted)'
+- find: تحتو
+  replace: تحتوي
+  whole_word: true
+  basis: «قوانين عامة تحتوي على طرق». Final ي dropped. (audit 2026-12-03; 1 match(es) counted)
+- find: يكو
+  replace: يكون
+  whole_word: true
+  basis: «يكون ضابطا لتقييم البحث». Final ن dropped. (audit 2026-12-03; 1 match(es) counted)
+- find: دعو
+  replace: دعوى
+  whole_word: true
+  basis: final ى dropped in 2 bold headings «دعوى المطالبة بحماية الدواء» + 2 TOC copies. دعوى appears 31x elsewhere.
+    (audit 2026-12-03; 4 match(es) counted)
+- find: التوزا
+  replace: التوازن
+  whole_word: true
+  basis: 'ا/ز swapped and final ن dropped. «تحقيق التوازن بين…». PDF stream: التوازن 2x. (audit 2026-12-03; 2 match(es)
+    counted)'
+- find: دارسة
+  replace: دراسة
+  whole_word: true
+  basis: 'ر/ا swap (the glyphs overlap and are sorted by x; p.20 trace: ر x=110.5 before ا x=111.1). PDF stream:
+    دراسة 20x, دارسة 0x. A real word, but all 20 uses here mean دراسة. (audit 2026-12-03; 20 match(es) counted)'
+- find: ارجع
+  replace: راجع
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream (p.32 «عجار»): راجع 19x, ارجع 0x. All 19 are the footnote cue «راجع:». (audit 2026-12-03;
+    19 match(es) counted)'
+- find: والقراارت
+  replace: والقرارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: والقرارات 13x, wrong form 0x. (audit 2026-12-03; 17 match(es) counted)'
+- find: إاردة
+  replace: إرادة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إرادة 14x, wrong form 0x. (audit 2026-12-03; 14 match(es) counted)'
+- find: منشوارت
+  replace: منشورات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: منشورات 11x, wrong form 0x. (audit 2026-12-03; 11 match(es) counted)'
+- find: الإاردة
+  replace: الإرادة
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 11 match(es) counted)
+- find: اربعا
+  replace: رابعا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: رابعا 10x, wrong form 0x. (audit 2026-12-03; 8 match(es) counted)'
+- find: الاعتباارت
+  replace: الاعتبارات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 8 match(es) counted)
+- find: وقراارت
+  replace: وقرارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وقرارات 6x. (audit 2026-12-03; 7 match(es) counted)'
+- find: القراارت
+  replace: القرارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: القرارات 8x. (audit 2026-12-03; 7 match(es) counted)'
+- find: قراارت
+  replace: قرارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: قرارات 4x. (audit 2026-12-03; 6 match(es) counted)'
+- find: الدارسة
+  replace: الدراسة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: الدراسة 6x, الدارسة 0x. (audit 2026-12-03; 6 match(es) counted)'
+- find: إدارك
+  replace: إدراك
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إدراك 6x, إدارك 0x. (audit 2026-12-03; 5 match(es) counted)'
+- find: الدارسات
+  replace: الدراسات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: الدراسات 3x. (audit 2026-12-03; 4 match(es) counted)'
+- find: لإاردة
+  replace: لإرادة
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 4 match(es) counted)
+- find: ارني
+  replace: راني
+  whole_word: true
+  basis: 'ر/ا swap: «حلمي محمد الحجّار، راني حلمي الحجّار». PDF stream: راني 4x. (audit 2026-12-03; 4 match(es)
+    counted)'
+- find: وارء
+  replace: وراء
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وراء 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: إدارج
+  replace: إدراج
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إدراج 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: دارسته
+  replace: دراسته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: دراسته 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: العباارت
+  replace: العبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: العبارات 2x. (audit 2026-12-03; 3 match(es) counted)'
+- find: عباارت
+  replace: عبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: عبارات 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: مصدار
+  replace: مصدرا
+  whole_word: true
+  basis: 'ر/ا swap: «تعد مصدرا ماديا». PDF stream: مصدرا 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: إاردته
+  replace: إرادته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إرادته 2x. (audit 2026-12-03; 3 match(es) counted)'
+- find: وعباارته
+  replace: وعباراته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وعباراته 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: أوارق
+  replace: أوراق
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: أوراق 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: مستشاار
+  replace: مستشارا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: مستشارا 3x. (audit 2026-12-03; 3 match(es) counted)'
+- find: ومجاارة
+  replace: ومجاراة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: ومجاراة 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: لدارسة
+  replace: لدراسة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: لدراسة 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: قادار
+  replace: قادرا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: قادرا 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: والدارسات
+  replace: والدراسات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: والدراسات 1x. (audit 2026-12-03; 2 match(es) counted)'
+- find: ودارسة
+  replace: ودراسة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: ودراسة 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: ضرار
+  replace: ضررا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: ضررا 2x, ضرار 0x. A real word, but both uses here are «ويسبب ضررا للغير». (audit
+    2026-12-03; 2 match(es) counted)'
+- find: حمو اربي
+  replace: حمورابي
+  whole_word: true
+  basis: 'ر/ا swap: «حمو رابي» (Hammurabi, printed as two words). PDF stream: رابي 2x. Whole name «حمورابي». (audit
+    2026-12-03; 2 match(es) counted)'
+- find: القآرن
+  replace: القرآن
+  whole_word: true
+  basis: 'ر/آ swap. PDF stream: القرآن 8x, القآرن 0x. (audit 2026-12-03; 2 match(es) counted)'
+- find: أارد
+  replace: أراد
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: أراد 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: دكتواره
+  replace: دكتوراه
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: دكتوراه 2x. (audit 2026-12-03; 2 match(es) counted)'
+- find: ارم
+  replace: رام
+  whole_word: true
+  basis: 'ر/ا swap: «فلسطين – رام الله». PDF stream: رام 2x, ارم 0x. (audit 2026-12-03; 2 match(es) counted)'
+- find: الآارء
+  replace: الآراء
+  whole_word: true
+  basis: ر/آ swap. Not a word. (audit 2026-12-03; 2 match(es) counted)
+- find: الإاردات
+  replace: الإرادات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 2 match(es) counted)
+- find: الإجاارءات
+  replace: الإجراءات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 2 match(es) counted)
+- find: والآارء
+  replace: والآراء
+  whole_word: true
+  basis: ر/آ swap. Not a word. (audit 2026-12-03; 2 match(es) counted)
+- find: وإدارك
+  replace: وإدراك
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وإدراك 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الإدارك
+  replace: الإدراك
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: إداركها
+  replace: إدراكها
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: لإدارك
+  replace: لإدراك
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: وقدارته
+  replace: وقدراته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وقدراته 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: آارء
+  replace: آراء
+  whole_word: true
+  basis: 'ر/آ swap. PDF stream: آراء 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: دارسات
+  replace: دراسات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: دراسات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: بإداارج
+  replace: بإداراج
+  whole_word: true
+  basis: ر/ا swap. The PDF text stream spells it «بإداراج» (the book's own typo), so the source spelling is kept.
+    (audit 2026-12-03; 1 match(es) counted)
+- find: بإدارج
+  replace: بإدراج
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: بإدراج 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: والدارسة
+  replace: والدراسة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: والدراسة 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: القدارت
+  replace: القدرات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: القدرات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: وإاردة
+  replace: وإرادة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وإرادة 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: دوار
+  replace: دورا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: دورا 1x, دوار 0x. A real word, but here: «تلعب فيها الإرادة دورا هاما». (audit 2026-12-03;
+    1 match(es) counted)'
+- find: للتطوارت
+  replace: للتطورات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: للتطورات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: فالدارسة
+  replace: فالدراسة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: فالدراسة 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الوزارء
+  replace: الوزراء
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: الوزراء 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: آثاار
+  replace: آثارا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: آثارا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: بالقآرن
+  replace: بالقرآن
+  whole_word: true
+  basis: 'ر/آ swap. PDF stream: بالقرآن 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: آارئهم
+  replace: آرائهم
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: آرائهم 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الثوارت
+  replace: الثورات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: الثورات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: إاردتها
+  replace: إرادتها
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إرادتها 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: وقراارته
+  replace: وقراراته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وقراراته 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: نادار
+  replace: نادرا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: نادرا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: بعباارت
+  replace: بعبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: بعبارات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: أاردت
+  replace: أرادت
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: أرادت 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: قراارتها
+  replace: قراراتها
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: قراراتها 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: قراارته
+  replace: قراراته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: قراراته 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: بآارء
+  replace: بآراء
+  whole_word: true
+  basis: 'ر/آ swap. PDF stream: بآراء 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: آارئه
+  replace: آرائه
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: آرائه 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: وآارء
+  replace: وآراء
+  whole_word: true
+  basis: 'ر/آ swap. PDF stream: وآراء 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: اعتباارت
+  replace: اعتبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: اعتبارات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: بإاردة
+  replace: بإرادة
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: بإرادة 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: عباارته
+  replace: عباراته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: عباراته 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: وعباارت
+  replace: وعبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: وعبارات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: اعتباارن
+  replace: اعتباران
+  whole_word: true
+  basis: 'ر/ا swap: «اعتباران رئيسيان». PDF stream: اعتباران 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: باعتباارت
+  replace: باعتبارات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: باعتبارات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: ارعاها
+  replace: راعاها
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: راعاها 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: إاردات
+  replace: إرادات
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: إرادات 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الدارسية
+  replace: الدراسية
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: الدراسية 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: صادار
+  replace: صادرا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: صادرا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: اعتباار
+  replace: اعتبارا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: اعتبارا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: مذكوار
+  replace: مذكورا
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: مذكورا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: مقرار
+  replace: مقررا
+  whole_word: true
+  basis: 'ر/ا swap: «مستشارا مقررا». PDF stream: مقررا 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: النازع
+  replace: النزاع
+  whole_word: true
+  basis: 'ز/ا swap. PDF stream: النازع 0x. A real word, but here it is the heading «أطراف النزاع». (audit 2026-12-03;
+    1 match(es) counted)'
+- find: ارجعته
+  replace: راجعته
+  whole_word: true
+  basis: 'ر/ا swap. PDF stream: راجعته 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: أارني
+  replace: أراني
+  whole_word: true
+  basis: 'ر/ا swap: «أراني ما عنده». PDF stream: أراني 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: ارجح
+  replace: راجح
+  whole_word: true
+  basis: 'ر/ا swap: «حل راجح على حل آخر». PDF stream: راجح 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: ارجين
+  replace: راجين
+  whole_word: true
+  basis: 'ر/ا swap: «راجين أن تلقى القبول». PDF stream: راجين 1x. (audit 2026-12-03; 1 match(es) counted)'
+- find: لاعتباارت
+  replace: لاعتبارات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: ولاعتباارت
+  replace: ولاعتبارات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: الاختباارت
+  replace: الاختبارات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: بالإداارت
+  replace: بالإدارات
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: وإاردته
+  replace: وإرادته
+  whole_word: true
+  basis: ر/ا swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: بالآارء
+  replace: بالآراء
+  whole_word: true
+  basis: ر/آ swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: ارفداً
+  replace: رافداً
+  whole_word: true
+  basis: 'ر/ا swap: «للعلمِ رافداً». Given with its tanween because the bare form does not match as a whole word.
+    (audit 2026-12-03; 1 match(es) counted)'
+- find: الجازئر
+  replace: الجزائر
+  whole_word: true
+  basis: 'ز/ا swap. PDF stream: الجزائر 35x, الجازئر 0x. (audit 2026-12-03; 3 match(es) counted)'
+- find: الجازئي
+  replace: الجزائي
+  whole_word: true
+  basis: 'ز/ا swap. PDF stream: الجزائي 3x. (audit 2026-12-03; 1 match(es) counted)'
+- find: الإلازم
+  replace: الإلزام
+  whole_word: true
+  basis: ز/ا swap in heading «نظرية الإلزام بالنص» + TOC copy. (audit 2026-12-03; 2 match(es) counted)
+- find: جوزا
+  replace: جواز
+  whole_word: true
+  basis: 'ا/ز swap: «قاعدة عدم جواز…». PDF stream: جواز 3x, جوزا 0x. (audit 2026-12-03; 3 match(es) counted)'
+- find: موزاين
+  replace: موازين
+  whole_word: true
+  basis: ا/ز swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: توزاي
+  replace: توازي
+  whole_word: true
+  basis: ا/ز swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
+- find: الإطار ق العلمي
+  replace: الإطار العلمي
+  whole_word: true
+  basis: a displaced orphan ق (the final letter of a nearby word) inside a line. It is not on the page. If the page
+    line breaks differently, this is reported as not applied, with no harm. (audit 2026-12-03; 1 match(es) counted)
+- find: المؤقت، ق المحاكمة
+  replace: المؤقت، المحاكمة
+  whole_word: true
+  basis: a displaced orphan ق inside a line (see above). (audit 2026-12-03; 1 match(es) counted)
+- find: ق Alfred
+  replace: Alfred
+  whole_word: true
+  basis: a displaced ق of «مستشرق» in footnote 38-2. (audit 2026-12-03; 1 match(es) counted)
+- find: ق يتطلب
+  replace: يتطلب
+  whole_word: true
+  basis: a displaced orphan ق at the start of a line. (audit 2026-12-03; 1 match(es) counted)
+- find: التحضيرية ق وتعتبر
+  replace: التحضيرية وتعتبر
+  whole_word: true
+  basis: a displaced orphan ق inside a line. (audit 2026-12-03; 1 match(es) counted)
+- find: ق لكنّ
+  replace: لكنّ
+  whole_word: true
+  basis: a displaced orphan ق at the start of a line. (audit 2026-12-03; 1 match(es) counted)
+- find: ق ميلود
+  replace: ميلود
+  whole_word: true
+  basis: a displaced orphan ق in footnote 91-1 (its word is «طرق», fixed by «طر»). (audit 2026-12-03; 1 match(es)
+    counted)
+- find: يتم ق
+  replace: يتم
+  whole_word: true
+  basis: a displaced ق of «التطرق» at the end of the line before. (audit 2026-12-03; 1 match(es) counted)
+- find: ق 2009/11/03
+  replace: 2009/11/03
+  whole_word: true
+  basis: the ق of «رزق الله» on the same line. The p.105 text stream has the date with no ق. (audit 2026-12-03;
+    1 match(es) counted)
+- find: ^[قني](?:[ …]*[قني])*$
+  replace: ''
+  regex: true
+  basis: '#15: orphan lines made only of displaced final letters (ق 27, ن 19, ي 6, ني 4, نن 4, mixed 7). The p.20
+    crop shows no such line between «القاعدة» and «القانونية لابد أن تقترن». A line left empty is dropped by visible()
+    (text.strip()). Run after the word entries. (audit 2026-12-03; 67 match(es) counted)'
+- find: ^[قني]+ (\(\d+\))$
+  replace: \1
+  regex: true
+  basis: 'an orphan ق before an unlinked footnote marker («ق (1)» 2x, «ق (6)» 1x): drop the letter and keep the
+    marker. (audit 2026-12-03; 3 match(es) counted)'

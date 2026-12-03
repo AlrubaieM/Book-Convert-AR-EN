@@ -1,0 +1,587 @@
+# «مبادئ علم القانون» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: acff193519d92d6cb2efc5e0207f7c89f0cc86fdf2007e54dc2008629431fd8a
+source_file: مبادئ-علم-القانون.pdf
+corrections:
+- find: (?<![\w!])\d{0,3}!\d{1,3}(?![\d!]) ?
+  replace: ''
+  regex: true
+  basis: '#18: printed page-number footer leaked into the text (text layer '' !10'' at y≈728 on p.11, '' !11'' p.12,
+    '' !47'' p.48; the p.11 image shows only ''10'' centred at the foot). The tokens come out reversed («0!1», «2!3»,
+    «01!1») or unreversed («!1»…«!9», «!45», «!122»). Every match sits at the start of a line, either alone or just
+    before a page anchor or paragraph, so it is page furniture. The audit''s \d+!\d+ found 111; this also catches
+    the 11 one-sided «!N» forms. There are no other ''!'' digit uses in the book. (audit 2026-12-03; 122 match(es)
+    counted)'
+- find: القانو ني
+  replace: القانوني
+  whole_word: true
+  basis: '#16-type split, here of the last two letters: «أهمية التفسير القانو ني». «القانوني» occurs 24 more times
+    in the book. (audit 2026-12-03; 1 match(es) counted)'
+- find: م ن
+  replace: من
+  whole_word: true
+  basis: '#16 split last letter; joined «من» occurs 227 more times; e.g. «بالعمومية والتجريد م ن خلال المساواة»;
+    all 13 contexts read «من» (audit 2026-12-03; 13 match(es) counted)'
+- find: ع ن
+  replace: عن
+  whole_word: true
+  basis: '#16 split last letter; joined «عن» occurs 63 more times; e.g. «مما يميزه ع ن الجزاء الأخلاقي» (audit 2026-12-03;
+    7 match(es) counted)'
+- find: علي ه
+  replace: عليه
+  whole_word: true
+  basis: '#16 split last letter; joined «عليه» occurs 33 more times; e.g. «الذي يطبق علي ه فالجزاء» (audit 2026-12-03;
+    3 match(es) counted)'
+- find: ح ق
+  replace: حق
+  whole_word: true
+  basis: '#16 split last letter; joined «حق» occurs 37 more times; e.g. «الاعتداء على ح ق خاص» (audit 2026-12-03;
+    3 match(es) counted)'
+- find: في ه
+  replace: فيه
+  whole_word: true
+  basis: '#16 split last letter; joined «فيه» occurs 21 more times; e.g. «الحكم المطعون في ه وظيفته» (audit 2026-12-03;
+    3 match(es) counted)'
+- find: الظرو ف
+  replace: الظروف
+  whole_word: true
+  basis: '#16 split last letter; joined «الظروف» occurs elsewhere; e.g. «وطأة تغير الظرو ف سواء» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: المجتم ع
+  replace: المجتمع
+  whole_word: true
+  basis: '#16 split last letter; joined «المجتمع» occurs 34 more times; e.g. «الأفراد داخل المجتم ع ويترتب» (audit
+    2026-12-03; 2 match(es) counted)'
+- find: شخ ص
+  replace: شخص
+  whole_word: true
+  basis: '#16 split last letter; joined «شخص» occurs 9 more times; e.g. «في حالة شخ ص معزول» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: ث م
+  replace: ثم
+  whole_word: true
+  basis: '#16 split last letter; joined «ثم» occurs 3 more times; e.g. «في الأصل ث م اكتسبت جزاء» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: الأحوا ل
+  replace: الأحوال
+  whole_word: true
+  basis: '#16 split last letter; joined «الأحوال» occurs 4 more times; e.g. «قانون الأحوا ل الشخصية» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: تل ك
+  replace: تلك
+  whole_word: true
+  basis: '#16 split last letter; joined «تلك» occurs 5 more times; e.g. «معين من تل ك العلاقات» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: العا م
+  replace: العام
+  whole_word: true
+  basis: '#16 split last letter; joined «العام» occurs 42 more times; e.g. «قواعد النظام العا م في القانون» (audit
+    2026-12-03; 2 match(es) counted)'
+- find: الآدا ب
+  replace: الآداب
+  whole_word: true
+  basis: '#16 split last letter; joined «الآداب» occurs 3 more times; e.g. «العام أو الآدا ب العامة» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: به ا
+  replace: بها
+  whole_word: true
+  basis: '#16 split last letter; joined «بها» occurs 29 more times; e.g. «الإنسان التحلّي به ا مثل» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: مم ا
+  replace: مما
+  whole_word: true
+  basis: '#16 split last letter; joined «مما» occurs 7 more times; e.g. «أرض الواقع مم ا يساعد» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: أ ن
+  replace: أن
+  whole_word: true
+  basis: '#16 split last letter; joined «أن» occurs 66 more times; e.g. «لا يعني أ ن الفقهاء» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: الخصو م
+  replace: الخصوم
+  whole_word: true
+  basis: '#16 split last letter; joined «الخصوم» occurs elsewhere; e.g. «المساواة بين الخصو م التدخل» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: لأحكا م
+  replace: لأحكام
+  whole_word: true
+  basis: '#16 split last letter; joined «لأحكام» occurs elsewhere; e.g. «وفقا لأحكا م القانون الخاص» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: طري ق
+  replace: طريق
+  whole_word: true
+  basis: '#16 split last letter; joined «طريق» occurs 8 more times; e.g. «القانونية عن طري ق التسجيل» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: هذ ه
+  replace: هذه
+  whole_word: true
+  basis: '#16 split last letter; joined «هذه» occurs 42 more times; e.g. «ألا تكون هذ ه المعلومات» (audit 2026-12-03;
+    2 match(es) counted)'
+- find: الجمي ع
+  replace: الجميع
+  whole_word: true
+  basis: '#16 split last letter; joined «الجميع» occurs elsewhere; «تسري على الجمي ع فالقانون» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: ب ل
+  replace: بل
+  whole_word: true
+  basis: '#16 split last letter; joined «بل» occurs 6 more times; «مجتمع لآخر ب ل من وقت» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: فر ع
+  replace: فرع
+  whole_word: true
+  basis: '#16 split last letter; joined «فرع» occurs 3 more times; «تحت فر ع معين» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: يلتز م
+  replace: يلتزم
+  whole_word: true
+  basis: '#16 split last letter; joined «يلتزم» occurs 7 more times; «والتي يلتز م أفراده» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: الشرو ط
+  replace: الشروط
+  whole_word: true
+  basis: '#16 split last letter; joined «الشروط» occurs 7 more times; «أي الشرو ط التي يجب» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: النظا م
+  replace: النظام
+  whole_word: true
+  basis: '#16 split last letter; joined «النظام» occurs 35 more times; «النظا م القانوني يعتمد» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: بحي ث
+  replace: بحيث
+  whole_word: true
+  basis: '#16 split last letter; joined «بحيث» occurs 5 more times; «ودوافعه بحي ث تنشأ» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: الفق ه
+  replace: الفقه
+  whole_word: true
+  basis: '#16 split last letter; joined «الفقه» occurs 14 more times; «وقد سلم الفق ه بأهمية» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: يميز ه
+  replace: يميزه
+  whole_word: true
+  basis: '#16 split last letter; joined «يميزه» occurs elsewhere; «مما يميز ه عن الجزاء» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: الواج ب
+  replace: الواجب
+  whole_word: true
+  basis: '#16 split last letter; joined «الواجب» occurs 4 more times; «النظام الواج ب إتباعه» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: بينه م
+  replace: بينهم
+  whole_word: true
+  basis: '#16 split last letter; joined «بينهم» occurs 5 more times; «بالتالي بينه م مشاكل» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: فيه ا
+  replace: فيها
+  whole_word: true
+  basis: '#16 split last letter; joined «فيها» occurs 13 more times; «لما يتوافر فيه ا من عنصر» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: يهت م
+  replace: يهتم
+  whole_word: true
+  basis: '#16 split last letter; joined «يهتم» occurs 4 more times; «دون أن يهت م بواجباته» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: سبحان ه
+  replace: سبحانه
+  whole_word: true
+  basis: '#16 split last letter; joined «سبحانه» occurs 3 more times; «الله سبحان ه وتعالى» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: وينظ م
+  replace: وينظم
+  whole_word: true
+  basis: '#16 split last letter; joined «وينظم» occurs 3 more times; «وينظ م علاقة الإنسان» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: السلو ك
+  replace: السلوك
+  whole_word: true
+  basis: '#16 split last letter; joined «السلوك» occurs 6 more times; «وتنظيم السلو ك الخارجي» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: الحك م
+  replace: الحكم
+  whole_word: true
+  basis: '#16 split last letter; joined «الحكم» occurs 11 more times; «شكل نظام الحك م والسلطات» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: ذل ك
+  replace: ذلك
+  whole_word: true
+  basis: '#16 split last letter; joined «ذلك» occurs 18 more times; «وفي ذل ك يستهدي المشرع» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: نظا م
+  replace: نظام
+  whole_word: true
+  basis: '#16 split last letter; joined «نظام» occurs 7 more times; «التي تبين نظا م» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: بعضه ا
+  replace: بعضها
+  whole_word: true
+  basis: '#16 split last letter; joined «بعضها» occurs 4 more times; «السلطات المختلفة بعضه ا» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: المراف ق
+  replace: المرافق
+  whole_word: true
+  basis: '#16 split last letter; joined «المرافق» occurs elsewhere; «و إدارة المراف ق» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: ينش أ
+  replace: ينشأ
+  whole_word: true
+  basis: '#16 split last letter; joined «ينشأ» occurs 5 more times; «فيما قد ينش أ» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: منه ا
+  replace: منها
+  whole_word: true
+  basis: '#16 split last letter; joined «منها» occurs 16 more times; «السلطات و منه ا» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: حي ث
+  replace: حيث
+  whole_word: true
+  basis: '#16 split last letter; joined «حيث» occurs 28 more times; «بموظفيها من حي ث التعيين» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: تنظي م
+  replace: تنظيم
+  whole_word: true
+  basis: '#16 split last letter; joined «تنظيم» occurs 17 more times; «كما يتناول تنظي م» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: حو ل
+  replace: حول
+  whole_word: true
+  basis: '#16 split last letter; joined «حول» occurs 2 more times; «ويتركز حو ل السفينة» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: تصرفا ت
+  replace: تصرفات
+  whole_word: true
+  basis: '#16 split last letter; joined «تصرفات» occurs elsewhere; «عليها من تصرفا ت كرهنها» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: أن ه
+  replace: أنه
+  whole_word: true
+  basis: '#16 split last letter; joined «أنه» occurs 6 more times; «من حيثُ أن ه» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: إتباعه ا
+  replace: إتباعها
+  whole_word: true
+  basis: '#16 split last letter; joined «إتباعها» occurs 2 more times; «على الأفراد إتباعه ا» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: واج ب
+  replace: واجب
+  whole_word: true
+  basis: '#16 split last letter; joined «واجب» occurs elsewhere; «القانون واج ب التطبيق» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: المحاك م
+  replace: المحاكم
+  whole_word: true
+  basis: '#16 split last letter; joined «المحاكم» occurs 9 more times; «و المحاك م المختصة» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: النزا ع
+  replace: النزاع
+  whole_word: true
+  basis: '#16 split last letter; joined «النزاع» occurs 5 more times; «موضوع النزا ع» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: النا س
+  replace: الناس
+  whole_word: true
+  basis: '#16 split last letter; joined «الناس» occurs 9 more times; «لتمكين النا س من تحقيق» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: الخال ق
+  replace: الخالق
+  whole_word: true
+  basis: '#16 split last letter; joined «الخالق» occurs elsewhere; «وتعالى الخال ق المعبود» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: وكذل ك
+  replace: وكذلك
+  whole_word: true
+  basis: '#16 split last letter; joined «وكذلك» occurs elsewhere; «الإلهيات، وكذل ك الأحكام» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: والأحكا م
+  replace: والأحكام
+  whole_word: true
+  basis: '#16 split last letter; joined «والأحكام» occurs 4 more times; «النبوّات، والأحكا م المُتعلّقة» (audit
+    2026-12-03; 1 match(es) counted)'
+- find: الأخلا ق
+  replace: الأخلاق
+  whole_word: true
+  basis: '#16 split last letter; joined «الأخلاق» occurs 4 more times; «من الأخلا ق والفَضائل» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: تُنظّ م
+  replace: تُنظّم
+  whole_word: true
+  basis: '#16 split last letter; joined «تُنظّم» occurs 2 more times; «التي تُنظّ م علاقة» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: الأحكا م
+  replace: الأحكام
+  whole_word: true
+  basis: '#16 split last letter; joined «الأحكام» occurs 35 more times; «يَشمل الأحكا م العمليّة» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: كك ل
+  replace: ككل
+  whole_word: true
+  basis: '#16 split last letter; joined «ككل» occurs elsewhere; «غير المدونة كك ل هي قانون» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: م ع
+  replace: مع
+  whole_word: true
+  basis: '#16 split last letter; joined «مع» occurs 14 more times; «بالمقارنة م ع -» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: نق ل
+  replace: نقل
+  whole_word: true
+  basis: '#16 split last letter; joined «نقل» occurs 2 more times; «الاقتداء و نق ل بسند صحيح» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: الرسو ل
+  replace: الرسول
+  whole_word: true
+  basis: '#16 split last letter; joined «الرسول» occurs 2 more times; «بعد وفاة الرسو ل» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: أحكا م
+  replace: أحكام
+  whole_word: true
+  basis: '#16 split last letter; joined «أحكام» occurs 12 more times; «الأنظمة أحكا م الشريعة» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: مجل س
+  replace: مجلس
+  whole_word: true
+  basis: '#16 split last letter; joined «مجلس» occurs 6 more times; «موافقة مجل س الوزراء» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: بإصداره ا
+  replace: بإصدارها
+  whole_word: true
+  basis: '#16 split last letter; joined «بإصدارها» occurs elsewhere; «المختصة بإصداره ا و يعبر» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: المجالا ت
+  replace: المجالات
+  whole_word: true
+  basis: '#16 split last letter; joined «المجالات» occurs 2 more times; «في جميع المجالا ت» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: ه ي
+  replace: هي
+  whole_word: true
+  basis: '#16 split last letter; joined «هي» occurs 77 more times; «بإصدارها ه ي السلطة التشريعية» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: سلطا ت
+  replace: سلطات
+  whole_word: true
+  basis: '#16 split last letter; joined «سلطات» occurs 6 more times; «لها من سلطا ت بمقتضى» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: ووض ع
+  replace: ووضع
+  whole_word: true
+  basis: '#16 split last letter; joined «ووضع» occurs elsewhere; «المجالات ووض ع مشاريع القوانين» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: وتنظي م
+  replace: وتنظيم
+  whole_word: true
+  basis: '#16 split last letter; joined «وتنظيم» occurs elsewhere; «وترتيب وتنظي م المرافق» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: كل ه
+  replace: كله
+  whole_word: true
+  basis: '#16 split last letter; joined «كله» occurs 2 more times; «النظام القانوني كل ه ويتم» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: جها ت
+  replace: جهات
+  whole_word: true
+  basis: '#16 split last letter; joined «جهات» occurs elsewhere; «تضطلع بها جها ت متعددة» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: إذ ا
+  replace: إذا
+  whole_word: true
+  basis: '#16 split last letter; joined «إذا» occurs 28 more times; «تفسيرها خاصة إذ ا» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: تطبي ق
+  replace: تطبيق
+  whole_word: true
+  basis: '#16 split last letter; joined «تطبيق» occurs 14 more times; «في مدى تطبي ق القاعدة» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: م ا
+  replace: ما
+  whole_word: true
+  basis: '#16 split last letter; joined «ما» occurs 38 more times; «لذلك كثيرا م ا يقوم المشرع» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: قام ت
+  replace: قامت
+  whole_word: true
+  basis: '#16 split last letter; joined «قامت» occurs elsewhere; «السلطة التي قام ت» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: مبد أ
+  replace: مبدأ
+  whole_word: true
+  basis: '#16 split last letter; joined «مبدأ» occurs 14 more times; «حسب مبد أ إقليمية القوانين» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: ك ل
+  replace: كل
+  whole_word: true
+  basis: '#16 split last letter; joined «كل» occurs 31 more times; «وعلى ك ل الأشخاص» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: المظال م
+  replace: المظالم
+  whole_word: true
+  basis: '#16 split last letter; joined «المظالم» occurs elsewhere; «وديوان المظال م المشرف» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: التعليما ت
+  replace: التعليمات
+  whole_word: true
+  basis: '#16 split last letter; joined «التعليمات» occurs elsewhere; «القانون هو التعليما ت التي» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: الحقو ق
+  replace: الحقوق
+  whole_word: true
+  basis: '#16 split last letter; joined «الحقوق» occurs 74 more times; «لان الحقو ق تتفرع» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: التصر ف
+  replace: التصرف
+  whole_word: true
+  basis: '#16 split last letter; joined «التصرف» occurs 7 more times; «تمكنه من التصر ف» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: حقو ق
+  replace: حقوق
+  whole_word: true
+  basis: '#16 split last letter; joined «حقوق» occurs 35 more times; «إنسان أي حقو ق يتمتع بها» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: تسق ط
+  replace: تسقط
+  whole_word: true
+  basis: '#16 split last letter; joined «تسقط» occurs elsewhere; «فلا تسق ط بالتقادم» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: للأشخا ص
+  replace: للأشخاص
+  whole_word: true
+  basis: '#16 split last letter; joined «للأشخاص» occurs elsewhere; «تثبت إلا للأشخا ص» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: إم ا
+  replace: إما
+  whole_word: true
+  basis: '#16 split last letter; joined «إما» occurs 7 more times; «إلى حماية إم ا» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: هذ ا
+  replace: هذا
+  whole_word: true
+  basis: '#16 split last letter; joined «هذا» occurs 32 more times; «من هذ ا الشيء» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: كم ا
+  replace: كما
+  whole_word: true
+  basis: '#16 split last letter; joined «كما» occurs 14 more times; «الأولوية كم ا تمنح له» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: والتزا م
+  replace: والتزام
+  whole_word: true
+  basis: '#16 split last letter; joined «والتزام» occurs elsewhere; «الثمن والتزا م المستأجر» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: الاس م
+  replace: الاسم
+  whole_word: true
+  basis: '#16 split last letter; joined «الاسم» occurs 22 more times; «مثل الاس م التجاري» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: حا ل
+  replace: حال
+  whole_word: true
+  basis: '#16 split last letter; joined «حال» occurs elsewhere; «القانونية في حا ل وقوع ضرر» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: عمل ه
+  replace: عمله
+  whole_word: true
+  basis: '#16 split last letter; joined «عمله» occurs elsewhere; «بالاستفادة من عمل ه واستثماره» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: خار ج
+  replace: خارج
+  whole_word: true
+  basis: '#16 split last letter; joined «خارج» occurs 3 more times; «من خار ج المملكة» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: ق د
+  replace: قد
+  whole_word: true
+  basis: '#16 split last letter; joined «قد» occurs 22 more times; «نوع أو ق د يكون المصنف» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: صاحبه ا
+  replace: صاحبها
+  whole_word: true
+  basis: '#16 split last letter; joined «صاحبها» occurs 3 more times; «و تكن صاحبه ا من التمتع» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: يت م
+  replace: يتم
+  whole_word: true
+  basis: '#16 split last letter; joined «يتم» occurs 4 more times; «فني خاص يت م تطبيقها» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: محل ه
+  replace: محله
+  whole_word: true
+  basis: '#16 split last letter; joined «محله» occurs elsewhere; «التاجر على محل ه التجاري» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: ل ه
+  replace: له
+  whole_word: true
+  basis: '#16 split last letter; joined «له» occurs 17 more times; «المتاجر المشابهة ل ه للحصول» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: مكت ب
+  replace: مكتب
+  whole_word: true
+  basis: '#16 split last letter; joined «مكتب» occurs elsewhere; «تسجيله في مكت ب السجل التجاري» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: لاكتسا ب
+  replace: لاكتساب
+  whole_word: true
+  basis: '#16 split last letter; joined «لاكتساب» occurs 2 more times; «صالح لاكتسا ب الحقوق» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: أنوا ع
+  replace: أنواع
+  whole_word: true
+  basis: '#16 split last letter; joined «أنواع» occurs 19 more times; «للشخص أنوا ع الموطن» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: بالالتزاما ت
+  replace: بالالتزامات
+  whole_word: true
+  basis: '#16 split last letter; joined «بالالتزامات» occurs elsewhere; «والتحمل بالالتزاما ت فى حدود» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: انتسا ب
+  replace: انتساب
+  whole_word: true
+  basis: '#16 split last letter; joined «انتساب» occurs elsewhere; «ويقصد بها، انتسا ب الشخص» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: والتصرفا ت
+  replace: والتصرفات
+  whole_word: true
+  basis: '#16 split last letter; joined «والتصرفات» occurs 4 more times; «بالأعمال والتصرفا ت القانونية» (audit
+    2026-12-03; 1 match(es) counted)'
+- find: يعتر ف
+  replace: يعترف
+  whole_word: true
+  basis: '#16 split last letter; joined «يعترف» occurs elsewhere; «و يعتر ف لها القانون» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: الح ق
+  replace: الحق
+  whole_word: true
+  basis: '#16 split last letter; joined «الحق» occurs 79 more times; «مضمون الح ق فحق الملكية» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: لأن ه
+  replace: لأنه
+  whole_word: true
+  basis: '#16 split last letter; joined «لأنه» occurs elsewhere; «الالتزام لأن ه لا إلتزام» (audit 2026-12-03; 1
+    match(es) counted)'
+- find: فإذ ا
+  replace: فإذا
+  whole_word: true
+  basis: '#16 split last letter; joined «فإذا» occurs 5 more times; «القانون فإذ ا خرج الشخص» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: وقائ ع
+  replace: وقائع
+  whole_word: true
+  basis: '#16 split last letter; joined «وقائع» occurs elsewhere; «إلى وقائ ع مالية» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: من ه
+  replace: منه
+  whole_word: true
+  basis: '#16 split last letter; joined «منه» occurs 6 more times; «من صدرت من ه و تنقسم» (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: الحالا ت
+  replace: الحالات
+  whole_word: true
+  basis: '#16 split last letter; joined «الحالات» occurs elsewhere; «ملزمة. الحالا ت التي يجوز» (audit 2026-12-03;
+    1 match(es) counted)'
+- find: تنص ب
+  replace: تنصب
+  whole_word: true
+  basis: '#16 split last letter; joined «تنصب» occurs elsewhere; «وإنما تنص ب على واقعة» (audit 2026-12-03; 1 match(es)
+    counted)'

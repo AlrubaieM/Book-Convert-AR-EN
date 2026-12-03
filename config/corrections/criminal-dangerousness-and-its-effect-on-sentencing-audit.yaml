@@ -1,0 +1,39 @@
+# «الخطورة الإجرامية وأثرها في تقدير العقوبة» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 8a6b53d237d7f90b99f45a110be04a8db9119dd440fd3d140e70c6ac084cbddb
+source_file: الخطورة الإجرامية وأثرها في تقدير العقوبة.pdf
+glyphs:
+- font: mylotus
+  gid: 193
+  text: '6'
+  basis: Text layer maps mylotus gid 193 to a space (135 uses). Crops show the Arabic-Indic digit ٦ on p.11 («٦ـ
+    القدرة»), p.13 («٦ـ استعمل»), and on p.25 twice («ص٦١» and «٢٠١٦م»). The same gid in mylotus-Bold is already
+    mapped to '6' (41 uses, pp. 6, 16, 26, 36). Crops are in C:/Users/rubaie/AppData/Local/Temp/claude/s/132560168485/scratchpad/drafts/crim6/
+corrections:
+- page: 169
+  find: 'سورة الشمس: ﴿ ﴾'
+  replace: 'سورة الشمس: ﴿وَنَفْسٍ وَمَا سَوَّاهَا فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا قَدْ أَفْلَحَ مَن زَكَّاهَا
+    وَقَدْ خَابَ مَن دَسَّاهَا﴾'
+  transcribed: true
+  basis: Typed from the page image of p.169 (crop v0.png at 260 dpi), Ash-Shams 91:7-10. The verse is printed in
+    Quran font AQS595/AQS049, which the text layer leaves empty. The verse-end numbers ٧-١٠ are left out so they
+    cannot be read as footnote markers. (audit 2026-12-03; 1 match(es) counted)
+- page: 169
+  find: 'سورة البقرة: ﴿ ... ﴾'
+  replace: 'سورة البقرة: ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ
+    ...﴾'
+  transcribed: true
+  basis: Typed from the page image of p.169 (crop v0.png), Al-Baqarah 2:286 up to «ما اكتسبت». The page itself prints
+    «...» after it. Verse-end number ٢٨٦ left out. (audit 2026-12-03; 1 match(es) counted)
+- page: 169
+  find: 'سورة الكهف: ﴿ ﴾'
+  replace: 'سورة الكهف: ﴿وَقُلِ الْحَقُّ مِن رَّبِّكُمْ فَمَن شَاءَ فَلْيُؤْمِن وَمَن شَاءَ فَلْيَكْفُرْ إِنَّا
+    أَعْتَدْنَا لِلظَّالِمِينَ نَارًا أَحَاطَ بِهِمْ سُرَادِقُهَا وَإِن يَسْتَغِيثُوا يُغَاثُوا بِمَاءٍ كَالْمُهْلِ
+    يَشْوِي الْوُجُوهَ بِئْسَ الشَّرَابُ وَسَاءَتْ مُرْتَفَقًا﴾'
+  transcribed: true
+  basis: Typed from the page image of p.169 (crop v1.png), Al-Kahf 18:29, the full verse as printed. The verse is
+    in Quran font AQS297, which the text layer leaves empty. Verse-end number ٢٩ left out. (audit 2026-12-03; 1
+    match(es) counted)

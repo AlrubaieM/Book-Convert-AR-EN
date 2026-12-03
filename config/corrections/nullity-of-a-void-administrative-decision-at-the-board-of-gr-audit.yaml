@@ -1,0 +1,43 @@
+# «معيار القرار الإداري المنعدم في قضاء ديوان المظالم السعودي» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: b1ba239ea15c495e8bf74e5e59052d98f5ce19cb73e63e79c27ccd011a0cc73e
+source_file: انعدام مشروعية قرار اداري منعدم في ديوان المظالم السعودي.pdf
+glyphs:
+- font: mylotus
+  gid: 188
+  text: '1'
+  basis: 'Arabic-Indic digit ١ that the text layer maps to «(» (459 uses on 56 pages). The 220 dpi crops on pp.
+    6, 25, 44 and 53 all show ١ (footnote markers ⁽١⁾), and on p. 34 it is the ١ of «(م/١٥)» and «١٤٢٤». It also
+    fits the font''s own digit run: gid 187=''0'', 190=''3'' ... 196=''9''. PyMuPDF get_text reads it as ''1'' on
+    p. 34.'
+- font: mylotus
+  gid: 189
+  text: '2'
+  basis: Arabic-Indic digit ٢ that the text layer maps to «(» (309 uses on 54 pages). Crops on pp. 6, 26 and 46
+    show the footnote marker ⁽٢⁾, and p. 55 shows the ٢ of the date ٢٠١٨/١٢/٢١م. It sits between gid 188='1' and
+    gid 190='3' in the digit run, and get_text reads it as '2' on p. 34 (١٤٢٤).
+- font: mylotus
+  gid: 7
+  text: )
+  basis: 'The closing bracket glyph: the left, logically last glyph of every bracket pair in this RTL text. The
+    same gid is mapped '')'' 153 times and ''('' 158 times, the wrong 158 being the footnote markers, so «(١)» comes
+    out «(((». Crops on pp. 6, 15 and 52 show it closing the markers ⁽١⁾/⁽٢⁾, and on p. 34 it closes «(م/١٥)», where
+    get_text reads it as '')''. The mylotus-Bold subset maps the same gid 7 to '')'' and gid 8 to ''(''. Gid 8 (the
+    opening bracket) is already always ''('' and needs no entry. Together with gids 188/189 this turns «(((» into
+    (1)/(2) and «(م/5()» into (م/15).'
+- font: mylotus
+  gid: 77
+  text: لي
+  basis: 'Final ل+ي ligature that the text layer gives only «ي» (18 uses = يي 13 + شكي, الفعي, الداخي, الزحيي, التحليي
+    1 each, finding #34). Crops show «لي» in «التحليلي» (p. 4), «شكلي» (p. 13) and «يلي» (pp. 24, 37). The same
+    gid is «لي» in the mylotus subset of the Good-Faith book.'
+- font: mylotus
+  gid: 71
+  text: تر
+  basis: 'Medial ت+ر ligature that the text layer gives only «ر» (31 uses on 20 pages; findings #35-#39: يشرط, الرقية,
+    يرتب, المرتبة, افراض, المشركة, الربية ...). Crops show «تر» in «يشترط» (p. 2), «للاشتراطات» (p. 21), «المترتبة»
+    (p. 36) and «افتراض» (p. 50). Because the fix works per glyph, it also settles the ambiguous real-word cases
+    (يرتب/المرتبة/الرقية) correctly, touching only the places where this ligature is drawn.'

@@ -1,0 +1,207 @@
+# «خرائط مصادر الالتزام القانونية» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 1e577ef190c6af6992c18a2f47cc6fa99ec65b83a9a0b744a9d0cd590065a34e
+source_file: خرائط مصادر الالتزام القانونية.pdf
+corrections:
+- find: يكو
+  replace: يكون
+  whole_word: true
+  basis: '#43: final ن cut off (it sits on a separate line or cell). «يكو» is not a word, and all 30 contexts read
+    «يكون» (e.g. «وقد يكو التدخل»). Pages 16, 17, 19, 22, 32; the p.17 image shows «يكون». (audit 2026-12-03; 30
+    match(es) counted)'
+- find: ويكو
+  replace: ويكون
+  whole_word: true
+  basis: '#43: final ن cut off; «ويكو الانتقال», «ويكو إكمال العقد». Pages 18, 32. (audit 2026-12-03; 2 match(es)
+    counted)'
+- find: فيكو
+  replace: فيكون
+  whole_word: true
+  basis: '#43: final ن cut off; «فيكو للخلف مصلحة». The p.16 image shows «فيكون للخلف». (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: نكو
+  replace: نكون
+  whole_word: true
+  basis: '#43: final ن cut off; «فهنا نكو بصدد إيجاب». The p.8 image shows «نكون بصدد». Pages 4, 8. (audit 2026-12-03;
+    2 match(es) counted)'
+- find: لكو
+  replace: لكون
+  whole_word: true
+  basis: '#43: final ن cut off; «إما لكو طبيعة الحق», «أو لكو». The p.16 image shows «لكون». (audit 2026-12-03;
+    2 match(es) counted)'
+- find: يكونن
+  replace: يكون
+  whole_word: true
+  basis: '#43: a stray ن was attached a second time («الإرادة يكونن باتجاهها», «أن يكونن العمل», «أن يكونن الدفاع»).
+    The p.7 image shows «يكون باتجاهها» and p.25 shows «أن يكون الدفاع». Pages 7, 12, 25. (audit 2026-12-03; 3 match(es)
+    counted)'
+- find: القانو
+  replace: القانون
+  whole_word: true
+  basis: '#44: final ن cut off. «القانو» is not a word, and every context reads «القانون» (headings, TOC and body;
+    e.g. «يكفل القانو حمايته»). Pages 2-5, 8, 10, 13, 14, 19, 21, 24, 33. The p.16 image shows «القانون». (audit
+    2026-12-03; 26 match(es) counted)'
+- find: دو
+  replace: دون
+  whole_word: true
+  basis: '#45: final ن cut off. All 22 contexts read «دون» (e.g. «دو تحديد ثمنه», «دو أن يكون ملزمًا»). The p.8
+    image shows «دون تحديد ثمنه» and «دون أن يكون ملزمًا». (audit 2026-12-03; 22 match(es) counted)'
+- find: بدو
+  replace: بدون
+  whole_word: true
+  basis: '#45: final ن cut off; «يكون التمليك بدو مقابل», p.6. (audit 2026-12-03; 1 match(es) counted)'
+- find: تكو
+  replace: تكون
+  whole_word: true
+  basis: '#47: final ن cut off. All 16 contexts read «تكون» (e.g. «شرط أن تكو واضحة»). The p.7 image shows «تكون
+    واضحة» and p.25 shows «تكون طاعة». (audit 2026-12-03; 16 match(es) counted)'
+- find: السكونت
+  replace: السكوت
+  whole_word: true
+  basis: '#49: a detached ن was inserted into «السكوت», in a heading, body text and the TOC. The p.7 image shows
+    «السكوت» in every place. (audit 2026-12-03; 8 match(es) counted)'
+- find: المثر
+  replace: المثرى
+  whole_word: true
+  basis: '#50: final ى cut off; «ذمة المثر», «بفعل المثر». The p.32 image shows «المثرى». Pages 3, 32. 21 correct
+    «المثرى» remain. (audit 2026-12-03; 6 match(es) counted)'
+- find: ديو
+  replace: ديون
+  whole_word: true
+  basis: '#50: final ن cut off; «إنقاص ديو المثر». The p.32 image shows «إنقاص ديون المثرى». (audit 2026-12-03;
+    1 match(es) counted)'
+- find: مستو
+  replace: مستوى
+  whole_word: true
+  basis: '#50: final ى cut off, in a heading and the TOC: «مستو الإيجاب». The p.8 image shows «مستوى الإيجاب». (audit
+    2026-12-03; 2 match(es) counted)'
+- find: ينطو
+  replace: ينطوي
+  whole_word: true
+  basis: '#50: final ي cut off; «أي ينطو على نية قاطعة». The p.8 image shows «ينطوي». Pages 8, 18. (audit 2026-12-03;
+    2 match(es) counted)'
+- find: معنو
+  replace: معنوي
+  whole_word: true
+  basis: '#50: final ي cut off; «عمل معنو كتعهد», «وعنصر معنو يتمثل». Pages 2, 24. (audit 2026-12-03; 2 match(es)
+    counted)'
+- find: المعنو
+  replace: المعنوي
+  whole_word: true
+  basis: '#50: final ي cut off; «الإثراء المعنو: كالإثراء الأدبي». The p.32 image shows «الإثراء المعنوي». (audit
+    2026-12-03; 1 match(es) counted)'
+- find: الحقو
+  replace: الحقوق
+  whole_word: true
+  basis: '#51: final ق cut off (it sits on a separate line as «ق»); «لاكتساب الحقو», «إلا الحقو المكملة». Pages
+    10, 16. (audit 2026-12-03; 4 match(es) counted)'
+- find: حقو
+  replace: حقوق
+  whole_word: true
+  basis: '#51: final ق cut off; «باحترام حقو الآخرين», p.24. (audit 2026-12-03; 1 match(es) counted)'
+- find: بحقو
+  replace: بحقوق
+  whole_word: true
+  basis: '#51: final ق cut off; «المساس بحقو الآخرين», p.24. (audit 2026-12-03; 1 match(es) counted)'
+- find: يقتر
+  replace: يقترن
+  whole_word: true
+  basis: '#52: final ن cut off; «أن يقتر الإيجاب بقبول», «تعبيرًا يقتر به». The p.8 image shows «يقترن». Pages 8,
+    9. (audit 2026-12-03; 4 match(es) counted)'
+- find: مقتر
+  replace: مقترن
+  whole_word: true
+  basis: '#52: final ن cut off; «كما أنه مقتر بجزاء», in a heading and the TOC, p.2. (audit 2026-12-03; 2 match(es)
+    counted)'
+- find: اقتر
+  replace: اقترن
+  whole_word: true
+  basis: '#52: final ن cut off; «ولو اقتر بما». The p.8 image shows «ولو اقترن بما». (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: قبو
+  replace: قبول
+  whole_word: true
+  basis: '#52: final ل cut off; «يصدر منه قبو الصفقة», «قبو الغير». The p.17 image shows «قبول الصفقة» and «قبول
+    الغير». (audit 2026-12-03; 2 match(es) counted)'
+- find: القبو
+  replace: القبول
+  whole_word: true
+  basis: '#52: final ل cut off; «مذهب إعلان القبو», p.9. (audit 2026-12-03; 1 match(es) counted)'
+- find: بالقبو
+  replace: بالقبول
+  whole_word: true
+  basis: '#52: final ل cut off; «مذهب العلم بالقبو», p.9. (audit 2026-12-03; 1 match(es) counted)'
+- find: دخو
+  replace: دخول
+  whole_word: true
+  basis: '#52: final ل cut off; «دخو قيمة مالية». The p.32 image shows «دخول قيمة مالية». (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: مجنو
+  replace: مجنون
+  whole_word: true
+  basis: '#52: final ن cut off; «أو من مجنو أو في حالة», p.14. (audit 2026-12-03; 1 match(es) counted)'
+- find: المأذو
+  replace: المأذون
+  whole_word: true
+  basis: '#52: final ن cut off; «الحجر على الصبي المأذو», p.6. (audit 2026-12-03; 1 match(es) counted)'
+- find: الحصو
+  replace: الحصول
+  whole_word: true
+  basis: '#52: final ل cut off; «الحصو على مقابل», «طريق الحصو». The p.17 image shows «الحصول». (audit 2026-12-03;
+    2 match(es) counted)'
+- find: المشتر
+  replace: المشتري
+  whole_word: true
+  basis: '#42: final ي cut off; «ينتقل إلى المشتر حق البائع». The p.16 image shows «المشتري». (audit 2026-12-03;
+    2 match(es) counted)'
+- find: دعو
+  replace: دعوى
+  whole_word: true
+  basis: '#42: final ى cut off; «إلى المشتر دعو الضمان». The p.16 image shows «المشتري دعوى الضمان». (audit 2026-12-03;
+    1 match(es) counted)'
+- find: يتناو
+  replace: يتناول
+  whole_word: true
+  basis: '#42: final ل cut off; «لا يتناو الحق». The p.16 image shows «لا يتناول الحق». (audit 2026-12-03; 1 match(es)
+    counted)'
+- find: مضمو
+  replace: مضمون
+  whole_word: true
+  basis: '#42: final ن cut off; «لتحديد مضمو الالتزامات», p.24. (audit 2026-12-03; 1 match(es) counted)'
+- find: بمرو
+  replace: بمرور
+  whole_word: true
+  basis: '#42: final ر cut off; «التعويض بمرو». The p.32 image shows «بمرور». (audit 2026-12-03; 1 match(es) counted)'
+- find: جمهو
+  replace: جمهور
+  whole_word: true
+  basis: '#42: final ر cut off; «فذهب جمهو الفقهاء», p.22. (audit 2026-12-03; 1 match(es) counted)'
+- find: ويتحق
+  replace: ويتحقق
+  whole_word: true
+  basis: '#42: final ق cut off; «يتركب منه ويتحق به», p.6. (audit 2026-12-03; 1 match(es) counted)'
+- find: الأو
+  replace: الأول
+  whole_word: true
+  basis: '#42: final ل cut off; «يشترط الأو على الثاني». The p.17 image shows «يشترط الأول على الثاني». (audit 2026-12-03;
+    1 match(es) counted)'
+- find: طر
+  replace: طرق
+  whole_word: true
+  basis: '#49 note: final ق cut off; «بعدة طر منها» (heading and TOC), «استعمال طر», «بكافة طر الإثبات». The p.7
+    image shows «بعدة طرق منها» and p.25 shows «بكافة طرق الإثبات». Pages 7, 10, 25. (audit 2026-12-03; 4 match(es)
+    counted)'
+- find: ير
+  replace: يرى
+  whole_word: true
+  basis: '#42: final ى cut off; «ير أنصار المذهب», p.9. (audit 2026-12-03; 1 match(es) counted)'
+- find: ارً(?![\wؐ-ًؚ-ٰٟۖ-ۭ])
+  replace: رًا
+  regex: true
+  basis: '#46: word-final «رًا» is stored as «ارً» (جبارً→جبرًا, ضرارً→ضررًا, دوارً→دورًا, اعتباارً→اعتبارًا, استقراارً→استقرارًا,
+    مذكوارً→مذكورًا). All 30 word-final matches are this error. The 7 correct «…رًا» words (اعتبارًا, آثارًا, عقارًا,
+    ضارًا, استقرارًا) do not match. The p.8 image shows مظهرًا and تعبيرًا; p.25 shows ضررًا, صادرًا and قاصرًا.
+    (audit 2026-12-03; 30 match(es) counted)'

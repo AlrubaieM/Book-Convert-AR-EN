@@ -1,0 +1,40 @@
+# «القرائن النظامية في نظام المعاملات المدنية» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: 1012358e0122a4b72c154e252f088c74a46e1cbda154ab2423913c70fc27f82b
+source_file: ‎القرائن_النظامية_في_نظام_المعاملات_المدنية_.pdf
+glyphs:
+- font: mylotus-Bold
+  gid: 176
+  text: لا
+  basis: The joined lam-alef ligature in the bold heading/bibliography font is mapped only to «ا» (11 uses). Crops
+    at 220 dpi on pp. 5 (المعاملات), 23 (الإسلامي), 24 (الاصطلاح), 77 (العلاقة), 78 (والعلاقة) and 118 (علا) all
+    show the ligature لا. The other uses are on pp. 23, 142-145 (الاصطلاح, المعاملات). This one entry fixes الاصطاح,
+    الإسامي, العاقة/والعاقة and المعامات, plus the heading «ما عا الأرض» (MD line 1893 and TOC line 125, page 118),
+    which the audit missed. It also fixes the generated TOC entries.
+corrections:
+- page: 22
+  find: ﴾
+  replace: سبحان الذي سخر لنا هذا وما كنا له مقرنين (13)﴾
+  transcribed: true
+  basis: Az-Zukhruf 43:13, printed in the AQS490 Quran font, was dropped, leaving «﴿ ﴾». Read from the page-22 image
+    at 300 dpi; the page shows «سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ / مُقۡرِنِينَ ١٣». Letters
+    only, verse number in Western digits, as in the judicial-protection precedent. «﴾» occurs once on page 22. (audit
+    2026-12-03; 1 match(es) counted)
+- page: 58
+  find: ﴾
+  replace: واستبقا الباب وقدت قميصه من دبر وألفيا سيدها لدى الباب قالت ما جزاء من أراد بأهلك سوءا إلا أن يسجن أو
+    عذاب أليم (25) قال هي راودتني عن نفسي وشهد شاهد من أهلها إن كان قميصه قد من قبل فصدقت وهو من الكاذبين (26) وإن
+    كان قميصه قد من دبر فكذبت وهو من الصادقين (27) فلما رأى قميصه قد من دبر قال إنه من كيدكن إن كيدكن عظيم (28)﴾
+  transcribed: true
+  basis: Yusuf 12:25-28 (six printed lines in the AQS238 Quran font) was dropped, leaving «﴿ ﴾ .». Read word by
+    word from the page-58 image at 300 dpi. Letters only, in standard spelling (the Uthmani «لدا» and «رءا» are
+    written «لدى» and «رأى»), with verse numbers 25-28 in Western digits. «﴾» occurs once on page 58. (audit 2026-12-03;
+    1 match(es) counted)
+- page: 58
+  find: '[يوسف: 28-25]'
+  replace: '[يوسف: 25-28]'
+  basis: 'The page-58 image shows «[يوسف: ٢٥-٢٨]», which is verses 25 to 28. The converter left the range in right-to-left
+    order. Found once in the book. (audit 2026-12-03; 1 match(es) counted)'

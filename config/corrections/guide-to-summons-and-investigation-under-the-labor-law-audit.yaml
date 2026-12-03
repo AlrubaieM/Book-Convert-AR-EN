@@ -1,0 +1,32 @@
+# «دليل الاستدعاء والتحقيق في نظام العمل» — entries from the 2026-12-03 vault audit.
+# Each glyph reading was checked on page-image crops of at least 3 pages; each text correction was
+# counted on the converted Markdown and is a non-word fix (whole_word) or a verified pattern (regex).
+# Quran verses (transcribed: true) were typed from the page images.
+
+source_sha256: ae502e174c904f03b6ceaed78a90514398740e5f852454412eaef09fc72a527f
+source_file: دليل الاستدعاء والتحقيق في نظام العمل.pdf
+corrections:
+- find: (?:^|\s+)[معجبالدوسري](?:\s+[معجبالدوسري])*$
+  replace: ''
+  regex: true
+  basis: '#60: the vertical side watermark «معجب الدوسري» (seen on the p. 11/12 page images) was read as the single
+    letters م ع ج ب ا ل د و س ر ي. On pp. 2–14 these sit at the end of body lines («أو التي أسهم م ع ج», «بالعمل
+    أو ب», «لحضور جلسة ر ي») or form lines of their own. The pattern removes only a run of lone letters from that
+    set at the end of a line, or a whole line made of them; the emptied lines are dropped. All 126 hits were listed
+    and checked against the watermark order on each page. The book has no other line that ends in a lone Arabic
+    letter. A mid-line «و حال» (p. 7) is not touched. (audit 2026-12-03; 126 match(es) counted)'
+- page: 12
+  find: ^[معجبالدوسري](?:\s+[معجبالدوسري])*\s+|\s+[معجبالدوسري](?:\s+[معجبالدوسري])*(?=\s)
+  replace: ''
+  regex: true
+  basis: '#60, p. 12: on this page the two-column bilingual closing paragraph is merged into one line, and the watermark
+    runs are inside it: «حال عدم م ع the company», «papers or ج صحة», «are ب ا ل dealt», «of د الحالات», «المختصة.
+    و the competent». It must come after the end-of-line entry, which already removes the final «س ر ي». The p.
+    12 page image confirms that none of these letters is text. On p. 12 they are the only standalone Arabic letters.
+    (audit 2026-12-03; 5 match(es) counted)'
+- page: 11
+  find: ^[do]$
+  replace: ''
+  regex: true
+  basis: '#60, p. 11: the Latin part of the same side watermark («@Mojebd», visible on the p. 11 page image) left
+    two one-letter lines, «d» and «o», before «Invitation letter». (audit 2026-12-03; 2 match(es) counted)'
