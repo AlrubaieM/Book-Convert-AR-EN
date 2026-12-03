@@ -1,17 +1,20 @@
 # Arabic books to citable Markdown + structure.json
 
 **Start here: [HOW-TO-USE.md](HOW-TO-USE.md).** Run the numbered uv scripts in `steps/` in order
-(`uv run steps/0-run-all.py` runs steps 1-4 and writes `output/RUN-REPORT.md`):
+(`uv run steps/0-run-all.py` runs steps 1-4 and 7 and writes `work/support/RUN-REPORT.md`).
+`output/` becomes a clean vault any AI can search, read and cite: see `output/AI-INSTRUCTIONS.md`
+and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 
 | # | Script | Does |
 |---|---|---|
-| 0 | `steps/0-run-all.py` | 1 → 2 → 3 → 4 + report |
+| 0 | `steps/0-run-all.py` | 1 → 2 → 3 → 4 → 7 + report |
 | 1 | `steps/1-check-tools.py` | check Tesseract (Arabic models) and Pandoc |
 | 2 | `steps/2-convert-books.py` | convert new or changed books in `input/` |
 | 3 | `steps/3-validate-books.py` | validate bundles, list pages to look at |
 | 4 | `steps/4-draft-fixes.py` | draft fixes for PDF books |
 | 5 | `steps/5-check-corrections.py` | check edited correction files |
-| 6 | `steps/6-apply-corrections.py` | apply corrections: 5 → 2 → 3 → 4 + report |
+| 6 | `steps/6-apply-corrections.py` | apply corrections: 5 → 2 → 3 → 4 → 7 + report |
+| 7 | `steps/7-build-vault.py` | clean vault: support files out; `vault.py`, `AI-INSTRUCTIONS.md`, `VAULT-GUIDE.pdf`, `chunks.jsonl` in |
 
 The sections below describe the tools these steps run.
 
@@ -31,8 +34,14 @@ Each book becomes `output/<English title>/` with:
 |---|---|
 | `<title>.md` | The book's own words, in reading order: headings, paragraphs, footnotes (`[^id]`), tables. Every PDF page starts with `<a id="page-N" data-pdf-page="N" data-printed-page="…">`. Text read by OCR sits between `⟦OCR⟧` and `⟦/OCR⟧`; `⟦?⟧` marks ink that could not be read. |
 | `structure.json` | The index (schema v3, `schema/structure-v3.schema.json`): pages (printed page number, text source, OCR agreement, status), sections, paragraph blocks with SHA-256, footnotes, tables, glyph repairs, removed page furniture, quality summary. Every entry gives its exact Markdown line range. |
-| `_support/review.json` | What a person should check: pages with status `review` or `ocr`, open structure findings. |
-| `_support/pages/` | Page images of those pages. |
+
+Support files go outside the output folder, to `work/support/<English title>/` (for another output
+folder `X`: `X-support/<English title>/`):
+
+| File | What it is |
+|---|---|
+| `review.json` | What a person should check: pages with status `review` or `ocr`, open structure findings. |
+| `pages/` | Page images of those pages. |
 
 `convert-all` also writes `catalog.json`, which lists every bundle and marks bundles whose
 source file is no longer in the input folder as `stale-or-orphan`.
@@ -61,8 +70,9 @@ How an AI should cite: find the passage through `structure.json` (section → bl
 5. Finds headings, footnotes, running headers/footers, page numbers and printed folios
    with the v17 structure scanner.
 
-Options: `--ocr auto|all|none` (auto: every page up to 120 pages, otherwise 40 sampled
-pages plus problem pages), `--reader auto|primary|second`, `--title-ar`, `--author`,
+Options: `--ocr auto|all|sample|none` (auto/all: every page is checked against OCR, cached in
+`work/cache/ocr-words`; sample: every page up to 120 pages, otherwise 40 sampled pages plus
+problem pages, for quick drafts), `--reader auto|primary|second`, `--title-ar`, `--author`,
 `--page-images review|all|none`, `--force` (replace an existing bundle),
 `--heading-pattern` (DOCX only). `validate BUNDLE` checks a bundle; `catalog OUTPUT_DIR`
 rebuilds the catalogue. English titles for files in `input/` are in `config/titles.yaml`.
@@ -80,7 +90,7 @@ uv run scripts/fix-pdf.py 'C:\Books\كتاب.pdf' --title-en 'My Book'
 ```
 
 It converts the book, finds or creates its correction file in `config/corrections/`, writes
-draft text, heading and paragraph fixes to `output\My Book\_support\`, and lists the pages to look at.
+draft text, heading and paragraph fixes to `work\support\My Book\`, and lists the pages to look at.
 Check the drafts against the page images, copy the right entries into the correction file, and
 run the same command again to rebuild with them. The steps it runs are also available one by
 one in `scripts/correct.py`:
@@ -114,17 +124,21 @@ uv run scripts/correct.py check 'config\corrections\my-book.yaml' --pdf 'C:\Book
 uv run scripts/correct.py rebuild 'output\My Book'
 ```
 
-- `init` creates the correction file; `suggest`, `headings` and `paragraphs` write drafts to the bundle's
-  `_support/` (entries marked `review: true`); copy the checked entries into the correction file.
+- `init` creates the correction file; `suggest`, `headings` and `paragraphs` write drafts to the book's
+  support folder `work/support/<title>/` (entries marked `review: true`); copy the checked entries into the correction file.
 - The file holds `corrections` (`page`, `find`, `replace`; `transcribed: true` marks a
   replacement read from the page image, e.g. a verse in a Quranic glyph font), `headings`
   (`page`, `text` = the start of the line, `role: body | heading`, optional `level: 2-6`), `paragraphs` (`page`, `text` = the start of the line, `action: break`
   when a new paragraph starts there or `join` when the line runs on from the one above; the
   draft lists lines where spacing and punctuation disagree), `supplied` (text that is only drawn,
   transcribed from the page image: `page`, `lines`, `basis`, and `replace_page: true` or
-  `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `title_ar`
-  and `authors`. Examples: `config/corrections/types-of-administrative-decisions.yaml`,
-  `config/corrections/judicial-protection.yaml`.
+  `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `glyphs`
+  (`font` without its subset tag, `gid`, `text`, `basis`: the reading of one font glyph that the
+  text layer maps wrongly or not at all, such as a ligature given only its last letter or an
+  unmapped shadda+tanween mark; checked on marked page crops; given to the PDF reader and applied
+  to every occurrence), `title_ar` and `authors`. Examples:
+  `config/corrections/types-of-administrative-decisions.yaml`, `config/corrections/judicial-protection.yaml`,
+  `config/corrections/effect-of-breach-of-good-faith-in-the-contract-negotiation.yaml` (glyphs).
 - `rebuild` finds the source PDF by its SHA-256 (in `input/`, or `--input DIR`) and converts it
   again into the same bundle. Everything applied is listed in `structure.json → repairs`.
 
@@ -152,12 +166,12 @@ title. UV installs the declared Python dependencies on the first run.
 uv run scripts/convert.py 'C:\Books\my-book.pdf' --title-en 'My Book' --legacy
 ```
 
-The legacy converter creates `output/My Book/` in the project folder, with `My Book.md` and `structure.json`
-at the top level. Give these two files to the AI for reading and citation.
-`_support\` holds the original PDF copy, page images, and `review.json` for
+The legacy converter creates `work/legacy/My Book/` in the project folder, with `My Book.md` and `structure.json`
+at the top level. `_support\` holds the original PDF copy, page images, and `review.json` for
 manual verification. The index records each page's text review status.
 Use `--output` to choose a different new folder. The converter refuses an
-existing output directory. If the PDF already has an English filename, the
+existing output directory, and any folder inside `output/`: that folder is the AI vault and holds
+only route C bundles (no `_support` folders). If the PDF already has an English filename, the
 converter uses that filename as the title when you omit `--title-en`.
 
 The two native readers work without Tesseract. For image-only and mixed pages,
@@ -176,7 +190,7 @@ against its page images:
 ```powershell
 $pdf = Get-ChildItem -LiteralPath samples -Filter '*.pdf' |
     Where-Object Name -Like 'أسس الملازمة القضائية*'
-uv run scripts/convert.py $pdf.FullName --output 'output/judicial-rerun' `
+uv run scripts/convert.py $pdf.FullName --output 'work/legacy/judicial-rerun' `
     --title-en 'Foundations of Judicial Apprenticeship in Criminal Courts' `
     --review 'samples/judicial-apprenticeship-review.yaml'
 ```
@@ -200,13 +214,13 @@ current hash before using line ranges after manual edits.
 To keep an automatic bundle as evidence and apply a separate page review, run:
 
 ```powershell
-uv run scripts/apply-review.py 'output/My Book' --review 'C:\Books\review.yaml'
+uv run scripts/apply-review.py 'work/legacy/My Book' --review 'C:\Books\review.yaml'
 ```
 
 This review format binds both `source_sha256` and `markdown_sha256` to the draft.
 Under `pages`, provide full reviewed Markdown by 1-based PDF page number. An
 empty string records a page checked as visually blank. The output goes to a new
-folder (by default `output/My Book-reviewed/`), keeps the draft Markdown and machine review under `_support`, and
+folder outside `output/` (by default `work/legacy/My Book-reviewed/`), keeps the draft Markdown and machine review under `_support`, and
 rebuilds the navigation index. The Civil Transactions commentary sample includes
 an example review at `samples/civil-transactions-commentary-review.yaml`.
 

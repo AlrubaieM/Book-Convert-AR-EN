@@ -13,6 +13,9 @@ conversion, after all automatic repairs. It can hold:
   headings      role body (not a heading) or role heading (+ level 2-6) for a line
   paragraphs    action break (a new paragraph starts at a line) or join (the line goes on the paragraph above)
   supplied      lines transcribed from the page image for text that is only drawn (marked ⟦TRANSCRIBED⟧)
+  glyphs        {font, gid, text, basis}: the reading of one font glyph the text layer maps wrongly or
+                not at all (a ligature given only its last letter, an unmapped mark), checked on the
+                page images; font without its subset tag, gid as structure.json repairs show it
   title_ar, authors
 
 Typical session (check every drafted entry against the page image before keeping it):
@@ -47,6 +50,9 @@ import re
 import sys
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bundle import support_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LETTER = "ء-غف-ي"
@@ -177,12 +183,12 @@ def paragraphs(bundle: Path) -> dict:
     """Draft paragraph overrides: «break» where a paragraph probably starts inside a block, «join» where
     a block probably goes on from the one above.
 
-    Signals: the converter's own boundary doubts (_support/review.json paragraph_candidates: a full
+    Signals: the converter's own boundary doubts (the support folder's review.json paragraph_candidates: a full
     line ending a sentence that was joined; a break after a short line with no sentence end), and
     two paragraphs in a row where the first stops mid-sentence.
     """
     data = json.loads((bundle / "structure.json").read_text(encoding="utf-8"))
-    review_path = bundle / "_support" / "review.json"
+    review_path = support_dir(bundle) / "review.json"
     review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
     md_path = bundle / data["markdown"]["file"]
     lines = md_path.read_text(encoding="utf-8").split("\n") if md_path.is_file() else []
@@ -295,6 +301,10 @@ def check(path: Path, pdf: Path) -> list[str]:
     for n, item in enumerate(data.get("supplied") or [], 1):
         if not isinstance(item, dict) or not item.get("page") or not isinstance(item.get("lines"), list) or not item.get("basis"):
             problems.append(f"supplied {n}: needs page, lines (a list) and basis")
+    for n, item in enumerate(data.get("glyphs") or [], 1):
+        if (not isinstance(item, dict) or not item.get("font") or not isinstance(item.get("gid"), int)
+                or not item.get("text") or not item.get("basis")):
+            problems.append(f"glyph {n}: needs font, gid (a number), text and basis")
     return problems
 
 
@@ -304,13 +314,13 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     s = sub.add_parser("suggest")
     s.add_argument("bundle", type=Path)
-    s.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/corrections-draft.yaml)")
+    s.add_argument("-o", "--output", type=Path, help="draft YAML (default: the bundle's support folder, corrections-draft.yaml)")
     h = sub.add_parser("headings")
     h.add_argument("bundle", type=Path)
-    h.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/headings-draft.yaml)")
+    h.add_argument("-o", "--output", type=Path, help="draft YAML (default: the bundle's support folder, headings-draft.yaml)")
     g = sub.add_parser("paragraphs")
     g.add_argument("bundle", type=Path)
-    g.add_argument("-o", "--output", type=Path, help="draft YAML (default: <bundle>/_support/paragraphs-draft.yaml)")
+    g.add_argument("-o", "--output", type=Path, help="draft YAML (default: the bundle's support folder, paragraphs-draft.yaml)")
     i = sub.add_parser("init")
     i.add_argument("bundle", type=Path)
     i.add_argument("--folder", type=Path, default=ROOT / "config" / "corrections")
@@ -328,7 +338,8 @@ def main(argv=None) -> int:
     if args.command in drafters:
         function, key, label = drafters[args.command]
         draft = function(args.bundle)
-        out = args.output or args.bundle / "_support" / f"{key}-draft.yaml"
+        out = args.output or support_dir(args.bundle) / f"{key}-draft.yaml"
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(yaml.safe_dump(draft, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8",
                        newline="\n")
         print(f"{len(draft[key])} candidate {label} → {out}")

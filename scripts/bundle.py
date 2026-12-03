@@ -43,6 +43,24 @@ def converter_info(tools: dict | None = None) -> dict:
     return {**CONVERTER, "code_sha256": code_sha256(), "tools": tools or {}}
 
 
+def support_root(out_dir: Path) -> Path:
+    """Where support files live (page images, drafts, review data, step state, run report): outside
+    the output folder, so the output folder holds only what an AI reads and cites.
+
+    <project>/output → <project>/work/support; any other output folder X → its sibling X-support.
+    """
+    out_dir = Path(out_dir).resolve()
+    if out_dir == (ROOT / "output").resolve():
+        return ROOT / "work" / "support"
+    return out_dir.parent / f"{out_dir.name}-support"
+
+
+def support_dir(bundle_path: Path) -> Path:
+    """A bundle's own support folder: <support root>/<bundle folder name>."""
+    bundle_path = Path(bundle_path).resolve()
+    return support_root(bundle_path.parent) / bundle_path.name
+
+
 def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
@@ -50,7 +68,11 @@ def write_json(path: Path, data) -> None:
 def write_bundle(destination: Path, markdown_name: str, markdown: str, structure: dict, *,
                  review: dict | None = None, support: dict[str, Path | bytes] | None = None,
                  force: bool = False) -> Path:
-    """Write the bundle atomically: stage in a sibling folder, then swap it in."""
+    """Write the bundle atomically: stage in a sibling folder, then swap it in.
+
+    The bundle folder gets only the Markdown and structure.json. The review data and support files go
+    to support_dir(destination), outside the output folder, and replace that folder's old contents.
+    """
     destination = destination.absolute()
     if destination.exists():
         if not force:
@@ -64,15 +86,20 @@ def write_bundle(destination: Path, markdown_name: str, markdown: str, structure
     structure["markdown"] = {"file": markdown_name, "sha256": sha256(raw).hexdigest(),
                              "bytes": len(raw), "lines": markdown.count("\n"), "line_endings": "LF",
                              "encoding": "UTF-8"}
-    with tempfile.TemporaryDirectory(prefix=".bundle-", dir=destination.parent) as temp:
+    support_target = support_dir(destination)
+    support_target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".bundle-", dir=destination.parent) as temp, \
+            tempfile.TemporaryDirectory(prefix=".support-", dir=support_target.parent) as support_temp:
         staging = Path(temp) / "bundle"
-        (staging / "_support").mkdir(parents=True)
+        staging.mkdir(parents=True)
         (staging / markdown_name).write_bytes(raw)
         write_json(staging / "structure.json", structure)
+        support_staging = Path(support_temp) / "support"
+        support_staging.mkdir()
         if review is not None:
-            write_json(staging / "_support" / "review.json", review)
+            write_json(support_staging / "review.json", review)
         for name, content in (support or {}).items():
-            target = staging / "_support" / name
+            target = support_staging / name
             target.parent.mkdir(parents=True, exist_ok=True)
             if isinstance(content, Path):
                 shutil.copyfile(content, target)
@@ -81,6 +108,19 @@ def write_bundle(destination: Path, markdown_name: str, markdown: str, structure
         errors = validate_bundle(staging)
         if errors:
             raise ValueError("Bundle failed validation:\n  " + "\n  ".join(errors[:20]))
+        # Swap the support folder first: if one of its files is open (Windows refuses to move it),
+        # nothing has changed yet and the book stays as it was, still marked as needing conversion.
+        old_support = None
+        try:
+            if support_target.exists():  # the old support files belong to the bundle being replaced
+                old_support = Path(support_temp) / "previous"
+                support_target.rename(old_support)
+            support_staging.rename(support_target)
+        except OSError as exc:
+            if old_support is not None and not support_target.exists():
+                old_support.rename(support_target)
+            raise OSError(f"cannot replace the support folder {support_target} (close any file open in it, "
+                          f"then convert again): {exc}") from exc
         old = None
         if destination.exists():
             old = Path(temp) / "previous"
@@ -88,8 +128,11 @@ def write_bundle(destination: Path, markdown_name: str, markdown: str, structure
         try:
             staging.rename(destination)
         except OSError:
-            if old is not None:  # put the previous bundle back before the temporary folder is removed
+            if old is not None:  # put the previous bundle back before the temporary folders are removed
                 old.rename(destination)
+            shutil.rmtree(support_target, ignore_errors=True)
+            if old_support is not None:
+                old_support.rename(support_target)
             raise
     return destination
 

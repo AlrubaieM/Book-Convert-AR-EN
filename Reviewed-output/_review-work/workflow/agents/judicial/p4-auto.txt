@@ -1,8 +1,0 @@
-# page 4 lines 55..58 (1-based start, exclusive end)
-## RAW
-   55| <a id="pdf-page-4"></a>
-   56| 
-   57| ## صفحة PDF 4
-   58| 
-## PLAIN
-  1| ## صفحة PDF 4

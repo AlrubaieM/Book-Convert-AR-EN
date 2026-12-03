@@ -264,6 +264,7 @@ def _read_pdf(path: Path, decisions=None):
                     continue
                 chars = list(ltchars(page.layout))
                 gs = []
+                strikes = {}  # (font, gid, text, size) → glyphs drawn so far: finds a double strike at any distance
                 rendered_page = document[pn-1]
                 transform = coordinate_matrix(page,rendered_page)
                 traces = rendered_page.get_texttrace()
@@ -318,6 +319,13 @@ def _read_pdf(path: Path, decisions=None):
                         classification='unavailable-cmap'
                         if not any(i.get('font')==font and i.get('gid')==gid for i in issues):
                             issues.append({'kind':'glyph_mapping_requires_atlas_review','font':font,'font_identity':font_identity,'gid':gid,'page':pn,'text':raw,'basis':info['error']})
+                    # The embedded font's own cmap, where the ToUnicode map gives another Arabic letter or a
+                    # space (a broken Word export): a candidate reading only, adopted by glyphvote when the
+                    # book's OCR agrees (it never changes the text by itself).
+                    cmap_reading = fold(options[0]) if len(options) == 1 else ''
+                    font_reading = (cmap_reading if cmap_reading and fold(raw) != cmap_reading
+                                    and re.fullmatch('[ء-يـ،ﻻﻼﻵ-ﻺٱ-ۓ]+', cmap_reading)
+                                    else None)
                     if raw == ' ' and options and ' ' not in options:
                         candidate = fold(options[0])
                         text = candidate if candidate and all(ud.category(t) == 'Mn' for t in candidate) else ''
@@ -352,6 +360,8 @@ def _read_pdf(path: Path, decisions=None):
                          'joining_forms':[ud.name(v,'') for v in options]}
                     g['tag']=c.get('tag');g['mcid']=c.get('mcid')
                     g['font_identity']=font_identity
+                    if font_reading and fold(text) != font_reading and key not in decisions:
+                        g['font_reading']=font_reading
                     if text.strip():
                         match = trace_match
                         if match:
@@ -377,19 +387,23 @@ def _read_pdf(path: Path, decisions=None):
                                     hidden.append({'page':pn,'glyph':index,'text':raw,'font':font,'gid':gid,'bbox':list(rect),'basis':'text-only redaction unchanged at 300 DPI','different_bytes':0})
                                     hidden_glyphs.append({**g,'hidden':True})
                                     continue
-                    duplicate=next((h for h in gs[-80:] if raw!=' ' and h['font']==font and h['gid']==gid and h['text']==text and abs(h['size']-g['size'])<0.01 and abs(h['baseline']-g['baseline'])<0.1 and abs(h['x0']-g['x0']) < (abs(g['advance'])*.25 if abs(g['advance'])>.05 else .05)),None)
+                    # A fake-bold line is drawn twice; on long lines the second strike comes 80+ glyphs later,
+                    # so the search has no window (an overprint at the same baseline and x is never real text).
+                    strike_key=(font,gid,text,round(g['size'],2))
+                    duplicate=None if not (text.strip() or g.get('font_reading')) else next((h for h in strikes.get(strike_key,()) if abs(h['size']-g['size'])<0.01 and abs(h['baseline']-g['baseline'])<0.1 and abs(h['x0']-g['x0']) < (abs(g['advance'])*.25 if abs(g['advance'])>.05 else .05)),None)
                     if duplicate is not None:
                         duplicate['bold']=True;duplicate['bold_cue']='double-strike'
                         audit['duplicate_glyphs'] += 1
                         audit.setdefault('duplicate_locations',[]).append({'page':pn,'font':font,'gid':gid,'glyph':index,'text':text,'bbox':list(box),'size':g['size']})
                         continue
                     gs.append(g)
+                    strikes.setdefault(strike_key,[]).append(g)
                 rows = []
                 marks = []
                 for g in gs:
-                    if not g['text']:
-                        continue
-                    if all(ud.category(c) == 'Mn' for c in g['text']):
+                    if not g['text'] and not g.get('font_reading'):
+                        continue  # (a letter the ToUnicode map gave as a space stays, empty, for glyphvote)
+                    if g['text'] and all(ud.category(c) == 'Mn' for c in g['text']):
                         marks.append(g)
                         continue
                     compatible = [r for r in rows if abs(r['baseline']-g['baseline']) < max(.7, .06*g['size']) and .8 < r['size']/max(g['size'],.01) < 1.25]

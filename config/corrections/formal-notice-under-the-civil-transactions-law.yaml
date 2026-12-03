@@ -1,0 +1,21 @@
+# Corrections for «الإعذار في نظام المعاملات المدنية». Applied by scripts/book.py after every automatic
+# repair, only to the PDF with this SHA-256. Check every entry against the page image.
+
+source_sha256: 604e1a3a3779feaf6d6dd2fc33c6b5f993181ec9fd543194421cc1e8c1882853
+source_file: الإعذار في نظام المعاملات المدنية.pdf
+# title_ar: 
+# authors: []
+
+corrections: []   # {page, find, replace, basis}      draft: correct.py suggest
+headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
+paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
+supplied:         # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text
+  - page: 1
+    replace_page: true
+    lines:
+      - "شركة البابطين للمحاماة والإستشارات القانونية"
+      - "AL BABTAIN LAWYERS & LEGAL CONSULTANTS COMPANY"
+      - "الإعذار"
+      - "في نظام المعاملات المدنية"
+      - "26/06/1445هـ - 08/01/2024م"
+    basis: "cover: the firm logo is drawn artwork (OCR read it as noise); title and date typed from the page image; digits written as Western"

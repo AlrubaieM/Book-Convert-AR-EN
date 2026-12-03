@@ -100,9 +100,13 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
     """Everything a book's correction files (config/corrections/*.yaml) give for this exact source.
 
     Keys: corrections (find/replace), supplied (transcriptions of text that is only drawn, e.g. a
-    calligraphic title page), headings, paragraphs (break|join at a line), title_ar, authors. Files whose source_sha256 differs are ignored.
+    calligraphic title page), headings, paragraphs (break|join at a line), glyphs (the reading of one
+    font glyph that has no Unicode mapping, checked on the page images: {font, gid, text, basis}; given
+    to the PDF reader, so a mark is attached to its letter), title_ar, authors. Files whose
+    source_sha256 differs are ignored.
     """
-    result = {"corrections": [], "supplied": [], "headings": [], "paragraphs": [], "title_ar": None, "authors": []}
+    result = {"corrections": [], "supplied": [], "headings": [], "paragraphs": [], "glyphs": [], "title_ar": None,
+              "authors": []}
     for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
         if only and path.name != only:
             continue
@@ -122,6 +126,10 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
             if item.get("action") not in ("break", "join") or not item.get("page") or not item.get("text"):
                 raise ValueError(f"{path.name}: each paragraphs entry needs page, text and action break|join")
             result["paragraphs"].append({**item, "file": path.name})
+        for item in data.get("glyphs", []):
+            if not item.get("font") or not isinstance(item.get("gid"), int) or not item.get("text") or not item.get("basis"):
+                raise ValueError(f"{path.name}: each glyphs entry needs font, gid (a number), text and basis")
+            result["glyphs"].append({**item, "file": path.name})
         result["title_ar"] = data.get("title_ar") or result["title_ar"]
         result["authors"] += [a for a in data.get("authors", []) if a not in result["authors"]]
     return result

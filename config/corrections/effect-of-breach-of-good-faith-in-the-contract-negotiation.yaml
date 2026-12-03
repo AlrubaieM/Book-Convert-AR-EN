@@ -1,0 +1,18 @@
+# «أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد» (60 pages).
+# The mylotus fonts' ToUnicode map gives some two-letter ligature glyphs only their last letter
+# («الضرر» read «الرر», «الفرنسي» read «الفرني»). The common ones (لى، ير، ين، بر، تر) are learned
+# from the book's own OCR; these are too rare to pass the vote thresholds. Each reading was checked
+# on 4 marked page crops at 220 dpi (2026-12-03): gid 150 in «المضرور، الضرر، للضرر، المتضرر»
+# (pp. 9, 18, 21, 25); gid 162 in «الفرنسي» (pp. 14, 15, 31); gid 319 in «تقضي، تقتضي، يقضي»
+# (pp. 38, 40, 42); mylotus gid 77 in «التحليلي، علي، يلي، تكميلي»; mylotus-Bold gid 77 in
+# «العالمين، أجمعين، حسين، والقوانين» (pp. 54, 56, 60). Bound to this PDF: other mylotus subsets
+# renumber their glyphs.
+
+source_sha256: 5e2167c80a267e091648e1ffb5bd7e4172e8be97d8b5a1f0f205e5d5f2f99c0c
+source_file: أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد.pdf
+glyphs:
+  - {font: mylotus, gid: 150, text: "ضر", basis: "ligature ض+ر, mapped to ر; 4 page crops"}
+  - {font: mylotus, gid: 162, text: "سي", basis: "ligature س+ي, mapped to ي; 4 page crops"}
+  - {font: mylotus, gid: 319, text: "ضي", basis: "ligature ض+ي, mapped to ي; 4 page crops"}
+  - {font: mylotus, gid: 77, text: "لي", basis: "ligature ل+ي, mapped to ي; 4 page crops"}
+  - {font: mylotus-Bold, gid: 77, text: "ين", basis: "ligature ي+ن, mapped to ن; 4 page crops"}

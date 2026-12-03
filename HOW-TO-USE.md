@@ -5,7 +5,11 @@ This project turns Arabic books (PDF, Word `.docx`, Markdown) into one Markdown 
 page citations.
 
 You run it with the numbered uv scripts in `steps/`, in order. `0-run-all.py` runs steps 1 to 4
-for you and writes a report.
+and 7 for you and writes a report.
+
+The result is a clean **vault** in `output/`: only the books and the files an AI needs to search,
+read and cite them. Everything else (page images, drafts, review data, the run report) goes to
+`work/support/`. To give the books to an AI, see section 5 and `output/VAULT-GUIDE.pdf`.
 
 ## 1. Before the first run
 
@@ -31,13 +35,20 @@ Step 1 tells you when only the fast models are installed.
    "اسم الكتاب.pdf": "Book Title In English"
    ```
 
+3. Optional: if the Arabic title the converter reads from the book is wrong (a garbled cover, a
+   content heading), add the right one to `config/titles-ar.yaml` in the same form:
+
+   ```yaml
+   "اسم الكتاب.pdf": "اسم الكتاب"
+   ```
+
 ## 3. Run everything
 
 ```powershell
 uv run steps/0-run-all.py
 ```
 
-It runs steps 1 to 4 in this order and writes `output/RUN-REPORT.md`. Books that are already up
+It runs steps 1 to 4 and 7 in this order and writes `work/support/RUN-REPORT.md`. Books that are already up
 to date are skipped, so running it again is cheap. Use `-o <folder>` for another output folder,
 or `--all` to convert every book again.
 
@@ -45,17 +56,19 @@ or `--all` to convert every book again.
 
 | # | Script | What it does |
 |---|---|---|
-| 0 | `uv run steps/0-run-all.py` | runs 1 → 2 → 3 → 4, then writes `RUN-REPORT.md` |
+| 0 | `uv run steps/0-run-all.py` | runs 1 → 2 → 3 → 4 → 7, then writes `work/support/RUN-REPORT.md` |
 | 1 | `uv run steps/1-check-tools.py` | checks the Python packages, Tesseract with both Arabic models, and Pandoc; installs nothing |
 | 2 | `uv run steps/2-convert-books.py` | converts every new or changed book in `input/` to `output/<English title>/` and updates `output/catalog.json` |
 | 3 | `uv run steps/3-validate-books.py` | validates every bundle; lists, per book, the pages to look at and the markers left in the text |
-| 4 | `uv run steps/4-draft-fixes.py` | writes draft fixes for PDF books to each bundle's `_support/` folder (`--create` also makes a correction file) |
+| 4 | `uv run steps/4-draft-fixes.py` | writes draft fixes for PDF books to each book's support folder `work/support/<title>/` (`--create` also makes a correction file) |
 | — | *you* | check the drafts against the page images and copy the right entries into the book's correction file |
 | 5 | `uv run steps/5-check-corrections.py` | checks every correction file in `config/corrections/` against its PDF |
-| 6 | `uv run steps/6-apply-corrections.py` | steps 1 and 5, then converts the books whose correction file changed, then steps 3 and 4; rewrites `RUN-REPORT.md` |
+| 6 | `uv run steps/6-apply-corrections.py` | steps 1 and 5, then converts the books whose correction file changed, then steps 3, 4 and 7; rewrites `RUN-REPORT.md` |
+| 7 | `uv run steps/7-build-vault.py` | makes `output/` a clean vault: moves support files out, adds `vault.py`, `AI-INSTRUCTIONS.md`, `VAULT-GUIDE.pdf`, rebuilds `chunks.jsonl`, checks that nothing else is there |
 
 Each script prints its own help with `--help`. Common options:
-- `-o <folder>` (steps 0, 2, 3, 4, 6): the output folder. The default is `output/`.
+- `-o <folder>` (steps 0, 2, 3, 4, 6, 7): the output folder. The default is `output/`. For another
+  folder `X`, the support files go to its sibling `X-support/`.
 - Books or folders (steps 0, 2, 5, 6): where the books are. The default is `input/`. Give the same
   folder to every step if your books are elsewhere.
 - Step 2 also takes one file plus `--title-en "Title"`, for a book that is not listed in
@@ -65,6 +78,13 @@ Each script prints its own help with `--help`. Common options:
   uv run steps/2-convert-books.py "C:/Books/كتاب.pdf" --title-en "My Book"
   ```
 
+- To convert books one at a time, pass each file in its own run. An empty argument (for example a
+  shell variable that matched no file), `.`, or a folder holding the project is refused, so a
+  mistake never converts the project's own documents.
+- `--ocr` (steps 0 and 2): `auto` (default) checks every page against OCR, so page statuses are
+  measured, not sampled; `sample` is the quicker draft mode (books over 120 pages: 40 pages plus
+  problem pages; the rest stay `unchecked`). OCR words are cached, so later runs are fast.
+
 A book keeps the title of its first conversion: later runs convert it again into the same folder,
 even if `config/titles.yaml` changes. To rename a book, run step 2 on that one file with the new
 `--title-en`, then delete the old folder.
@@ -72,12 +92,35 @@ even if `config/titles.yaml` changes. To rename a book, run step 2 on that one f
 A book counts as changed, and step 2 converts it again, when:
 - its file is new;
 - the converter code or `config/glyph-profiles.yaml` changed; or
-- its correction files were added, changed or deleted since its bundle was written.
+- its correction files were added, changed or deleted since its bundle was written; or
+- its line in `config/titles-ar.yaml` changed.
 
 Old bundles from earlier converter versions are skipped and listed as `SKIP`; convert them again
 or delete them.
 
-## 5. Read the output
+## 5. The vault: read the output
+
+`output/` is the vault. It holds only:
+
+| File | What it is |
+|---|---|
+| `<title>/<title>.md` + `<title>/structure.json` | each book: its text and its index (below) |
+| `catalog.json` | the list of all books |
+| `chunks.jsonl` | the books cut into passages, each with its citation, for embedding (semantic) search |
+| `vault.py` | search, read and cite tool: `uv run output/vault.py --help` |
+| `AI-INSTRUCTIONS.md` | the rules any AI follows to search, read and cite (give it to the AI first) |
+| `VAULT-GUIDE.pdf` | the same for people: plugging the vault into an AI, with and without embeddings |
+
+The vault needs nothing from the project: copy the whole folder wherever it is used. Never edit
+it by hand; convert or correct books here and let step 7 rebuild it. `uv run output/vault.py check`
+confirms that every book matches its index and that nothing else is in the folder.
+
+Quick use:
+
+```powershell
+uv run output/vault.py search "التعويض عن الضرر المعنوي"
+uv run output/vault.py read "Principles of Legal Science" --page 21
+```
 
 Each book gets a folder `output/<English title>/`:
 
@@ -85,9 +128,11 @@ Each book gets a folder `output/<English title>/`:
 |---|---|
 | `<title>.md` | The book's text in reading order, word for word: headings, paragraphs, footnotes `[^id]`, tables. Every PDF page starts with `<a id="page-N" data-pdf-page="N" data-printed-page="…">`. |
 | `structure.json` | The index: pages (printed page number, how the text was obtained, status), sections, paragraphs with SHA-256, footnotes, tables, every repair made, and the quality summary. Every entry gives its exact line range in the Markdown file. |
-| `_support/` | `review.json` (details for checking), page images of pages to look at, and the fix drafts from step 4. |
 
-`output/catalog.json` lists all bundles. `output/RUN-REPORT.md` tells you, for each book:
+Each book's support files are in `work/support/<English title>/`: `review.json` (details for
+checking), page images of the pages to look at, the fix drafts from step 4 and `steps-state.json`.
+
+`output/catalog.json` lists all bundles. `work/support/RUN-REPORT.md` tells you, for each book:
 - whether it is valid;
 - the page status;
 - which pages to look at;
@@ -113,6 +158,7 @@ Each book gets a folder `output/<English title>/`:
 
 **Citing:** quote the Markdown text exactly. Give the printed page number (`data-printed-page`,
 or `printed_pages` in `structure.json`), or the PDF page if there is no printed number.
+`vault.py` builds the full citation for you.
 
 ## 6. Fix what is left (PDF books)
 
@@ -125,9 +171,9 @@ You fix these once per book in its correction file, and every later conversion a
 
 1. Run `uv run steps/4-draft-fixes.py --create`. It creates `config/corrections/<book>.yaml`, the
    correction file, bound to the PDF's SHA-256. It also writes three drafts:
-   - `_support/corrections-draft.yaml`: suspicious words, such as wrong ligatures or `⟦?⟧` inside a word;
-   - `_support/headings-draft.yaml`: headings that look wrong, such as plan items or contents entries;
-   - `_support/paragraphs-draft.yaml`: paragraph breaks or joins where the spacing and punctuation
+   - `work/support/<title>/corrections-draft.yaml`: suspicious words, such as wrong ligatures or `⟦?⟧` inside a word;
+   - `work/support/<title>/headings-draft.yaml`: headings that look wrong, such as plan items or contents entries;
+   - `work/support/<title>/paragraphs-draft.yaml`: paragraph breaks or joins where the spacing and punctuation
      disagree.
 2. Open each listed page in the PDF. Copy only the draft entries that match the printed page into
    the correction file, and delete `review: true` from each.
@@ -148,12 +194,17 @@ paragraphs:    # text = the start of the line
   - {page: 15, text: "بالرفض نستطيع", action: join}        # this line runs on from the one above
 supplied:      # text that is only drawn, typed from the page image
   - {page: 1, lines: ["عنوان الكتاب"], replace_page: true, basis: "calligraphic cover"}
+glyphs:        # one font glyph read wrongly everywhere (font without subset tag, glyph id)
+  - {font: mylotus, gid: 150, text: "ضر", basis: "ligature ض+ر mapped to ر; 4 page crops"}
 title_ar: "عنوان الكتاب"
 authors: ["اسم المؤلف"]
 ```
 
-Examples: `config/corrections/types-of-administrative-decisions.yaml` and
-`config/corrections/judicial-protection.yaml`.
+Examples: `config/corrections/types-of-administrative-decisions.yaml`,
+`config/corrections/judicial-protection.yaml` and (glyphs)
+`config/corrections/effect-of-breach-of-good-faith-in-the-contract-negotiation.yaml`.
+A `glyphs` entry fixes every use of that glyph in the book. Use it when the same wrong word
+appears many times (for example «الرر» for «الضرر»), and check the glyph on page crops first.
 
 ## 7. When something goes wrong
 
@@ -167,13 +218,18 @@ Examples: `config/corrections/types-of-administrative-decisions.yaml` and
 | Step 5 says `SKIP <file>: its PDF is not in …` | put the PDF in `input/`, or pass its folder to steps 5 and 6: `uv run steps/6-apply-corrections.py "C:/Books"` (a skipped file does not stop step 6, but its book is not converted again) |
 | `the folder «…» holds another book` | two books have the same English title; give one of them another title |
 | `no English title` | see `give an English title` above |
+| Step 7 or `vault.py check` lists a file that does not belong | move or delete it: the vault holds only the files in section 5 |
 
 ## 8. Under the hood
 
 The steps only run the project's tools, each with `uv run --script`:
 - `scripts/book.py`: `doctor`, `convert`, `convert-all`, `validate` and `catalog`;
 - `scripts/correct.py`: `init`, `suggest`, `headings`, `paragraphs`, `check` and `rebuild`;
-- `scripts/fix-pdf.py`: converts one PDF and writes its drafts in one command.
+- `scripts/fix-pdf.py`: converts one PDF and writes its drafts in one command;
+- `scripts/vault-guide.py`: renders `vault/VAULT-GUIDE.md` to `VAULT-GUIDE.pdf`.
+
+The vault files are kept in `vault/` (`vault.py`, `AI-INSTRUCTIONS.md`, `VAULT-GUIDE.md`); step 7
+copies them into the output folder. Edit them there, never in `output/`.
 
 You can call these tools directly. `README.md` describes them and how the converter works.
 `Review-notes.md` records the review and every fix made so far.

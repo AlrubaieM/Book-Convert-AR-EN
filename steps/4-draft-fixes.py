@@ -8,7 +8,7 @@
     uv run steps/4-draft-fixes.py "output/My Book"   # one bundle
     uv run steps/4-draft-fixes.py --create           # also create missing correction files
 
-Writes three drafts to each bundle's _support/ folder:
+Writes three drafts to each book's support folder (work/support/<title>/):
     corrections-draft.yaml   suspicious words (wrong ligatures, ⟦?⟧ inside a word)
     headings-draft.yaml      headings that look wrong (plan items, contents entries …)
     paragraphs-draft.yaml    paragraph breaks or joins where spacing and punctuation disagree

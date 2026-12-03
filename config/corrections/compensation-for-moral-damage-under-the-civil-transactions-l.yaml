@@ -1,0 +1,12 @@
+# Corrections for «التعويض عن الضرر المعنوي في نظام المعاملات المدنية السعودي». Applied by scripts/book.py after every automatic
+# repair, only to the PDF with this SHA-256. Check every entry against the page image.
+
+source_sha256: fd3900d351c2f4f614b10f52ff61d1e0bef2ebc669c5a0638f9337838787b9fc
+source_file: ‎التعويض_عن_الضرر_المعنوي_في_نظام_المعاملات_المدنية_المحامية_ربى.pdf
+# title_ar: 
+# authors: []
+
+corrections: []   # {page, find, replace, basis}      draft: correct.py suggest
+headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
+paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
+supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text

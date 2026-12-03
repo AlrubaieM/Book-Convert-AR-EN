@@ -1,6 +1,0 @@
-line bbox=(180.9, 176.9, 300.9, 401.7) dir=(1.0, 0.0): <KFGQPCBasmalah-Regular|60.0>'\uf057'
----- plain text (sort=False) ----
-
-
----- drawings count ----
-162

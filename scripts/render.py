@@ -179,7 +179,9 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
     rows = {(p["number"], i): line for p in model["pages"] for i, line in enumerate(p["lines"])}
     texts = {(c["page"], c["line"]): c["text"] for c in A["classification"]}
     title_rows = sorted(A.get("title_lines", []), key=lambda r: (r["page"], r["line"]))
-    if model.get("title_from_corrections"):  # a checked title beats lines detected on the page
+    if model.get("title_given"):  # a title given with --title-ar (config/titles-ar.yaml) beats all others
+        title, title_source = normalize(model["title_ar"]), "option"
+    elif model.get("title_from_corrections"):  # a checked title beats lines detected on the page
         title, title_source = normalize(model["title_ar"]), "correction-file"
     elif title_rows:
         title, title_source = normalize(" ".join(r["text"] for r in title_rows)), "title-lines"
@@ -365,6 +367,9 @@ def render_pdf(model: dict, *, title_en: str, source: dict, converter: dict, mar
         st = stats.get(page, {})
         agreement = round(st["matched"] / st["compared"], 3) if st.get("compared", 0) >= 5 else None
         source_kind = p.get("text_source") or "native"
+        # unreadable ink that is really in this page's output; a hidden running header that was removed
+        # as furniture is not page text, so its gaps must not make the page a «review» page
+        p = {**p, "gaps": "\n".join(out_lines[start - 1:max(start, end)]).count("⟦?⟧")}
         status = ("review" if p.get("ocr_missing") or p.get("likely_missing_text") else
                   "blank" if source_kind == "empty" else "ocr" if source_kind == "ocr" else
                   "transcribed" if source_kind == "transcribed" else
