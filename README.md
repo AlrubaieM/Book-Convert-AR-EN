@@ -2,7 +2,9 @@
 
 **Start here: [HOW-TO-USE.md](HOW-TO-USE.md).** Run the numbered uv scripts in `steps/` in order
 (`uv run steps/0-run-all.py` runs steps 1-4 and 7 and writes `work/support/RUN-REPORT.md`).
-`output/` becomes a clean vault any AI can search, read and cite: see `output/AI-INSTRUCTIONS.md`
+`output/` becomes a clean vault any AI can search, read and cite, through `vault.py`, the SQLite
+`vault.db`, the MCP server `vault_mcp.py`, plain files (`INDEX.md`, each book's `README.md` and
+`parts/`) or embeddings (`chunks.jsonl`): see `output/AI-INSTRUCTIONS.md`, `output/CASE-ANALYSIS.md`
 and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 
 | # | Script | Does |
@@ -14,7 +16,9 @@ and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 | 4 | `steps/4-draft-fixes.py` | draft fixes for PDF books |
 | 5 | `steps/5-check-corrections.py` | check edited correction files |
 | 6 | `steps/6-apply-corrections.py` | apply corrections: 5 → 2 → 3 → 4 → 7 + report |
-| 7 | `steps/7-build-vault.py` | clean vault: support files out; `vault.py`, `AI-INSTRUCTIONS.md`, `VAULT-GUIDE.pdf`, `chunks.jsonl` in |
+| 7 | `steps/7-build-vault.py` | clean vault: support files out; `vault.py`, `vault_mcp.py`, `vault.db`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, `chunks.jsonl`, `llms.txt`, `INDEX.md`, each book's `README.md` + `parts/` in |
+| 8 | `steps/8-add-book.py "<file>"` | add one book: convert, validate, drafts, vault update |
+| 9 | `steps/9-check-search.py` | test questions for search (hit@1, hit@5, MRR); `--mcp` checks the MCP server |
 
 The sections below describe the tools these steps run.
 

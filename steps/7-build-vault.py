@@ -11,8 +11,14 @@ The vault holds only:
     <Title>/<Title>.md, <Title>/structure.json   each book: the text and its index
     catalog.json                                  the list of books
     chunks.jsonl                                  passages with citations, for embedding tools
-    vault.py                                      search / read / cite tool (uv run vault.py --help)
+    vault.db                                      SQLite: books, sections, pages, passages, article
+                                                  references, full-text indexes (only changed books are written)
+    vault.py                                      search / read / cite / articles tool (uv run vault.py --help)
+    vault_mcp.py                                  the same as an MCP server (uv run vault_mcp.py)
+    llms.txt, INDEX.md, <Title>/README.md,        for an AI with file access only (e.g. Filesystem MCP)
+    <Title>/parts/part-NNN.md
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
+    CASE-ANALYSIS.md                              the method for analysing a legal case with the books
     VAULT-GUIDE.pdf                               the same, for a person
 
 Everything else (page images, draft fixes, review data, step state, RUN-REPORT.md) lives in

@@ -13,10 +13,15 @@ need it; nothing in it depends on the project.
 |---|---|---|
 | `<Title>/<Title>.md` | one book's text, word for word, with page and section anchors | reading and quoting |
 | `<Title>/structure.json` | the book's index: sections, pages, paragraphs, footnotes, each with its lines in the `.md` | finding and citing |
-| `catalog.json` | the list of all books | choosing a book |
+| `<Title>/README.md` | the book's card: source, page status, parts, contents, laws it cites | browsing |
+| `<Title>/parts/` | the book's text cut into parts of about 10-15 thousand tokens | AIs that read files |
+| `catalog.json`, `INDEX.md`, `llms.txt` | the list of all books (JSON, table, AI index) | choosing a book |
 | `chunks.jsonl` | the books cut into passages, each with its citation | embedding search |
-| `vault.py` | search, read and cite tool | quick use, by you or an AI |
+| `vault.db` | SQLite database of every passage, section, page and article reference, with full-text search | SQL and fast search |
+| `vault.py` | search, read, cite and article tool | quick use, by you or an AI |
+| `vault_mcp.py` | the same tools as an MCP server | AI apps that take MCP servers |
 | `AI-INSTRUCTIONS.md` | the rules an AI must follow | giving to the AI |
+| `CASE-ANALYSIS.md` | the method for analysing a legal case with the books | giving to the AI |
 | `VAULT-GUIDE.pdf` | this guide | you |
 
 Nothing else belongs in the vault. Page images, draft fixes and the run report stay in the
@@ -29,9 +34,12 @@ Whatever AI you use, it needs two things:
 
 1. **The rules:** give it `AI-INSTRUCTIONS.md` first (paste it, attach it, or set it as the
    system or project instructions).
-2. **The books**, in one of three ways:
+2. **The books**, in one of these ways:
+   - **As an MCP server** (best), when the AI app takes MCP servers (Claude Desktop, Claude Code,
+     Cursor, VS Code …): see section 6. The AI then searches, reads and cites through tools.
    - **The whole folder**, when the AI can open files or run commands (a coding assistant, a
-     desktop app with file access, a local agent). It then uses `vault.py` or reads the files.
+     desktop app with file access, a local agent, a Filesystem MCP server). It then uses
+     `vault.py`, or reads `INDEX.md`, a book's `README.md` and its `parts/`.
    - **Single books**, when the AI only takes uploads: attach the book's `.md` and its
      `structure.json` together, plus `catalog.json`.
    - **An embedding index**, when you have a retrieval system: load `chunks.jsonl` (section 5).
@@ -72,6 +80,11 @@ You need Python 3.10+ or [uv](https://docs.astral.sh/uv/). Open a terminal in th
 | read a PDF page | `uv run vault.py read "Principles" --page 21` |
 | read lines | `uv run vault.py read "Principles" --lines 279-288` |
 | get a citation | `uv run vault.py cite "Principles" 281` |
+| list the laws the books cite | `uv run vault.py articles` |
+| find every passage citing an article | `uv run vault.py articles 120 --law "المعاملات المدنية"` |
+| find sections on a subject | `uv run vault.py topics "الضرر المعنوي"` |
+| compare with other books | `uv run vault.py related "Statutory Presumptions" --line 847` |
+| run SQL on the database | `uv run vault.py sql "SELECT title, pages FROM books"` |
 | check the vault | `uv run vault.py check` |
 
 A book can be named by its English title, its Arabic title, part of either, or its number in
@@ -112,9 +125,30 @@ footnotes and tables are chunks of their own. Rebuild after the books change:
 Keyword search (section 4) and semantic search work well together: semantic search finds the
 topic, keyword search finds every place a term is used.
 
-## 6. Keeping the vault clean
+## 6. Connecting an AI app with MCP
+
+`vault_mcp.py` is a read-only MCP server; it needs [uv](https://docs.astral.sh/uv/), which
+fetches its one package the first time. Use the full path of the file in your vault folder.
+
+- **Claude Desktop:** Settings → Developer → Edit Config, and add to `claude_desktop_config.json`:
+  `{"mcpServers": {"law-vault": {"command": "uv", "args": ["run", "--script", "C:/path/to/vault/vault_mcp.py"]}}}`
+  then restart Claude Desktop.
+- **Claude Code:** `claude mcp add law-vault -- uv run --script "C:/path/to/vault/vault_mcp.py"`
+- **Other apps** (Cursor, VS Code, Windsurf …): add a stdio server with command `uv` and
+  arguments `run --script C:/path/to/vault/vault_mcp.py`.
+- **Files only:** any Filesystem MCP server pointed at the vault folder also works; the AI then
+  reads `INDEX.md`, the books' `README.md` and `parts/`.
+
+Then ask, for example: «ابحث في المكتبة عن التعويض عن الضرر المعنوي واقتبس النص مع الإحالة», or
+«Analyse this case with the vault, following CASE-ANALYSIS.md: …».
+
+## 7. Keeping the vault clean
 
 - Convert or correct books in the project, never in the vault. The project's steps rebuild the
   vault files (`uv run steps/7-build-vault.py`, also run by steps 0 and 6).
+- To add one new book, run in the project: `uv run steps/8-add-book.py "C:/Books/book.pdf" --title-en "English Title"`.
+  It converts that book only, checks it and rebuilds the vault files (database and indexes included).
+- `uv run steps/9-check-search.py --mcp` asks the test questions in `config/search-eval.json`
+  and calls the MCP server; add a question for each new book.
 - `uv run vault.py check` must print `OK`. It lists any file that does not belong.
 - To move the vault, copy the whole folder; keep each book's `.md` and `structure.json` together.

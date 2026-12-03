@@ -11,8 +11,14 @@ where it is printed. Follow these rules whenever you answer from this vault.
 | `catalog.json` | the list of books: Arabic and English title, source file, pages, sections, and the paths of each book's two files |
 | `<Title>/<Title>.md` | the book's text in Markdown, in reading order, with page and section anchors |
 | `<Title>/structure.json` | the book's index: sections, pages, paragraphs (blocks), footnotes and tables, each with its Markdown line range |
+| `<Title>/README.md` | the book's card: titles, source, page status, its parts, contents with lines and pages, laws it cites |
+| `<Title>/parts/part-NNN.md` | the same Markdown cut into parts of about 10-15 thousand tokens, for reading with file tools |
+| `INDEX.md`, `llms.txt` | the list of books with links, for an AI that browses files |
 | `chunks.jsonl` | the same text cut into passages, one JSON object per line, each with its full citation (for embedding search) |
-| `vault.py` | a tool that searches, reads and cites the books (`uv run vault.py --help`; plain `python vault.py` works too) |
+| `vault.db` | SQLite database: books, sections, pages, passages (text and citation), article references, full-text indexes |
+| `vault.py` | a tool that searches, reads, cites and finds articles (`uv run vault.py --help`; plain `python vault.py` works too) |
+| `vault_mcp.py` | the same tools as an MCP server (`uv run vault_mcp.py`) |
+| `CASE-ANALYSIS.md` | the method for analysing a legal case with these books |
 | `VAULT-GUIDE.pdf` | the guide for people |
 
 `<Title>` is the book's English title. The Markdown and `structure.json` of a book always go
@@ -43,6 +49,8 @@ together: the Markdown has the words, `structure.json` says where each word is p
 
 ## 3. Without embeddings: search, then read (the default)
 
+To analyse a case or a legal question, follow [CASE-ANALYSIS.md](CASE-ANALYSIS.md).
+
 Use this when you can run commands or read files. It needs nothing but the folder.
 
 **With `vault.py` (best).** Add `--json` for machine-readable results.
@@ -56,7 +64,36 @@ uv run vault.py read "Principles of Legal Science" --section h1-h3
 uv run vault.py read "Principles of Legal Science" --page 21
 uv run vault.py read "Principles of Legal Science" --lines 279-288
 uv run vault.py cite "Principles of Legal Science" 281
+uv run vault.py articles                                # the laws whose articles the books cite
+uv run vault.py articles 120 --law "المعاملات المدنية"     # every passage citing that article
+uv run vault.py topics "الضرر المعنوي"                     # sections on a subject, in every book
+uv run vault.py related "Statutory Presumptions" --line 847   # other books citing the same articles
+uv run vault.py sql "SELECT book, section FROM v_sections WHERE section LIKE '%تعويض%'"
 ```
+
+**Article references.** `articles` finds «المادة (120) من نظام …», ordinals («المادة الثالثة
+والأربعون بعد المائة»), lists and sub-articles («13/ب»). When the text says «هذا النظام», «منه» or
+names no law, the law is taken from the nearest section heading or the book's title, and the result
+says so («(from the book title)»): check it before relying on it. The books quote laws; they are not
+the official text of a law, which may have been amended since.
+
+**With an MCP client.** `vault_mcp.py` gives the same tools (`vault_search`, `vault_read`,
+`vault_cite`, `vault_articles`, `vault_topics`, `vault_related`, `vault_toc`, `vault_sql`,
+`vault_list_books`, `vault_book_info`, `vault_instructions`). Every result carries its citation.
+
+**With SQL.** Open `vault.db` read-only. Tables: `books`, `sections`, `pages`, `passages` (`text`
+word for word, `norm` the search form, `citation`, `uncertain`), `articles` (`article`, `law`,
+`law_resolved`, `resolved_from`); views `v_passages`, `v_articles`, `v_sections`. Full text:
+`passages_tri` (any part of a word, 3 letters or more) and `passages_fts` (whole words) match the
+normalized form, e.g. `SELECT citation, text FROM passages WHERE passage_id IN (SELECT rowid FROM
+passages_tri WHERE passages_tri MATCH '"الضرر المعنوي"')`. Normalize the query as `vault.py` does
+(no diacritics; أ إ آ → ا, ى → ي, ة → ه).
+
+**With file tools only (e.g. a Filesystem MCP).** Open `INDEX.md` (or `llms.txt`), then the book's
+`README.md`; its contents table says which part holds each section. Read that part: it starts with
+the lines of the book it holds. Cite the PDF page from the nearest `<a id="page-N"
+data-printed-page="M">` anchor above the passage, and the book's line numbers (part line L is book
+line L + the offset the part's first line gives).
 
 Search ignores diacritics, tatweel, hamza forms (أ إ آ ٱ → ا), ى/ي and ة/ه, so search for the
 plain word. All words must appear in one passage (`--any` for at least one); put a phrase in
@@ -99,6 +136,8 @@ Each line of `chunks.jsonl` is one passage:
   `citation.markdown_lines` (or the whole section) from the Markdown file.
 - The rules in section 2 still apply: `citation.uncertain` true means flag the quote.
 - After the books change, rebuild with `uv run vault.py chunks` and re-embed.
+- For the best answers combine both: semantic hits from the chunks, and `vault.py search` /
+  `articles` for exact words and article numbers, which embeddings often miss.
 
 ## 5. If something does not fit
 

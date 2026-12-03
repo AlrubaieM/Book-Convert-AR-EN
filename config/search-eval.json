@@ -1,0 +1,30 @@
+{
+  "about": "Test questions for the vault's search (steps/9-check-search.py). Each case: the tool (search, articles or topics), its input, and the book and words the right passage holds. A case passes when that passage is among the first `k` results. Add a case for every new book.",
+  "k": 5,
+  "cases": [
+    {"question": "What is moral damage in legal terminology?", "tool": "search", "query": "تعريف الضرر المعنوي اصطلاحا", "book": "Compensation for Moral Damage under the Civil Transactions Law", "expect": "الضرر المعنوي اصطلاحا"},
+    {"question": "What is the causal relationship in administrative liability?", "tool": "search", "query": "مفهوم العلاقة السببية", "book": "Judicial Protection for Injured Parties in Saudi Administrative Justice", "expect": "العلاقة السببية"},
+    {"question": "What is administrative fault?", "tool": "search", "query": "الخطأ الإداري", "book": "Judicial Protection for Injured Parties in Saudi Administrative Justice", "expect": "الخطأ الإداري"},
+    {"question": "What is judicial interpretation of the law?", "tool": "search", "query": "التفسير القضائي", "book": "Principles of Legal Science", "expect": "التفسير القضائي"},
+    {"question": "How should a memorandum cite judicial precedents?", "tool": "search", "query": "الاستشهاد بالسوابق القضائية", "book": "Workshop Paper on Writing Pleadings and Memoranda", "expect": "السوابق"},
+    {"question": "What are the effects of criminal dangerousness?", "tool": "search", "query": "آثار الخطورة الإجرامية", "book": "Criminal Dangerousness and Its Effect on Sentencing", "expect": "الخطورة الإجرامية"},
+    {"question": "How are presumptions defined in legal terminology?", "tool": "search", "query": "تعريف القرائن في الاصطلاح", "book": "Statutory Presumptions under the Civil Transactions Law", "expect": "القرائن"},
+    {"question": "Good faith in contract negotiations", "tool": "search", "query": "حسن النية مرحلة التفاوض", "book": "Effect of Breach of Good Faith in the Contract Negotiation Stage", "expect": "حسن النية"},
+    {"question": "What is meant by the court's discretionary power under the Law of Evidence?", "tool": "search", "query": "المراد بالسلطة التقديرية", "book": "Court Discretion under the Saudi Law of Evidence", "expect": "السلطة التقديرية"},
+    {"question": "What are the effects of nullity of a contract?", "tool": "search", "query": "آثار البطلان", "book": "Maps of the Legal Sources of Obligation", "expect": "البطلان"},
+    {"question": "The harmful act (tort) as a source of obligation", "tool": "search", "query": "الفعل الضار المسؤولية التقصيرية", "book": "Concept of Obligation in Law", "expect": "الفعل الضار"},
+    {"question": "When must the employer give the contractor formal notice?", "tool": "search", "query": "إعذار المقاول صاحب العمل", "book": "Formal Notice under the Civil Transactions Law", "expect": "المقاول"},
+    {"question": "Quranic verse: God does not wrong anyone an atom's weight", "tool": "search", "query": "\"لا يظلم مثقال ذرة\"", "book": "Verses on Injustice", "expect": "مثقال ذرة"},
+    {"question": "Criteria for distinguishing administrative decisions", "tool": "search", "query": "معيار التفرقة القرارات الإدارية", "book": "Types of Administrative Decisions and Criteria for Distinguishing Them", "expect": "معيار"},
+    {"question": "What is a void (non-existent) administrative decision?", "tool": "search", "query": "القرار الإداري المنعدم", "book": "Nullity of a Void Administrative Decision at the Board of Grievances", "expect": "المنعدم"},
+    {"question": "Rules on searching a dwelling", "tool": "search", "query": "تفتيش المساكن", "book": "Summary of Arrest, Search and Investigation under the Criminal Procedure Law", "expect": "تفتيش"},
+    {"question": "How to analyse a legal text", "tool": "search", "query": "تحليل النص القانوني", "book": "Methodology of Analyzing Legal Texts", "expect": "تحليل"},
+    {"question": "The maxim: hardship brings ease", "tool": "search", "query": "المشقة تجلب التيسير", "book": "Islamic Legal Maxims", "expect": "المشقة تجلب التيسير"},
+    {"question": "Which passages cite article 120 of the Civil Transactions Law?", "tool": "articles", "article": 120, "law": "المعاملات المدنية", "book": "Statutory Presumptions under the Civil Transactions Law", "expect": "120"},
+    {"question": "Article 208 of the Civil Transactions Law and the court's discretion", "tool": "articles", "article": 208, "law": "المعاملات المدنية", "book": "Court Discretion under the Saudi Civil Transactions Law", "expect": "الثامنة بعد المائتين"},
+    {"question": "Which sections deal with compensation for moral damage?", "tool": "topics", "query": "التعويض عن الضرر المعنوي", "book": "Commentary on the Civil Transactions Law", "expect": "الضرر المعنوي"},
+    {"question": "The hierarchy of legal rules and the regulatory authority (OCR book)", "tool": "search", "query": "تدرج القواعد القانونية السلطة التنظيمية", "book": "Administrative Judiciary at the Board of Grievances - Annulment and Compensation Jurisdiction", "expect": "السلطة التنظيمية"},
+    {"question": "Attempt in drug crimes", "tool": "search", "query": "الشروع في جرائم المخدرات", "book": "Foundations of Judicial Apprenticeship in Criminal Courts", "expect": "الشروع"},
+    {"question": "Procedure for summoning and investigating a worker", "tool": "search", "query": "استدعاء العامل والتحقيق معه", "book": "Guide to Summons and Investigation under the Labor Law", "expect": "استدعاء العامل"}
+  ]
+}

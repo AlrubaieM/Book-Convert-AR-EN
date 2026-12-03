@@ -365,11 +365,12 @@ def convert_books(inputs: list[Path], output: Path, *, everything: bool = False,
     return results
 
 
-def validate_books(output: Path) -> list[dict]:
-    """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others)."""
+def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
+    """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others);
+    with `only`, just the bundles with these folder names."""
     heading("3 validate books")
-    skipped = report_skipped(output)
-    folders = bundles(output)
+    skipped = [] if only else report_skipped(output)
+    folders = [f for f in bundles(output) if not only or f.name in only]
     if not folders and not skipped:
         print(f"  no bundles in {output}")
     results = []
@@ -444,8 +445,9 @@ def draft_fixes(folders: list[Path], *, create: bool = False) -> list[dict]:
     return results
 
 
-def check_corrections(inputs: list[Path]) -> list[dict]:
-    """Step 5: correct.py check for every correction file whose PDF is in the input folders."""
+def check_corrections(inputs: list[Path], *, quiet_skips: bool = False) -> list[dict]:
+    """Step 5: correct.py check for every correction file whose PDF is in the input folders
+    (quiet_skips: do not list the files whose book is not among the inputs)."""
     heading("5 check correction files")
     results = []
     for path in sorted(CORRECTIONS.glob("*.yaml")) if CORRECTIONS.is_dir() else []:
@@ -456,6 +458,8 @@ def check_corrections(inputs: list[Path]) -> list[dict]:
             continue
         source = find_source(digest, inputs)
         if source is None:
+            if quiet_skips:
+                continue
             print(f"  SKIP {path.name}: its PDF is not in {', '.join(str(i) for i in inputs)}")
             results.append({"file": path.name, "ok": None, "problems": ["its PDF is not in the input folders"]})
             continue
@@ -468,7 +472,7 @@ def check_corrections(inputs: list[Path]) -> list[dict]:
             print("      " + problem)
         results.append({"file": path.name, "ok": out.returncode == 0, "problems": problems})
     if not results:
-        print("  no correction files in config/corrections/")
+        print("  no correction file for this book" if quiet_skips else "  no correction files in config/corrections/")
     return results
 
 
@@ -499,7 +503,8 @@ def migrate_support(output: Path) -> list[str]:
 
 def build_vault(output: Path) -> dict:
     """Step 7: make the output folder a clean vault: only the books (Markdown + structure.json),
-    catalog.json, chunks.jsonl, vault.py, AI-INSTRUCTIONS.md and VAULT-GUIDE.pdf."""
+    catalog.json, chunks.jsonl, vault.db, vault.py, vault_mcp.py, the browsing files (llms.txt, INDEX.md,
+    each book's README.md and parts/), AI-INSTRUCTIONS.md, CASE-ANALYSIS.md and VAULT-GUIDE.pdf."""
     heading("7 build the vault")
     result = {"moved": migrate_support(output), "errors": [], "chunks": None, "problems": []}
     for line in result["moved"]:
@@ -507,7 +512,7 @@ def build_vault(output: Path) -> dict:
     catalog = run_script("book.py", "catalog", output, "--input", INPUT, capture=True)  # the books there now
     if catalog.returncode:
         result["errors"].append(f"catalog.json: {last_error(catalog)}")
-    for name in ("vault.py", "AI-INSTRUCTIONS.md"):
+    for name in ("vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
         shutil.copyfile(VAULT / name, output / name)
     guide = run_script("vault-guide.py", VAULT / "VAULT-GUIDE.md", output / "VAULT-GUIDE.pdf", capture=True)
     if guide.returncode:
@@ -517,13 +522,28 @@ def build_vault(output: Path) -> dict:
         result["chunks"] = json.loads(chunks.stdout)["chunks"]
     except (ValueError, KeyError):
         result["errors"].append(f"chunks.jsonl: {last_error(chunks)}")
+    db = run_script(output / "vault.py", "--vault", output, "db", "--json", capture=True)
+    try:
+        result["db"] = json.loads(db.stdout)
+        print(f"  vault.db: {result['db']['passages']} passages, {result['db']['articles']} article references "
+              f"(written {len(result['db']['written'])}, unchanged {result['db']['kept']})")
+    except (ValueError, KeyError):
+        result["errors"].append(f"vault.db: {last_error(db)}")
+    layout = run_script(output / "vault.py", "--vault", output, "layout", "--json", capture=True)
+    try:
+        result["layout"] = json.loads(layout.stdout)
+        print(f"  llms.txt, INDEX.md, README.md and parts/: {result['layout']['parts']} parts "
+              f"({result['layout']['files_written']} files written)")
+    except (ValueError, KeyError):
+        result["errors"].append(f"layout: {last_error(layout)}")
     check = run_script(output / "vault.py", "--vault", output, "check", "--json", capture=True)
     try:
         result["problems"] = json.loads(check.stdout)["problems"]
     except (ValueError, KeyError):
         result["errors"].append(f"vault check: {last_error(check)}")
     result["ok"] = not result["errors"] and not result["problems"]
-    print(f"  {len(bundles(output))} books, {result['chunks']} chunks, vault.py, AI-INSTRUCTIONS.md, VAULT-GUIDE.pdf")
+    print(f"  {len(bundles(output))} books, {result['chunks']} chunks, vault.db, vault.py, vault_mcp.py, "
+          "AI-INSTRUCTIONS.md, CASE-ANALYSIS.md, VAULT-GUIDE.pdf")
     for line in result["errors"] + result["problems"]:
         print(f"  PROBLEM {line}")
     if result["ok"]:
