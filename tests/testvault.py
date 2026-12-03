@@ -202,6 +202,11 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(laws, {"نظام المعاملات المدنيه": 1, "(law not named)": 1})  # «هذا النظام» in a book on no law
         self.assertEqual([t["section_id"] for t in vault.topics(self.vault, "الضرر")], ["s1-1"])
         self.assertEqual(vault.query_sql(self.vault, "SELECT count(*) FROM books")["rows"], [[1]])
+        near = vault.related(self.vault, self.vault.books[0], line=19)
+        self.assertEqual(near["articles"], [{"article": "120", "law": "نظام المعاملات المدنيه"}])
+        self.assertEqual(near["same_articles"], [])  # no other passage cites article 120
+        with self.assertRaises(vault.VaultError):
+            vault.related(self.vault, self.vault.books[0], block="b99")
         with self.assertRaises(vault.VaultError):
             vault.query_sql(self.vault, "DELETE FROM books")
 
