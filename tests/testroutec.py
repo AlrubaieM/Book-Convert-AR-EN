@@ -130,6 +130,33 @@ class TextFixTests(unittest.TestCase):
         for source, expected in cases.items():
             self.assertEqual(textfix.fix_marks(source)[0], expected, source)
 
+    def test_layout_text_restores_reading_order_and_alef_maqsura(self):
+        cases = {"السابق، ص62-60.": "السابق، ص60-62.", "المواد (41-40-39) من": "المواد (39-40-41) من",
+                 "ص 84-85": "ص 84-85", "ردمك: 978-603-8315-09-5": "ردمك: 978-603-8315-09-5",
+                 "بتاريخ 1436/07/22": "بتاريخ 1436/07/22", "صحيفة الدعو￯": "صحيفة الدعوى",
+                 "page 62-60": "page 62-60", "رقم 5.4-3": "رقم 5.4-3"}
+        for source, expected in cases.items():
+            self.assertEqual(textfix.fix_layout_text(source), expected, source)
+
+    def test_corrections_can_match_whole_words_or_regular_expressions(self):
+        page = {"number": 1, "lines": [{"text": "الباب با الحكم 1!1 ص 85-84", "source": "native"}]}
+        report = textfix.apply_corrections([page], [
+            {"find": "با", "replace": "بما", "whole_word": True, "file": "t"},
+            {"find": r"\s*\d+!\d+", "replace": "", "regex": True, "file": "t"},
+            {"find": r"ص (\d+)-(\d+)", "replace": r"ص \2-\1", "regex": True, "file": "t"}])
+        self.assertEqual(page["lines"][0]["text"], "الباب بما الحكم ص 84-85")
+        self.assertEqual([r["applied"] for r in report], [1, 1, 1])
+
+    def test_mirrored_brackets_are_turned_only_when_the_whole_line_is_mirrored(self):
+        cases = {"القسم الأول الالتزامات )الحقوق الشخصية(": "القسم الأول الالتزامات (الحقوق الشخصية)",
+                 "المادة )120( من هذا النظام": "المادة (120) من هذا النظام",
+                 "(الخطأ)و(الضرر)": "(الخطأ)و(الضرر)",  # already right
+                 "قال )ج1( و(ب)": "قال )ج1( و(ب)",  # mixed: left as printed
+                 "abc )x(": "abc )x(",  # no Arabic
+                 "المادة ((188)) من": "المادة ((188)) من"}
+        for source, expected in cases.items():
+            self.assertEqual(textfix.fix_brackets(source), expected, source)
+
     def test_profile_rules_need_matching_font_gid_and_text(self):
         rules = textfix.load_profile(ROOT / "config" / "glyph-profiles.yaml")
         line = word_line([("ا", 1), ("لَّلِّ", 1493)], font="BCDFEE+SakkalMajalla-Bold")

@@ -9,7 +9,9 @@ carry a few mistakes after the automatic repairs. Each book gets one correction 
 config/corrections/, bound to the PDF's SHA-256 and applied by scripts/book.py on every
 conversion, after all automatic repairs. It can hold:
 
-  corrections   exact find/replace in the text (a letter missing from the text layer, ⟦?⟧ in a word)
+  corrections   exact find/replace in the text (a letter missing from the text layer, ⟦?⟧ in a word);
+                `whole_word: true` matches only a whole word, `regex: true` takes find as a regular
+                expression (replace may use \1); `page` limits it to one PDF page
   headings      role body (not a heading) or role heading (+ level 2-6) for a line
   paragraphs    action break (a new paragraph starts at a line) or join (the line goes on the paragraph above)
   supplied      lines transcribed from the page image for text that is only drawn (marked ⟦TRANSCRIBED⟧)
@@ -286,6 +288,11 @@ def check(path: Path, pdf: Path) -> list[str]:
             problems.append(f"correction {n} ({item['find']}): still marked review: true")
         elif item["find"] == item["replace"]:
             problems.append(f"correction {n} ({item['find']}): replace is the same as find")
+        elif item.get("regex"):
+            try:
+                re.compile(item["find"])
+            except re.error as exc:
+                problems.append(f"correction {n} ({item['find']}): not a valid regular expression ({exc})")
     for n, item in enumerate(data.get("headings") or [], 1):
         if not isinstance(item, dict) or not item.get("page") or not item.get("text") or item.get("role") not in ("body", "heading"):
             problems.append(f"heading {n}: needs page, text and role body|heading")

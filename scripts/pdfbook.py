@@ -1041,6 +1041,13 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                         gaps += n_gap
                         word_log.extend({"pdf_page": number, **item} for item in items)
                     text, fixes, changes = textfix.fix_marks(line["text"])
+                    for kind, fix in (("mirrored-brackets", textfix.fix_brackets),
+                                      ("reading-order", textfix.fix_layout_text)):
+                        fixed = fix(text)
+                        if fixed != text:
+                            fixes[kind] += 1
+                            changes.append((text, fixed))
+                            text = fixed
                     if fixes:
                         mark_fixes.update(fixes)
                         mark_log.extend({"pdf_page": number, "before": a, "after": b} for a, b in changes)
