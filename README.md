@@ -1,6 +1,6 @@
 # Arabic books to citable Markdown + structure.json
 
-**Start here: [HOW-TO-USE.md](HOW-TO-USE.md).** Run the numbered uv scripts in `steps/` in order
+**Start here: [HOW-TO-USE.md](HOW-TO-USE.md).** To plug the vault into an AI: [plug-in/PLUG-IN-GUIDE.pdf](plug-in/PLUG-IN-GUIDE.pdf) (by hand) and [plug-in/PLUG-IN-AI.md](plug-in/PLUG-IN-AI.md) (give it to the AI). Run the numbered uv scripts in `steps/` in order
 (`uv run steps/0-run-all.py` runs steps 1-4 and 7 and writes `work/support/RUN-REPORT.md`).
 `output/` becomes a clean vault any AI can search, read and cite, through `vault.py`, the SQLite
 `vault.db`, the MCP server `vault_mcp.py`, plain files (`INDEX.md`, each book's `README.md` and
@@ -20,6 +20,7 @@ and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 | 8 | `steps/8-add-book.py "<file>"` | add one book: convert, validate, drafts, vault update |
 | 9 | `steps/9-check-search.py` | test questions for search (hit@1, hit@5, MRR); `--mcp` checks the MCP server |
 | 10 | `steps/10-export-packs.py` | upload packs (Claude Projects, ChatGPT, NotebookLM, Gemini Gems) in `exports/` |
+| 11 | `steps/11-copy-vault.py "D:/Law/law-vault"` | copy the vault into your law project as a clean mirror, check it, print the MCP settings |
 
 OCR: scanned and text-less PDF pages are read by ABBYY FineReader when it is installed (else Tesseract);
 every page with a text layer is checked against Tesseract.
