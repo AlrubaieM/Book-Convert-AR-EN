@@ -33,8 +33,3 @@ corrections:
     word from the page-58 image at 300 dpi. Letters only, in standard spelling (the Uthmani «لدا» and «رءا» are
     written «لدى» and «رأى»), with verse numbers 25-28 in Western digits. «﴾» occurs once on page 58. (audit 2026-12-03;
     1 match(es) counted)
-- page: 58
-  find: '[يوسف: 28-25]'
-  replace: '[يوسف: 25-28]'
-  basis: 'The page-58 image shows «[يوسف: ٢٥-٢٨]», which is verses 25 to 28. The converter left the range in right-to-left
-    order. Found once in the book. (audit 2026-12-03; 1 match(es) counted)'

@@ -6,16 +6,6 @@
 source_sha256: e9c6841dae0263aaf0bd9185eba69763d1cd730a105f3e7a05880b5c1bdd8f37
 source_file: منهجية تحليل النصوص القانونية.pdf
 corrections:
-- find: المطلب الثانين
-  replace: المطلب الثاني
-  whole_word: true
-  basis: stray ن of «نص» stuck to «الثاني»; p.75 crop shows «المطلب الثاني». Heading + TOC copy. (audit 2026-12-03;
-    2 match(es) counted)
-- find: الفرع الأولي
-  replace: الفرع الأول
-  whole_word: true
-  basis: stray ي of «اللغوي» stuck to «الأول» in the heading «الفرع الأول التعريف اللغوي…». Heading + TOC copy.
-    PDF text stream has «الأولي» 0x. (audit 2026-12-03; 2 match(es) counted)
 - find: القانو الإدار
   replace: القانون الإداري
   whole_word: true
@@ -36,11 +26,6 @@ corrections:
   whole_word: true
   basis: both final letters dropped (an orphan «ني» line comes just before). Must run before «القانو». (audit 2026-12-03;
     1 match(es) counted)
-- find: ق طر
-  replace: طرق
-  whole_word: true
-  basis: 'the orphan ق of «طرق» sits before the word: 3 headings («طرق الطعن…») + their 3 TOC copies. Must run before
-    «طر». (audit 2026-12-03; 6 match(es) counted)'
 - find: طر
   replace: طرق
   whole_word: true
@@ -596,45 +581,6 @@ corrections:
   replace: توازي
   whole_word: true
   basis: ا/ز swap. Not a word. (audit 2026-12-03; 1 match(es) counted)
-- find: الإطار ق العلمي
-  replace: الإطار العلمي
-  whole_word: true
-  basis: a displaced orphan ق (the final letter of a nearby word) inside a line. It is not on the page. If the page
-    line breaks differently, this is reported as not applied, with no harm. (audit 2026-12-03; 1 match(es) counted)
-- find: المؤقت، ق المحاكمة
-  replace: المؤقت، المحاكمة
-  whole_word: true
-  basis: a displaced orphan ق inside a line (see above). (audit 2026-12-03; 1 match(es) counted)
-- find: ق Alfred
-  replace: Alfred
-  whole_word: true
-  basis: a displaced ق of «مستشرق» in footnote 38-2. (audit 2026-12-03; 1 match(es) counted)
-- find: ق يتطلب
-  replace: يتطلب
-  whole_word: true
-  basis: a displaced orphan ق at the start of a line. (audit 2026-12-03; 1 match(es) counted)
-- find: التحضيرية ق وتعتبر
-  replace: التحضيرية وتعتبر
-  whole_word: true
-  basis: a displaced orphan ق inside a line. (audit 2026-12-03; 1 match(es) counted)
-- find: ق لكنّ
-  replace: لكنّ
-  whole_word: true
-  basis: a displaced orphan ق at the start of a line. (audit 2026-12-03; 1 match(es) counted)
-- find: ق ميلود
-  replace: ميلود
-  whole_word: true
-  basis: a displaced orphan ق in footnote 91-1 (its word is «طرق», fixed by «طر»). (audit 2026-12-03; 1 match(es)
-    counted)
-- find: يتم ق
-  replace: يتم
-  whole_word: true
-  basis: a displaced ق of «التطرق» at the end of the line before. (audit 2026-12-03; 1 match(es) counted)
-- find: ق 2009/11/03
-  replace: 2009/11/03
-  whole_word: true
-  basis: the ق of «رزق الله» on the same line. The p.105 text stream has the date with no ق. (audit 2026-12-03;
-    1 match(es) counted)
 - find: ^[قني](?:[ …]*[قني])*$
   replace: ''
   regex: true

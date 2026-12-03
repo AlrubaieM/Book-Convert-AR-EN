@@ -246,9 +246,10 @@ def printed_order(line: dict) -> tuple[dict, dict]:
     - Number groups whose stored order is scrambled («10/1415/2» for a group printed «1415/2/10»)
       are put in printed order: a run of digits and / . - : without spaces displays left to right in
       any bidi-aware view, so the glyphs sorted left to right give the text that looks exactly as
-      printed. This is the convention of the hand-reviewed v17 sample («44/1470», «(77/3)»). Only
-      runs that start and end with a digit and contain a separator are touched; a run already in
-      printed order is unchanged.
+      printed. This is the convention of the hand-reviewed v17 sample («44/1470», «(77/3)»). Runs
+      that start and end with a digit are touched, with or without a separator (a plain number such
+      as «1426» whose digits were recorded right to left); a run already in printed order is unchanged.
+      A hyphen-joined range is put in reading order later (textfix.fix_layout_text).
     - Two items printed in separate columns but read as one line («m@qadha.org.sa/qadha_ksa») get
       a space where the gap between neighbouring glyphs is at least 4 times the type size.
     """
@@ -270,7 +271,8 @@ def printed_order(line: dict) -> tuple[dict, dict]:
         while end > n and glyphs[end]["text"] in NUMBER_SEPARATOR:
             end -= 1
         run = glyphs[n:end + 1]
-        if any(g["text"] in NUMBER_SEPARATOR for g in run):
+        if len(run) >= 2:  # also a plain digit run: digits display left to right (a glyph reading can
+            # turn glyphs the reader took for brackets into digits, which then sit in right-to-left order)
             # printed order: the glyphs left to right, which is how a digit run with / . - : displays
             texts = [g["text"] for g in sorted(run, key=lambda g: (g["x0"], g["x1"]))]
             if len(texts) == len(run) and texts != [g["text"] for g in run]:
