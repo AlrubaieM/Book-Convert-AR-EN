@@ -512,7 +512,7 @@ def build_vault(output: Path) -> dict:
     catalog = run_script("book.py", "catalog", output, "--input", INPUT, capture=True)  # the books there now
     if catalog.returncode:
         result["errors"].append(f"catalog.json: {last_error(catalog)}")
-    for name in ("vault.py", "vault_mcp.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
+    for name in ("vault.py", "vault_mcp.py", "AGENTS.md", "CLAUDE.md", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md"):
         shutil.copyfile(VAULT / name, output / name)
     guide = run_script("vault-guide.py", VAULT / "VAULT-GUIDE.md", output / "VAULT-GUIDE.pdf", capture=True)
     if guide.returncode:

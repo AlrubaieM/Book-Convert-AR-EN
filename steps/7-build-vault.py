@@ -17,6 +17,8 @@ The vault holds only:
     vault_mcp.py                                  the same as an MCP server (uv run vault_mcp.py)
     llms.txt, INDEX.md, <Title>/README.md,        for an AI with file access only (e.g. Filesystem MCP)
     <Title>/parts/part-NNN.md
+    AGENTS.md (+ CLAUDE.md pointing to it)        the agent guide: rules, ways in, SQL recipes
+    index.json                                    books, sections, parts and the article index in one file
     AI-INSTRUCTIONS.md                            the rules an AI follows to search, read and cite
     CASE-ANALYSIS.md                              the method for analysing a legal case with the books
     VAULT-GUIDE.pdf                               the same, for a person

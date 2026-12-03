@@ -132,7 +132,8 @@ class VaultTests(unittest.TestCase):
 
     def test_check_flags_extra_files_and_edits(self):
         self.assertIn("chunks.jsonl: missing from the vault", vault.check(self.vault))
-        for name in ("chunks.jsonl", "vault_mcp.py", "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf"):
+        for name in ("chunks.jsonl", "vault_mcp.py", "AGENTS.md", "CLAUDE.md", "AI-INSTRUCTIONS.md",
+                     "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf"):
             (self.root / name).write_text("", encoding="utf-8")
         vault.build_db(self.vault)
         vault.build_layout(self.vault)
@@ -183,6 +184,12 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(found("المادة 16 منه")[0][2], "منه")
         self.assertEqual(found("في المادة المدنية والمادة 1971م"), [])
         self.assertEqual(vault.law_key("نظام المعاملات المدنية السعودي"), "نظام المعاملات المدنيه")
+        for raw, name in {"نظام مكافحه المخدرات من اختصاص وزاره": "نظام مكافحه المخدرات",
+                          "قواعد المرافعات والاجراءات امام ديوان المظالم يتم":
+                              "قواعد المرافعات والاجراءات امام ديوان المظالم",
+                          "نظام مكافحه غسل الاموال وتتعلق": "نظام مكافحه غسل الاموال",
+                          "نظام ونصها": "نظام", "القانون 10 90 المورخ": "القانون 10 90"}.items():
+            self.assertEqual(vault.law_name(raw), name, raw)
 
     def test_database_matches_scan_search_and_indexes_articles(self):
         result = vault.build_db(self.vault)
@@ -233,6 +240,9 @@ class VaultTests(unittest.TestCase):
         readme = (self.root / "Test Book" / "README.md").read_text(encoding="utf-8")
         self.assertIn("[part-001](parts/part-001.md)", readme)
         self.assertIn("Test Book/README.md", (self.root / "llms.txt").read_text(encoding="utf-8"))
+        index = __import__("json").loads((self.root / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual([s["id"] for s in index["books"][0]["sections"]], ["s1", "s1-1"])
+        self.assertEqual(index["books"][0]["sections"][1]["part"], "parts/part-001.md")
         self.assertEqual(vault.build_layout(self.vault)["files_written"], 0)  # nothing changed, nothing written
         (self.root / "Test Book" / "parts" / "part-001.md").write_text("edited", encoding="utf-8")
         self.assertTrue(any("part-001.md differs" in p for p in vault.layout_problems(self.vault)))
