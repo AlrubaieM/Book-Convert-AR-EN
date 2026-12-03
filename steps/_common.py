@@ -606,5 +606,11 @@ def common_arguments(parser, *, inputs: bool = True) -> None:
 
 
 def resolve(args) -> tuple[list[Path], Path]:
-    inputs = [p.resolve() for p in getattr(args, "inputs", None) or [INPUT]]
+    given = getattr(args, "inputs", None) or []
+    for path in given:
+        # An empty argument (a shell variable that matched nothing) is Path("."): never take it, or any
+        # folder holding the project, as "every book here".
+        if not str(path).strip() or str(path) == "." or path.resolve() in (ROOT, *ROOT.parents):
+            raise SystemExit(f"refusing input {str(path)!r}: give a book file or the input folder, not the project")
+    inputs = [p.resolve() for p in given or [INPUT]]
     return inputs, args.output.resolve()

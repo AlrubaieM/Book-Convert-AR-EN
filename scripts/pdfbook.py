@@ -53,14 +53,48 @@ def _font_pages(doc: pymupdf.Document, font: str) -> set[int]:
             if any(entry[3].split("+")[-1] == short for entry in page.get_fonts(full=True))}
 
 
-def read_native(path: Path, doc: pymupdf.Document, reader: str = "auto") -> tuple[list[dict], list[dict], dict]:
-    """Cached wrapper: reader output depends only on the PDF bytes, the reader code and the mode."""
+def glyph_decisions(glyphs: list[dict] | None) -> dict[str, str]:
+    """Per-book glyph readings (correction files' `glyphs`) as primary-reader decisions «font:gid» → text."""
+    return {f"{g['font']}:{g['gid']}": ud.normalize("NFC", g["text"]) for g in glyphs or []}
+
+
+def apply_glyph_readings(pages: list[dict], glyphs: list[dict] | None) -> Counter:
+    """Give each glyph named in the book's correction files (font without subset tag, glyph id) its
+    recorded reading; diacritics drawn on it are kept. Returns uses per «font:gid»."""
+    readings = glyph_decisions(glyphs)
+    uses = Counter()
+    if not readings:
+        return uses
+    for page in pages:
+        for i, line in enumerate(page["lines"]):
+            rules = {}
+            for g in line.get("logical_glyphs") or line.get("glyphs") or []:
+                name = f"{glyphvote.glyph_font(g)}:{g.get('gid')}"
+                if name in readings and glyphvote.key(g["text"]) != glyphvote.key(readings[name]):
+                    rules[glyphvote.ident_of([g])] = {"text": readings[name], "name": name}
+            if rules:
+                before = ["repaired_from" in g for g in line.get("logical_glyphs") or line.get("glyphs") or []]
+                new, used = glyphvote.apply(line, rules)
+                for ident in used:
+                    uses[rules[ident]["name"]] += 1
+                for was, g in zip(before, new.get("logical_glyphs") or new.get("glyphs") or []):
+                    if not was:
+                        g.pop("repaired_from", None)  # a checked reading, not a machine repair
+                page["lines"][i] = new
+    return uses
+
+
+def read_native(path: Path, doc: pymupdf.Document, reader: str = "auto",
+                glyphs: dict[str, str] | None = None) -> tuple[list[dict], list[dict], dict]:
+    """Cached wrapper: reader output depends only on the PDF bytes, the reader code, the mode and the
+    book's recorded glyph readings."""
     import pickle
     from hashlib import sha256
 
     import importlib.metadata as meta
 
-    code = sha256(b"read_native v1")  # bump when _read_native changes
+    code = sha256(b"read_native v2")  # bump when _read_native changes
+    code.update(repr(sorted((glyphs or {}).items())).encode())
     for name in ("primaryreader.py", "secondreader.py", "paintcoverage.py"):
         module = Path(__file__).parent / name
         if module.is_file():
@@ -73,13 +107,14 @@ def read_native(path: Path, doc: pymupdf.Document, reader: str = "auto") -> tupl
     cache = ROOT / "work" / "cache" / "readers" / f"{_sha(path)}-{reader}-{code.hexdigest()[:16]}.pickle"
     if cache.is_file():
         return pickle.loads(cache.read_bytes())
-    result = _read_native(path, doc, reader)
+    result = _read_native(path, doc, reader, glyphs)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(pickle.dumps(result, protocol=pickle.HIGHEST_PROTOCOL))
     return result
 
 
-def _read_native(path: Path, doc: pymupdf.Document, reader: str = "auto") -> tuple[list[dict], list[dict], dict]:
+def _read_native(path: Path, doc: pymupdf.Document, reader: str = "auto",
+                 glyphs: dict[str, str] | None = None) -> tuple[list[dict], list[dict], dict]:
     """Return (pages, reader issues, provenance) with each page tagged by the reader that produced it."""
     count = len(doc)
     second_pages: set[int] = set(range(1, count + 1)) if reader == "second" else set()
@@ -89,7 +124,7 @@ def _read_native(path: Path, doc: pymupdf.Document, reader: str = "auto") -> tup
         while True:
             settings = {"pages": {n: {"force_ocr": True} for n in sorted(second_pages)}}
             try:
-                primary = read_primary(path, {"settings": settings})
+                primary = read_primary(path, {"settings": settings, **(glyphs or {})})
                 break
             except ValueError as exc:
                 match = FONT_ERROR.search(str(exc))
@@ -123,11 +158,53 @@ def visible(page: dict) -> list[dict]:
     return [line for line in page["lines"] if not line.get("hidden") and line["text"].strip()]
 
 
+SYMBOL_GARBAGE = re.compile(r"[ -ɏ]|[!-/:-@\[-`{-~]")
+
+
+def _garbled_line(text: str, arabic_page: bool) -> bool:
+    """Unreadable glyphs, or (on a page whose OCR reads Arabic) a line of Latin-1 symbols with no Arabic
+    letter and no Latin word: «6:@», «¿À|», «{/B» are a garbled map, a citation «Dalloz, 1998» is not."""
+    if glyphvote.unreadable(text):
+        return True
+    core = re.sub(r"[\d\s.\-–—_…·]", "", text)  # dotted leaders, rules and numbers are not a garbled map
+    return (arabic_page and not re.search("[؀-ۿ]", text) and not re.search("[A-Za-z]{3,}", text)
+            and len(SYMBOL_GARBAGE.findall(core)) >= 3)
+
+
+def garbled_pages(pages: list[dict], scanned: set[int], ocr: dict | None = None) -> set[int]:
+    """Pages whose text layer is still mostly unreadable after the glyph repairs.
+
+    A text layer whose fonts have no usable Unicode map (old Word «print to PDF» exports) reads as control
+    codes and symbols; such a page has no native text worth keeping, so its text is the OCR of the page.
+    Judged after the learned glyph readings are applied: a font with one or two unmapped glyphs that
+    voting repairs (AXtManal's «�ص» for س/ش/ص/ض) is a good text layer, not a garbled one.
+    Symbol lines count only where the page's OCR words are mostly Arabic letters.
+    """
+    garbled = set()
+    for page in pages:
+        lines = visible(page)
+        words = ((ocr or {}).get(page["number"]) or {}).get("words") or []
+        letters = "".join(c for w in words for c in w.get("text", "") if c.isalpha())
+        arabic_page = bool(letters) and sum("؀" <= c <= "ۿ" for c in letters) / len(letters) >= 0.7
+        chars = [c for l in lines for c in l["text"] if not c.isspace()]
+        arabic_share = sum("ء" <= c <= "ي" for c in chars) / len(chars) if chars else 0
+        # A page whose text is mostly Arabic letters with a few bad glyphs is a repairable text layer
+        # (ocr_patch fills or marks each bad glyph); it is never thrown away, with or without OCR.
+        if (page["number"] not in scanned and len(lines) >= 3 and arabic_share < 0.5
+                and sum(_garbled_line(l["text"], arabic_page) for l in lines) / len(lines) >= 0.6):
+            garbled.add(page["number"])
+    if garbled:
+        log(f"  {len(garbled)} pages have a garbled text layer (no usable Unicode map): their text is read by OCR")
+    return garbled
+
+
 def choose_ocr_pages(doc, pages, mode: str, must: set[int]) -> set[int]:
     count = len(pages)
     if mode == "none":
         return set()
-    if mode == "all" or count <= 120:
+    # auto checks every page against OCR (the OCR word cache makes later runs free); sample is the quick
+    # draft mode: up to 120 pages all, else 40 evenly spaced pages plus the problem pages.
+    if mode in ("all", "auto") or count <= 120:
         return set(range(1, count + 1))
     step = count / 40
     sample = {min(count, int(i * step) + 1) for i in range(40)}
@@ -302,7 +379,7 @@ def ocr_patch(line: dict, words: list[dict], words2: list[dict] | None = None,
         if not any(glyphvote.unreadable(g["text"]) for g in word):
             continue
         native = "".join(g["text"] for g in word)
-        if sum(c.isdigit() for c in native) >= 2:
+        if sum(c.isdigit() for c in glyphvote.UNREADABLE.sub("", native)) >= 2:  # «(cid:259)» holds no digits
             # Dates, case and page numbers: the text layer's digits are right and OCR digits are not.
             # Keep the native word; an unreadable glyph after «ه» is the kashida of the Hijri «هـ».
             for n, g in enumerate(word):
@@ -824,7 +901,7 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
                 title_ar: str | None = None, corrections: list[dict] | None = None,
                 supplied: list[dict] | None = None, headings: list[dict] | None = None,
-                paragraphs: list[dict] | None = None) -> dict:
+                paragraphs: list[dict] | None = None, glyphs: list[dict] | None = None) -> dict:
     """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
@@ -836,7 +913,9 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         metadata = dict(doc.metadata or {})
         outline = doc.get_toc()
         log(f"Reading {len(doc)} pages with the native readers…")
-        pages, reader_issues, provenance = read_native(source, doc, reader)
+        pages, reader_issues, provenance = read_native(source, doc, reader, glyph_decisions(glyphs))
+        if glyphs:
+            log(f"  {len(glyphs)} recorded glyph readings (config/corrections) given to the reader")
         if provenance["second_reader_pages"]:
             log(f"  second reader used on {len(provenance['second_reader_pages'])} pages "
                 f"(fonts: {', '.join(sorted({f['font'] for f in provenance['primary_failed_fonts']})) or 'requested'})")
@@ -844,8 +923,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         heavy = re.compile(r"(?i)bold|black|heavy|demi|semibold|extrabold|ultra")
         for page in pages:
             for line in page["lines"]:
-                glyphs = [g for g in line.get("glyphs", []) if g.get("text", "").strip()]
-                if not line.get("bold") and glyphs and sum(bool(heavy.search(g.get("font", ""))) for g in glyphs) / len(glyphs) >= 0.85:
+                inked = [g for g in line.get("glyphs", []) if g.get("text", "").strip()]
+                if not line.get("bold") and inked and sum(bool(heavy.search(g.get("font", ""))) for g in inked) / len(inked) >= 0.85:
                     line["bold"] = True
                     line["bold_cue"] = "font-name"
         repairs = Counter()
@@ -860,20 +939,14 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                 if used:
                     page["lines"][i] = new
                     profile_hits.update(used)
+        # 2b. the book's recorded glyph readings, on pages the second reader read (the primary reader
+        # already applied them while reading, where a mark could still be attached to its letter)
+        glyph_uses = apply_glyph_readings(pages, glyphs)
+        if glyph_uses:
+            log(f"  recorded glyph readings applied after reading: {sum(glyph_uses.values())} glyphs")
         # 3. OCR word pass
         unreadable_pages = {p["number"] for p in pages if any(glyphvote.unreadable(l["text"]) for l in visible(p))}
         empty_pages = {p["number"] for p in pages if not visible(p)}
-        # A text layer whose fonts have no usable Unicode map (old Word «print to PDF» exports) reads as control
-        # codes and symbols. Such a page has no native text worth repairing: its text is the OCR of the page.
-        garbled = set()
-        for page in pages:
-            lines = [l for l in visible(page) if l["text"].strip()]
-            if (page["number"] not in scanned and len(lines) >= 3
-                    and sum(glyphvote.unreadable(l["text"]) for l in lines) / len(lines) >= 0.6):
-                garbled.add(page["number"])
-        if garbled:
-            log(f"  {len(garbled)} pages have a garbled text layer (no usable Unicode map): their text is read by OCR")
-            scanned = set(scanned) | garbled
         must = unreadable_pages | empty_pages | scanned
         selected = choose_ocr_pages(doc, pages, ocr_mode, must) if tools else set()
         ocr = {}
@@ -890,6 +963,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                 for line in visible(page):
                     votes.observe(line, words, page["number"])
         rules = votes.rules()
+        page_repairs = defaultdict(Counter)
         for page in pages:
             for i, line in enumerate(page["lines"]):
                 if line.get("hidden"):
@@ -897,7 +971,12 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                 new, used = glyphvote.apply(line, rules)
                 if used:
                     page["lines"][i] = new
-                    repairs.update(used)
+                    page_repairs[page["number"]].update(used)
+        garbled = garbled_pages(pages, scanned, ocr)
+        scanned = set(scanned) | garbled
+        for number, used in page_repairs.items():  # report only repairs kept in the text (not on OCR'd pages)
+            if number not in scanned:
+                repairs.update(used)
         layout_fixes = Counter()
         for page in pages:
             for i, line in enumerate(page["lines"]):
@@ -937,6 +1016,9 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                                  and re.search("[ء-ي]{2}", l["text"])]
                     page["lines"] = lines
                     page["ocr_page"] = bool(lines)
+                elif number in garbled:
+                    # No OCR here, and the text layer is unreadable: keep nothing rather than call it OCR text.
+                    page["lines"] = []
                 elif number in scanned:
                     # No OCR here: keep the PDF's own (invisible) OCR layer, marked as OCR text.
                     page["lines"] = [{**l, "hidden": False, "source": "ocr", "ocr_origin": "pdf-text-layer"}
@@ -1078,6 +1160,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "mark_log": mark_log,
         "corrections": correction_report,
         "supplied": supplied_report,
+        "glyph_readings": [{k: g.get(k) for k in ("font", "gid", "text", "basis", "file")} for g in glyphs or []],
         "heading_overrides": heading_report,
         "paragraph_overrides": paragraph_report,
         "paragraph_candidates": [{k: i.get(k) for k in ("kind", "page", "line", "text")} for i in assembled["issues"]

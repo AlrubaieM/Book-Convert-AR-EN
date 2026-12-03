@@ -68,6 +68,18 @@ rules:
     basis: >-
       Symbol font bullets (U+F02A asterisk bullet, U+F05C «∴» bullet, U+F0AE arrow) in the Maps of the Legal
       Sources of Obligation: decorative list markers drawn beside the boxes, not text (page 26 image).
+  - font: '^Symbol$'
+    char: ""
+    text: "•"
+    basis: >-
+      Word's Symbol-font list bullet (U+F0B7 = Symbol 0xB7 «•»): Guide to Summons, pages 2-9 print a
+      round bullet before each heading item (page 2 image, 150 dpi).
+  - font: '^Symbol$'
+    char: ""
+    text: "☐"
+    basis: >-
+      Empty check box on the decision form (Guide to Summons, page 14 image: «☐ ثبوت المخالفة … ☐ عدم
+      ثبوت المخالفة», «☐ إعادة التحقيق»).
   - font: '^AQS\d+'
     char: "any"
     text: ""

@@ -25,7 +25,7 @@ def main(argv=None) -> int:
     c.common_arguments(parser)
     parser.add_argument("--all", action="store_true", help="convert every book, even those up to date")
     parser.add_argument("--title-en", help="English title (folder and file name) for a single input file")
-    parser.add_argument("--ocr", choices=("auto", "all", "none"), default="auto")
+    parser.add_argument("--ocr", choices=("auto", "all", "sample", "none"), default="auto")
     args = parser.parse_args(argv)
     inputs, output = c.resolve(args)
     results = c.convert_books(inputs, output, everything=args.all, title_en=args.title_en, ocr=args.ocr)

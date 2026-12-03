@@ -60,6 +60,8 @@ def native_words(line: dict) -> list[list[dict]]:
     words, current = [], []
     for glyph in line.get("logical_glyphs") or line.get("glyphs") or []:
         if glyph.get("text", "") == "":
+            if glyph.get("font_reading") and "repaired_from" not in glyph:
+                current.append(glyph)  # a letter the ToUnicode map gave as a space: it has a candidate reading
             continue  # a glyph emptied by a pair repair belongs to its word
         if not glyph["text"].strip():
             if current:
@@ -105,14 +107,37 @@ def explanations(glyphs: list[dict], target: str) -> list[tuple[tuple, str]]:
     found = []
     for i in range(len(glyphs)):
         for span in ([1, 2] if i + 1 < len(glyphs) else [1]):
+            if span == 2 and not all(keys[i:i + 2]):
+                # A tatweel or a lone mark (empty comparison key) can carry a reading alone; pairing it
+                # with a neighbour only multiplies the options and splits the votes («عــى» → «على»).
+                continue
             prefix, suffix = "".join(keys[:i]), "".join(keys[i + span:])
             if len(target) < len(prefix) + len(suffix) or not (target.startswith(prefix) and target.endswith(suffix)):
                 continue
             middle = target[len(prefix):len(target) - len(suffix)]
             if middle == "".join(keys[i:i + span]) or not ALLOWED.fullmatch(middle):
                 continue
-            found.append((ident_of(glyphs[i:i + span]), middle))
+            option = (ident_of(glyphs[i:i + span]), middle)
+            if option not in found:
+                found.append(option)
     return found
+
+
+SEATS = str.maketrans("أإآٱى", "ااااي")
+WORDS_ONLY = re.compile(r"[^\w]")
+
+
+def same_letters(native_text: str, native: str, target: str) -> bool:
+    """Do the native word and its OCR reading have the same letters, allowing for OCR's own confusions?
+
+    Hamza seats and ى/ي are folded (OCR confuses them, see CONFUSABLE), and an OCR «ء» that stands
+    for the Arabic comma after the word («بها،» read «بهاء») is dropped.
+    """
+    nl = [c for c in native.translate(SEATS) if c.isalpha()]
+    tl = [c for c in target.translate(SEATS) if c.isalpha()]
+    if native_text.rstrip().endswith(("،", "؛")) and tl[-1:] == ["ء"] and nl[-1:] != ["ء"]:
+        tl = tl[:-1]
+    return nl == tl
 
 
 def _kinds(text: str) -> tuple[str, str, str]:
@@ -142,6 +167,8 @@ def letter_change(old: str, new: str, votes: float, observations: float) -> bool
         return votes >= 20 and votes / observations >= 0.9
     if old_o != new_o or old_d != new_d or old_l == new_l or not new_l:
         return False
+    if re.search("[A-Za-z]", old_l) or re.search("[A-Za-z]", new_l):
+        return False  # the Arabic OCR model reads Latin text as Arabic letters («to» → «مغ»)
     if len(old_l) == len(new_l) == 1 and any({old_l, new_l} <= group for group in CONFUSABLE):
         return False
     return True
@@ -183,6 +210,7 @@ class GlyphVotes:
         self.votes = defaultdict(Counter)
         self.examples = defaultdict(list)
         self.words: list[tuple[tuple, str]] = []  # (glyph identities, OCR target) for validation
+        self.font_readings: dict[tuple, str] = {}  # (ident,) → the embedded font cmap's reading (candidate)
 
     def observe(self, line: dict, ocr_words: list[dict], page: int) -> dict:
         """Record votes for one line; return its word-level agreement counts.
@@ -206,11 +234,15 @@ class GlyphVotes:
             target = key("".join(w["text"] for w in ocr))
             if not re.search(r"\w", native):
                 continue
-            stats["compared"] += 1
-            if [c for c in native if c.isalpha()] == [c for c in target if c.isalpha()]:
-                stats["matched"] += 1
+            if re.search("[ء-ي]", native):  # Latin words, dates and numbers: the Arabic OCR model cannot judge them
+                stats["compared"] += 1
+                if same_letters("".join(g["text"] for g in glyphs), native, target):
+                    stats["matched"] += 1
             idents = ident_of(glyphs)
             self.words.append((idents, target))
+            for g, ident in zip(glyphs, idents):
+                if g.get("font_reading"):
+                    self.font_readings[(ident,)] = g["font_reading"]
             if native == target:
                 for ident in idents:
                     self.ok[(ident,)] += 1
@@ -253,8 +285,12 @@ class GlyphVotes:
 
         total = 0.0
         for idents, target in words:
-            got = simulate(idents, rules)
-            total += 1.0 if got == target else 0.9 * SequenceMatcher(None, got, target, autojunk=False).ratio()
+            # Letters and digits only: OCR drops or misreads punctuation (the Arabic comma as «ء» or
+            # nothing), so a font reading that turns «ن» back into «،» must not lose on punctuation.
+            # A glyph left unreadable (U+FFFD, private use) still counts as a mismatch.
+            got = WORDS_ONLY.sub("", UNREADABLE.sub("X", simulate(idents, rules)))
+            want = WORDS_ONLY.sub("", target)
+            total += 1.0 if got == want else 0.9 * SequenceMatcher(None, got, want, autojunk=False).ratio()
         return total
 
     def rules(self, *, min_votes: float = 3, share: float = 0.6, strict_votes: float = 5,
@@ -268,6 +304,12 @@ class GlyphVotes:
         improves the match.
         """
         adopted = self._candidates(min_votes, share, strict_votes, strict_share)
+        # A broken ToUnicode map (Word exports) with a sound embedded cmap: the cmap's reading is a
+        # candidate for every such glyph, kept below only where this book's OCR words agree with it.
+        for ident, reading in self.font_readings.items():
+            if ident not in adopted:
+                adopted[ident] = {"text": reading, "votes": 0, "observations": round(self.ok.get(ident, 0), 2),
+                                  "examples": self.examples[ident], "basis": "embedded-font-cmap"}
         by_glyph = defaultdict(list)
         for n, (idents, _) in enumerate(self.words):
             for g in set(idents):

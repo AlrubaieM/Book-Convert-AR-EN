@@ -45,7 +45,7 @@ def main(argv=None) -> int:
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--title-en", required=True, help="English title (folder and file name)")
     parser.add_argument("-o", "--output", type=Path, default=ROOT / "output")
-    parser.add_argument("--ocr", choices=("auto", "all", "none"), default="auto")
+    parser.add_argument("--ocr", choices=("auto", "all", "sample", "none"), default="auto")
     parser.add_argument("--title-ar")
     parser.add_argument("--author", action="append", default=[])
     args = parser.parse_args(argv)

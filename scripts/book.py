@@ -85,7 +85,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
     uses = model["learned_uses"]
     learned = []
     for ident, rule in sorted(rules.items(), key=lambda kv: (-kv[1]["votes"], str(kv[0]))):
-        learned.append({"method": "ocr-vote", "font": ident[0][0], "glyph_ids": [g[1] for g in ident],
+        method = "embedded-font-cmap+ocr-check" if rule.get("basis") == "embedded-font-cmap" else "ocr-vote"
+        learned.append({"method": method, "font": ident[0][0], "glyph_ids": [g[1] for g in ident],
                         "from": "".join(g[2] for g in ident), "to": rule["text"], "votes": rule["votes"],
                         "observations": rule["observations"], "uses": uses.get(ident, 0),
                         "examples": rule["examples"][:3]})
@@ -101,7 +102,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
                "ocr_lines": sum(p["ocr_lines"] for p in pages), "gaps": sum(p["gaps"] for p in pages),
                "ocr_words": sum(p["ocr_words_inserted"] for p in pages),
                "repaired_words": sum(p["repaired_words"] for p in pages),
-               "corrections": model["corrections"], "transcriptions": model["supplied"], "layout": dict(model["layout_fixes"]),
+               "corrections": model["corrections"], "transcriptions": model["supplied"],
+               "glyph_readings": model.get("glyph_readings", []), "layout": dict(model["layout_fixes"]),
                "heading_overrides": model["heading_overrides"], "paragraph_overrides": model["paragraph_overrides"]}
     if model["ocr_unavailable"] and any(p["status"] == "review" and p["text_source"] in ("ocr", "empty") for p in pages):
         print("WARNING: Tesseract is not available, so scanned pages kept only the PDF's own OCR layer or no text; "
@@ -181,9 +183,9 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
             if corrections_file.resolve().parent != folder.resolve():  # files in that folder are already loaded
                 extra_data = textfix.load_book_data(corrections_file.parent, info["sha256"], only=corrections_file.name)
                 if not (extra_data["corrections"] or extra_data["supplied"] or extra_data["headings"]
-                        or extra_data["paragraphs"] or extra_data["title_ar"]):
+                        or extra_data["paragraphs"] or extra_data["glyphs"] or extra_data["title_ar"]):
                     raise ValueError(f"{corrections_file.name}: its source_sha256 does not match {source.name}")
-                for key_name in ("corrections", "supplied", "headings", "paragraphs", "authors"):
+                for key_name in ("corrections", "supplied", "headings", "paragraphs", "glyphs", "authors"):
                     book_data[key_name] += extra_data[key_name]
                 book_data["title_ar"] = extra_data["title_ar"] or book_data["title_ar"]
         given_title = bool(title_ar)  # --title-ar (config/titles-ar.yaml): checked by a person
@@ -192,7 +194,8 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
         with TemporaryDirectory(prefix=".book-") as temp:
             model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar,
                                         corrections=book_data["corrections"], supplied=book_data["supplied"],
-                                        headings=book_data["headings"], paragraphs=book_data["paragraphs"])
+                                        headings=book_data["headings"], paragraphs=book_data["paragraphs"],
+                                        glyphs=book_data["glyphs"])
         model["title_from_corrections"] = bool(book_data["title_ar"]) and title_ar == book_data["title_ar"]
         model["title_given"] = given_title
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,
@@ -303,8 +306,9 @@ def main(argv=None) -> int:
 
     def common(p):
         p.add_argument("-o", "--output", type=Path, default=ROOT / "output", help="output folder (default: output/)")
-        p.add_argument("--ocr", choices=("auto", "all", "none"), default="auto",
-                       help="OCR check: auto = every page up to 120 pages, else 40 sampled + problem pages")
+        p.add_argument("--ocr", choices=("auto", "all", "sample", "none"), default="auto",
+                       help="OCR check: auto/all = every page; sample = every page up to 120 pages, else 40 "
+                            "sampled + problem pages (faster drafts; unsampled pages stay unchecked)")
         p.add_argument("--reader", choices=("auto", "primary", "second"), default="auto")
         p.add_argument("--page-images", choices=("review", "all", "none"), default="review",
                        help="PNG page images in the support folder (work/support/<title>/pages) (default: pages that need review or are OCR)")

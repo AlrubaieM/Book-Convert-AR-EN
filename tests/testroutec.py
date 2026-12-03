@@ -499,6 +499,140 @@ class BundleTests(unittest.TestCase):
             bundle.write_bundle(Path(temp) / "Book", "Book.md", "# كتاب\r\n", self._structure())
 
 
+class GarbledPageTests(unittest.TestCase):
+    @staticmethod
+    def _page(number, texts):
+        return {"number": number, "lines": [{"text": t} for t in texts]}
+
+    def test_page_still_unreadable_after_repair_is_garbled(self):
+        page = self._page(1, ["\x01\x02 �", "(cid:12)(cid:13)", "��", "سطر"])
+        self.assertEqual(pdfbook.garbled_pages([page], set()), {1})
+
+    def test_repaired_page_and_scanned_page_are_not_garbled(self):
+        # After glyph voting turned «�ص» into letters, the page reads; it keeps its native text.
+        good = self._page(1, ["لتسيير المرفق", "مستمراً", "وسوف", "ليس"])
+        scan = self._page(2, ["�"] * 4)
+        self.assertEqual(pdfbook.garbled_pages([good, scan], {2}), set())
+
+    def test_mostly_arabic_page_with_bad_glyphs_is_never_garbled(self):
+        # No OCR (no learned repairs): every line holds a «�ص» pair, but the text is mostly Arabic.
+        page = self._page(1, ["لم تورد الأنظمة في المملكة العربية ال�صعودية تعريفاً",
+                              "للقرار الإداري وإنما تركت ذلك للفقه وال�صاء",
+                              "وقد عرفه الفقه بأنه إف�صاح الإدارة عن إرادتها"])
+        self.assertEqual(pdfbook.garbled_pages([page], set()), set())
+
+    def test_short_or_hidden_pages_are_not_judged(self):
+        page = self._page(1, ["�", "�"])
+        self.assertEqual(pdfbook.garbled_pages([page], set()), set())
+
+
+    def test_latin1_symbol_lines_count_only_on_arabic_ocr_pages(self):
+        page = self._page(1, ["6:@{/B¿", "¿À|{}", "Ã@#$", "سطر عربي"])
+        arabic_ocr = {1: {"words": [{"text": "الإدارة"}, {"text": "العامة"}]}}
+        latin_ocr = {1: {"words": [{"text": "Dalloz"}, {"text": "Paris"}]}}
+        self.assertEqual(pdfbook.garbled_pages([page], set(), arabic_ocr), {1})
+        self.assertEqual(pdfbook.garbled_pages([page], set(), latin_ocr), set())
+        leaders = self._page(2, ["........ 12", "-------- 13", "_______ 14", "مقدمة"])
+        self.assertEqual(pdfbook.garbled_pages([leaders], set(), {2: arabic_ocr[1]}), set())
+
+
+class GlyphLearningTests(unittest.TestCase):
+    def test_tatweel_pairs_do_not_split_votes(self):
+        glyphs = [glyph("ع", 10, "mylotus"), glyph("ـ", 229, "mylotus"), glyph("ـ", 229, "mylotus"),
+                  glyph("ى", 68, "mylotus")]
+        options = glyphvote.explanations(glyphs, "على")
+        self.assertLessEqual(len(options), 4)
+        self.assertEqual(len(options), len(set(options)))
+        self.assertIn((((("mylotus", 68, "ى"),)), "لى"), options)
+        self.assertFalse(any(len(ident) == 2 and any(g[2] == "ـ" for g in ident) for ident, _ in options))
+
+    def test_agreement_folds_ocr_confusions(self):
+        self.assertTrue(glyphvote.same_letters("بها،", "بها،", "بهاء"))
+        self.assertTrue(glyphvote.same_letters("لمبدأ", "لمبدأ", "لمبدا"))
+        self.assertFalse(glyphvote.same_letters("عى", "عى", "على"))
+
+    def test_unreadable_glyph_read_as_punctuation_keeps_its_rule(self):
+        votes = glyphvote.GlyphVotes()
+        for page in range(8):
+            g = [glyph("ك", 1, "F", 500), glyph("ل", 2, "F", 495), glyph("م", 3, "F", 490), glyph("ة", 4, "F", 485),
+                 glyph("�", 99, "F", 480)]
+            votes.observe({"text": "كلمة�", "glyphs": g, "logical_glyphs": g}, [ocr_word("كلمة،", g)], page)
+        self.assertEqual(votes.rules().get((("F", 99, "�"),), {}).get("text"), "،")
+
+    def test_latin_glyph_never_learns_arabic(self):
+        self.assertFalse(glyphvote.letter_change("to", "مغ", 10, 10))
+        self.assertTrue(glyphvote.letter_change("ل", "ع", 10, 10))
+
+    def test_font_cmap_candidate_is_kept_only_when_ocr_agrees(self):
+        votes = glyphvote.GlyphVotes()
+        letters = [("ا", 1), ("ل", 2), ("ت", 3), ("م", 4), ("ق", 5), ("ي", 6)]
+        for page in range(3):
+            g = [glyph(t, gid, "Dubai", x=500 - 5 * n) for n, (t, gid) in enumerate(letters)]
+            g[3]["font_reading"] = "ح"  # ToUnicode says «م», the embedded cmap says «ح»
+            line = {"text": "التمقي", "glyphs": g, "logical_glyphs": g}
+            votes.observe(line, [ocr_word("التحقي", g)], page)
+        rules = votes.rules()
+        self.assertEqual(rules[(("Dubai", 4, "م"),)]["text"], "ح")
+        wrong = glyphvote.GlyphVotes()
+        g = [glyph(t, gid, "Simplified", x=500 - 5 * n) for n, (t, gid) in enumerate(letters)]
+        g[1]["font_reading"] = "ر"  # the cmap is the wrong map here: OCR agrees with ToUnicode
+        wrong.observe({"text": "التمقي", "glyphs": g, "logical_glyphs": g}, [ocr_word("التمقي", g)], 1)
+        self.assertNotIn((("Simplified", 2, "ل"),), wrong.rules())
+
+    def test_recorded_glyph_readings_apply_after_reading(self):
+        g = [glyph("ا", 1, "UWQXTA+mylotus"), glyph("ل", 2, "UWQXTA+mylotus"), glyph("ر", 150, "UWQXTA+mylotus"),
+             glyph("ر", 9, "UWQXTA+mylotus")]
+        pages = [{"number": 1, "lines": [{"text": "الرر", "glyphs": g, "logical_glyphs": g}]}]
+        uses = pdfbook.apply_glyph_readings(pages, [{"font": "mylotus", "gid": 150, "text": "ضر", "basis": "x"}])
+        self.assertEqual(uses, {"mylotus:150": 1})
+        self.assertEqual(pages[0]["lines"][0]["text"], "الضرر")
+        self.assertFalse(any("repaired_from" in x for x in pages[0]["lines"][0]["glyphs"]))
+
+    def test_glyph_entries_are_validated(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "book.yaml"
+            path.write_text("source_sha256: abc\nglyphs:\n  - {font: X, gid: '7', text: a, basis: b}\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                textfix.load_book_data(Path(temp), "abc")
+            path.write_text("source_sha256: abc\nglyphs:\n  - {font: X, gid: 7, text: a, basis: b}\n", encoding="utf-8")
+            self.assertEqual(textfix.load_book_data(Path(temp), "abc")["glyphs"][0]["gid"], 7)
+
+
+class LegacyRouteGuardTests(unittest.TestCase):
+    def test_legacy_routes_refuse_the_vault(self):
+        import importlib.util
+
+        for name in ("convert.py", "apply-review.py"):
+            text = (SCRIPTS / name).read_text(encoding="utf-8")
+            self.assertIn('"work" / "legacy"', text, name)
+            self.assertIn('is_relative_to((ROOT / "output").resolve())', text, name)
+        self.assertIn('ROOT / "work" / "legacy" / title', (SCRIPTS / "convert-text.py").read_text(encoding="utf-8"))
+        spec = importlib.util.find_spec("pymupdf")
+        if spec is None:
+            self.skipTest("pymupdf not installed")
+        sys.argv = ["convert.py"]
+        import importlib
+
+        legacy = importlib.import_module("convert")
+        with self.assertRaisesRegex(ValueError, "AI vault"):
+            legacy.convert(ROOT / "tests" / "missing.pdf", ROOT / "output" / "X", title_en="X")
+
+
+class StepInputGuardTests(unittest.TestCase):
+    def test_empty_or_project_input_is_refused(self):
+        import argparse
+
+        sys.path.insert(0, str(ROOT / "steps"))
+        import _common
+
+        for bad in ("", ".", str(ROOT), str(ROOT.parent)):
+            args = argparse.Namespace(inputs=[Path(bad)], output=ROOT / "output")
+            with self.assertRaises(SystemExit, msg=bad):
+                _common.resolve(args)
+        args = argparse.Namespace(inputs=[ROOT / "input"], output=ROOT / "output")
+        self.assertEqual(_common.resolve(args)[0], [(ROOT / "input").resolve()])
+
+
 @unittest.skipUnless(os.environ.get("SLOW_OCR") == "1", "set SLOW_OCR=1 for the full Moral damage conversion")
 class MoralDamageGoldenTests(unittest.TestCase):
     def test_moral_damage_sample(self):

@@ -23,7 +23,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     c.common_arguments(parser)
     parser.add_argument("--all", action="store_true", help="convert every book, even those up to date")
-    parser.add_argument("--ocr", choices=("auto", "all", "none"), default="auto")
+    parser.add_argument("--ocr", choices=("auto", "all", "sample", "none"), default="auto")
     args = parser.parse_args(argv)
     inputs, output = c.resolve(args)
     tools_ok = c.check_tools()

@@ -87,7 +87,7 @@ def package(source, title, heading_pattern=None):
     kind = source.suffix.lower()
     if kind not in {".docx", ".md"}:
         raise ValueError("Expected a .docx or .md input")
-    out = ROOT / "output" / title
+    out = ROOT / "work" / "legacy" / title  # output/ is the AI vault: only route C bundles, no _support folders
     if out.exists() or out.is_symlink():
         raise ValueError(f"Output already exists: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)

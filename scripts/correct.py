@@ -13,6 +13,9 @@ conversion, after all automatic repairs. It can hold:
   headings      role body (not a heading) or role heading (+ level 2-6) for a line
   paragraphs    action break (a new paragraph starts at a line) or join (the line goes on the paragraph above)
   supplied      lines transcribed from the page image for text that is only drawn (marked ⟦TRANSCRIBED⟧)
+  glyphs        {font, gid, text, basis}: the reading of one font glyph the text layer maps wrongly or
+                not at all (a ligature given only its last letter, an unmapped mark), checked on the
+                page images; font without its subset tag, gid as structure.json repairs show it
   title_ar, authors
 
 Typical session (check every drafted entry against the page image before keeping it):
@@ -298,6 +301,10 @@ def check(path: Path, pdf: Path) -> list[str]:
     for n, item in enumerate(data.get("supplied") or [], 1):
         if not isinstance(item, dict) or not item.get("page") or not isinstance(item.get("lines"), list) or not item.get("basis"):
             problems.append(f"supplied {n}: needs page, lines (a list) and basis")
+    for n, item in enumerate(data.get("glyphs") or [], 1):
+        if (not isinstance(item, dict) or not item.get("font") or not isinstance(item.get("gid"), int)
+                or not item.get("text") or not item.get("basis")):
+            problems.append(f"glyph {n}: needs font, gid (a number), text and basis")
     return problems
 
 

@@ -70,8 +70,9 @@ How an AI should cite: find the passage through `structure.json` (section → bl
 5. Finds headings, footnotes, running headers/footers, page numbers and printed folios
    with the v17 structure scanner.
 
-Options: `--ocr auto|all|none` (auto: every page up to 120 pages, otherwise 40 sampled
-pages plus problem pages), `--reader auto|primary|second`, `--title-ar`, `--author`,
+Options: `--ocr auto|all|sample|none` (auto/all: every page is checked against OCR, cached in
+`work/cache/ocr-words`; sample: every page up to 120 pages, otherwise 40 sampled pages plus
+problem pages, for quick drafts), `--reader auto|primary|second`, `--title-ar`, `--author`,
 `--page-images review|all|none`, `--force` (replace an existing bundle),
 `--heading-pattern` (DOCX only). `validate BUNDLE` checks a bundle; `catalog OUTPUT_DIR`
 rebuilds the catalogue. English titles for files in `input/` are in `config/titles.yaml`.
@@ -131,9 +132,13 @@ uv run scripts/correct.py rebuild 'output\My Book'
   when a new paragraph starts there or `join` when the line runs on from the one above; the
   draft lists lines where spacing and punctuation disagree), `supplied` (text that is only drawn,
   transcribed from the page image: `page`, `lines`, `basis`, and `replace_page: true` or
-  `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `title_ar`
-  and `authors`. Examples: `config/corrections/types-of-administrative-decisions.yaml`,
-  `config/corrections/judicial-protection.yaml`.
+  `before: <text on the page>`, emitted between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`), `glyphs`
+  (`font` without its subset tag, `gid`, `text`, `basis`: the reading of one font glyph that the
+  text layer maps wrongly or not at all, such as a ligature given only its last letter or an
+  unmapped shadda+tanween mark; checked on marked page crops; given to the PDF reader and applied
+  to every occurrence), `title_ar` and `authors`. Examples:
+  `config/corrections/types-of-administrative-decisions.yaml`, `config/corrections/judicial-protection.yaml`,
+  `config/corrections/effect-of-breach-of-good-faith-in-the-contract-negotiation.yaml` (glyphs).
 - `rebuild` finds the source PDF by its SHA-256 (in `input/`, or `--input DIR`) and converts it
   again into the same bundle. Everything applied is listed in `structure.json → repairs`.
 
@@ -161,12 +166,12 @@ title. UV installs the declared Python dependencies on the first run.
 uv run scripts/convert.py 'C:\Books\my-book.pdf' --title-en 'My Book' --legacy
 ```
 
-The legacy converter creates `output/My Book/` in the project folder, with `My Book.md` and `structure.json`
-at the top level. Give these two files to the AI for reading and citation.
-`_support\` holds the original PDF copy, page images, and `review.json` for
+The legacy converter creates `work/legacy/My Book/` in the project folder, with `My Book.md` and `structure.json`
+at the top level. `_support\` holds the original PDF copy, page images, and `review.json` for
 manual verification. The index records each page's text review status.
 Use `--output` to choose a different new folder. The converter refuses an
-existing output directory. If the PDF already has an English filename, the
+existing output directory, and any folder inside `output/`: that folder is the AI vault and holds
+only route C bundles (no `_support` folders). If the PDF already has an English filename, the
 converter uses that filename as the title when you omit `--title-en`.
 
 The two native readers work without Tesseract. For image-only and mixed pages,
@@ -185,7 +190,7 @@ against its page images:
 ```powershell
 $pdf = Get-ChildItem -LiteralPath samples -Filter '*.pdf' |
     Where-Object Name -Like 'أسس الملازمة القضائية*'
-uv run scripts/convert.py $pdf.FullName --output 'output/judicial-rerun' `
+uv run scripts/convert.py $pdf.FullName --output 'work/legacy/judicial-rerun' `
     --title-en 'Foundations of Judicial Apprenticeship in Criminal Courts' `
     --review 'samples/judicial-apprenticeship-review.yaml'
 ```
@@ -209,13 +214,13 @@ current hash before using line ranges after manual edits.
 To keep an automatic bundle as evidence and apply a separate page review, run:
 
 ```powershell
-uv run scripts/apply-review.py 'output/My Book' --review 'C:\Books\review.yaml'
+uv run scripts/apply-review.py 'work/legacy/My Book' --review 'C:\Books\review.yaml'
 ```
 
 This review format binds both `source_sha256` and `markdown_sha256` to the draft.
 Under `pages`, provide full reviewed Markdown by 1-based PDF page number. An
 empty string records a page checked as visually blank. The output goes to a new
-folder (by default `output/My Book-reviewed/`), keeps the draft Markdown and machine review under `_support`, and
+folder outside `output/` (by default `work/legacy/My Book-reviewed/`), keeps the draft Markdown and machine review under `_support`, and
 rebuilds the navigation index. The Civil Transactions commentary sample includes
 an example review at `samples/civil-transactions-commentary-review.yaml`.
 

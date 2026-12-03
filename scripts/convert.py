@@ -125,7 +125,11 @@ def english_title(source, title_en):
 def convert(source, destination, review=None, dpi=180, ocr_psm=3, ocr_pages=(), *, title_en=None):
     title = english_title(source, title_en)
     if destination is None:
-        destination = ROOT / "output" / title
+        destination = ROOT / "work" / "legacy" / title
+    if Path(destination).absolute().resolve().is_relative_to((ROOT / "output").resolve()):
+        raise ValueError("--legacy bundles keep page images and review data in their own _support folder; "
+                         "output/ is the AI vault and takes only route C bundles. Choose a folder outside output/ "
+                         "(default: work/legacy/<title>)")
     if destination.exists() or destination.is_symlink():
         raise ValueError(f"Output already exists: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -219,7 +223,7 @@ def convert(source, destination, review=None, dpi=180, ocr_psm=3, ocr_pages=(), 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
-    parser.add_argument("-o", "--output", type=Path, help="new bundle directory (default: project output/<English title>)")
+    parser.add_argument("-o", "--output", type=Path, help="new bundle directory (route C: output/<English title>; --legacy: work/legacy/<English title>, never output/)")
     parser.add_argument("--title-en", help="English book title for the Markdown filename (default: English PDF filename)")
     parser.add_argument("--review", type=Path, help="optional SHA-256-bound YAML with reviewed page transcriptions")
     parser.add_argument("--dpi", type=int, default=180, help="page image resolution, from 96 to 400")
@@ -251,7 +255,7 @@ def main():
     try:
         source = args.pdf.resolve()
         title = english_title(source, args.title_en)
-        destination = args.output.absolute() if args.output is not None else ROOT / "output" / title
+        destination = args.output.absolute() if args.output is not None else ROOT / "work" / "legacy" / title
         report = convert(source, destination, args.review, args.dpi, args.ocr_psm, args.ocr_page, title_en=title)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"Conversion failed: {exc}\n")

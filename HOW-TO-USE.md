@@ -78,6 +78,13 @@ Each script prints its own help with `--help`. Common options:
   uv run steps/2-convert-books.py "C:/Books/كتاب.pdf" --title-en "My Book"
   ```
 
+- To convert books one at a time, pass each file in its own run. An empty argument (for example a
+  shell variable that matched no file), `.`, or a folder holding the project is refused, so a
+  mistake never converts the project's own documents.
+- `--ocr` (steps 0 and 2): `auto` (default) checks every page against OCR, so page statuses are
+  measured, not sampled; `sample` is the quicker draft mode (books over 120 pages: 40 pages plus
+  problem pages; the rest stay `unchecked`). OCR words are cached, so later runs are fast.
+
 A book keeps the title of its first conversion: later runs convert it again into the same folder,
 even if `config/titles.yaml` changes. To rename a book, run step 2 on that one file with the new
 `--title-en`, then delete the old folder.
@@ -187,12 +194,17 @@ paragraphs:    # text = the start of the line
   - {page: 15, text: "بالرفض نستطيع", action: join}        # this line runs on from the one above
 supplied:      # text that is only drawn, typed from the page image
   - {page: 1, lines: ["عنوان الكتاب"], replace_page: true, basis: "calligraphic cover"}
+glyphs:        # one font glyph read wrongly everywhere (font without subset tag, glyph id)
+  - {font: mylotus, gid: 150, text: "ضر", basis: "ligature ض+ر mapped to ر; 4 page crops"}
 title_ar: "عنوان الكتاب"
 authors: ["اسم المؤلف"]
 ```
 
-Examples: `config/corrections/types-of-administrative-decisions.yaml` and
-`config/corrections/judicial-protection.yaml`.
+Examples: `config/corrections/types-of-administrative-decisions.yaml`,
+`config/corrections/judicial-protection.yaml` and (glyphs)
+`config/corrections/effect-of-breach-of-good-faith-in-the-contract-negotiation.yaml`.
+A `glyphs` entry fixes every use of that glyph in the book. Use it when the same wrong word
+appears many times (for example «الرر» for «الضرر»), and check the glyph on page crops first.
 
 ## 7. When something goes wrong
 

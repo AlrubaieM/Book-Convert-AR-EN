@@ -43,14 +43,15 @@ the PDF is stored elsewhere. It contains:
 
     My Book.md         Arabic transcription, with an English filename
     structure.json     Section and page index, links, and text review status
-    _support\          Original PDF, page images, and review.json
 
-Give the AI My Book.md and structure.json. Keep _support for manual checking.
+Page images and review.json go to work\support\My Book\, outside output\: output\ is the
+AI vault (see output\AI-INSTRUCTIONS.md). Give the AI My Book.md and structure.json.
+The --legacy, --review and --ocr-page routes below write to work\legacy\ (never output\).
 If the PDF filename is already English, --title-en can be omitted.
 
 Choose a different output folder:
 
-    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --output 'output\My Book Draft'
+    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --output 'work\legacy\My Book Draft'
 
 The output folder must be new. Choose another folder when you rerun a book.
 The original PDF and earlier output folders are preserved.
@@ -60,16 +61,16 @@ The original PDF and earlier output folders are preserved.
 
 A. Judicial apprenticeship, using the saved page review:
 
-    uv run scripts/convert.py 'samples\أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf' --title-en 'Foundations of Judicial Apprenticeship in Criminal Courts' --review 'samples\judicial-apprenticeship-review.yaml' --output 'output\judicial-guide-example'
+    uv run scripts/convert.py 'samples\أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf' --title-en 'Foundations of Judicial Apprenticeship in Criminal Courts' --review 'samples\judicial-apprenticeship-review.yaml' --output 'work\legacy\judicial-guide-example'
 
 B. Civil Transactions commentary, create a fresh automatic draft:
 
     $env:OMP_THREAD_LIMIT = '1'
-    uv run scripts/convert.py 'samples\شرح نظام المعاملات المدنية (1).pdf' --title-en 'Commentary on the Civil Transactions Law' --output 'output\civil-guide-draft'
+    uv run scripts/convert.py 'samples\شرح نظام المعاملات المدنية (1).pdf' --title-en 'Commentary on the Civil Transactions Law' --output 'work\legacy\civil-guide-draft'
 
 C. Apply the saved Civil Transactions review to the original automatic bundle:
 
-    uv run scripts/apply-review.py 'work\conversions\Civil-transactions-commentary-automatic' --review 'samples\civil-transactions-commentary-review.yaml' --output 'output\civil-guide-reviewed'
+    uv run scripts/apply-review.py 'work\conversions\Civil-transactions-commentary-automatic' --review 'samples\civil-transactions-commentary-review.yaml' --output 'work\legacy\civil-guide-reviewed'
 
 You can use civil-guide-draft from example B instead of the original automatic
 bundle if the saved review's source and Markdown hashes match that draft.
@@ -89,7 +90,7 @@ If any example output folder already exists, change its name before running.
 
 3) Get the two hashes from the automatic bundle's structure.json:
 
-    $draft = 'output\My Book Draft'
+    $draft = 'work\legacy\My Book Draft'
     $index = Get-Content -Raw -LiteralPath (Join-Path $draft 'structure.json') | ConvertFrom-Json
     $index.source_pdf.sha256
     $index.markdown.sha256
@@ -113,9 +114,9 @@ If any example output folder already exists, change its name before running.
 
 5) Apply corrections into a separate new folder:
 
-    uv run scripts/apply-review.py 'output\My Book Draft' --review 'C:\Books\my-review.yaml'
+    uv run scripts/apply-review.py 'work\legacy\My Book Draft' --review 'C:\Books\my-review.yaml'
 
-   This creates output\My Book-reviewed\. The new bundle rebuilds
+   This creates work\legacy\My Book-reviewed\. The new bundle rebuilds
    structure.json and retains automatic-draft.md,
    review.json, and corrections.json in _support. The original draft stays
    available. If the script reports a hash mismatch, compare the review with
@@ -140,7 +141,7 @@ correct paths for your current PowerShell window:
 
 Force OCR when a page has a broken text layer. Repeat --ocr-page for more pages:
 
-    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --ocr-page 7 --ocr-page 9 --output 'output\My Book OCR'
+    uv run scripts/convert.py 'C:\Books\كتاب.pdf' --title-en 'My Book' --ocr-page 7 --ocr-page 9 --output 'work\legacy\My Book OCR'
 
 Use --ocr-psm 3 for automatic layout (default), 6 for a single text block,
 or 11 for sparse text. Use --dpi 220 to save larger page images for review.

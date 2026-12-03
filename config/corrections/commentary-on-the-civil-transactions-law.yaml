@@ -1,0 +1,14 @@
+# «شرح نظام المعاملات المدنية» (490 pages).
+# One zero-width glyph draws shadda + fathatan together («حيًّا، تامًّا، محلًّا»). It has no Unicode
+# mapping in the text layer (the reader saw «(cid:259)»), so it became a stray line and a ⟦?⟧ gap
+# on about 130 pages. Checked on 12 page images (pp. 29, 34, 69, 70, 99, 233, 258, 271, 343, 454,
+# 455; 300-600 dpi): every occurrence is shadda + fathatan. Given to the PDF reader as the glyph's
+# reading, so the mark is attached to its letter. Bound to this PDF: another subset of the same font
+# may use these numbers for other glyphs.
+
+source_sha256: 6699199d25ee6afc9e0f074b960571b1eed5cb327a2ae2942dbcedd3af461271
+source_file: شرح نظام المعاملات المدنية.pdf
+glyphs:
+  - {font: Lotus-Light, gid: 259, text: "ًّ", basis: "shadda + fathatan, checked on 12 page images"}
+  - {font: Lotus-Bold, gid: 259, text: "ًّ", basis: "shadda + fathatan, checked on 12 page images"}
+  - {font: QadiLinotype, gid: 258, text: "ًّ", basis: "shadda + fathatan, checked on 12 page images"}

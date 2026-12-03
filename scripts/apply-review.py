@@ -21,7 +21,10 @@ def apply_review(draft, review, output):
     if Path(name).name != name or "/" in name or "\\" in name or not name.endswith(".md"):
         raise ValueError("Invalid Markdown filename in the draft index")
     if output is None:
-        output = ROOT / "output" / f"{Path(name).stem}-reviewed"
+        output = ROOT / "work" / "legacy" / f"{Path(name).stem}-reviewed"
+    if Path(output).absolute().resolve().is_relative_to((ROOT / "output").resolve()):
+        raise ValueError("reviewed legacy bundles keep a _support folder; output/ is the AI vault (route C bundles "
+                         "only). Choose a folder outside output/ (default: work/legacy/<title>-reviewed)")
     original = draft / name
     pdf = draft / "_support/source.pdf"
     review_hash = sha256(review)
@@ -84,7 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("draft", type=Path)
     parser.add_argument("--review", type=Path, required=True)
-    parser.add_argument("--output", "-o", type=Path, help="new bundle directory (default: project output/<English title>-reviewed)")
+    parser.add_argument("--output", "-o", type=Path, help="new bundle directory outside output/ (default: work/legacy/<English title>-reviewed)")
     args = parser.parse_args()
     try:
         output = args.output.resolve() if args.output is not None else None
