@@ -45,7 +45,10 @@ the PDF is stored elsewhere. It contains:
     structure.json     Section and page index, links, and text review status
 
 Page images and review.json go to work\support\My Book\, outside output\: output\ is the
-AI vault (see output\AI-INSTRUCTIONS.md). Give the AI My Book.md and structure.json.
+AI vault (see output\AI-INSTRUCTIONS.md). Give the AI My Book.md and structure.json, or the
+whole vault (output\vault_mcp.py as an MCP server, output\vault.db, output\INDEX.md).
+To add one book to the vault in one go (convert, check, update database and indexes):
+    uv run steps/8-add-book.py "C:\Books\My Book.pdf" --title-en "My Book"
 The --legacy, --review and --ocr-page routes below write to work\legacy\ (never output\).
 If the PDF filename is already English, --title-en can be omitted.
 
