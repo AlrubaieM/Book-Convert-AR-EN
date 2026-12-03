@@ -18,6 +18,7 @@ Run from anywhere with uv (no packages needed; plain `python vault.py …` works
     uv run vault.py cite  "Principles" 281                 # the citation for a Markdown line (or 279-288)
     uv run vault.py chunks                                 # rebuild chunks.jsonl (for embeddings)
     uv run vault.py db                                     # write / update vault.db (SQLite + full-text)
+    uv run vault.py layout                                 # llms.txt, INDEX.md, each book's README.md + parts/
     uv run vault.py sql "SELECT title, pages FROM books"   # any read-only SQL on vault.db
     uv run vault.py articles                               # the laws whose articles the books cite
     uv run vault.py articles 120 --law "المعاملات المدنية"    # every passage citing article 120 of that law
@@ -956,6 +957,201 @@ def related(vault: Vault, book: Book, *, block: str | None = None, line: int | N
             "similar_sections": near}
 
 
+# ---------------------------------------------------------------- browsing files (llms.txt, INDEX.md, README.md, parts/)
+
+PART_BYTES = 60_000  # a part is about 10-15 thousand tokens: one read for an AI with file access only
+PAGE_ANCHOR = re.compile(r'<a id="page-(\d+)"')
+LAYOUT_ROOT = ("llms.txt", "INDEX.md")
+BOOK_FILES = ("README.md", "parts")
+
+
+def part_spans(book: Book, limit: int = PART_BYTES) -> list[tuple[int, int]]:
+    """Cut the book's Markdown into consecutive line ranges of at most `limit` bytes (one line longer
+    than that stays whole), cutting before a top-level heading, else before a page anchor, else at a
+    blank line, whichever is nearest the limit."""
+    lines, data = book.lines[:book.total_lines], book.data
+    heads = {s.get("heading_line") or s["markdown_lines"][0] for s in data.get("sections", []) if s["level"] <= 2}
+    pages = {i for i, line in enumerate(lines, 1) if PAGE_ANCHOR.match(line)}
+    spans, start, size = [], 1, 0
+    for i, line in enumerate(lines, 1):
+        size += len(line.encode("utf-8")) + 1
+        if size <= limit or i == start:
+            continue
+        cut = None
+        for kind in (heads, pages):  # the latest good place to cut in this part, not in its first quarter
+            options = [n for n in kind if start + (i - start) // 4 < n <= i]
+            if options:
+                cut = max(options)
+                break
+        if cut is None:
+            blanks = [n for n in range(i, start, -1) if not lines[n - 1].strip()]
+            cut = blanks[0] + 1 if blanks else i
+        spans.append((start, cut - 1))
+        start = cut
+        size = sum(len(l.encode("utf-8")) + 1 for l in lines[start - 1:i])
+    spans.append((start, len(lines)))
+    return [s for s in spans if s[0] <= s[1]]
+
+
+def _md_link(path: str) -> str:
+    return "<" + path + ">" if " " in path else path
+
+
+def _book_card(book: Book, spans: list[tuple[int, int]], laws: list[tuple]) -> str:
+    d = book.data
+    src = d["document"]["source"]
+    q = d.get("quality", {}).get("summary") or {}
+    md = Path(book.markdown_file).name
+    out = [f"# {book.title_en}", "", f"**«{book.title}»**", ""]
+    if d["document"].get("authors"):
+        out += [f"Authors: {', '.join(map(str, d['document']['authors']))}", ""]
+    out += [f"- Source: `{src.get('file_name')}` ({src.get('kind')}"
+            + (f", {src.get('page_count')} pages)" if src.get("page_count") else ")"),
+            f"- Text: [{md}]({_md_link(md)}) — the whole book, word for word "
+            f"({book.total_lines} lines); index: [structure.json](structure.json)",
+            f"- Sections {q.get('sections', len(d.get('sections', [])))}, footnotes {q.get('footnotes', 0)}"]
+    if q.get("status"):
+        out.append("- Pages by reading status: " + ", ".join(f"{k} {v}" for k, v in q["status"].items())
+                   + " (review, ocr and transcribed pages may hold reading errors: say so when quoting them)")
+    out += ["", "## How to read this book with file tools", "",
+            "The text is also cut into parts of about 10-15 thousand tokens, at headings or page breaks. "
+            "Every part starts with a line saying which lines of the book it holds. Inside the text, "
+            '`<a id="page-21" data-printed-page="19"></a>` marks where PDF page 21 (printed page 19) begins: '
+            "cite the page of the nearest anchor above a passage. Quote the words exactly; leave out the "
+            "anchors, `**` and backslashes.", "", "| Part | Book lines | PDF pages | Starts with |", "|---|---|---|---|"]
+    for n, (a, z) in enumerate(spans, 1):
+        pages = book.pages_between(a, z)
+        pdf = f"{pages[0]['pdf_page']}-{pages[-1]['pdf_page']}" if pages else "-"
+        section = book.section_at(a) or book.section_at(z)
+        out.append(f"| [part-{n:03}](parts/part-{n:03}.md) | {a}-{z} | {pdf} | "
+                   f"{plain_title(section.get('title')) if section else '-'} |".replace("|  |", "| - |"))
+    out += ["", "## Contents", ""]
+    shown = [s for s in d.get("sections", []) if s["level"] <= 3]
+    top = min((s["level"] for s in shown), default=1)
+    for s in shown:
+        line = s.get("heading_line") or s["markdown_lines"][0]
+        part = next((n for n, (a, z) in enumerate(spans, 1) if a <= line <= z), 1)
+        page = book.page_at(line)
+        out.append(f"{'  ' * (s['level'] - top)}- {plain_title(s.get('title'))} — line {line}"
+                   + (f", PDF p. {page['pdf_page']}" if page else "") + f", [part-{part:03}](parts/part-{part:03}.md)")
+    if laws:
+        out += ["", "## Laws whose articles this book cites", "",
+                "Found by `vault.py articles`; «from the book title / section heading» means the text said "
+                "«هذا النظام» or gave no law name.", "", "| Law | References | Articles |", "|---|---|---|"]
+        out += [f"| {law or '(law not named)'} | {refs} | {arts} |" for law, refs, arts in laws]
+    return "\n".join(out) + "\n"
+
+
+def _part_text(book: Book, n: int, count: int, a: int, z: int) -> str:
+    pages = book.pages_between(a, z)
+    where = f", PDF pp. {pages[0]['pdf_page']}-{pages[-1]['pdf_page']}" if pages else ""
+    head = (f"<!-- Part {n} of {count} of «{book.title}» ({book.title_en}): lines {a}-{z} of "
+            f"{Path(book.markdown_file).name}{where}. Line L of this part is line L+{a - 3} of the book. -->\n\n")
+    return head + "\n".join(book.lines[a - 1:z]) + "\n"
+
+
+def _write_if_changed(path: Path, text: str) -> bool:
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
+
+def _laws_by_book(vault: Vault) -> dict[str, list[tuple]]:
+    if not db_path(vault).is_file():
+        return {}
+    con = open_db(vault)
+    try:
+        rows = con.execute("SELECT b.folder, coalesce(a.law_resolved || CASE WHEN a.resolved_from != 'text' THEN"
+                           " ' (from the ' || a.resolved_from || ')' ELSE '' END, NULL), count(*),"
+                           " count(DISTINCT a.article) FROM articles a JOIN books b USING (book_id)"
+                           " GROUP BY 1, 2 ORDER BY 1, 3 DESC").fetchall()
+    finally:
+        con.close()
+    out: dict[str, list[tuple]] = {}
+    for folder, law, refs, arts in rows:
+        out.setdefault(folder, []).append((law, refs, arts))
+    return {k: v[:15] for k, v in out.items()}
+
+
+def build_layout(vault: Vault) -> dict:
+    """Write the files an AI with file access only can browse: llms.txt and INDEX.md at the top, and
+    for each book README.md (its card, parts and contents) and parts/part-NNN.md (its text in parts)."""
+    laws, written, parts_total = _laws_by_book(vault), 0, 0
+    rows = []
+    for book in vault.books:
+        folder = vault.root / book.folder
+        spans = part_spans(book)
+        parts_total += len(spans)
+        wanted = {f"part-{n:03}.md": _part_text(book, n, len(spans), a, z) for n, (a, z) in enumerate(spans, 1)}
+        for name, text in wanted.items():
+            written += _write_if_changed(folder / "parts" / name, text)
+        for old in (folder / "parts").glob("*"):
+            if old.name not in wanted:
+                old.unlink()
+                written += 1
+        written += _write_if_changed(folder / "README.md", _book_card(book, spans, laws.get(book.folder, [])))
+        q = book.data.get("quality", {}).get("summary") or {}
+        rows.append((book, len(spans), q))
+    index = ["# Arabic law-books vault: index", "",
+             "Every book here is converted word for word from its source, with an index of its sections, "
+             "pages, paragraphs and footnotes. Read [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) first: how to "
+             "quote and cite, and how to flag uncertain text. [CASE-ANALYSIS.md](CASE-ANALYSIS.md) is the "
+             "method for analysing a legal case with these books.", "",
+             "Ways in: `vault.py` (search, read, cite, articles, topics: `uv run vault.py --help`), `vault.db` "
+             "(SQLite with full-text search; tables books, sections, pages, passages, articles), "
+             "`vault_mcp.py` (the same as an MCP server), `chunks.jsonl` (for embeddings), or plain files: "
+             "each book's `README.md`, then its `parts/`.", "",
+             "| # | Book | Arabic title | Source | Pages | Sections | Parts | Page status |",
+             "|---|---|---|---|---|---|---|---|"]
+    for book, parts, q in rows:
+        status = ", ".join(f"{k} {v}" for k, v in (q.get("status") or {}).items()) or "-"
+        index.append(f"| {book.number} | [{book.title_en}]({_md_link(book.folder + '/README.md')}) | {book.title} "
+                     f"| {book.entry.get('kind')} | {book.entry.get('pages') or '-'} | {book.entry.get('sections')} "
+                     f"| {parts} | {status} |")
+    llms = ["# Arabic law-books vault", "",
+            "> Arabic law books converted word for word, each with an index of sections, pages, paragraphs and "
+            "footnotes, for exact quotation with citations (book, section, PDF and printed page, Markdown lines).",
+            "", "Rules: quote word for word, cite every quote, flag text marked ⟦OCR⟧, ⟦?⟧ or ⟦TRANSCRIBED⟧.", "",
+            "## Start here", "",
+            "- [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md): how to search, quote and cite",
+            "- [CASE-ANALYSIS.md](CASE-ANALYSIS.md): method for analysing a legal case with the vault",
+            "- [INDEX.md](INDEX.md): every book with its status", "- [catalog.json](catalog.json): the same as JSON",
+            "", "## Books", ""]
+    llms += [f"- [{b.title_en}]({_md_link(b.folder + '/README.md')}): «{b.title}», "
+             f"{b.entry.get('kind')}{', ' + str(b.entry.get('pages')) + ' pages' if b.entry.get('pages') else ''}, "
+             f"{parts} part(s)" for b, parts, _ in rows]
+    llms += ["", "## Optional", "",
+             "- [vault.db](vault.db): SQLite with full-text search (`uv run vault.py sql \"SELECT …\"`)",
+             "- [chunks.jsonl](chunks.jsonl): passages with citations, for embeddings",
+             "- [vault.py](vault.py): search / read / cite / articles / topics tool",
+             "- [vault_mcp.py](vault_mcp.py): MCP server over the same tools"]
+    written += _write_if_changed(vault.root / "INDEX.md", "\n".join(index) + "\n")
+    written += _write_if_changed(vault.root / "llms.txt", "\n".join(llms) + "\n")
+    return {"books": len(rows), "parts": parts_total, "files_written": written}
+
+
+def layout_problems(vault: Vault) -> list[str]:
+    """Each book's parts must be its Markdown, cut without loss or change."""
+    problems = [f"{name}: missing from the vault (run `vault.py layout`)" for name in LAYOUT_ROOT
+                if not (vault.root / name).is_file()]
+    for book in vault.books:
+        folder = vault.root / book.folder
+        if not (folder / "README.md").is_file():
+            problems.append(f"{book.folder}: README.md missing (run `vault.py layout`)")
+        files = sorted((folder / "parts").glob("part-*.md"))
+        spans = part_spans(book)
+        if len(files) != len(spans) or any(f.name != f"part-{n:03}.md" for n, f in enumerate(files, 1)):
+            problems.append(f"{book.folder}: parts/ does not match the book (run `vault.py layout`)")
+            continue
+        for n, (f, (a, z)) in enumerate(zip(files, spans), 1):
+            if f.read_text(encoding="utf-8") != _part_text(book, n, len(spans), a, z):
+                problems.append(f"{book.folder}: parts/{f.name} differs from the book's lines {a}-{z}")
+                break
+    return problems
+
+
 # ---------------------------------------------------------------- reading
 
 def parse_range(value: str) -> tuple[int, int]:
@@ -1029,12 +1225,12 @@ def check(vault: Vault) -> list[str]:
                 problems.append(f"{book.folder}: block {b['id']} text does not match its sha256")
                 break
         extra = sorted(p.name for p in (vault.root / book.folder).iterdir()
-                       if p.name not in (book.markdown_path.name, "structure.json"))
+                       if p.name not in (book.markdown_path.name, "structure.json", *BOOK_FILES))
         if extra:
             problems.append(f"{book.folder}: files that do not belong in the vault: {', '.join(extra)}")
     folders = {b.folder for b in vault.books}
     for p in sorted(vault.root.iterdir()):
-        if p.name not in folders and p.name not in VAULT_FILES:
+        if p.name not in folders and p.name not in VAULT_FILES + LAYOUT_ROOT:
             problems.append(f"{p.name}: does not belong in the vault")
     for name in VAULT_FILES:
         if not (vault.root / name).is_file():
@@ -1047,6 +1243,7 @@ def check(vault: Vault) -> list[str]:
             problems.append(f"the same source file is in {len(same)} books: {', '.join(same)} (keep one)")
     if (vault.root / DB_NAME).is_file():  # a missing database is already reported above
         problems += db_problems(vault)
+    problems += layout_problems(vault)
     return problems
 
 
@@ -1103,6 +1300,7 @@ def main(argv=None) -> int:
     p = command("db", "write or update vault.db (SQLite: books, sections, pages, passages, articles, full-text)")
     p.add_argument("--book", action="append", help="only this book (repeat for several); others are kept")
     p.add_argument("--all", action="store_true", help="write every book again")
+    command("layout", "write llms.txt, INDEX.md and each book's README.md and parts/ (for AIs with file access only)")
     p = command("sql", "run one read-only SELECT on vault.db (tables: books, sections, pages, passages, articles;"
                        " views: v_passages, v_articles, v_sections)")
     p.add_argument("query")
@@ -1194,6 +1392,10 @@ def main(argv=None) -> int:
                                f"{result['passages']} passages, {result['articles']} article references → "
                                f"{result['file']} (written {len(result['written'])}, unchanged {result['kept']}"
                                + (f", removed {len(result['removed'])}" if result["removed"] else "") + ")")
+        elif args.command == "layout":
+            result = build_layout(vault)
+            emit(args, result, f"{result['books']} books in {result['parts']} parts; "
+                               f"{result['files_written']} files written (llms.txt, INDEX.md, README.md, parts/)")
         elif args.command == "sql":
             result = query_sql(vault, args.query, args.limit)
             body = ["\t".join(result["columns"])] + ["\t".join("" if v is None else str(v) for v in r)

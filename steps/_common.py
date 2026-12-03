@@ -528,6 +528,13 @@ def build_vault(output: Path) -> dict:
               f"(written {len(result['db']['written'])}, unchanged {result['db']['kept']})")
     except (ValueError, KeyError):
         result["errors"].append(f"vault.db: {last_error(db)}")
+    layout = run_script(output / "vault.py", "--vault", output, "layout", "--json", capture=True)
+    try:
+        result["layout"] = json.loads(layout.stdout)
+        print(f"  llms.txt, INDEX.md, README.md and parts/: {result['layout']['parts']} parts "
+              f"({result['layout']['files_written']} files written)")
+    except (ValueError, KeyError):
+        result["errors"].append(f"layout: {last_error(layout)}")
     check = run_script(output / "vault.py", "--vault", output, "check", "--json", capture=True)
     try:
         result["problems"] = json.loads(check.stdout)["problems"]

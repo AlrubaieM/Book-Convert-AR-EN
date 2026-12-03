@@ -135,6 +135,7 @@ class VaultTests(unittest.TestCase):
         for name in ("chunks.jsonl", "AI-INSTRUCTIONS.md", "VAULT-GUIDE.pdf"):
             (self.root / name).write_text("", encoding="utf-8")
         vault.build_db(self.vault)
+        vault.build_layout(self.vault)
         self.assertEqual(vault.check(self.vault), [])
         (self.root / "notes.txt").write_text("x", encoding="utf-8")
         md = self.root / "Test Book" / "Test Book.md"
@@ -211,6 +212,25 @@ class VaultTests(unittest.TestCase):
                          ("نظام الاثبات", "section heading"))
         self.assertEqual(vault.resolve_law({"law": "نظام العمل"}, [], "شرح نظام المعاملات المدنية"),
                          ("نظام العمل", "text"))
+
+    def test_layout_parts_rebuild_the_book_exactly(self):
+        book = self.vault.books[0]
+        spans = vault.part_spans(book, limit=200)  # tiny parts: the sample book is cut several times
+        self.assertGreater(len(spans), 1)
+        self.assertEqual(spans[0][0], 1)
+        self.assertEqual(spans[-1][1], book.total_lines)
+        self.assertTrue(all(a == z + 1 for (_, z), (a, _) in zip(spans, spans[1:])))
+        result = vault.build_layout(self.vault)
+        self.assertEqual(result["parts"], 1)
+        part = (self.root / "Test Book" / "parts" / "part-001.md").read_text(encoding="utf-8").split("\n")
+        self.assertIn("Line L of this part is line L+-2 of the book", part[0])
+        self.assertEqual(part[2:-1], book.lines[:book.total_lines])  # line L of the part = line L-2 of the book
+        readme = (self.root / "Test Book" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("[part-001](parts/part-001.md)", readme)
+        self.assertIn("Test Book/README.md", (self.root / "llms.txt").read_text(encoding="utf-8"))
+        self.assertEqual(vault.build_layout(self.vault)["files_written"], 0)  # nothing changed, nothing written
+        (self.root / "Test Book" / "parts" / "part-001.md").write_text("edited", encoding="utf-8")
+        self.assertTrue(any("part-001.md differs" in p for p in vault.layout_problems(self.vault)))
 
 
 if __name__ == "__main__":
