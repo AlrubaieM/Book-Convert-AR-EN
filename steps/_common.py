@@ -281,11 +281,16 @@ def check_tools() -> bool:
         print(result.stdout + result.stderr)
         print("  MISSING: the converter's Python packages could not be installed (see the error above)")
         return False
-    print(f"  python       {report.get('python')}, packages {len(report.get('packages', {}))}")
+    packages = report.get("packages", {})
+    print(f"  python       {report.get('python')}")
+    print("  packages     " + ", ".join(f"{k} {v or 'MISSING'}" for k, v in packages.items()))
+    print("               (Arabic text: python-bidi for right-to-left order, regex for Arabic letter classes, "
+          "fonttools for the fonts' glyph tables, pymupdf for the PDF text and images)")
     tools = report.get("tools", {})
     for name, value in tools.items():
         if not isinstance(value, dict) or not value:
-            print(f"  {name:12} not found" + (" (optional)" if name.startswith("pdf") else ""))
+            optional = name.startswith("pdf") or name in ("abbyy_finereader", "foxit")
+            print(f"  {name:12} not found" + (" (optional)" if optional else ""))
             continue
         models = ", ".join(m.split(":", 1)[-1] for m in value.get("models", {}))
         print(f"  {name:12} {value.get('version') or value.get('path')}" + (f" (models: {models})" if models else ""))

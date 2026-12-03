@@ -658,7 +658,7 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
                 issue('hemistich-reading-disagreement',r)
                 verse=None
             else: text=' … '.join(verse)
-        starts=bool(r.get('instrument_switch') or re.match(r'^(?:\d+\s*[-–.)]|\([0-9]+\)|[اأبجدهوزحطيكلم]\s*[-–.)]|–\s)',text))
+        starts=bool(r.get('instrument_switch') or r.get('paragraph_start') or re.match(r'^(?:\d+\s*[-–.)]|\([0-9]+\)|[اأبجدهوزحطيكلم]\s*[-–.)]|–\s)',text))
         starts=starts or bool(verse)
         annotation=bool(re.match(r'^(?:[–\[\s]*)(?:تم تعديل|جري تعديل|عدلت|تم الغاء|الغيت|تم حذف|حذفت|تمت اضافه|تم اضافه|اضيفت|تم احلال|اعيد ترقيم|تم بموجب|تضمن المرسوم)',key(text)))
         if 'بموجب' in key(text) and re.search(r'تعديل|الغاء|حذف|اضافه|احلال|ترقيم',key(text)) and not annotation:

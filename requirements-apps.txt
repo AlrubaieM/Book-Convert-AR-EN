@@ -1,0 +1,15 @@
+# Programs (not Python packages) the converter uses on Windows. Python packages need no install:
+# each script lists its own (PEP 723) and `uv run` fetches them. Check what is found with:
+#     uv run steps/1-check-tools.py
+# Install the free ones with winget (one line each, in PowerShell), or let step 1 print the commands:
+#     uv run steps/1-check-tools.py --install-commands
+#
+# name | needed for | required | winget id | install / note
+uv                 | running every script                                   | required | astral-sh.uv              | winget install --id astral-sh.uv -e
+Tesseract-OCR 5    | checking pages against OCR; OCR when ABBYY is absent   | required | tesseract-ocr.tesseract   | winget install --id tesseract-ocr.tesseract -e   (the installer must include the Arabic "ara" and "script/Arabic" models)
+tessdata_best ara  | better Tesseract accuracy (optional)                   | optional | -                         | https://github.com/tesseract-ocr/tessdata_best/raw/main/ara.traineddata  -> <tessdata>\best\ara.traineddata
+tessdata_best Arabic script | better Tesseract accuracy (optional)          | optional | -                         | https://github.com/tesseract-ocr/tessdata_best/raw/main/script/Arabic.traineddata -> <tessdata>\best\script\Arabic.traineddata
+ABBYY FineReader PDF 16 | OCR of scanned / text-less PDF pages (best Arabic) | optional, recommended | - (commercial) | buy and install from abbyy.com; its command line (FineReaderOCR.exe /out) needs a licence that allows saving; BOOK_OCR_ENGINE=tesseract turns it off
+Pandoc             | Word (.docx) books                                     | optional | JohnMacFarlane.Pandoc     | winget install --id JohnMacFarlane.Pandoc -e   (pypandoc-binary already bundles one)
+Poppler            | pdfinfo / pdffonts diagnostics, the older v17 route    | optional | oschwartz10612.Poppler    | winget install --id oschwartz10612.Poppler -e
+Foxit PDF Editor   | looking at / fixing PDFs by hand (no command line)     | optional | Foxit.PhantomPDF          | winget install --id Foxit.PhantomPDF -e   (commercial; not driven by the scripts)
