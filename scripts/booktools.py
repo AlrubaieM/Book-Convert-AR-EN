@@ -1,4 +1,5 @@
-"""Find the local programs the converter uses: Poppler, Tesseract (with its Arabic models) and Pandoc.
+"""Find the local programs the converter uses: Poppler, Tesseract (with its Arabic models), Pandoc,
+ABBYY FineReader (OCR of scanned pages) and Foxit PDF Editor (reported only; it cannot be scripted).
 
 Every candidate on PATH and in the usual Windows install folders is checked, so a
 non-Poppler ``pdftotext`` (for example Xpdf shipped with Git) earlier on PATH is skipped
@@ -125,13 +126,47 @@ def pandoc() -> dict | None:
         return None
 
 
+def _program_files_glob(patterns: list[str], override: str) -> Path | None:
+    if os.environ.get(override) and Path(os.environ[override]).is_file():
+        return Path(os.environ[override])
+    for root in _search_roots():
+        for pattern in patterns:
+            for path in sorted(root.glob(pattern), reverse=True):  # the newest version first
+                if path.is_file():
+                    return path
+    return None
+
+
+@cache
+def abbyy() -> dict | None:
+    """ABBYY FineReader's OCR command line (FineReaderOCR.exe), the OCR engine for scanned pages.
+    BOOK_FINEREADEROCR overrides the path; BOOK_OCR_ENGINE=tesseract turns it off."""
+    if os.environ.get("BOOK_OCR_ENGINE", "").lower() == "tesseract":
+        return None
+    path = _program_files_glob(["ABBYY FineReader*/FineReaderOCR.exe", "ABBYY FineReader*/finereaderocr.exe"],
+                               "BOOK_FINEREADEROCR")
+    if not path:
+        return None
+    return {"path": str(path), "version": path.parent.name}
+
+
+@cache
+def foxit() -> dict | None:
+    """Foxit PDF Editor: found and reported only. It has no command line for OCR or export, so the
+    converter cannot drive it; use it by hand to look at or fix a PDF."""
+    path = _program_files_glob(["Foxit Software/Foxit PDF Editor/FoxitPDFEditor.exe",
+                                "Foxit Software/Foxit PDF Reader/FoxitPDFReader.exe"], "BOOK_FOXIT")
+    return {"path": str(path), "version": path.parent.name} if path else None
+
+
 def ocr_ready() -> dict | None:
     """Tesseract settings in the shape ``ocr.ocr_page`` expects, or None."""
     info = tesseract()
     if not info or not info["tessdata"]:
         return None
+    fine = abbyy()
     return {"tools": {"tesseract": {"path": info["path"]}}, "tessdata": info["tessdata"],
-            "model_set": info["model_set"]}
+            "model_set": info["model_set"], "abbyy": fine["path"] if fine else None}
 
 
 def packages() -> dict[str, str | None]:
@@ -148,6 +183,8 @@ def report() -> dict:
     tools = {name: poppler(name) for name in ("pdftotext", "pdfinfo", "pdffonts", "pdftoppm")}
     tools["tesseract"] = tesseract()
     tools["pandoc"] = pandoc()
+    tools["abbyy_finereader"] = abbyy()
+    tools["foxit"] = foxit()
     skipped = [str(p) for p in candidates("pdftotext") if not tools["pdftotext"] or str(p) != tools["pdftotext"]["path"]]
     problems = []
     if tools["tesseract"] is None or not tools["tesseract"]["tessdata"]:
@@ -160,5 +197,8 @@ def report() -> dict:
         problems.append("Poppler was not found (optional: used only by the strict v17 route).")
     if tools["pandoc"] is None:
         problems.append("Pandoc was not found: DOCX input cannot be converted.")
+    if tools["abbyy_finereader"] is None:
+        problems.append("ABBYY FineReader (FineReaderOCR.exe) was not found (optional): scanned pages are read "
+                        "with Tesseract, which is much weaker on Arabic.")
     return {"python": sys.version.split()[0], "executable": sys.executable, "packages": packages(),
             "tools": tools, "other_pdftotext_skipped": skipped, "problems": problems}

@@ -18,11 +18,22 @@ You need:
 | Tool | Why | Check |
 |---|---|---|
 | [uv](https://docs.astral.sh/uv/) | runs every script and installs its pinned Python packages by itself | `uv --version` |
-| Tesseract 5 with the `ara` and `script/Arabic` models | OCR checks of PDF pages | step 1 |
+| Tesseract 5 with the `ara` and `script/Arabic` models | checks every PDF page against OCR; reads scanned pages when ABBYY is absent | step 1 |
+| ABBYY FineReader PDF 16 (optional, recommended) | the OCR engine for scanned and text-less pages: far better Arabic than Tesseract. Its command line must be allowed to save (`FineReaderOCR.exe … /out`) | step 1 |
 | Pandoc | Word files (installed automatically as `pypandoc-binary`) | step 1 |
-| Poppler (optional) | only used by the older v17 route; step 1 lists it if found | step 1 |
+| Poppler (optional) | `pdfinfo` / `pdffonts` diagnostics and the older v17 route | step 1 |
+| Foxit PDF Editor (optional) | for looking at or fixing a PDF by hand; it has no command line, so the scripts do not use it | step 1 |
 
-Better OCR: put the `tessdata_best` models for `ara` and `script/Arabic` in `<tessdata>/best/`.
+`requirements-apps.txt` lists every program with its winget id; `uv run steps/1-check-tools.py
+--install-commands` prints the install commands (it runs nothing). Python packages need no install:
+every script names its own and `uv run` fetches them.
+
+How OCR is used: pages with a real text layer are read from the PDF and checked word by word against
+Tesseract. Pages without one (scans, garbled fonts) are read by ABBYY FineReader when it is installed,
+else by Tesseract; their text is marked ⟦OCR⟧. Set `BOOK_OCR_ENGINE=tesseract` to leave ABBYY out.
+FineReader is given page images (never the PDF's own text layer) and its results are cached per batch of pages in `work/cache/abbyy/`; a failed batch falls back to Tesseract and is reported in `structure.json` (`quality.summary.ocr_engine`).
+
+Better Tesseract: put the `tessdata_best` models for `ara` and `script/Arabic` in `<tessdata>/best/`.
 Step 1 tells you when only the fast models are installed.
 
 ## 2. Put the books in place

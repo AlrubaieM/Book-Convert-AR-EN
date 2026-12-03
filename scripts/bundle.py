@@ -14,7 +14,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schema" / "structure-v3.schema.json"
 CONVERTER = {"name": "book-convert", "version": "3.0.0", "route": "C-hybrid"}
-CODE_FILES = ("book.py", "booktools.py", "bundle.py", "correct.py", "fix-pdf.py", "glyphvote.py", "layout.py", "markdowntext.py", "mdtext.py",
+CODE_FILES = ("abbyy.py", "book.py", "booktools.py", "bundle.py", "correct.py", "fix-pdf.py", "glyphvote.py", "layout.py", "markdowntext.py", "mdtext.py",
               "ocr.py", "ocrreview.py", "ocrwords.py", "paintcoverage.py", "pdfbook.py", "primaryreader.py",
               "render.py", "scanlayer.py", "secondreader.py", "structure.py", "textbook.py", "textfix.py")
 

@@ -114,6 +114,8 @@ def pdf_structure(model: dict, index: dict) -> tuple[dict, dict, dict]:
         "pages": len(pages), "status": dict(statuses), "text_source": dict(sources),
         "ocr_word_agreement": round(matched / compared, 3) if compared else None,
         "ocr_checked_pages": len(model["ocr_pages"]), "ocr_models": model["ocr_model_set"],
+        "ocr_engine": {"abbyy_finereader_pages": len((model.get("ocr_engine_pages") or {}).get("abbyy", [])),
+                       "abbyy_finereader_errors": model.get("ocr_engine_errors") or []},
         "sections": len(index["sections"]), "footnotes": len(footnotes),
         "footnotes_without_reference": sum(not f["referenced"] for f in footnotes),
         "tables": sum(o["kind"] == "table" for o in index["objects"]),

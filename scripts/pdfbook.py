@@ -25,6 +25,7 @@ import unicodedata as ud
 
 import pymupdf
 
+import abbyy
 import booktools
 import glyphvote
 import ocrwords
@@ -975,7 +976,30 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                     page["lines"][i] = new
                     page_repairs[page["number"]].update(used)
         garbled = garbled_pages(pages, scanned, ocr)
+        if tools and tools.get("abbyy"):
+            # with FineReader at hand, a page whose text layer is mostly unreadable glyphs (a contents table in
+            # a symbol font) is read by OCR too, rather than kept as rows of ⟦?⟧
+            for page in pages:
+                if page["number"] in scanned or page["number"] in garbled:
+                    continue
+                text = " ".join(l["text"] for l in visible(page))
+                bad = len(glyphvote.UNREADABLE.findall(text))
+                if bad >= 20 and bad > 0.3 * (bad + len(re.findall("[ء-ي]", text))):
+                    garbled.add(page["number"])
         scanned = set(scanned) | garbled
+        # 4b. pages whose text comes from OCR: ABBYY FineReader reads them when it is installed
+        # (a text-less page only when Tesseract saw words on it: blank pages are not sent)
+        fine_pages = sorted(n for n in scanned | {e for e in empty_pages if (ocr.get(e) or {}).get("words")}
+                            if n in selected) if tools and tools.get("abbyy") else []
+        fine_text = abbyy.read_pages(source, _sha(source), fine_pages, tools["abbyy"], ROOT / "work" / "cache" / "abbyy",
+                                     log=log) if fine_pages else {}
+        fine_error = fine_text.pop("error", None)
+        native_sizes = Counter(round(l.get("size", 0) * 2) / 2 for p in pages if p["number"] not in scanned
+                               for l in visible(p) if l.get("size"))
+        body_guess = native_sizes.most_common(1)[0][0] if native_sizes else 12.0
+        if fine_pages:
+            log(f"  ABBYY FineReader text used for {sum(1 for n in fine_pages if fine_text.get(n))} of {len(fine_pages)} "
+                "OCR page(s)")
         for number, used in page_repairs.items():  # report only repairs kept in the text (not on OCR'd pages)
             if number not in scanned:
                 repairs.update(used)
@@ -1011,7 +1035,14 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
             inserted = gaps = added = 0
             words2 = None  # the second OCR model, read only for pages with unreadable non-number words
             if number in scanned or number in empty_pages:
-                if words:
+                if fine_text.get(number):  # an empty FineReader page falls through to Tesseract
+                    lines = abbyy.page_lines(fine_text[number], doc[number - 1].rect, normalize_ocr, body_guess)
+                    if number not in scanned:  # a text-less page: keep only lines of real words
+                        lines = [l for l in lines if re.search("[ء-ي]{2}", l["text"])]
+                    page["lines"] = lines
+                    page["ocr_page"] = bool(lines)
+                    page["ocr_engine"] = "abbyy"
+                elif words:
                     lines = ocr_lines(words)
                     if number not in scanned:  # a text-less page: keep only confident lines of real words
                         lines = [l for l in lines if l["ocr_confidence"] >= 60
@@ -1025,8 +1056,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                     # No OCR here: keep the PDF's own (invisible) OCR layer, marked as OCR text.
                     page["lines"] = [{**l, "hidden": False, "source": "ocr", "ocr_origin": "pdf-text-layer"}
                                      for l in page["lines"] if l["text"].strip()]
-                page["ocr_missing"] = not words and (tools is None or bool(ocr.get(number, {}).get("error"))
-                                                     or number not in ocr)
+                page["ocr_missing"] = not fine_text.get(number) and not words and (
+                    tools is None or bool(ocr.get(number, {}).get("error")) or number not in ocr)
             else:
                 for i, line in enumerate(page["lines"]):
                     if line.get("hidden") or not line["text"].strip():
@@ -1090,7 +1121,7 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                           ocr_psm=6)
         for before, after in zip(pages, enriched["pages"], strict=True):
             for key_name in ("reader", "ocr_words_inserted", "gaps", "ocr_lines_added", "ocr_missing",
-                             "likely_missing_text", "ocr_page"):
+                             "likely_missing_text", "ocr_page", "ocr_engine"):
                 after[key_name] = before.get(key_name)
             shown = visible(after)
             sources = {line.get("source", "native") for line in shown}
@@ -1159,6 +1190,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         "ocr_stats": stats,
         "ocr_pages": sorted(selected),
         "ocr_model_set": tools["model_set"] if tools else None,
+        "ocr_engine_pages": {"abbyy": sorted(n for n in fine_pages if fine_text.get(n))} if tools and tools.get("abbyy") else {},
+        "ocr_engine_errors": [fine_error] if fine_error else [],
         "scanned_pages": sorted(scanned),
         "provenance": provenance,
         "reader_issues": Counter(i.get("kind", "?") for i in reader_issues + enriched.get("issues", [])),
