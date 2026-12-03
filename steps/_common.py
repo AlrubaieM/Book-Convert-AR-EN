@@ -365,11 +365,12 @@ def convert_books(inputs: list[Path], output: Path, *, everything: bool = False,
     return results
 
 
-def validate_books(output: Path) -> list[dict]:
-    """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others)."""
+def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
+    """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others);
+    with `only`, just the bundles with these folder names."""
     heading("3 validate books")
-    skipped = report_skipped(output)
-    folders = bundles(output)
+    skipped = [] if only else report_skipped(output)
+    folders = [f for f in bundles(output) if not only or f.name in only]
     if not folders and not skipped:
         print(f"  no bundles in {output}")
     results = []
@@ -444,8 +445,9 @@ def draft_fixes(folders: list[Path], *, create: bool = False) -> list[dict]:
     return results
 
 
-def check_corrections(inputs: list[Path]) -> list[dict]:
-    """Step 5: correct.py check for every correction file whose PDF is in the input folders."""
+def check_corrections(inputs: list[Path], *, quiet_skips: bool = False) -> list[dict]:
+    """Step 5: correct.py check for every correction file whose PDF is in the input folders
+    (quiet_skips: do not list the files whose book is not among the inputs)."""
     heading("5 check correction files")
     results = []
     for path in sorted(CORRECTIONS.glob("*.yaml")) if CORRECTIONS.is_dir() else []:
@@ -456,6 +458,8 @@ def check_corrections(inputs: list[Path]) -> list[dict]:
             continue
         source = find_source(digest, inputs)
         if source is None:
+            if quiet_skips:
+                continue
             print(f"  SKIP {path.name}: its PDF is not in {', '.join(str(i) for i in inputs)}")
             results.append({"file": path.name, "ok": None, "problems": ["its PDF is not in the input folders"]})
             continue
@@ -468,7 +472,7 @@ def check_corrections(inputs: list[Path]) -> list[dict]:
             print("      " + problem)
         results.append({"file": path.name, "ok": out.returncode == 0, "problems": problems})
     if not results:
-        print("  no correction files in config/corrections/")
+        print("  no correction file for this book" if quiet_skips else "  no correction files in config/corrections/")
     return results
 
 
