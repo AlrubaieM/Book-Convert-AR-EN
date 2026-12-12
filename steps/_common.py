@@ -124,7 +124,10 @@ def load_titles(path: Path | None = None) -> dict[str, str]:
             continue
         match = pattern.match(line)
         if match:
-            titles[title_key(match.group(2))] = match.group(4).strip()
+            key = title_key(match.group(2))
+            titles[key] = match.group(4).strip()
+            if key.lower().endswith(TEXT_KINDS):  # «X.txt» also names the «X.md» it is renamed to
+                titles.setdefault(key[:-4] + ".md", titles[key])
     return titles
 
 
@@ -314,7 +317,7 @@ def check_tools() -> bool:
             optional = name.startswith("pdf") or name in ("abbyy_finereader", "foxit")
             print(f"  {name:12} not found" + (" (optional)" if optional else ""))
             continue
-        models = ", ".join(m.split(":", 1)[-1] for m in value.get("models", {}))
+        models = ", ".join(value.get("models", {}))  # e.g. default:ara, best:ara
         print(f"  {name:12} {value.get('version') or value.get('path')}" + (f" (models: {models})" if models else ""))
     for problem in report.get("problems", []):
         print(f"  note: {problem}")
@@ -622,7 +625,7 @@ def write_report(output: Path, converted: list[dict], validated: list[dict], dra
               or any(d.get("errors") for d in drafts) or (vault is not None and not vault["ok"]))
     if vault is not None:
         lines += ["## Vault", "", f"- Folder: `{project_label(output)}` (give this folder to the AI)",
-                  f"- Books: {len(validated)}; chunks for embeddings: {vault['chunks']}",
+                  f"- Books: {len(validated)}; passages (chunks): {vault['chunks']}",
                   f"- Support files: `{project_label(bundle.support_root(output))}`"]
         lines += [f"- Moved out of the vault: {m}" for m in vault["moved"]]
         lines += [f"- PROBLEM: {p}" for p in vault["errors"] + vault["problems"]]
