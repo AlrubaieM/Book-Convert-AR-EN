@@ -27,6 +27,7 @@ CORRECTIONS = ROOT / "config" / "corrections"
 TITLES = ROOT / "config" / "titles.yaml"
 TITLES_AR = ROOT / "config" / "titles-ar.yaml"  # Arabic titles where the one read from the book is wrong
 KINDS = (".pdf", ".docx", ".md")
+TEXT_KINDS = (".txt",)  # plain text: renamed to .md before converting (text_as_markdown)
 MARKERS = {"ocr": "⟦OCR⟧", "unreadable": "⟦?⟧", "transcribed": "⟦TRANSCRIBED⟧"}
 STATE_FILE = "steps-state.json"  # in the bundle's support folder: the correction files it was built with
 VAULT = ROOT / "vault"  # the files copied into the output folder next to the books (step 7)
@@ -73,16 +74,37 @@ def last_error(result: subprocess.CompletedProcess) -> str:
 
 # ---- sources, titles, bundles -----------------------------------------------------------------
 
+def text_as_markdown(path: Path) -> Path:
+    """A plain-text book (.txt) is read as Markdown: rename «X.txt» to «X.md» (same bytes, so the
+    same source hash) and return the new path. Any other path is returned unchanged; so is a .txt
+    whose «X.md» already exists with other text (it is then skipped, with a message)."""
+    if path.suffix.lower() not in TEXT_KINDS or not path.is_file():
+        return path
+    target = path.with_suffix(".md")
+    if target.exists():
+        if target.read_bytes() != path.read_bytes():
+            print(f"  skipped {path.name}: {target.name} already exists with other text; rename one of them")
+            return path
+        path.unlink()  # the same book twice: keep the .md
+        print(f"  removed {path.name}: the same text is already in {target.name}")
+        return target
+    path.rename(target)
+    print(f"  renamed {path.name} → {target.name} (plain text is read as Markdown, word for word)")
+    return target
+
+
 def source_files(paths: list[Path], *, quiet: bool = False) -> list[Path]:
-    """Books to convert: the given files, plus every PDF/DOCX/MD directly inside the given folders."""
+    """Books to convert: the given files, plus every PDF/DOCX/MD directly inside the given folders.
+    Plain-text books (.txt) are renamed to .md first (see text_as_markdown)."""
     found = []
     for path in paths:
         if path.is_dir():
-            found += [p for p in sorted(path.iterdir()) if p.is_file() and p.suffix.lower() in KINDS]
-        elif path.is_file() and path.suffix.lower() in KINDS:
-            found.append(path)
-        elif not quiet:
-            print(f"  skipped (not a PDF, DOCX or MD file or folder): {path}")
+            files = [text_as_markdown(p) for p in sorted(path.iterdir()) if p.is_file()]
+            found += sorted({p for p in files if p.suffix.lower() in KINDS})  # «X.txt» may have become an existing «X.md»
+        elif path.is_file() and text_as_markdown(path).suffix.lower() in KINDS:
+            found.append(path.with_suffix(".md") if path.suffix.lower() in TEXT_KINDS else path)
+        elif not quiet and path.suffix.lower() not in TEXT_KINDS:  # a skipped .txt was already reported
+            print(f"  skipped (not a PDF, DOCX, MD or TXT file or folder): {path}")
     return found
 
 

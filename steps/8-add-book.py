@@ -8,7 +8,7 @@
     uv run steps/8-add-book.py "input/كتاب.docx"                 # title from config/titles.yaml
     uv run steps/8-add-book.py "input/كتاب.pdf" --again          # convert it again even if up to date
 
-Takes exactly one book file (PDF, DOCX or Markdown) and runs, for that book only:
+Takes exactly one book file (PDF, DOCX, Markdown, or plain text .txt, which is renamed to .md) and runs, for that book only:
     1 check tools → 5 check its correction file → 2 convert → 3 validate → 4 draft fixes
     → 7 rebuild the vault files (catalog, chunks, database, indexes, book pages)
 The other books are not converted again. A folder or an empty argument is refused: to convert
@@ -24,7 +24,7 @@ import _common as c
 def main(argv=None) -> int:
     c.setup_console()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("book", type=Path, help="one book file: .pdf, .docx or .md")
+    parser.add_argument("book", type=Path, help="one book file: .pdf, .docx, .md or .txt")
     parser.add_argument("-o", "--output", type=Path, default=c.OUTPUT, help="vault folder (default: output/)")
     parser.add_argument("--title-en", help="English title (folder and file name); default: config/titles.yaml")
     parser.add_argument("--ocr", choices=("auto", "all", "sample", "none"), default="auto")
@@ -34,9 +34,9 @@ def main(argv=None) -> int:
     if not raw or raw == "." or not args.book.is_file():
         print(f"refusing {raw!r}: give one existing book file (a folder or an empty argument is not taken)")
         return 1
-    source = args.book.resolve()
+    source = c.text_as_markdown(args.book.resolve())
     if source.suffix.lower() not in c.KINDS:
-        print(f"refusing {source.name}: only {', '.join(c.KINDS)} files are books")
+        print(f"refusing {source.name}: only {', '.join(c.KINDS + c.TEXT_KINDS)} files are books")
         return 1
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

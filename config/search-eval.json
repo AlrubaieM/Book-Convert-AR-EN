@@ -25,6 +25,12 @@
     {"question": "Which sections deal with compensation for moral damage?", "tool": "topics", "query": "التعويض عن الضرر المعنوي", "book": "Commentary on the Civil Transactions Law", "expect": "الضرر المعنوي"},
     {"question": "The hierarchy of legal rules and the regulatory authority (OCR book)", "tool": "search", "query": "تدرج القواعد القانونية السلطة التنظيمية", "book": "Administrative Judiciary at the Board of Grievances - Annulment and Compensation Jurisdiction", "expect": "السلطة التنظيمية"},
     {"question": "Attempt in drug crimes", "tool": "search", "query": "الشروع في جرائم المخدرات", "book": "Foundations of Judicial Apprenticeship in Criminal Courts", "expect": "الشروع"},
-    {"question": "Procedure for summoning and investigating a worker", "tool": "search", "query": "استدعاء العامل والتحقيق معه", "book": "Guide to Summons and Investigation under the Labor Law", "expect": "استدعاء العامل"}
+    {"question": "Procedure for summoning and investigating a worker", "tool": "search", "query": "استدعاء العامل والتحقيق معه", "book": "Guide to Summons and Investigation under the Labor Law", "expect": "استدعاء العامل"},
+    {"question": "What is the definition of appeal against a judgment?", "tool": "search", "query": "تعريف الطعن", "book": "Appeals Against Judicial Rulings", "expect": "تعريف الطعن"},
+    {"question": "What does the maxim 'the burden of proof is on the claimant' mean in evidence?", "tool": "search", "query": "البينة على المدعي", "book": "Jurisprudential Maxims on Evidence in Civil Disputes", "expect": "البينة على المدعي"},
+    {"question": "What is the general framework of the study on Saudi legislation?", "tool": "search", "query": "الإطار العام للدراسة", "book": "The State of Legislation in Saudi Arabia", "expect": "الإطار العام للدراسة"},
+    {"question": "What does the Law of Evidence say about reasoning judgments?", "tool": "search", "query": "تسبيب الأحكام", "book": "Reasoning of Judgments under the Law of Evidence", "expect": "تسبيب الأحكام"},
+    {"question": "When is an administrative decision void for lack of cause?", "tool": "search", "query": "عيب فقدان السبب", "book": "Principles of the Administrative Judiciary", "expect": "فقدان السبب"},
+    {"question": "Which rule says a ruling follows its cause?", "tool": "search", "query": "الحكم يدور مع علته", "book": "Rules of Analogy in Law", "expect": "يدور مع علته"}
   ]
 }
