@@ -46,6 +46,9 @@ Step 1 tells you when only the fast models are installed.
    "اسم الكتاب.pdf": "Book Title In English"
    ```
 
+   A plain-text book `X.txt` is renamed to `X.md` by the steps (same text, word for word); its line
+   may use either name.
+
 3. Optional: if the Arabic title the converter reads from the book is wrong (a garbled cover, a
    content heading), add the right one to `config/titles-ar.yaml` in the same form:
 
@@ -75,14 +78,14 @@ or `--all` to convert every book again.
 | — | *you* | check the drafts against the page images and copy the right entries into the book's correction file |
 | 5 | `uv run steps/5-check-corrections.py` | checks every correction file in `config/corrections/` against its PDF |
 | 6 | `uv run steps/6-apply-corrections.py` | steps 1 and 5, then converts the books whose correction file changed, then steps 3, 4 and 7; rewrites `RUN-REPORT.md` |
-| 7 | `uv run steps/7-build-vault.py` | makes `output/` a clean vault: moves support files out, adds `vault.py`, `vault_mcp.py`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, rebuilds `chunks.jsonl`, `vault.db` (only changed books), `llms.txt`, `INDEX.md` and each book's `README.md` and `parts/`, checks that nothing else is there |
+| 7 | `uv run steps/7-build-vault.py` | makes `output/` a clean vault: moves support files out, adds `vault.py`, `vault_mcp.py`, `AGENTS.md`, `CLAUDE.md`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, rebuilds `chunks.jsonl`, `vault.db` (only changed books), `llms.txt`, `INDEX.md`, `index.json` and each book's `README.md` and `parts/`, checks that nothing else is there |
 | 8 | `uv run steps/8-add-book.py "<file>"` | adds ONE book start to finish: steps 1 and 5 for it, 2, 3, 4 for that book only, then 7 (`--title-en`, `--again`, `--ocr`); refuses a folder or an empty argument |
 | 9 | `uv run steps/9-check-search.py` | asks the test questions in `config/search-eval.json` (one or more per book) and reports hit@1, hit@5 and MRR; `--mcp` also starts `vault_mcp.py` and calls each tool |
 | 10 | `uv run steps/10-export-packs.py` | upload packs for Claude Projects, ChatGPT Projects/GPTs, NotebookLM and Gemini Gems in `exports/<app>/` (outside the vault): every passage with a citation tag, cut or grouped to each app's limits (`config/export-packs.json`), with instructions and upload notes; `--pack <name>` for one |
 | 11 | `uv run steps/11-copy-vault.py "D:/Law/law-vault"` | copies the vault (`output/`) into your law project as an exact, clean mirror (old files removed; refuses any folder that is not empty or an earlier copy), runs its check there and prints the MCP settings. Plugging it into AI apps: `plug-in/PLUG-IN-GUIDE.pdf` and `plug-in/PLUG-IN-AI.md` |
 
 Each script prints its own help with `--help`. Common options:
-- `-o <folder>` (steps 0, 2, 3, 4, 6, 7): the output folder. The default is `output/`. For another
+- `-o <folder>` (steps 0, 2, 3, 4, 6, 7, 8, 9, 10): the output folder. The default is `output/`. For another
   folder `X`, the support files go to its sibling `X-support/`.
 - Books or folders (steps 0, 2, 5, 6): where the books are. The default is `input/`. Give the same
   folder to every step if your books are elsewhere.
@@ -123,7 +126,9 @@ or delete them.
 | `catalog.json` | the list of all books |
 | `<title>/README.md` + `<title>/parts/part-NNN.md` | each book's card (source, status, contents, laws cited) and its text in parts of about 10-15 thousand tokens, for AIs that only read files (e.g. a Filesystem MCP) |
 | `INDEX.md`, `llms.txt` | the list of books with links, for people and for AIs that browse files |
-| `chunks.jsonl` | the books cut into passages, each with its citation, for embedding (semantic) search |
+| `index.json` | books, sections, parts and the article index in one JSON file |
+| `AGENTS.md` (+ `CLAUDE.md` pointing to it) | the guide AI agents read first: rules, ways in, SQL recipes |
+| `chunks.jsonl` | the books cut into passages, each with its citation (also for your own embedding tool, optional) |
 | `vault.db` | SQLite: books, sections, pages, passages (text + citation), article references, full-text indexes |
 | `vault.py` | search, read, cite, articles, topics, related and SQL tool: `uv run output/vault.py --help` |
 | `vault_mcp.py` | the same tools as a read-only MCP server (`uv run output/vault_mcp.py`) |
@@ -258,8 +263,8 @@ The steps only run the project's tools, each with `uv run --script`:
 - `scripts/vault-guide.py`: renders `vault/VAULT-GUIDE.md` to `VAULT-GUIDE.pdf`;
 - `output/vault.py`: `chunks`, `db`, `layout` and `check` (step 7 runs them; each also runs on its own).
 
-The vault files are kept in `vault/` (`vault.py`, `vault_mcp.py`, `AI-INSTRUCTIONS.md`,
-`CASE-ANALYSIS.md`, `VAULT-GUIDE.md`); step 7
+The vault files are kept in `vault/` (`vault.py`, `vault_mcp.py`, `AGENTS.md`, `CLAUDE.md`,
+`AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.md`); step 7
 copies them into the output folder. Edit them there, never in `output/`.
 
 You can call these tools directly. `README.md` describes them and how the converter works.

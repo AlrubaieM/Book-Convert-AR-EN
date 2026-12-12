@@ -42,7 +42,8 @@ runs the check there, and prints the MCP settings with the real paths. It refuse
 neither empty nor an earlier copy of the vault, so it never deletes anything of yours.
 
 **After adding or fixing a book** (`uv run steps/8-add-book.py "<file>"`), run the same copy command
-again. Plug the AI into the copy (`D:\Law\law-vault`), not into the project's `output` folder.
+again. If you use upload packs (section 3.5), also run `uv run steps/10-export-packs.py` again and
+re-upload them. Plug the AI into the copy (`D:\Law\law-vault`), not into the project's `output` folder.
 
 ## 3. Without embeddings (recommended)
 

@@ -11,12 +11,12 @@ and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 |---|---|---|
 | 0 | `steps/0-run-all.py` | 1 → 2 → 3 → 4 → 7 + report |
 | 1 | `steps/1-check-tools.py` | check the Python packages and programs (`requirements-apps.txt`: Tesseract, ABBYY FineReader, Pandoc, Poppler, Foxit); `--install-commands` prints how to install them |
-| 2 | `steps/2-convert-books.py` | convert new or changed books in `input/` |
+| 2 | `steps/2-convert-books.py` | convert new or changed books in `input/` (PDF, DOCX, MD; a `.txt` book is renamed to `.md`) |
 | 3 | `steps/3-validate-books.py` | validate bundles, list pages to look at |
 | 4 | `steps/4-draft-fixes.py` | draft fixes for PDF books |
 | 5 | `steps/5-check-corrections.py` | check edited correction files |
-| 6 | `steps/6-apply-corrections.py` | apply corrections: 5 → 2 → 3 → 4 → 7 + report |
-| 7 | `steps/7-build-vault.py` | clean vault: support files out; `vault.py`, `vault_mcp.py`, `vault.db`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, `chunks.jsonl`, `llms.txt`, `INDEX.md`, each book's `README.md` + `parts/` in |
+| 6 | `steps/6-apply-corrections.py` | apply corrections: 1 → 5 → 2 → 3 → 4 → 7 + report |
+| 7 | `steps/7-build-vault.py` | clean vault: support files out; `vault.py`, `vault_mcp.py`, `vault.db`, `AGENTS.md`, `CLAUDE.md`, `index.json`, `AI-INSTRUCTIONS.md`, `CASE-ANALYSIS.md`, `VAULT-GUIDE.pdf`, `chunks.jsonl`, `llms.txt`, `INDEX.md`, each book's `README.md` + `parts/` in |
 | 8 | `steps/8-add-book.py "<file>"` | add one book: convert, validate, drafts, vault update |
 | 9 | `steps/9-check-search.py` | test questions for search (hit@1, hit@5, MRR); `--mcp` checks the MCP server |
 | 10 | `steps/10-export-packs.py` | upload packs (Claude Projects, ChatGPT, NotebookLM, Gemini Gems) in `exports/` |
@@ -27,9 +27,10 @@ every page with a text layer is checked against Tesseract.
 
 The sections below describe the tools these steps run.
 
-## Quick start (route C, the default since 2026-11-24)
+## Direct tool use (route C, the default since 2026-11-24)
 
-Open PowerShell in this project folder. UV installs the Python packages on the first run.
+The steps above call these tools; prefer `steps/` (they also handle `.txt` books, `config/titles-ar.yaml`
+and correction files). Open PowerShell in this project folder. UV installs the Python packages on the first run.
 
 ```powershell
 uv run scripts/book.py doctor
@@ -158,7 +159,7 @@ glyph sequences such as the AXt «ل + إ + لا» → «للإ» rule).
 `--review` / `--ocr-page` for PDFs) to get the old page-dump converter described below.
 The strict v17 route (`pipeline.py`) is unchanged.
 
-Tests: `uv run --no-project --no-sync --python .venv\Scripts\python.exe -m unittest discover -s tests`
+Tests: `uv run --no-project --python .venv\Scripts\python.exe -m unittest discover -s tests`
 (set `SLOW_OCR=1` for the full Moral damage golden test).
 
 ---

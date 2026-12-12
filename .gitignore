@@ -19,3 +19,4 @@ work/review/*-second.json
 Reviewed-output/_checks/
 work/support/
 /exports/
+!plug-in/PLUG-IN-GUIDE.pdf
