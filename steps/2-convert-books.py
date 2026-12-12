@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = []
 # ///
-"""Step 2: convert books (PDF, DOCX, Markdown) into bundles: <title>.md + structure.json
+"""Step 2: convert books (PDF, DOCX, Markdown; plain text .txt is renamed to .md) into bundles: <title>.md + structure.json
 (support files: work/support/<title>/).
 
     uv run steps/2-convert-books.py                         # every book in input/ → output/

@@ -1,6 +1,6 @@
 # How to use
 
-This project turns Arabic books (PDF, Word `.docx`, Markdown) into one Markdown file plus a
+This project turns Arabic books (PDF, Word `.docx`, Markdown, plain text `.txt`) into one Markdown file plus a
 `structure.json` index per book, so an AI can read the book and quote it word for word with
 page citations.
 

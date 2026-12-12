@@ -3,3 +3,5 @@
 *.png binary
 # Converted bundles are hash-bound: store their bytes exactly (old Step-3 bundles are CRLF)
 Reviewed-output/** -text
+# Book sources are hash-bound (bundles record their sha256): store their bytes exactly
+input/** -text
