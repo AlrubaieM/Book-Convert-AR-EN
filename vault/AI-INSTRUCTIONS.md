@@ -14,7 +14,9 @@ where it is printed. Follow these rules whenever you answer from this vault.
 | `<Title>/README.md` | the book's card: titles, source, page status, its parts, contents with lines and pages, laws it cites |
 | `<Title>/parts/part-NNN.md` | the same Markdown cut into parts of about 10-15 thousand tokens, for reading with file tools |
 | `INDEX.md`, `llms.txt` | the list of books with links, for an AI that browses files |
-| `chunks.jsonl` | the same text cut into passages, one JSON object per line, each with its full citation (for embedding search) |
+| `index.json` | one-file index: books, sections (lines, PDF pages, part file) and the article index |
+| `AGENTS.md`, `CLAUDE.md` | the short agent guide (CLAUDE.md points to AGENTS.md) |
+| `chunks.jsonl` | the same text cut into passages, one JSON object per line, each with its full citation (for your own retrieval or embedding tool) |
 | `vault.db` | SQLite database: books, sections, pages, passages (text and citation), article references, full-text indexes |
 | `vault.py` | a tool that searches, reads, cites and finds articles (`uv run vault.py --help`; plain `python vault.py` works too) |
 | `vault_mcp.py` | the same tools as an MCP server (`uv run vault_mcp.py`) |

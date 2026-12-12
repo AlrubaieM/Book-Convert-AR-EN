@@ -1,3 +1,7 @@
+LEGACY GUIDE - kept for history only (the old schema-v2 page-dump converter, the old
+project folder and the old _support folders). For the current workflow use HOW-TO-USE.md
+and the scripts in steps/ (for example: uv run steps/8-add-book.py "input\<book>.pdf").
+
 ARABIC PDF TO MARKDOWN — WINDOWS POWERSHELL GUIDE
 ================================================
 

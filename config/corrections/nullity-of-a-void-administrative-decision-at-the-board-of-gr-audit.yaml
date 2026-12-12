@@ -41,3 +41,12 @@ glyphs:
     يرتب, المرتبة, افراض, المشركة, الربية ...). Crops show «تر» in «يشترط» (p. 2), «للاشتراطات» (p. 21), «المترتبة»
     (p. 36) and «افتراض» (p. 50). Because the fix works per glyph, it also settles the ambiguous real-word cases
     (يرتب/المرتبة/الرقية) correctly, touching only the places where this ligature is drawn.'
+corrections:
+- page: 43
+  find: '8/22/ 2020م'
+  replace: '22/ 8/ 2020م'
+  basis: 'day and month swapped: the image shows «٢٢/ ٨/ ٢٠٢٠م» (dates audit 2026-12-13)'
+- page: 54
+  find: '4/26/ 1960م'
+  replace: '26/4/ 1960م'
+  basis: 'day and month swapped: the image shows «٢٦/٤/ ١٩٦٠م» (dates audit 2026-12-13)'

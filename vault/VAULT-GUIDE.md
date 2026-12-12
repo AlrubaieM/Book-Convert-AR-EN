@@ -16,7 +16,9 @@ need it; nothing in it depends on the project.
 | `<Title>/README.md` | the book's card: source, page status, parts, contents, laws it cites | browsing |
 | `<Title>/parts/` | the book's text cut into parts of about 10-15 thousand tokens | AIs that read files |
 | `catalog.json`, `INDEX.md`, `llms.txt` | the list of all books (JSON, table, AI index) | choosing a book |
-| `chunks.jsonl` | the books cut into passages, each with its citation | embedding search |
+| `index.json` | books, sections, parts and the article index in one JSON file | AIs that read files |
+| `AGENTS.md` (+ `CLAUDE.md`) | the guide AI agents read first: rules, ways in, SQL recipes | giving to the AI |
+| `chunks.jsonl` | the books cut into passages, each with its citation | your own retrieval or embedding tool (optional) |
 | `vault.db` | SQLite database of every passage, section, page and article reference, with full-text search | SQL and fast search |
 | `vault.py` | search, read, cite and article tool | quick use, by you or an AI |
 | `vault_mcp.py` | the same tools as an MCP server | AI apps that take MCP servers |

@@ -1,0 +1,331 @@
+# «حالة التشريعات في المملكة العربية السعودية» — entries from the 2026-12-13 vault audit.
+# Headings: table and chart captions were taken as sections and swallowed chapters; levels are set
+# from the page images. Chart-only pages keep only their caption. Footnote words lost one letter of a
+# ligature in the text layer.
+
+source_sha256: c801ad127d240ed50c624ea5781584003f92033b7028ba3670d40e00d58f93c6
+source_file: حالة التشريعات في المملكة العربية السعودية.pdf
+glyphs: []
+headings:
+- page: 6
+  text: 'ثانيًا: توصيات الدراسة'
+  role: body
+  basis: 'a contents-page line with its page number (p. 6), not a heading; the real heading is in chapter 6'
+- page: 6
+  text: 'ثالثًا: فهرس الجداول'
+  role: body
+  basis: 'a contents-page line with its page number (p. 6), not a heading; the real heading is in chapter 6'
+- page: 44
+  text: 'الجدول رقم (1)'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 68
+  text: 'الجدول رقم (3-مكرر)'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 78
+  text: 'الجدول رقم (7)'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 91
+  text: 'الجدول رقم (11'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 101
+  text: 'الجدول رقم (14'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 67
+  text: 'الرسم البياني رقم (6)'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 86
+  text: 'الرسم البياني رقم (9)'
+  role: body
+  basis: 'a table or chart caption, not a section: as a heading it swallowed the chapters and mabaheth after it'
+- page: 18
+  text: 'الفصل الأول'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 23
+  text: 'الفصل الثاني'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 68
+  text: 'الفصل الثالث'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 114
+  text: 'الفصل الرابع'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 130
+  text: 'الفصل الخامس'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 146
+  text: 'الفصل السادس'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 166
+  text: 'فهرس المراجع'
+  role: heading
+  level: 2
+  basis: 'a chapter of the study (page image); all chapters at the same level'
+- page: 28
+  text: 'المبحث الأول'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 32
+  text: 'المبحث الثاني'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 38
+  text: 'المبحث الثالث'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 48
+  text: 'المبحث الرابع'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 52
+  text: 'المبحث الخامس'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 57
+  text: 'المبحث السادس'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 68
+  text: 'مقدمة'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 71
+  text: 'المبحث الأول'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 77
+  text: 'المبحث الثاني'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 90
+  text: 'المبحث الثالث'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 106
+  text: 'المبحث الرابع'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 114
+  text: 'مقدمة'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 116
+  text: 'المبحث الأول'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 118
+  text: 'المبحث الثاني'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 123
+  text: 'المبحث الثالث'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 125
+  text: 'المبحث الرابع'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 131
+  text: 'المبحث الأول'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 136
+  text: 'المبحث الثاني'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 143
+  text: 'المبحث الثالث'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 147
+  text: 'أولًا: نتائج الدراسة'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 160
+  text: 'ثانيًا: توصيات الدراسة'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 162
+  text: 'ثالثًا: فهرس الجداول'
+  role: heading
+  level: 3
+  basis: 'a mabhath (or the introduction / a part) inside its chapter (page image)'
+- page: 162
+  text: 'أ-الرسوم البيانية'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «ثالثًا: فهرس الجداول والرسوم البيانية»'
+- page: 163
+  text: 'ب-الجداول'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «ثالثًا: فهرس الجداول والرسوم البيانية»'
+- page: 18
+  text: 'أولًا: مجال الدراسة'
+  role: heading
+  level: 3
+  basis: 'a part of chapter 1 (page image), one level under the chapter'
+- page: 20
+  text: 'ثانيًا: أهمية الدراسة'
+  role: heading
+  level: 3
+  basis: 'a part of chapter 1 (page image), one level under the chapter'
+- page: 21
+  text: 'ثالثًا: أهداف الدراسة'
+  role: heading
+  level: 3
+  basis: 'a part of chapter 1 (page image), one level under the chapter'
+- page: 21
+  text: 'رابعًا: منهجية الدراسة'
+  role: heading
+  level: 3
+  basis: 'a part of chapter 1 (page image), one level under the chapter'
+paragraphs: []    # {page, text: line start, action: break|join, basis}
+supplied:
+- page: 37
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (4)'
+  - 'التطور التاريخي لأدوات الإصدار'
+  basis: 'p. 37 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 47
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (5)'
+  - 'توزيع القرارات التنظيمية'
+  basis: 'p. 47 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 73
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (7)'
+  - 'نمو عدد وثائق التنظيمات والترتيبات التنظيمية'
+  basis: 'p. 73 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 81
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (8)'
+  - 'نمو وثائق التشريعات الفرعية والعادية تاريخيًا'
+  basis: 'p. 81 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 99
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (10)'
+  - 'نمو الوثائق التشريعية الجديدة والمعدلة تاريخيًا'
+  basis: 'p. 99 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 128
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (11)'
+  - 'تطور قرارات السلطة التنفيذية تاريخيًا'
+  basis: 'p. 128 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 132
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (12)'
+  - 'إصدار الأنظمة تاريخيًا'
+  basis: 'p. 132 holds only a rotated chart; its axis labels and data labels came out as hundreds of one-letter lines and reversed years (1391 for 1931). Only the caption is kept, typed from the page image (2026-12-13); the chart itself is a figure.'
+- page: 35
+  replace_page: true
+  lines:
+  - 'الرسم البياني رقم (3)'
+  - 'توزيع الوثائق على أدوات الإصدار'
+  - 'خلال المرحلة الأولى للوثائق (1931-1992م)، كان الأمر'
+  - 'الملكي أداة الإصدار الثابتة قبل صدور نظام مجلس الوزراء لعام'
+  - '(1373هـ)، الذي ساهم في ارتفاع أداتي المرسوم الملكي وقرار'
+  basis: 'p. 35: a rotated bar chart (its labels came out as junk lines) above three body lines. The caption and the three body lines were typed from the page image (2026-12-13), digits written as Western; the paragraph continues on p. 36.'
+corrections:
+- find: عى
+  replace: على
+  whole_word: true
+  basis: '«عى» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («على»). Checked on pp. 10 and 90.'
+- find: كا
+  replace: كما
+  whole_word: true
+  basis: '«كا» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («كما»). Checked on pp. 10 and 90.'
+- find: الفرة
+  replace: الفترة
+  whole_word: true
+  basis: '«الفرة» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («الفترة»). Checked on pp. 10 and 90.'
+- find: اشرك
+  replace: اشترك
+  whole_word: true
+  basis: '«اشرك» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («اشترك»). Checked on pp. 10 and 90.'
+- find: أسراليا
+  replace: أستراليا
+  whole_word: true
+  basis: '«أسراليا» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («أستراليا»). Checked on pp. 10 and 90.'
+- find: الأسرالي
+  replace: الأسترالي
+  whole_word: true
+  basis: '«الأسرالي» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («الأسترالي»). Checked on pp. 10 and 90.'
+- find: اجتاعات
+  replace: اجتماعات
+  whole_word: true
+  basis: '«اجتاعات» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («اجتماعات»). Checked on pp. 10 and 90.'
+- find: الإلكرونية
+  replace: الإلكترونية
+  whole_word: true
+  basis: '«الإلكرونية» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («الإلكترونية»). Checked on pp. 10 and 90.'
+- find: تشر
+  replace: تشير
+  whole_word: true
+  basis: '«تشر» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («تشير»). Checked on pp. 10 and 90.'
+- find: يشر
+  replace: يشير
+  whole_word: true
+  basis: '«يشر» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («يشير»). Checked on pp. 10 and 90.'
+- find: المارسة
+  replace: الممارسة
+  whole_word: true
+  basis: '«المارسة» is not a word: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word («الممارسة»). Checked on pp. 10 and 90.'
+- page: 78
+  find: وتفسر
+  replace: وتفسير
+  whole_word: true
+  basis: 'book title «الوسيط في سن وصياغة وتفسير التشريعات»: the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word'
+- page: 90
+  find: الأخر بشأن
+  replace: الأخضر بشأن
+  basis: '«الأخضر» (green): the 13 pt footnote text layer drops one letter of a ligature (body text is clean); the page image has the full word'
+- page: 23
+  find: '10-1689 فبراير'
+  replace: '1689 - 10 فبراير'
+  basis: 'footnote range printed «(١٨ يناير ١٦٨٩ - ١٠ فبراير ١٧٥٥م)» came out as «18 يناير 10-1689 فبراير» (dates audit 2026-12-13)'

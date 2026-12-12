@@ -24,6 +24,7 @@ Exit code 1 if a file would break a limit or a passage is missing from the pack.
 
 import argparse
 import json
+import re
 import shutil
 import sqlite3
 from pathlib import Path
@@ -165,6 +166,15 @@ def instructions_file(vault: Path) -> str:
     return "\n".join(parts) + "\n"
 
 
+PASSAGE_TAG = re.compile(r"^(?:\[(?:PDF pp?\. |footnote ·|lines? )|#{1,6} (?!«))", re.M)
+
+
+def count_passages(text: str) -> int:
+    """Passages in a pack file: one citation tag or section heading each. Counted by their own line
+    starts, so a table cell such as a lone «#» (a «No.» column) in a passage is not taken for one."""
+    return len(PASSAGE_TAG.findall(text))
+
+
 def prepare(folder: Path) -> None:
     if folder.exists():
         if not (folder / MARK).is_file():
@@ -197,7 +207,7 @@ def write_pack(name: str, pack: dict, books: list[dict], vault: Path, out: Path)
             size = measure(f["text"])
             report["files"] += 1
             report["largest"] = {k: max(report["largest"][k], size[k]) for k in size}
-            report["passages"] += f["text"].count("\n[") + f["text"].count("\n#") - f["text"].count("\n# «")
+            report["passages"] += count_passages(f["text"])
             if not fits(size, pack):
                 report["problems"].append(f"{path.name} breaks a {pack['app']} limit: {size}")
         if len(chunk) + 1 > pack["max_files"]:

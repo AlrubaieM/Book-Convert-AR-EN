@@ -1,0 +1,245 @@
+# «الطعن في الأحكام القضائية» — entries from the 2026-12-13 vault audit.
+# Glyph readings: the PDF's ToUnicode for the regular mylotus font maps the digit glyphs 188, 189 and
+# 190 to «(» (the same fault as in «سلطة المحكمة التقديرية في نظام الإثبات السعودي»); the bold font maps
+# the same glyph ids to 1, 2 and 3, and the true «(» is gid 8. Text corrections undo a wrong learned
+# OCR vote («دأ→دا»): the native text layer and the page images have the hamza.
+
+source_sha256: d010a0ae11cc58e26b3580096459c9dfac21c0b3c0b4c49ed8110e6ef4c5fd5c
+source_file: الطعن في الأحكام القضائية.pdf
+glyphs:
+- font: mylotus
+  gid: 188
+  text: '1'
+  basis: 'ToUnicode of GCRHWM+mylotus maps gid 188 to «(» (757 uses); mylotus-Bold gid 188 = 1. Page images show
+    the digit ١: p. 13 «المادتين (١٧٤، ١٧٥)», p. 10 «١٣/ ٢٦٦», p. 34 «١٩/ ٩/ ١٤٢٨هـ», p. 69 «المادة (١٧٦)».'
+- font: mylotus
+  gid: 189
+  text: '2'
+  basis: 'ToUnicode maps gid 189 to «(» (531 uses); mylotus-Bold gid 189 = 2. Page images show ٢: p. 10 «٢/ ٥٥٨»,
+    p. 34 «٢ - محاكم الاستئناف», p. 10 «٣/ ٤١٢».'
+- font: mylotus
+  gid: 190
+  text: '3'
+  basis: 'ToUnicode maps gid 190 to «(» (439 uses); mylotus-Bold gid 190 = 3. Page images show ٣: p. 10 «٣/ ٤١٢»,
+    p. 13 «٣. في نظام الإجراءات الجزائية».'
+headings:
+- page: 2
+  text: 'للنشر والتوزيع وطلبات النسخ'
+  role: body
+  basis: 'publisher contact block, not a heading of the book'
+- page: 124
+  text: 'الخاتمة'
+  role: body
+  basis: 'contents-page leftover on p. 124; the real heading is on p. 107'
+- page: 124
+  text: 'المراجع'
+  role: body
+  basis: 'contents-page leftover on p. 124; the real heading is on p. 109'
+- page: 82
+  text: 'أ. السبب الأول'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 82 image); the converter took only its second line'
+- page: 82
+  text: 'يصدره ولي الأمر'
+  role: body
+  basis: 'second line of the heading «أ. السبب الأول…»; kept as text so no words are lost'
+- page: 84
+  text: 'ب. السبب الثاني'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 84 image); the converter took only its second line'
+- page: 84
+  text: 'لما نص عليه النظام'
+  role: body
+  basis: 'second line of the heading «ب. السبب الثاني…»; kept as text so no words are lost'
+- page: 94
+  text: 'السبب الأول: إذا كان الحكم'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 94 image); the converter took only its second line'
+- page: 94
+  text: 'بأنها شهادة زور'
+  role: body
+  basis: 'second line of the heading «السبب الأول: إذا كان الحكم…»; kept as text so no words are lost'
+- page: 95
+  text: 'السبب الثاني: إذا حصل'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 95 image); the converter took only its second line'
+- page: 95
+  text: 'الدعوى كان قد تعذر'
+  role: body
+  basis: 'second line of the heading «السبب الثاني: إذا حصل…»; kept as text so no words are lost'
+- page: 99
+  text: 'السبب الرابع: إذا قضى'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 99 image); the converter took only its second line'
+- page: 99
+  text: 'مما طلبوه'
+  role: body
+  basis: 'second line of the heading «السبب الرابع: إذا قضى…»; kept as text so no words are lost'
+- page: 102
+  text: 'السبب السابع'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 102 image); the converter took only its second line'
+- page: 102
+  text: 'صحيحًا في الدعوى'
+  role: body
+  basis: 'second line of the heading «السبب السابع…»; kept as text so no words are lost'
+- page: 103
+  text: 'السبب الثامن'
+  role: heading
+  level: 5
+  basis: 'the heading starts on this line (p. 103 image); the converter took only its second line'
+- page: 103
+  text: 'أو تدخ'
+  role: body
+  basis: 'second line of the heading «السبب الثامن…»; kept as text so no words are lost'
+- page: 101
+  text: 'السبب السادس'
+  role: heading
+  level: 5
+  basis: 'sibling of «السبب الخامس» (p. 100), not its child'
+- page: 112
+  text: 'أ. كتب الفقه الحنفي'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «خامسًا: كتب الفقه الإسلامي» in the references'
+- page: 112
+  text: 'ب. كتب الفقه المالكي'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «خامسًا: كتب الفقه الإسلامي» in the references'
+- page: 113
+  text: 'ج. كتب الفقه الشافعي'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «خامسًا: كتب الفقه الإسلامي» in the references'
+- page: 114
+  text: 'د. كتب الفقه الحنبلي'
+  role: heading
+  level: 4
+  basis: 'a sub-list of «خامسًا: كتب الفقه الإسلامي» in the references'
+- page: 115
+  text: 'سادسًا: كتب اللغة'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+- page: 117
+  text: 'سابعًا: كتب ودراسات'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+- page: 117
+  text: 'ثامنًا: كتب القضاء'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+- page: 119
+  text: 'تاسعًا: كتب عامة'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+- page: 120
+  text: 'عاشرًا: بحوث المجلات'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+- page: 120
+  text: 'حادي عشر: الأنظمة'
+  role: heading
+  level: 3
+  basis: 'a top-level list of the references, sibling of «خامسًا», not a child of «د. كتب الفقه الحنبلي»'
+paragraphs: []    # {page, text: line start, action: break|join, basis}
+supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}
+corrections:
+- page: 17
+  find: '﴾(?=\(?2)'
+  replace: 'كتاب أحكمت آياته ثم فصلت من لدن حكيم خبير﴾'
+  regex: true
+  transcribed: true
+  basis: 'Hud 11:1 (footnote 2): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-17 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 17
+  find: '﴾(?=\(?4)'
+  replace: 'وآتيناه الحكم صبيا﴾'
+  regex: true
+  transcribed: true
+  basis: 'Maryam 19:12 (footnote 4): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-17 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 20
+  find: '﴾(?=\(?2)'
+  replace: 'وقضى ربك ألا تعبدوا إلا إياه﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Isra 17:23 (footnote 2): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-20 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 20
+  find: '﴾(?=\(?4)'
+  replace: 'فإذا قضيتم مناسككم﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Baqara 2:200 (footnote 4): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-20 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 21
+  find: '﴾(?=\(?1)'
+  replace: 'وقضينا إلى بني إسرائيل﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Isra 17:4 (footnote 1): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-21 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 21
+  find: '﴾(?=\(?3)'
+  replace: 'فقضاهن سبع سماوات في يومين﴾'
+  regex: true
+  transcribed: true
+  basis: 'Fussilat 41:12 (footnote 3): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-21 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 29
+  find: '﴾(?=\(?1)'
+  replace: 'أولم يروا أنا نأتي الأرض ننقصها من أطرافها والله يحكم لا معقب لحكمه وهو سريع الحساب﴾'
+  regex: true
+  transcribed: true
+  basis: 'Ar-Raad 13:41 (footnote 1): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-29 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 30
+  find: '﴾(?=\(?1)'
+  replace: 'وداود وسليمان إذ يحكمان في الحرث إذ نفشت فيه غنم القوم وكنا لحكمهم شاهدين ففهمناها سليمان وكلا آتينا حكما وعلما وسخرنا مع داود الجبال يسبحن والطير وكنا فاعلين﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Anbiya 21:78-79 (footnote 1): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-30 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 30
+  find: '﴾(?=\s*قـ*ال)'
+  replace: 'وداود وسليمان إذ يحكمان في الحرث إذ نفشت فيه غنم القوم﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Anbiya 21:78, quoted by Masruq: printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-30 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 30
+  find: '﴾(?=»)'
+  replace: 'ففهمناها سليمان وكلا آتينا حكما وعلما﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Anbiya 21:79, end of the report of Masruq: printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-30 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- page: 31
+  find: '﴾(?=، ?\d)'
+  replace: 'ووهبنا لداود سليمان نعم العبد إنه أواب﴾'
+  regex: true
+  transcribed: true
+  basis: 'Sad 38:30, in footnote 1 (Sahih al-Bukhari chapter title): printed in the AQS Quran font, which has no usable text layer, so only «﴿ ﴾» was left. Read from the page-31 image (2026-12-13); letters only, without harakat and verse-end numbers, as in the earlier books.'
+- find: '\((\d{1,2})\((?=[:.،]|$)'
+  replace: '(\1)'
+  regex: true
+  basis: 'A footnote mark printed «(2)» in headings and at a line end comes out as «(2(» (mirrored bracket on second-reader lines, 14 places on pp. 57-103); the page images show «(2)». Only a bracket-digit-bracket followed by «:», «.», «،» or the line end is changed.'
+- find: مبدا
+  replace: مبدأ
+  whole_word: true
+  basis: Learned OCR vote mylotus [123,204] «دأ→دا» (repairs.learned_glyphs) removed the hamza that the native text
+    layer has; p. 34 image «يقصد به مبدأ (تعدد درجات التقاضي)». «مبدا» is not a word here.
+- {find: المبدا, replace: المبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «المبدأ».}
+- {find: بمبدا, replace: بمبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «بمبدأ» (p. 5).}
+- {find: لمبدا, replace: لمبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «لمبدأ».}
+- {find: ومبدا, replace: ومبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «ومبدأ».}
+- {find: تبدا, replace: تبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «تبدأ».}
+- {find: وتبدا, replace: وتبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «وتبدأ».}
+- {find: فتبدا, replace: فتبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «فتبدأ».}
+- {find: يبدا, replace: يبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «يبدأ».}
+- {find: ويبدا, replace: ويبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «ويبدأ».}
+- find: إذ بدا بتمهيد
+  replace: إذ بدأ بتمهيد
+  basis: same learned vote «دأ→دا»; the text layer and the page show «إذ بدأ بتمهيد» (the book began with a preface).

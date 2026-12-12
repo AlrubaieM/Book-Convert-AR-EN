@@ -49,5 +49,17 @@ class TextBooks(unittest.TestCase):
             self.assertEqual((folder / "x.md").read_text(encoding="utf-8"), "two")
 
 
+class Titles(unittest.TestCase):
+    def test_a_txt_key_also_names_the_md_it_becomes(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "titles.yaml"
+            path.write_text('"كتاب.txt": "A Book"\n"آخر.md": "Other"\n"ثالث.md": "Third"\n"ثالث.txt": "Not this"\n',
+                            encoding="utf-8")
+            titles = c.load_titles(path)
+            self.assertEqual(titles["كتاب.md"], "A Book")
+            self.assertEqual(titles["آخر.md"], "Other")
+            self.assertEqual(titles["ثالث.md"], "Third")  # an explicit .md line wins
+
+
 if __name__ == "__main__":
     unittest.main()

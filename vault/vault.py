@@ -889,6 +889,14 @@ def query_sql(vault: Vault, sql: str, limit: int = 200) -> dict:
 
 # ---------------------------------------------------------------- legal index (articles, topics, related)
 
+def article_number(text: str) -> int:
+    """An article number from «76», «المادة 76», «المادة (76)» or «م 76» (Arabic-Indic digits too)."""
+    digits = re.sub(r"\D", "", str(text).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")))
+    if not digits:
+        raise argparse.ArgumentTypeError(f"not an article number: {text!r} (give e.g. 76 or «المادة 76»)")
+    return int(digits)
+
+
 def articles(vault: Vault, *, article: int | None = None, law: str | None = None, books: list[Book] | None = None,
              limit: int = 50) -> dict:
     """Without `article`: the laws and how often their articles are cited. With it: every passage
@@ -1392,7 +1400,8 @@ def main(argv=None) -> int:
     p.add_argument("query")
     p.add_argument("--limit", type=int, default=200)
     p = command("articles", "article references: the laws cited, or every passage citing one article")
-    p.add_argument("article", nargs="?", type=int, help="the article number (omit: the list of laws)")
+    p.add_argument("article", nargs="?", type=article_number,
+                   help="the article number, e.g. 76 or «المادة 76» (omit: the list of laws)")
     p.add_argument("--law", help="part of the law's name, e.g. «المعاملات المدنية»")
     p.add_argument("--book", action="append")
     p.add_argument("--limit", type=int, default=50)
