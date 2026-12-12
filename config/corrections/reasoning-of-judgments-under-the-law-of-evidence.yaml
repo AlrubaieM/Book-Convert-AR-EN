@@ -1,0 +1,33 @@
+# «التسبيب من نظام الإثبات» — entries from the 2026-12-13 vault audit.
+# The Traditional Arabic text layer is mis-mapped; the converter's OCR vote learned the right letters
+# (e.g. glyph 347 «تُ→ين», «تَ→ير», «تً→تر»), but the haraka of the wrong reading stayed on the word
+# («اليمينُ», «غيرَ», «يشترًط»). The page images (pp. 2, 4, 16) show the words without these marks.
+# Each entry removes only the leftover mark after the repaired letter pair. It fixes body lines only:
+# text inside tables is built from the glyphs before corrections run, so table cells keep these marks
+# until the converter applies corrections to tables too (open item, 2026-12-13).
+
+source_sha256: 0bc32646adb7b252c6a0358cbfd29b21be698a602663d3dd92e8baa6865d5d17
+source_file: التسبيب من نظام الإثبات.pdf
+glyphs: []
+headings: []      # {page, text, role: body|heading, level?, basis}
+paragraphs: []    # {page, text: line start, action: break|join, basis}
+supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}
+corrections:
+- find: 'ينُّ?'
+  replace: 'ين'
+  regex: true
+  basis: 'Leftover damma (and shadda) of the learned reading «تُ→ين» (glyph 347): «اليمينُ», «والثلاثينُ», «يبينُ», «تبينُّ»;
+    the images of pp. 4 and 16 show «اليمين», «الثلاثين», «الطرفين» without marks.'
+- find: 'يرَ'
+  replace: 'ير'
+  regex: true
+  basis: 'Leftover fatha of the learned reading «تَ→ير»: «غيرَ», «الخبيرَ», «الصغيرَ», «السيرَ»; the image of p. 4 shows
+    «غير متعلق» and p. 2 «الصغير».'
+- find: 'نىٌ'
+  replace: 'نى'
+  regex: true
+  basis: 'Leftover tanween of the learned reading «تٌ→نى»: «معنىٌ», «يستثنىٌ»; the images show no mark.'
+- find: 'نيٍ'
+  replace: 'ني'
+  regex: true
+  basis: 'Leftover tanween of the learned reading «تٍ→ني»: «تغنيٍ»; the image shows no mark.'

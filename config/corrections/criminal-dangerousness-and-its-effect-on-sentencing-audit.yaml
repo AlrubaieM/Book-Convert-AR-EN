@@ -36,3 +36,15 @@ corrections:
   basis: 'Typed from the page image of p.169 (crop v1.png), Al-Kahf 18:29, the full verse as printed. The verse
     is in Quran font AQS297, which the text layer leaves empty. Verse-end number ٢٩ left out. (audit 2026-12-03;
     1 match(es) counted) Inserted after «﴿»: on the PDF lines the closing «﴾» is on another line.'
+- find: '(?<!\d)1 (4\d\d/\d\d/\d\dهـ)'
+  replace: '1\1'
+  regex: true
+  basis: 'a space was put inside the Hijri year («1 439/09/16هـ», «1 428/12/26هـ»; 6 places on pp. 146, 150, 161, 173, 174); the text layer and the p. 146 image have one run «١٤٣٩/٠٩/١٦» (dates audit 2026-12-13)'
+- page: 53
+  find: '1919-1851'
+  replace: '1851-1919'
+  basis: 'Liszt (1851-1919): the Latin-line range came out reversed (dates audit 2026-12-13)'
+- page: 180
+  find: '1919 - 1851'
+  replace: '1851 - 1919'
+  basis: 'Liszt (1851-1919): the Latin-line range came out reversed (dates audit 2026-12-13)'

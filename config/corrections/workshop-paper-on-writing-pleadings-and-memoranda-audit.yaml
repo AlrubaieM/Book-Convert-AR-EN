@@ -32,3 +32,9 @@ corrections:
   whole_word: true
   basis: '#61: the second line of the p. 7 passage starts «للقاعدة على الواقعة» (page image zoomed at 250 dpi).
     «نلقاعدة» is not a word. (audit 2026-12-03; 1 match(es) counted)'
+- page: 1
+  find: '6/03\s*–\s*7/4\s*/\s*6406هـ'
+  replace: '6/30 – 7/4 / 1436هـ'
+  regex: true
+  transcribed: true
+  basis: 'the PDF text layer is mis-encoded on this line («6406»); the 300 dpi image shows «في الفترة من ٦/٣٠ – ٧/٤ / ١٤٣٦هـ» (dates audit 2026-12-13)'
