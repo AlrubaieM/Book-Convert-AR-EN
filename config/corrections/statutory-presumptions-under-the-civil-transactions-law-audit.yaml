@@ -33,7 +33,3 @@ corrections:
     word from the page-58 image at 300 dpi. Letters only, in standard spelling (the Uthmani «لدا» and «رءا» are
     written «لدى» and «رأى»), with verse numbers 25-28 in Western digits. «﴾» occurs once on page 58. (audit 2026-12-03;
     1 match(es) counted)
-- page: 34
-  find: '570-569'
-  replace: '569-570'
-  basis: 'a page range printed ascending came out descending (dates audit 2026-12-13)'

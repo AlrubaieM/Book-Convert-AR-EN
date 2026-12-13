@@ -1,0 +1,71 @@
+# «الخطورة الإجرامية وأثرها في تقدير العقوبة»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 8a6b53d237d7f90b99f45a110be04a8db9119dd440fd3d140e70c6ac084cbddb
+source_file: 'الخطورة الإجرامية وأثرها في تقدير العقوبة.pdf'
+corrections:
+- page: 1
+  find: '120'
+  replace: 'قضاء
+الجمعية العلمية القضائية السعودية
+الدراسات القضائية (120)'
+  basis: 'logo caption, society name and series line printed ''الدراسات القضائية (١٢٠)'''
+- page: 1
+  find: 'إ 11 فحلا 1'
+  replace: 'الخطورة الإجرامية'
+  basis: 'calligraphic title, line 1'
+- page: 1
+  find: 'ورا الجحزرميبين'
+  replace: 'وأثرها في تقدير العقوبة'
+  basis: 'calligraphic title, line 2'
+- page: 1
+  find: 'ال أ ذا لا الا 0 8 احا'
+  replace: ''
+  basis: 'OCR noise from the title'
+- page: 1
+  find: '8 ا ل'
+  replace: ''
+  basis: 'OCR noise'
+- page: 1
+  find: 'الم'
+  replace: 'تأليف'
+  basis: 'printed ''تأليف'''
+- page: 1
+  find: 'الزنفا نق ل ال نوي'
+  replace: 'محمد بن هاني بن صالح الخالد
+مركز قضاء للبحوث والدراسات'
+  basis: 'author name and publisher line'
+- page: 3
+  find: '120'
+  replace: 'الجمعية العلمية القضائية السعودية
+الدراسات القضائية (120)
+الخطورة الإجرامية
+وأثرها في تقدير العقوبة
+تأليف
+محمد بن هاني بن صالح الخالد
+مركز قضاء للبحوث والدراسات'
+  basis: 'inner title page: only the series number was in the text; the other lines are calligraphy'
+- page: 4
+  find: '{'
+  replace: '﴿ونفس وما سواها فألهمها فجورها وتقواها قد أفلح من زكاها وقد خاب من دساها﴾'
+  basis: 'Quran verse (al-Shams 7-10) printed as an image; braces were empty'
+- page: 4
+  find: '}'
+  replace: ''
+  basis: 'closing brace of the empty verse'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: Cover page; every OCR span was wrong. The calligraphic harakat are left out. Apply the ''الم'' fix after the others (it is a short find but unique on this page).'
+- page: 3
+  basis: 'compared word for word with the page image: Inner title page (it repeats the cover).'
+- page: 4
+  basis: 'compared word for word with the page image: Written plain, without harakat and verse-number circles, to match the other transcribed verses. The same verse is transcribed with harakat on p. 169, so the harakat version can be used here too. The basmala is calligraphy; its text ''بسم الله الرحمن الرحيم'' is right. ''[سورة الشمس: 7-10]'' matches.'
+- page: 137
+  basis: 'compared word for word with the page image: The body (hadith, al-Nawawi quote with harakat) and footnote 1 match word for word. The ﷺ / رَحِمَهُ ٱللَّهُ / رَضِيَ ٱللَّهُ عَنْهُ glyphs are written as words (the converter''s rule).'
+- page: 138
+  basis: 'compared word for word with the page image: The text and footnotes 1-2 match. Layout issue only: the page-137/138 paragraph and footnotes come out twice in the tool''s window (footnotes 138-1/2 are listed twice). This is the same duplicated-footnote issue; text replacement does not apply.'
+- page: 159
+  basis: 'compared word for word with the page image: Two lines; they match.'
+- page: 170
+  basis: 'compared word for word with the page image: The end of the al-Kahf paragraph and conclusions 1-7 match.'

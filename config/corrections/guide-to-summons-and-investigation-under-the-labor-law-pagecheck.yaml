@@ -1,0 +1,8 @@
+# «دليل الاستدعاء والتحقيق في نظام العمل»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: ae502e174c904f03b6ceaed78a90514398740e5f852454412eaef09fc72a527f
+source_file: 'دليل الاستدعاء والتحقيق في نظام العمل.pdf'
+corrections: []
+checked_pages: []

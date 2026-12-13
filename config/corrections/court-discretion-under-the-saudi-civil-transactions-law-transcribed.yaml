@@ -1,0 +1,32 @@
+# «سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: 2a5e9467ac1058ea85345ab589e9aa794d5accb7b109980b7f9647331acfaaeb
+source_file: 'سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي.pdf'
+supplied:
+- page: 9
+  replace_page: true
+  lines:
+  - 'ثانياً: تعريف التقدير لغة واصطلاحاً:'
+  - 'التقدير لغة:'
+  - 'مأخوذ من قَدَرَ يقدر قدراً وتقديراً، ويُطلق التقدير ويُراد به عدةِ معانٍ منها:'
+  - '- القضاء والحُكم، ومنه قول الله تعالى: ﴿إنآ أنزلنه في ليلة ٱلقدر ١﴾(1)، والقدر: ما يُقدِّره الله عَزَّوَجَلَّ من القضاء ويحكم به من الأمور.'
+  - '- مبلغ الشيء، وكنهه ونهايته، ومنه قول الله تعالى: ﴿وما قدروا ٱلله حق قدرهٓ﴾(2)، أي ما عظَّموه حق تعظيمه.'
+  - '- مقدار الشيء ومقياسه، يقال: قدر الشيء كذا أي مقداره ومقياسه.'
+  - '- التروِّي والتفكير في تسوية الأمر وتهيئته وتدبيره(3).'
+  - 'وجميع هذه المعاني لها صلة بما نحن بصدده؛ فالقاضي يجتهد في معرفة كنه القضية وحقيقتها وذلك بالتروِّي والتفكير والمقايسة ثم يقضي ويحكم فيها بما توصل إليه من نتائج.'
+  - '(1) سورة القدر، الآية (1).'
+  - '(2) سورة الأنعام، الآية (91)، وسورة الزمر، الآية (67).'
+  - '(3) يُنظر: تهذيب اللغة، للأزهري (9/ 37)، مقاييس اللغة، لابن فارس (5/ 62)، لسان العرب؛ لابن منظور(5/ 74).'
+  basis: 'typed word for word from the page image: Quran verses are in Uthmani (Mushaf) script with full harakat; verse 1 of al-Qadr carries the printed end-of-verse number ١ (kept as 1). Footnote 3: printed ''(5/ 62)'', the converted text had it reversed as ''(62/5)''. ''عَزَّوَجَلَّ'' printed as one vocalised ligature.'
+headings:
+- page: 9
+  text: 'ثانياً: تعريف التقدير لغة واصطلاحاً:'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 9
+  text: 'التقدير لغة:'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'

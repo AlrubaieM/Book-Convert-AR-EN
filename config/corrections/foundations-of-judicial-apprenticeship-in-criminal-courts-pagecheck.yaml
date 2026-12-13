@@ -1,0 +1,164 @@
+# «أسس الملازمة القضائية في المحاكم الجزائية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: ce1233e7268ef1533ecb9e53f7b14b709d47843939777b71bcc5f8d254f9c997
+source_file: 'أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf'
+corrections:
+- page: 1
+  find: 'الملدزمة القضائية'
+  replace: 'أسس الملازمة القضائية'
+  basis: 'cover title reads ''أسس'' then ''الملازمة القضائية''; OCR dropped ''أسس'' and misread الملازمة'
+- page: 1
+  find: 'جمع وترليل'
+  replace: 'جمع وترتيب'
+  basis: 'image: جمع وترتيب'
+- page: 1
+  find: 'بالرياخ'
+  replace: 'بالرياض'
+  basis: 'image: بالرياض'
+- page: 1
+  find: 'النشر الخاملل'
+  replace: 'النشر الخامس'
+  basis: 'image: النشر الخامس 1441هـ'
+- page: 2
+  find: '71 '' ص'
+  replace: 'بسم الله الرحمن الرحيم'
+  basis: 'page holds only a calligraphic basmala; OCR lines are junk'
+- page: 2
+  find: 'اا'
+  replace: ''
+  basis: 'OCR junk from calligraphy'
+- page: 2
+  find: 'ا 1'
+  replace: ''
+  basis: 'OCR junk from calligraphy'
+- page: 2
+  find: '0 ال'
+  replace: ''
+  basis: 'OCR junk from calligraphy'
+- page: 2
+  find: '2 هب'
+  replace: ''
+  basis: 'OCR junk from calligraphy'
+- page: 6
+  find: 'العا اد'
+  replace: 'أولاً:'
+  basis: 'image heading: أولاً:'
+- page: 6
+  find: 'عه آ!].]"-'
+  replace: 'الفرق بين الدعوى العامة'
+  basis: 'image line 2: الفرق بين الدعوى العامة'
+- page: 6
+  find: ','' 7 8'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 6
+  find: 'أ 1 '' ا ( كر 2'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 6
+  find: 'أو1'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 12
+  find: 'الي 2-1'
+  replace: 'ثالثاً:'
+  basis: 'image heading: ثالثاً:'
+- page: 12
+  find: 'اص اآ 7'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 12
+  find: 'اهم عناصر'
+  replace: 'أهم عناصر'
+  basis: 'image: أهم with hamza'
+- page: 12
+  find: 'يما لب غ د تبح نه'
+  replace: ''
+  basis: 'OCR junk from decorative footer'
+- page: 18
+  find: 'ام امد'
+  replace: 'خامساً:'
+  basis: 'image heading: خامساً:'
+- page: 18
+  find: '4 ص 1'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 18
+  find: 'أ © 47 بورد هار'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 18
+  find: '+ ''+ لاك + ل '' +" ذلله+.'
+  replace: ''
+  basis: 'OCR junk from decorative footer'
+- page: 37
+  find: 'شيء.'
+  replace: 'بشيء.'
+  basis: 'image cell: ''إذا لم تثبت إدانته بشيء.''; the ''ب'' was split into a separate cell'
+- page: 37
+  find: 'شمل سجنا.'
+  replace: 'يشمل سجنا.'
+  basis: 'image cell: ''إذا كان الحكم لا يشمل سجنا.''; the ''ي'' was split into a separate cell'
+- page: 52
+  find: 'العا اد'
+  replace: 'سابعاً:'
+  basis: 'image heading: سابعاً:'
+- page: 52
+  find: '7 .'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 52
+  find: 'بنش 2 ل"'
+  replace: ''
+  basis: 'OCR junk from photos'
+- page: 58
+  find: 'مي | :. "1'
+  replace: 'تاسعاً:'
+  basis: 'image heading: تاسعاً:'
+- page: 58
+  find: '8'
+  replace: ''
+  basis: 'OCR junk from photos (only occurrence on page)'
+- page: 58
+  find: 'المبادع العامة'
+  replace: 'المبادئ العامة'
+  basis: 'image: المبادئ'
+- page: 58
+  find: 'يمد لبا ب را انغ" 7'
+  replace: 'المتهمين.'
+  basis: 'image line 3: المتهمين.'
+- page: 61
+  find: 'عاسرا:'
+  replace: 'عاشراً:'
+  basis: 'image heading: عاشراً:'
+- page: 61
+  find: 'لتنظيم التعزيرات'
+  replace: 'لتنظيم التعزيرات في بعض قضايا المخدرات.'
+  basis: 'image line 3 ''في بعض قضايا المخدرات.'' missing from text'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: Cover page. ''في المحاكم الجزائية'', author name and 1441ه confirmed.'
+- page: 2
+  basis: 'compared word for word with the page image: Whole page is the basmala. The first OCR line ''2'' is also junk and must be deleted, but ''2'' alone is not unique on the page until ''2 هب'' is removed; delete that whole OCR span (or apply after the ''2 هب'' correction).'
+- page: 6
+  basis: 'compared word for word with the page image: Section divider page: ''أولاً: الفرق بين الدعوى العامة و الدعوى الخاصة.'' Last OCR line confirmed.'
+- page: 11
+  basis: 'compared word for word with the page image: Flowchart; all 7 transcribed boxes match the image word for word (the two branch boxes are merged into one line in reading order: right box, left box, then the next boxes; text itself is correct).'
+- page: 12
+  basis: 'compared word for word with the page image: Divider page: ''ثالثاً: أهم عناصر الدعوى العامة والخاصة.'' The standalone OCR line ''ع'' (3rd span) is junk and must be deleted; ''ع'' is not unique on the page so no find was given.'
+- page: 18
+  basis: 'compared word for word with the page image: Divider page: ''خامساً: الاختصاص في القضاء الجزائي.'' The standalone OCR span ''.'' (4th span) is junk and must be deleted; not unique so no find given.'
+- page: 36
+  basis: 'compared word for word with the page image: All text (both tables, paragraph, footnotes 1-2) matches the image. The 18 OCR spans after the second table (''5'',''20'',''1'',''3'',''ع'') are OCR of the tick/cross icons and must all be deleted (none unique, so no find given). The icons carry meaning that the table currently lacks; printed values (columns مرافعة / تدقيق / تمييز): حضور الأطراف وانعقاد الجلسات ✓ ✗ ✗; تبادل المذكرات ✓ ✗ ✗; نطاق نظر المحكمة ماورد بالاعتراض فقط ✓ ✓ ✗; نطق الحكم بجلسة علنية ✓ ✓ ✗; إصدار قرار ملاحظة ✗ ✗ ✓; إعادة القضية للدرجة الأولى ✗ محدود في 6 حالات / ✗ محدود في 6 حالات / ✓; قبول طلبات جديدة ✗ ✗ ✓. The trailing OCR span ''1'' before the page-37 anchor is junk too.'
+- page: 37
+  basis: 'compared word for word with the page image: Body and footnotes 1-4 match. Junk to delete (not unique, no find given): the OCR span ''1'' before the anchor (heading is just ''2/ السجناء.''), four OCR spans ''0.'' (bullet diamonds), and the stray table cells ''ب'' and ''ي'' in the three-case table.'
+- page: 38
+  basis: 'compared word for word with the page image: All text and footnotes 1-6 match the image. The five OCR spans ''0.'' are bullet-diamond junk and must be deleted (not unique, no find given). Footnote [^38-3] is listed last in the md but text is correct.'
+- page: 52
+  basis: 'compared word for word with the page image: Divider page: ''سابعاً: الظروف المشددة والمخففة في العقوبة التعزيرية.'''
+- page: 58
+  basis: 'compared word for word with the page image: Divider page: ''تاسعاً: المبادئ العامة لمحاكمة المتهمين.'''
+- page: 61
+  basis: 'compared word for word with the page image: Divider page: ''عاشراً: جدول مقترح لتنظيم التعزيرات في بعض قضايا المخدرات.'''

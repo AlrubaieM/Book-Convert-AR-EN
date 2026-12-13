@@ -7,8 +7,6 @@
 source_sha256: 7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513
 source_file: أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf
 corrections:
-  - {page: 8, find: "إالى", replace: "إلى", basis: "printed «إلى»: stray alef after hamza in the bold heading font"}
-  - {page: 8, find: "وينق⟦?⟧صم", replace: "وينقسم", basis: "printed «وينقسم القرار»"}
   - {page: 11, find: "فاعتب", replace: "فاعتبر", basis: "printed «فاعتبر»; the ر is missing from the text layer"}
   - {page: 11, find: "الستجابة", replace: "الاستجابة", basis: "printed «الاستجابة»; lam-alef glyph mapped to ل"}
   - {page: 16, find: "الستقالة", replace: "الاستقالة", basis: "printed «الاستقالة»; lam-alef glyph mapped to ل"}

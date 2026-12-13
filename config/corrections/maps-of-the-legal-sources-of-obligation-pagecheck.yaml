@@ -1,0 +1,24 @@
+# «خرائط مصادر الالتزام القانونية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 1e577ef190c6af6992c18a2f47cc6fa99ec65b83a9a0b744a9d0cd590065a34e
+source_file: 'خرائط مصادر الالتزام القانونية.pdf'
+corrections:
+- page: 1
+  find: 'قو 102'
+  replace: 'قون102'
+  basis: 'printed ''قون102 – LAW102'''
+- page: 1
+  find: '7 .كعم لعو بي 211/0661'
+  replace: 'Lawgeekery.wordpress.com'
+  basis: 'OCR span is noise from the LAW book icon; the only text there is the caption ''Lawgeekery.wordpress.com'''
+- page: 34
+  find: 'ملخصات أخر قم'
+  replace: 'ملخصات أخرى قم'
+  basis: 'printed ''أخرى'''
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: All other lines match the image.'
+- page: 34
+  basis: 'compared word for word with the page image: Closing page; the rest matches.'

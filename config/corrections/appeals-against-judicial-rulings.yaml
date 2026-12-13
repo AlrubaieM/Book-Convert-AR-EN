@@ -226,20 +226,3 @@ corrections:
   replace: '(\1)'
   regex: true
   basis: 'A footnote mark printed «(2)» in headings and at a line end comes out as «(2(» (mirrored bracket on second-reader lines, 14 places on pp. 57-103); the page images show «(2)». Only a bracket-digit-bracket followed by «:», «.», «،» or the line end is changed.'
-- find: مبدا
-  replace: مبدأ
-  whole_word: true
-  basis: Learned OCR vote mylotus [123,204] «دأ→دا» (repairs.learned_glyphs) removed the hamza that the native text
-    layer has; p. 34 image «يقصد به مبدأ (تعدد درجات التقاضي)». «مبدا» is not a word here.
-- {find: المبدا, replace: المبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «المبدأ».}
-- {find: بمبدا, replace: بمبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «بمبدأ» (p. 5).}
-- {find: لمبدا, replace: لمبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «لمبدأ».}
-- {find: ومبدا, replace: ومبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «ومبدأ».}
-- {find: تبدا, replace: تبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «تبدأ».}
-- {find: وتبدا, replace: وتبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «وتبدأ».}
-- {find: فتبدا, replace: فتبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «فتبدأ».}
-- {find: يبدا, replace: يبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «يبدأ».}
-- {find: ويبدا, replace: ويبدأ, whole_word: true, basis: same learned vote «دأ→دا»; the text layer has «ويبدأ».}
-- find: إذ بدا بتمهيد
-  replace: إذ بدأ بتمهيد
-  basis: same learned vote «دأ→دا»; the text layer and the page show «إذ بدأ بتمهيد» (the book began with a preface).

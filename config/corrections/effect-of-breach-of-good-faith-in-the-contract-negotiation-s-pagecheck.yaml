@@ -1,0 +1,12 @@
+# «أثر الإخلال بمبدا حسن النية في مرحلة التفاوض على العقد»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 5e2167c80a267e091648e1ffb5bd7e4172e8be97d8b5a1f0f205e5d5f2f99c0c
+source_file: '‎أثر الإخلال بمبدأ حسن النية في مرحلة التفاوض على العقد.pdf'
+corrections: []
+checked_pages:
+- page: 50
+  basis: 'compared word for word with the page image: Only the closing two lines of the paragraph sit on this page (''المرحلة استثناء وليس أصلاً ... عن نية العادل.''); they match. The page-49 part of the same paragraph has ''عى الضرر'' (likely for ''على''); not on this page and not checked against p49''s image.'
+- page: 54
+  basis: 'compared word for word with the page image: Recommendation 5 and the closing prayer match word for word.'

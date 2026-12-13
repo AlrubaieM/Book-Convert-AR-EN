@@ -1,0 +1,59 @@
+# «سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 2a5e9467ac1058ea85345ab589e9aa794d5accb7b109980b7f9647331acfaaeb
+source_file: 'سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي.pdf'
+corrections:
+- page: 1
+  find: 'ورد'
+  replace: 'قضاء
+الجمعية العلمية القضائية السعودية'
+  basis: 'logo caption + society name line (the society name was OCR''d as the lone span ''ال'')'
+- page: 1
+  find: '79'
+  replace: 'الدراسات القضائية (79)'
+  basis: 'series line printed ''الدراسات القضائية (٧٩)'''
+- page: 1
+  find: '97 صر "د 1“ ) صلا'
+  replace: 'سلطة المحكمة التقديرية'
+  basis: 'main calligraphic title'
+- page: 1
+  find: 'سس يان 1 "حي ع بصخ'
+  replace: ''
+  basis: 'OCR noise from calligraphic title'
+- page: 1
+  find: 'ق ا آلمعاملات المرنكة له لشعودي'
+  replace: 'في نظام المعاملات المدنية السعودي'
+  basis: 'subtitle'
+- page: 1
+  find: 'عاذ'
+  replace: 'إعداد'
+  basis: 'printed ''إعداد'''
+- page: 1
+  find: 'د.عب الل حب دن لوجيف'
+  replace: 'د. عبدالإله بن عبدالله العجيري'
+  basis: 'author name'
+- page: 1
+  find: 'الى بوزادة لحدل'
+  replace: 'القاضي بوزارة العدل'
+  basis: 'author title'
+- page: 1
+  find: '2 8 8م'
+  replace: ''
+  basis: 'OCR noise from ornament'
+- page: 1
+  find: 'اله ؟ له ته اله نجه الله'
+  replace: ''
+  basis: 'OCR noise from ornament'
+- page: 1
+  find: 'با لحل ا لم1 بح'
+  replace: ''
+  basis: 'OCR noise from ornament'
+- page: 1
+  find: '“ لكب حا لك رهظا المكحعها/'
+  replace: ''
+  basis: 'OCR noise from ornament'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: Cover page; every OCR span was wrong. The calligraphic harakat are left out. The 2-letter OCR span ''ال'' (2nd line) is noise and must be deleted, but it cannot be given as a unique find; delete that whole OCR span. Drop the OCR spans left empty.'

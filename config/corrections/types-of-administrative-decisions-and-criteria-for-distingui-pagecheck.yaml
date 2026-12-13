@@ -1,0 +1,46 @@
+# «أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 7132d01f6000050d52880ba4d5f3c083db84fe08290e575a3b1acf1631e76513
+source_file: 'أنواع القرارات الإدارية ومعيار التفرقة بينها وأثره.pdf'
+corrections:
+- page: 21
+  find: 'القرار إل تنفيذه'
+  replace: 'القرار إلا تنفيذه'
+  basis: 'prints ''ومن طلب القرار إلا تنفيذه'''
+- page: 23
+  find: 'لم يتن موقفها'
+  replace: 'لم يتبن موقفها'
+  basis: 'prints ''لم يتبن موقفها'''
+- page: 28
+  find: 'القرار الصمني'
+  replace: 'القرار الضمني'
+  basis: 'OCR span wrong: heading prints ''وقف تنفيذ القرار الضمني:'''
+- page: 30
+  find: 'التي تُنشئ أو'
+  replace: 'التي تُنشئَ أو'
+  basis: 'prints fatha on the hamza (zoomed at 300 dpi)'
+- page: 32
+  find: 'تنظيمية تنشئ المركز'
+  replace: 'تنظيمية تنشئَ المركز'
+  basis: 'prints fatha on the hamza, as on p.30'
+checked_pages:
+- page: 3
+  basis: 'compared word for word with the page image: OCR ''دروس'' (footnote 2) correct. Body and footnotes match.'
+- page: 6
+  basis: 'compared word for word with the page image: OCR ''س/8'' (footnote 1) correct. All case numbers and dates match.'
+- page: 21
+  basis: 'compared word for word with the page image: OCR ''الضمني:'' correct.'
+- page: 22
+  basis: 'compared word for word with the page image: OCR ''بالرفض'' correct. Body and footnote 1 match.'
+- page: 23
+  basis: 'compared word for word with the page image: OCR ''أساس'' correct. Footnotes match.'
+- page: 24
+  basis: 'compared word for word with the page image: OCR ''الضمني:'' correct. Text matches.'
+- page: 28
+  basis: 'compared word for word with the page image'
+- page: 30
+  basis: 'compared word for word with the page image: OCR ''مبدأ'' correct. Footnotes match.'
+- page: 32
+  basis: 'compared word for word with the page image: OCR ''سابعاً:'' correct.'

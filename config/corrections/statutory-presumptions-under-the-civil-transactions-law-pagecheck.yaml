@@ -1,0 +1,25 @@
+# «القرائن النظامية في نظام المعاملات المدنية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 1012358e0122a4b72c154e252f088c74a46e1cbda154ab2423913c70fc27f82b
+source_file: '‎القرائن_النظامية_في_نظام_المعاملات_المدنية_.pdf'
+corrections:
+- page: 3
+  find: '127'
+  replace: 'الجمعية العلمية القضائية السعودية
+الدراسات القضائية (127)
+القرائن النظامية
+في نظام المعاملات المدنية
+دراسة تأصيلية تطبيقية
+تأليف
+بدر بن سليمان العبيد
+مركز قضاء للبحوث والدراسات'
+  basis: 'Inner title page: the text holds only ''127''; image shows the full title page (same as cover, without the ''قضاء'' logo).'
+checked_pages:
+- page: 3
+  basis: 'compared word for word with the page image: Same vocalisation remark as page 1.'
+- page: 21
+  basis: 'compared word for word with the page image: Section divider: ''المبحث الأول'' / ''التعريف بالقرائن النظامية ومطالب ذات صلة'' matches.'
+- page: 67
+  basis: 'compared word for word with the page image: Section divider: ''المبحث الثاني'' / ''القرائن النظامية في نظام المعاملات المدنية'' matches.'

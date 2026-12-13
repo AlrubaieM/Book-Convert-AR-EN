@@ -1872,24 +1872,6 @@ corrections:
   transcribed: true
   basis: 'Al-Baqara 2:127 (footnote 1), printed in a KFGQPC Quran page font with no text. Typed from the page-20 image (2026-12-13);
     letters only, without harakat, as in the other books.'
-- page: 56
-  find: 'تعالى: ?\(? ?(?=\(1\))'
-  replace: 'تعالى: ﴿وأن احكم بينهم بما أنزل الله﴾'
-  regex: true
-  transcribed: true
-  basis: 'Al-Maida 5:49 (footnote 1), Quran page font; typed from the page-56 image.'
-- page: 56
-  find: '(?<=\(1\)، وقوله تعالى:)$'
-  replace: ' ﴿إنا أنزلنا إليك الكتاب بالحق لتحكم بين الناس بما أراك الله﴾'
-  regex: true
-  transcribed: true
-  basis: 'An-Nisa 4:105 (footnote 2), Quran page font; typed from the page-56 image.'
-- page: 56
-  find: '(?<=^\(2\)، وقوله تعالى:)$'
-  replace: ' ﴿ومن لم يحكم بما أنزل الله فأولئك هم الظالمون﴾'
-  regex: true
-  transcribed: true
-  basis: 'Al-Maida 5:45 (footnote 3), Quran page font; typed from the page-56 image.'
 - page: 80
   find: '(?<=من الكتاب الكريم قوله تعالى:)$'
   replace: ' ﴿وما يتبع أكثرهم إلا ظنا إن الظن لا'

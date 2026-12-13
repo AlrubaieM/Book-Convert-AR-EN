@@ -1,0 +1,337 @@
+# «مبادئ علم القانون»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: acff193519d92d6cb2efc5e0207f7c89f0cc86fdf2007e54dc2008629431fd8a
+source_file: 'مبادئ-علم-القانون.pdf'
+supplied:
+- page: 5
+  replace_page: true
+  lines:
+  - 'النظرية العامة للقانون'
+  - 'القانون وتطوره:'
+  - 'في الماضي كان القانون هو التعليمات التي يصدرها الحاكم على الأفراد وتكون قواعد مقدسة أما في العصر الحالي فالقانون هو مجموعة القواعد المكتوبة التي تسري على الجميع فالقانون يعد وليد البيئة التي ينشأ فيها ويتأثر بتأثرها ويتطور بتطورها تحت وطأة تغير الظروف سواء كانت اجتماعية أو اقتصادية أو دينية أو سياسية. هذه الظروف متغيرة من مجتمع لآخر بل من وقت إلى أخر في المجتمع الواحد.'
+  - 'فيمكن أن تتغير الأحكام القانونية بتغير الزمان والمكان. ويجاري القانون هذه الظروف حتى يكون متناسقاً ومتماشياً معها، وحتى لا توجد هوة بين الواقع والقانون.'
+  basis: 'typed word for word from the page image: Photo (gavel on LAW book) left out. The converted text''s ''الوحدة الأولى : النظرية العامة للقانون'' heading and the bullet list (ماهية القانون ...) are NOT printed on this page image; they must come from a neighbouring page or a text layer artefact.'
+- page: 27
+  replace_page: true
+  lines:
+  - 'القانون الخاص'
+  - 'القانون الخاص'
+  - 'القانون المدني'
+  - 'القانون التجاري'
+  - 'القانون البحري و الجوي'
+  - 'قانون العمل'
+  - 'قانون المرافعات المدنية و التجارية'
+  - 'القانون الدولي الخاص'
+  basis: 'typed word for word from the page image: Red heading then a tree diagram: root box ''القانون الخاص'' with six branch boxes top to bottom.'
+- page: 40
+  replace_page: true
+  lines:
+  - '• مستقلة فهي نظامٌ مستقل بفكرته ومتفرّد بوَسائله عن النُظم القانونيّة والتشريعيّة التي وَضعها البشر.'
+  - '• شريعة لها قدسيّتها المُسلم يعتقد أنّ هذه الشريعة من عند الله سبحانه وتعالى الخالق المعبود، فيكون لها في نفسه شأنٌ عظيم واحترامٌ وهيبة.'
+  - '• عالمية فقد جاءت للناس كافّةً على اختلاف ألوانهم وأجناسهم.'
+  - '• نشأتُها فريدة تُميّزها عن الشرائع البشرية فقَد أنزلها الله تعالى على نبيّه مُحمّد صلى الله عليه وسلم، ولم يَكن للعرب ولا للمسلمين دورٌ في وضع أحكامها ونُصوصها.'
+  - '• نصوصها مُصاغة بشكلٍ تُخاطب فيه العقل والقلب معاً فأسلوبها سهل ميسّر يجمع بين التّرغيب والترهيب، وبين الأمر والنهي.'
+  - '• واسعة وكاملة فهي تسع حياة الإنسان من جميع جوانبها وأطرافها، وتُعنى بإصلاح روح العبد، وإصلاح عقلِهِ وفِكرِه وقولِه وعمله، كما أنّها تُعنى بالفَرد والمُجتَمع.'
+  - '• شريعة دائمة ومُستمرّة ومُستقرّة.'
+  - '• شريعة تتّصف بالمُرونة لا التطوّر، لتُناسب جميع الأمَم في مُختلف الأماكن والأزمنة.'
+  - '• شريعة تتميّز أحكامها باليُسر ورفع الحرج.'
+  - '• حفظ مَصالح العباد الضروريّة والتحسينيّة.'
+  - '• طبيعة الجزاء فيها دنيويّ وأخروي.'
+  - '• عادلة.'
+  basis: 'typed word for word from the page image: Harakat checked at 300 dpi. Converted text was right apart from bullet placement and the split ''رو ح''.'
+- page: 52
+  replace_page: true
+  lines:
+  - 'أنواع اللوائح'
+  - 'اللوائح التنفيذية'
+  - 'اللوائح التنظيمية'
+  - 'اللوائح الضبطية'
+  - 'أنواع اللوائح :-'
+  - 'اللوائح التنفيذية :'
+  - 'هي القواعد القانونية التي توضع من قبل السلطة التنفيذية بما لها من اختصاصات بموجب الدستور من أجل تفصيل أحكام التشريع العادي وإمكانية تطبيقه على أرض الواقع مما يساعد في تسهيل تنفيذ القوانين العادية الصادرة عن السلطة التشريعية .'
+  - 'اللوائح التنظيمية:'
+  - 'هي القواعد القانونية التي توضع من قبل السلطة التنفيذية لتسيير وترتيب وتنظيم المرافق العامة و الإدارات الحكومية.'
+  basis: 'typed word for word from the page image: Diagram at top: root ''أنواع اللوائح'' with three branches right to left.'
+- page: 53
+  replace_page: true
+  lines:
+  - 'اللوائح الضبطية:'
+  - 'هي القواعد الموضوعة من قبل السلطة التنفيذية واللازمة للمحافظة على الأمن العام والصحة العامة بهدف ضمان استقرار المجتمع و أمنه.'
+  - 'المصادر الاحتياطية'
+  - 'لا يجوز للقاضي أن يرجع إليها إلا في حالة عدم وجود حل للنزاع المعروض عليه في المصادر الأصلية لإيجاد الحلول المناسبة لما يعرض عليه من قضايا و تتمثل المصادر الاحتياطية في :'
+  - 'المصادر الاحتياطية'
+  - 'قواعد العدالة و الإنصاف'
+  - 'العرف'
+  - 'معنى تعريف العرف و بيان أركانه و شروطه'
+  - 'العرف لغة الشيء المستحسن والمألوف'
+  - 'من ناحية الاصطلاح القانوني :'
+  basis: 'typed word for word from the page image: Diagram: root ''المصادر الاحتياطية'' (left) linked to two boxes (top: قواعد العدالة و الإنصاف, bottom: العرف).'
+- page: 66
+  replace_page: true
+  lines:
+  - 'قوانين وأنظمة الدولة تطبق على كل من يقع في حدود إقليمها بصرف النظر عن جنسية الأشخاص المقيمين على إقليمها | قوانين وتشريعات الدولة لا تسري إلا على الأشخاص الذي يحملون جنسيتها بصرف النظر عن أماكن تواجدهم'
+  - 'يستند على فكرة سيادة الدولة على إقليمها | يستند على فكرة سيادة الدولة على رعاياها'
+  - 'القاعدة العامة هو الأخذ بمبدأ إقليمية القوانين والاستثناء منها هو مبدأ شخصية القوانين عندما يتعلق الأمر بالحقوق والواجبات العامة وحماية الصالح العام للدولة والحصانات والتمثيل الدبلوماسي والقانون الدولي الخاص.'
+  - 'ثانيا": نطاق تطبيق القانون من حيث الزمان'
+  - 'القاعدة القانونية تتغير تبعا لتطور الأوضاع الاقتصادية والاجتماعية والسياسية في البلاد مما يتطلب لضرورة تدخل المشرع باستمرار في القواعد القانونية من حيث الإنشاء والتعديل والإلغاء من أجل مسايرة هذه التطورات'
+  - 'بمُجرَّد بدء سريان قاعدة قانونيّة جديدة مكان قاعدة قانونيّة أخرى، فإنّ أحكام القانون الجديد تصبح سارية من يوم نفوذها، ويتمّ توقُّف تطبيق القانون القديم ابتداءً من لحظة إلغائه'
+  basis: 'typed word for word from the page image: Table at top continues from the previous page (no header row on this page): 2 columns x 2 rows. ''الذي يحملون'' and ''ثانيا":'' are printed as such.'
+- page: 69
+  replace_page: true
+  lines:
+  - 'السلطة العامة للدولة'
+  - 'السلطة القضائية'
+  - 'وظيفتها تطبيق هذه القوانين و إيصال الحقوق إلى أصحابها'
+  - 'السلطة التنفيذية'
+  - 'وظيفتها تقوم من أجل تنفيذ أحكام السلطة التشريعية'
+  - 'السلطة التشريعية'
+  - 'وظيفتها تشريع و سن القوانين'
+  - 'المبادئ الأساسية للسلطة القضائية حتى تتمكن من القيام بدورها'
+  - 'مبدأ استقلال السلطة القضائية | مبدأ تعدد درجات التقاضي | ضمانات أخرى'
+  basis: 'typed word for word from the page image: Diagram: root ''السلطة العامة للدولة'' with three authority boxes, each linked to a ''وظيفتها ...'' box. Table at bottom is the header row of a table that continues on page 70.'
+- page: 70
+  replace_page: true
+  lines:
+  - 'لايجوز لأي سلطة التدخل في أي عمل من أعمال القضاء أو التأثير عليه بأي شكل من الأشكال مهما كانت صفة هذا الشخص او وظيفته ويخضع القضاة فقط لضمائرهم | هو إتاحة الفرصة أمام أطراف النزاع من إعادة عرض النزاع مرة أخرى أمام محكمة أعلى درجة من المحكمة التي أصدرت الحكم المطعون فيه لتنظر فيه من جديد | -المساواة بين الخصوم والمواجهة بينهم -مبدأ مجانية القضاء -مبدأ علانية الجلسة'
+  - 'السلطة القضائية في المملكة العربية السعودية'
+  - 'كان القضاء قبل تأسيس المملكة غير منظم ولا يخضع إلى أنظمة محددة وقواعد قانونية واضحة المعالم بل أن التقاضي بين الأفراد كان يتم بناء على بعض الأعراف و الأحكام الشرعية التي ار عليها الناس من العصور الأولى .'
+  - 'أما بعد تأسيس دوة المملكة العربية السعودية فقد تم توحيد القضاء في جميع لأنحاء الدولة و قد صدرت العديد من الأنظمة و التشريعات التي احتوت على الكثير من القواعد القانونية المتعلقة بالقضاء و كان من هذه الأنظمة " نظام تشكيلات المحاكم الشرعية " و قسم المحاكم إلى ثلاثة أنواع:'
+  - 'المحاكم المستعجلة :'
+  - 'تنظربالمسائل المدنية و بعض الجنائية'
+  - 'المحاكم الشرعية :'
+  - 'تنظر فيما عدا ما هو من اختصاص المحاكم المستعجلة'
+  basis: 'typed word for word from the page image: Table row continues the 3-column table from page 69 (header there). Printed typos kept as printed: ''او'', ''التي ار عليها'', ''دوة'', ''لأنحاء'', ''تنظربالمسائل''. The third cell holds three dash items printed on separate lines.'
+- page: 71
+  replace_page: true
+  lines:
+  - 'هيئة المراقبة الشرعية :'
+  - 'بمثابة محاكم استئنافية و إصدار الفتاوي و الإشراف على هيئات الأمر بالمعروف و النهي عن المنكر'
+  - 'صدر بعد ذلك " نظام تركيز مسئوليات القضاء الشرعي " ثم نظام " كتاب العدل" ثم نظام القضاء و نظام السلطة القضائية و كان أخر هذه الأنظمة نظامي ديوان المظالم و القضاء الجديد'
+  - 'التنظيم القضائي السعودي'
+  - 'تتألف الهيئات القضائية في المملكة العربية السعودية من القضاء العادي وديوان المظالم المشرف على المحاكم الإدارية واللجان الإدارية ذات الاختصاص القضائي في منازعات محددة.'
+  basis: 'typed word for word from the page image: Photo (scales, glasses, gavel) left out; the OCR garbage lines in the converted text come from that photo.'
+- page: 74
+  replace_page: true
+  lines:
+  - '• التسلط'
+  - '• الاحتجاج به على الغير'
+  - '• الحماية القانونية'
+  - 'تعريف الحق'
+  - 'ميزة يقررها القانون لشخص ما ويحميها بالطرق القانونية و هذه الميزة تمكنه من التصرف متسلطا على تلك القيمة أو الشيء'
+  - 'أصحاب الحق'
+  basis: 'typed word for word from the page image: Rest of page blank. Stray ''ع'' in converted text is not printed.'
+- page: 77
+  replace_page: true
+  lines:
+  - 'أنواع الحقوق'
+  - 'حقوق سياسية'
+  - 'حقوق مدنية'
+  - 'حقوق عامة'
+  - 'حقوق خاصة'
+  - 'حقوق الأسرة'
+  - 'حقوق مالية'
+  - 'حقوق شخصية (دائنية)'
+  - 'حقوق عينية'
+  - 'حقوق معنويةأو ذهنية أو أدبية'
+  - 'حقوق غير مالية'
+  - '1-الحقوق السياسية'
+  - '2-حقوق الأسرة'
+  - '3-الحقوق اللصيقة بالشخصية'
+  - 'حقوق مالية'
+  - '1-حقوق عينية'
+  - '2- حقوق شخصية'
+  - 'حقوق مختلطة'
+  - 'الحقوق الذهنية مثل حقوق المؤلف و حقوق الملكية الصناعية'
+  - 'حقوق سياسية'
+  basis: 'typed word for word from the page image: Two diagrams. First: a stacked pyramid read bottom-up (base ''أنواع الحقوق'', then rows سياسية|مدنية, عامة|خاصة, الأسرة|مالية, then شخصية|عينية|معنوية), each row right to left. Second: three columns right to left, each with a vertical label (حقوق غير مالية / حقوق مالية / حقوق مختلطة) and its items. ''معنويةأو'' printed without a space. Last line is the red section heading at page bottom.'
+- page: 79
+  replace_page: true
+  lines:
+  - 'الحقوق العامة (الحقوق اللصيقة بالشخصية )'
+  - 'هي حقوق غير مالية تستمد من طبيعة الشخص كإنسان و تثبت له بمجرد ولادته و ملازمتها له حتى مماته و الهدف من تقرير هذه الحقوق هو حماية مقومات و عناصر الشخصية الإنسانية في القانون الطبيعي'
+  - 'ثلاث أنواع رئيسية يشكل كل نوع منها وجها من أوجه الشخصية'
+  basis: 'typed word for word from the page image: Photo (scales) left out; the OCR garbage lines come from it. The three lines sit in a one-column, three-row bordered table; the first row is a red heading-style title.'
+- page: 85
+  replace_page: true
+  lines:
+  - '• ولا تخضع للتقادم المسقط أو المكسب'
+  - 'الحقوق المالية'
+  - 'هي الحقوق التي يمكن تقويمها بالنقود'
+  - 'الحقوق المالية'
+  - 'حقوق عينية'
+  - 'الحقوق العينية الأصلية'
+  - 'الحقوق العينية التبعية'
+  - 'حقوق دائنية أو شخصية'
+  - 'الحقوق المختلطة (الذهنية)'
+  basis: 'typed word for word from the page image: ''هي الحقوق التي يمكن تقويمها بالنقود'' is printed in red bold like a heading but is a definition sentence; kept as body. Diagram: root ''الحقوق المالية'' -> three branches right to left; ''حقوق عينية'' has two children (الأصلية right, التبعية left), listed under it.'
+- page: 92
+  replace_page: true
+  lines:
+  - 'أنواع حقوق الملكية الفكرية'
+  - 'حقوق المؤلف'
+  - 'حقوق الملكية الصناعية و التجارية'
+  - '1.حقوق المؤلف :'
+  basis: 'typed word for word from the page image: Diagram: root box with two branches (right: حقوق المؤلف, left: حقوق الملكية الصناعية و التجارية). Converted text''s ''حفوق'' is wrong; print reads ''حقوق''.'
+- page: 98
+  replace_page: true
+  lines:
+  - 'الوحدة السابعة'
+  - 'خصائص الشخصية القانونية'
+  - '• الاسم – حق الشخص على أسمه'
+  - '• الموطن العام'
+  - '• الموطن الإلزامي أو القانوني – الموطن الخاص'
+  - '• الحالة – الحالة السياسية أو الجنسية'
+  basis: 'typed word for word from the page image: Photo (gavel, scales, books) left out. ''أسمه'' printed with hamza.'
+- page: 109
+  replace_page: true
+  lines:
+  - 'العقارات و المنقولات'
+  - 'العقارات | الأشياء القيمية'
+  - 'هي كل شيء مستقر بحيزه ثابت فيه لا يمكن نقله دون تلف | هي كل شيء يمكن نقله من مكان لأخر دون تلف'
+  - 'بعض الأحكام القانونية قد تختلف ما إذا كان الشيء عقارا أم منقولا'
+  - 'الوحدة الثامنة'
+  - 'مصادر الحق وإثباته'
+  - '• مصادر الحق'
+  basis: 'typed word for word from the page image: Photo (gavel, scales) left out. Table header reads ''الأشياء القيمية'' as printed (content describes movables). ''لأخر'' as printed.'
+headings:
+- page: 5
+  text: 'النظرية العامة للقانون'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 5
+  text: 'القانون وتطوره:'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 27
+  text: 'القانون الخاص'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 52
+  text: 'أنواع اللوائح :-'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 52
+  text: 'اللوائح التنفيذية :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 52
+  text: 'اللوائح التنظيمية:'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 53
+  text: 'اللوائح الضبطية:'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 53
+  text: 'المصادر الاحتياطية'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 53
+  text: 'معنى تعريف العرف و بيان أركانه و شروطه'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 53
+  text: 'من ناحية الاصطلاح القانوني :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 66
+  text: 'ثانيا": نطاق تطبيق القانون من حيث الزمان'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 69
+  text: 'المبادئ الأساسية للسلطة القضائية حتى تتم'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 70
+  text: 'السلطة القضائية في المملكة العربية السعو'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 70
+  text: 'المحاكم المستعجلة :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 70
+  text: 'المحاكم الشرعية :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 71
+  text: 'هيئة المراقبة الشرعية :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 71
+  text: 'التنظيم القضائي السعودي'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 74
+  text: 'تعريف الحق'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 74
+  text: 'أصحاب الحق'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 77
+  text: 'حقوق سياسية'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 79
+  text: 'الحقوق العامة (الحقوق اللصيقة بالشخصية )'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 85
+  text: 'الحقوق المالية'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 92
+  text: '1.حقوق المؤلف :'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 98
+  text: 'الوحدة السابعة'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 98
+  text: 'خصائص الشخصية القانونية'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 109
+  text: 'العقارات و المنقولات'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 109
+  text: 'الوحدة الثامنة'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 109
+  text: 'مصادر الحق وإثباته'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'

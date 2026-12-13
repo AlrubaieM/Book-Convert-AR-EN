@@ -1,0 +1,16 @@
+# «الحماية القضائية للمتضرر في القضاء الإداري السعودي»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004
+source_file: 'الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf'
+corrections: []
+checked_pages:
+- page: 8
+  basis: 'compared word for word with the page image: Last table-of-contents page (entries 72-86). Page text is empty, the same as TOC pages 5-7 which are also empty in the Markdown, so the TOC appears to be dropped by design. If the TOC should be kept, all its entries are missing.'
+- page: 25
+  basis: 'compared word for word with the page image: Chapter title page: ''الفصل الأول'' / ''الإطار الشرعي والنظامي لدعوى التعويض'' matches.'
+- page: 41
+  basis: 'compared word for word with the page image: Chapter title page: ''الفصل الثاني'' / ''أركان المسؤولية الإدارية في دعوى التعويض'' matches.'
+- page: 43
+  basis: 'compared word for word with the page image: Single line ''3. ركن العلاقة السببية بين الخطأ والضرر.'' matches.'

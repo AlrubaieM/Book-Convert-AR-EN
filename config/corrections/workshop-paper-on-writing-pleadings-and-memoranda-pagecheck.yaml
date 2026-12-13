@@ -1,0 +1,8 @@
+# «ورقة عمل: كتابة اللوائح والمذكرات»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 3d90ce0fdbd79b9373fbd3337cf096cb7674a8ae2a4e20bd252ae1c7384d9a78
+source_file: 'ورقة عمل_ كتابة اللوائح والمذكرات.pdf'
+corrections: []
+checked_pages: []

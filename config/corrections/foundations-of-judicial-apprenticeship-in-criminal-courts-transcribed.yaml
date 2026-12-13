@@ -1,0 +1,79 @@
+# «أسس الملازمة القضائية في المحاكم الجزائية»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: ce1233e7268ef1533ecb9e53f7b14b709d47843939777b71bcc5f8d254f9c997
+source_file: 'أسس الملازمة القضائية في المحاكم الجزائية 1441هـ - عادل المنيع.pdf'
+supplied:
+- page: 8
+  replace_page: true
+  lines:
+  - 'ثانياً: كيف تنشأ القضية الجنائية.'
+  basis: 'typed word for word from the page image: Section divider page: two photos (courtroom, gavel and books) and decorative tiles only; the OCR garbage lines in the converted text come from the photos and should be dropped. Printed as ''ثانياً:'' over ''كيف تنشأ القضية الجنائية.''; joined into one heading.'
+- page: 15
+  replace_page: true
+  lines:
+  - 'رابعاً: أهم الأنظمة والمواد التي ترتبط بعمل المحاكم الجزائية.'
+  basis: 'typed word for word from the page image: Section divider page; photos and tiles only besides the title. Converted OCR noise lines ('': مرو ا 0( يا'', ''شا / أ 2# ؛ئ!'') come from the photos and should be dropped.'
+- page: 25
+  replace_page: true
+  lines:
+  - 'سادساً: قواعد وتعاميم هامة عند نظر القضايا الجنائية.'
+  basis: 'typed word for word from the page image: Section divider page; photos and tiles only besides the title. Converted noise line '': و ا م بلما .'' should be dropped.'
+- page: 55
+  replace_page: true
+  lines:
+  - 'ثامناً: ضوابط تقدير العقوبة التعزيرية.'
+  basis: 'typed word for word from the page image: Section divider page. The ''ثامناً:'' label was missing from the converted text; noise lines ''ب ا م " | 1'' and ''.'' come from the photos and should be dropped.'
+- page: 59
+  replace_page: true
+  lines:
+  - 'ثمة قواعد متعارف عليها في القضاء الجنائي، دل عليها الدليل الشرعي والمنطق العقلي، وهي مما استقر عليه العمل في المحاكم بالمملكة، ومن أهمها أربع قواعد، نذكرها بإيجاز وهي:'
+  - '1/المتهم بريء حتى تثبت إدانته.'
+  - 'فقاعدة اليقين لا يزول بالشك قاعدة أصيلة من القواعد الكبرى في الشريعة، وقد أجمع فقهاء الشريعة والقانون على أن الأصل في الإنسان هو البراءة من الجناية، قال رسول الله ﷺ قال: "لو يعطي الناس بدعواهم لأدعي ناس دماء رجال وأموالهم ولكن اليمين على المدعي عليه"(1) .'
+  - '2/ الشك يفسر لصالح المتهم.'
+  - 'قال النووي رحمه الله الشك في كتب الفقهاء هو: التردد بين وجود الشيء سواء استوى الاحتمالان أو ترجح أحدهما، ويراد به أن الأصل أن المتهم بريء، فإن حدث شك في التهمة فالأصل البراءة، ويفسر الشك لصالحه. وهذا المبدأ قائم على قاعدتين هما أن الحدود تدرأ بالشبهات، كما هو متفق عليه بين الفقهاء، وقاعدة الخطأ في العفو خير من الخطأ في العقوبة.'
+  - '3/ مبدأ عدم رجعية العقوبات في النظام.'
+  - 'وقد دلت أدلة كثيرة أن الله تعالى لا يعاقب على ذنب إلا بعد أن يَرِد تحريمه، فالأصل في الأمور الإباحة: ﴿وما كنا معذبين حتى نبعث رسولا﴾(2)، ونقصد بهذا المبدأ أنه لا يصح في القضاء الجنائي أن يتم معاقبة شخص إلا بعد أن يكون هناك دليل سابق من الشرع أو النظام بخطأ الفعل الذي ارتكبه، وجاء في المادة 3 من نظام الإجراءات الجزائية أنه (لا يجوز توقيع عقوبة جزائية على أي شخص إلا .... بأمر محظور شرعاً أو نظاماً ...)، كما أشارت المادة 38 من النظام الأساسي للحكم أنه لا عقاب إلا على الأعمال اللاحقة للعمل بالنص النظامي.'
+  - 'وهناك من فقهاء القانون من يذكر استثناء لهذا المبدأ، فيرون ترك العمل بالنظام السابق في صور منها:'
+  - '- إذا ألغي نص التجريم.'
+  - '- إذا عدّل شرط في التجريم، وصار يصب في مصالحة المتهم.'
+  - '- إذا خففت العقوبة في التنظيم الجديد.'
+  - '(1) رواه مسلم، في كتاب: القضبة، باب: اليمين على المدعى عليه، رقم الحديث (1711).'
+  - '(2) سورة الإسراء الآية 15.'
+  basis: 'typed word for word from the page image: Transcribed as printed, including the author''s own slips (''قال رسول الله ﷺ قال'', ''لو يعطي'', ''لأدعي'', ''المدعي عليه'' in body, ''القضبة'' in footnote 1). The three exception items are printed with blue diamond bullets, written as ''- ''. Stray ''ي'' and ''ه'' lines in the converted text are artefacts. The 1/2/3 rule titles are bold underlined; heading 4 is an estimate.'
+headings:
+- page: 8
+  text: 'ثانياً: كيف تنشأ القضية الجنائية.'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 15
+  text: 'رابعاً: أهم الأنظمة والمواد التي ترتبط ب'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 25
+  text: 'سادساً: قواعد وتعاميم هامة عند نظر القضا'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 55
+  text: 'ثامناً: ضوابط تقدير العقوبة التعزيرية.'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 59
+  text: '1/المتهم بريء حتى تثبت إدانته.'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 59
+  text: '2/ الشك يفسر لصالح المتهم.'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
+- page: 59
+  text: '3/ مبدأ عدم رجعية العقوبات في النظام.'
+  role: heading
+  level: 4
+  basis: 'a heading on the page image'
