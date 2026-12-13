@@ -1,0 +1,51 @@
+# «الطعن في الأحكام القضائية»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: d010a0ae11cc58e26b3580096459c9dfac21c0b3c0b4c49ed8110e6ef4c5fd5c
+source_file: 'الطعن في الأحكام القضائية.pdf'
+supplied:
+- page: 1
+  replace_page: true
+  lines:
+  - 'الجمعية العلمية القضائية السعودية'
+  - 'الدراسات القضائية (112)'
+  - 'الطعن في الأحكام القضائية'
+  - 'مَشْرُوعِيَّتُهُ وَطُرُقُهُ وَآثَارُهُ'
+  - 'إِعْدَادُ'
+  - 'د. مراد بن عياش اللحياني'
+  - 'القاضي بوزارة العدل (سابقًا)'
+  - 'مركز قضاء للبحوث والدراسات'
+  basis: 'typed word for word from the page image: Cover. ''قضاء'' logo and bottom ornament omitted; society name under the logo kept as publisher text. Main calligraphic title written without its decorative marks; subtitle and ''إِعْدَادُ'' harakat as printed. Author name, job line and the centre name carry calligraphic harakat (مُرَادُ بْنُ عَيَّاشٍ اللِّحْيَانِيُّ, الْقَاضِي بِوِزَارَةِ الْعَدْلِ, مَرْكَزُ قَضَاءٍ لِلْبُحُوثِ وَالدِّرَاسَاتِ), written plain.'
+- page: 3
+  replace_page: true
+  lines:
+  - 'الجمعية العلمية القضائية السعودية'
+  - 'الدراسات القضائية (112)'
+  - 'الطعن في الأحكام القضائية'
+  - 'مَشْرُوعِيَّتُهُ وَطُرُقُهُ وَآثَارُهُ'
+  - 'إِعْدَادُ'
+  - 'د. مراد بن عياش اللحياني'
+  - 'القاضي بوزارة العدل (سابقًا)'
+  - 'مركز قضاء للبحوث والدراسات'
+  basis: 'typed word for word from the page image: Inner title page, same text as the cover, inside a decorative frame (omitted); no logo. Same harakat caveats as page 1.'
+headings:
+- page: 1
+  text: 'الطعن في الأحكام القضائية'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 1
+  text: 'مَشْرُوعِيَّتُهُ وَطُرُقُهُ وَآثَارُهُ'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 3
+  text: 'الطعن في الأحكام القضائية'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 3
+  text: 'مَشْرُوعِيَّتُهُ وَطُرُقُهُ وَآثَارُهُ'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'

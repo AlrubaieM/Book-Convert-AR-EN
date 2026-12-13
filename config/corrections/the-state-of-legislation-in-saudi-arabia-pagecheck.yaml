@@ -1,0 +1,74 @@
+# «حالة التشريعات في المملكة العربية السعودية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: c801ad127d240ed50c624ea5781584003f92033b7028ba3670d40e00d58f93c6
+source_file: 'حالة التشريعات في المملكة العربية السعودية.pdf'
+corrections:
+- page: 1
+  find: '86'
+  replace: 'قضاء'
+  basis: 'cover: logo word under emblem; the stray ''86'' line belongs to the series line fixed below'
+- page: 1
+  find: '1 ل ل ا : 7'
+  replace: 'الجمعية العلمية القضائية السعودية'
+  basis: 'cover: society name under logo (OCR garbage)'
+- page: 1
+  find: '4 احلزيا ا ومو ايا سرغ م'
+  replace: 'الدراسات القضائية (86)'
+  basis: 'cover: series line'
+- page: 1
+  find: 'سا لا 17 رات ا ا د'
+  replace: 'حالة التشريعات في المملكة العربية السعودية'
+  basis: 'cover: calligraphic title (OCR garbage)'
+- page: 1
+  find: 'راسد في الموضوعات والإتتاج والمنهج'
+  replace: 'دراسة في الموضوعات والإنتاج والمنهج'
+  basis: 'cover subtitle: راسد->دراسة, الإتتاج->الإنتاج'
+- page: 1
+  find: 'حدما'
+  replace: 'أعدها'
+  basis: 'cover: ''prepared by'''
+- page: 1
+  find: 'سر ا سم'
+  replace: 'صالح بن مسلي الذيابي'
+  basis: 'cover: author name'
+- page: 1
+  find: 'ايج'
+  replace: 'مستشار قانوني'
+  basis: 'cover: author title'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: Cover page; all 7 OCR spans were wrong and are replaced line by line in printed order. Printed cover text is fully vowelled calligraphy; replacements are given without harakat.'
+- page: 35
+  basis: 'compared word for word with the page image: Chart caption (3) and title match; chart values kept out on purpose. Body lines match.'
+- page: 36
+  basis: 'compared word for word with the page image: Body text matches word for word.'
+- page: 37
+  basis: 'compared word for word with the page image: Chart-only page; caption (4) and title match.'
+- page: 47
+  basis: 'compared word for word with the page image: Chart-only page; caption (5) and title match.'
+- page: 60
+  basis: 'compared word for word with the page image: Table rows 18-23 and total match; body paragraph up to the page break matches.'
+- page: 73
+  basis: 'compared word for word with the page image: Chart-only page; caption (7) and title match.'
+- page: 81
+  basis: 'compared word for word with the page image: Chart-only page; caption (8) and title match.'
+- page: 82
+  basis: 'compared word for word with the page image: Body text matches word for word.'
+- page: 84
+  basis: 'compared word for word with the page image: All table cells and the body paragraph match.'
+- page: 95
+  basis: 'compared word for word with the page image: All cells match.'
+- page: 96
+  basis: 'compared word for word with the page image: All cells match.'
+- page: 97
+  basis: 'compared word for word with the page image: All cells match (last row''s left three cells are empty in print too).'
+- page: 99
+  basis: 'compared word for word with the page image: Chart-only page; caption (10) and title match.'
+- page: 100
+  basis: 'compared word for word with the page image: Body text matches word for word.'
+- page: 128
+  basis: 'compared word for word with the page image: Chart-only page; caption (11) and title match.'
+- page: 132
+  basis: 'compared word for word with the page image: Chart-only page; caption (12) and title match.'

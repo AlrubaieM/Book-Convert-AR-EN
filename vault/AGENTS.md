@@ -12,9 +12,9 @@ is in [CASE-ANALYSIS.md](CASE-ANALYSIS.md).
    `**`, backslash escapes). Never paraphrase inside quotation marks.
 3. **Cite every quote and claim**: «Arabic title» (English title), section path, PDF page (printed
    page), Markdown file and lines. Every tool here returns this citation ready-made (`citation.text`).
-4. **Flag uncertain text**: `⟦OCR⟧…⟦/OCR⟧` (read by OCR), `⟦?⟧` (unreadable), `⟦TRANSCRIBED⟧…`
-   (typed from the page image), and pages with status `review`, `ocr`, `transcribed`. Citations of such
-   text say `UNCERTAIN`; tell the user to check the page image.
+4. **Flag uncertain text**: `⟦OCR⟧…⟦/OCR⟧` (read by OCR), `⟦?⟧` (unreadable), and pages with status
+   `review` or `ocr`. Citations of such text say `UNCERTAIN`; tell the user to check the page image.
+   `⟦TRANSCRIBED⟧…` text was typed from the page image (Quran verses as letters only): say so.
 5. **The books are studies and commentaries, not the official text of any law.** An article quoted in
    a book may have been amended since; say so, and say the analysis is not legal advice.
 6. **Never edit anything here.** `uv run vault.py check` verifies every file against its hash.

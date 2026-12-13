@@ -1,0 +1,75 @@
+# «الحماية القضائية للمتضرر في القضاء الإداري السعودي»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: 4d574f8a1bb18af4b9892075acf8719be49e0dccb35cf046a7d445285ebe7004
+source_file: 'الحماية القضائية للمتضرر في القضاء الإداري السعودي.pdf'
+supplied:
+- page: 1
+  replace_page: true
+  lines:
+  - 'الجمعية العلمية القضائية السعودية'
+  - 'الدراسات القضائية (105)'
+  - 'الحماية القضائية للمتضرر في القضاء الإداري السعودي'
+  - 'دَعْوَى التَّعْوِيضِ أُنْمُوذَجًا'
+  - 'دِرَاسَةٌ تَأْصِيلِيَّةٌ مُتْبَعَةٌ بِتَطْبِيقَاتٍ قَضَائِيَّةٍ'
+  - 'تأليف'
+  - 'أنس بن عايد الجمعة'
+  basis: 'typed word for word from the page image: Cover. ''قضاء'' logo and geometric ornaments omitted; society name under the logo kept as publisher text. The main title is calligraphic in two lines (white ''الحماية القضائية للمتضرر'' + gold ''في القضاء الإداري السعودي''), joined into one heading, written without its decorative marks. Subtitle harakat as printed (best reading of calligraphic marks); ''تَأْلِيفُ'' and the author name carry calligraphic harakat, written plain.'
+- page: 2
+  replace_page: true
+  lines:
+  - 'الطبعة الأولى'
+  - '1447هـ - 2026م'
+  - 'جميع الحقوق محفوظة'
+  - 'للنشر والتوزيع وطلبات النسخ:'
+  - 'الجمعية العلمية القضائية السعودية'
+  - 'مركز قضاء للبحوث والدراسات'
+  - '@qdha'
+  - '/qadha_ksa'
+  - '/qadha.ksa'
+  - 'qadha.org.sa/ar/books'
+  - 'm@qadha.org.sa'
+  - '966538999887'
+  basis: 'typed word for word from the page image: Imprint page inside a decorative frame (omitted), plus logo and QR code (omitted). Contact lines are printed next to icons: X (@qdha), Telegram (/qadha_ksa), Snapchat/Instagram/Facebook (/qadha.ksa), website, email, WhatsApp; right-hand column listed first. ''جميع الحقوق محفوظة'' is calligraphic. The converted text had ''/qadha\_ksa'' with a markdown escape; printed text is ''/qadha_ksa''.'
+- page: 3
+  replace_page: true
+  lines:
+  - 'الجمعية العلمية القضائية السعودية'
+  - 'الدراسات القضائية (105)'
+  - 'الحماية القضائية للمتضرر في القضاء الإداري السعودي'
+  - 'دَعْوَى التَّعْوِيضِ أُنْمُوذَجًا'
+  - 'دِرَاسَةٌ تَأْصِيلِيَّةٌ مُتْبَعَةٌ بِتَطْبِيقَاتٍ قَضَائِيَّةٍ'
+  - 'تأليف'
+  - 'أنس بن عايد الجمعة'
+  basis: 'typed word for word from the page image: Inner title page; same text as the cover (no logo here), inside a decorative frame (omitted). Same harakat caveats as page 1.'
+- page: 29
+  replace_page: true
+  lines:
+  - 'أَسِيرَهُ، حتى إذا كان يوم أمر خالد أن يقتل كل رجل منا أَسِيرَهُ، فَقُلْتُ: وَاللَّهِ لَا أَقْتُلُ أَسِيرِي، وَلَا يقتل رجل من أصحابي أسيره، حتى قَدِمْنَا عَلَى النَّبِيِّ صلى الله عليه وسلم فذكرناه، فرفع النبي صلى الله عليه وسلم يَدَيْهِ فَقَالَ: «اللَّهُمَّ إِنِّي أَبْرَأُ إِلَيْكَ مِمَّا صَنَعَ خالد» مرتين»(1).'
+  - 'في رواية: « فَبَعَثَ النَّبِيُّ صلى الله عليه وسلم عَلِيًّا يُوْدِي قَتْلَاهُمْ، وَمَا أَتْلَفَ مِنْ أَمْوَالِهِمْ حَتَّى مَيْلَغَةَ الكَلْبِ»(2).'
+  - 'وهكذا كان خلفاء الإسلام يفعلون مع أخطاء أُمَرَائِهِم وولاتهم تجاه رعيتهم ؛ كما ثبت عن عمر بن الخطاب، وعمر بن عبد العزيز، وغيرهم ؛ اللَّذين كانا يُحَاسِبَان ولاتَهُم وقُضاتهم أمام العامة، ويَقْتَصُون لهم منهم، ويُعَوِّضُونهم عن الأضرار التي أحدثوها بهم ؛ مما يعني أن الإسلام قد قرر المسؤولية الكاملة والضمان العادل على المعتدي ومن ألحق الضرر بالغير، بصرف النظر عن شخصه ووصفه ؛ وبإمكان أي فرد من أفراد الدولة مقاضاة الحاكم أو من تحته من أفراد الإدارة العامة ورجالها، وإلزامهم بالتعويض عن الأضرار التي لحقت به من جراء أفعالهم، حفاظًا على حقوق الناس، وجَبْرًا للضرر الحاصل، وقَمْعًا للعدوان، وزَجْرًا للمعتدين(3)'
+  - '(1) «صحيح البخاري» (4/ 1577): ح(4084).'
+  - '(2) رواه ابن كثير في إرشاد الفقيه (2/ 281) وقال (رواه البخاري بنحوه). وميلغة الكلب هي: هو الإناء أو الإبريق يلغ في الكلب. انظر: النهاية في غريب الحديث والأثر (5/ 156).'
+  - '(3) الرقابة القضائية على أعمال الإدارة، علي شفيق (174) القضاء الإداري الإسلامي، ناصر الغامدي (445).'
+  basis: 'typed word for word from the page image: Page opens mid-hadith continuing from page 28 (the converted text put the page anchor mid-sentence; the first entry here starts at ''أَسِيرَهُ''). The salawat glyph is printed as the ligature صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ, written ''صلى الله عليه وسلم'' as in the rest of the converted book. Volume/page refs are printed ''vol/ page'' (4/ 1577), the converted text had them reversed. ''ويَقْتَصُون'' written as printed (damma, no visible shadda); last body sentence has no final full stop in print.'
+headings:
+- page: 1
+  text: 'الحماية القضائية للمتضرر في القضاء الإدا'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 1
+  text: 'دَعْوَى التَّعْوِيضِ أُنْمُوذَجًا'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'
+- page: 3
+  text: 'الحماية القضائية للمتضرر في القضاء الإدا'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 3
+  text: 'دَعْوَى التَّعْوِيضِ أُنْمُوذَجًا'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'

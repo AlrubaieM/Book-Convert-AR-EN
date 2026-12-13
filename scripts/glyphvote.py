@@ -147,7 +147,7 @@ def _kinds(text: str) -> tuple[str, str, str]:
     return letters, digits, other
 
 
-CONFUSABLE = [set("يى"), set("ةه"), set("أإآا"), set("ؤو"), set("ئي")]
+CONFUSABLE = [set("يى"), set("ةه"), set("ةت"), set("أإآا"), set("ؤو"), set("ئي")]
 
 
 def letter_change(old: str, new: str, votes: float, observations: float) -> bool:
@@ -169,7 +169,10 @@ def letter_change(old: str, new: str, votes: float, observations: float) -> bool
         return False
     if re.search("[A-Za-z]", old_l) or re.search("[A-Za-z]", new_l):
         return False  # the Arabic OCR model reads Latin text as Arabic letters («to» → «مغ»)
-    if len(old_l) == len(new_l) == 1 and any({old_l, new_l} <= group for group in CONFUSABLE):
+    if len(old_l) == len(new_l) and all(a == b or any({a, b} <= group for group in CONFUSABLE)
+                                        for a, b in zip(old_l, new_l)):
+        # only OCR-confusable letters differ («دأ→دا», «طة→طت»): OCR drops hamzas and reads ة as ت far
+        # more often than a font mis-maps them, so the text layer is kept
         return False
     return True
 

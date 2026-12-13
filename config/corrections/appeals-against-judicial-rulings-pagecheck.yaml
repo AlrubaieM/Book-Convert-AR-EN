@@ -1,0 +1,18 @@
+# «الطعن في الأحكام القضائية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: d010a0ae11cc58e26b3580096459c9dfac21c0b3c0b4c49ed8110e6ef4c5fd5c
+source_file: 'الطعن في الأحكام القضائية.pdf'
+corrections: []
+checked_pages:
+- page: 17
+  basis: 'compared word for word with the page image: Body, 5 footnotes and both TRANSCRIBED verses (Hud 1: كتاب أحكمت آياته ثم فصلت من لدن حكيم خبير; Maryam 12: وآتيناه الحكم صبيا) match. Book-wide: refs printed ''volume/ page'' (e.g. 5/ 1901, 12/ 140-141) are stored as ''page/volume'' (1901/5, 141-140/12); renders the same right-to-left, not corrected.'
+- page: 20
+  basis: 'compared word for word with the page image: Body, 5 footnotes and both verses (Isra 23: وقضى ربك ألا تعبدوا إلا إياه; Baqara 200: فإذا قضيتم مناسككم) match. Same book-wide volume/page order note as p17.'
+- page: 21
+  basis: 'compared word for word with the page image: Body, 4 footnotes and both verses (Isra 4: وقضينا إلى بني إسرائيل; Fussilat 12: فقضاهن سبع سماوات في يومين) match. Page ends mid-sentence ''هل هو في'' and continues on p22 correctly.'
+- page: 29
+  basis: 'compared word for word with the page image: Headings, body, 2 footnotes and verse (Ra''d 41) match. عز وجل / ﷺ glyphs written out as text (converter style).'
+- page: 30
+  basis: 'compared word for word with the page image: All words, 3 footnotes and the 3 TRANSCRIBED verse spans (Anbiya 78-79 and its parts) match. Minor layout only: the Markdown starts a new paragraph at ''لا، ولكني أقضي'' after ''فقال سليمان:'', while the print runs on in one paragraph; no words differ.'

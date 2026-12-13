@@ -1,0 +1,32 @@
+# «شرح نظام المعاملات المدنية»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: 6699199d25ee6afc9e0f074b960571b1eed5cb327a2ae2942dbcedd3af461271
+source_file: 'شرح نظام المعاملات المدنية.pdf'
+supplied:
+- page: 1
+  replace_page: true
+  lines:
+  - 'شَرْحُ'
+  - 'نِظَامِ المُعَامَلَاتِ المَدَنِيَّةِ'
+  - 'الصَّادِرِ بِالمَرْسُومِ المَلَكِيِّ رَقْم (م/191)'
+  - 'وَتَارِيخ 29/11/1444هـ'
+  - 'الجُزْءُ الأَوَّلُ'
+  - 'البَابُ التَّمْهِيدِيُّ وَمَصَادِرُ الالتِزَام'
+  - 'إِعْدَادُ'
+  - 'مَرْكَزُ البُحُوثِ بِوِزَارَةِ العَدْلِ'
+  - 'المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ'
+  - 'الإِصْدَارُ الأَوَّلُ'
+  - '1448هـ - 2026م'
+  basis: 'typed word for word from the page image: Cover (gold calligraphy on black). Logo (وزارة العدل / مركز البحوث emblem) left out. Harakat on the cover calligraphy read from the image; a few small marks (e.g. on رقم, الالتزام) are hard to see and were kept only where visible. The converted text''s proof-slug line ''شرح نظام الإثبات بروڤة: (4)تاريخ: ... المخرج: .S. F'' is NOT printed on this page.'
+headings:
+- page: 1
+  text: 'شَرْحُ'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'
+- page: 1
+  text: 'نِظَامِ المُعَامَلَاتِ المَدَنِيَّةِ'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'

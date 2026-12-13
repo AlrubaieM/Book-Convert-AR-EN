@@ -1,0 +1,128 @@
+# «شرح نظام المعاملات المدنية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 6699199d25ee6afc9e0f074b960571b1eed5cb327a2ae2942dbcedd3af461271
+source_file: 'شرح نظام المعاملات المدنية.pdf'
+corrections:
+- page: 3
+  find: '5'
+  replace: ''
+  basis: 'OCR noise; page shows only the title'
+- page: 3
+  find: 'رط'
+  replace: 'شرح'
+  basis: 'half-title line 1'
+- page: 3
+  find: 'ا 11 ارا 1 1 ا'
+  replace: 'نظام المعاملات المدنية'
+  basis: 'half-title line 2'
+- page: 3
+  find: 'نض ا ب 1'
+  replace: ''
+  basis: 'OCR noise'
+- page: 3
+  find: 'لب -'
+  replace: ''
+  basis: 'OCR noise'
+- page: 5
+  find: 'لاليازرنان'
+  replace: 'شرح نظام المعاملات المدنية'
+  basis: 'calligraphic title (two lines)'
+- page: 5
+  find: 'حب،'
+  replace: ''
+  basis: 'OCR noise from title calligraphy'
+- page: 5
+  find: 'الضادريالمزشوم الملكي رقم(191/3) وتارخ 51444/11/29'
+  replace: 'الصادر بالمرسوم الملكي رقم (م/191) وتاريخ 29/11/1444ه'
+  basis: 'printed two lines under title'
+- page: 5
+  find: 'لراثافنبالتي زتفكادزالاتراء'
+  replace: 'الجزء الأول الباب التمهيدي ومصادر الالتزام'
+  basis: 'printed two lines'
+- page: 5
+  find: 'إغداد'
+  replace: 'إعداد'
+  basis: 'printed'
+- page: 5
+  find: 'تركزالبخوبي يوزارقالعذل'
+  replace: 'مركز البحوث بوزارة العدل'
+  basis: 'printed'
+- page: 5
+  find: 'ائكةالتجالئثودة'
+  replace: 'المملكة العربية السعودية'
+  basis: 'printed'
+- page: 5
+  find: 'الاضذاذالأزلا'
+  replace: 'الإصدار الأول 1448هـ - 2026م'
+  basis: 'printed two lines (edition + year)'
+- page: 6
+  find: 'حيو'
+  replace: 'بسم الله الرحمن الرحيم'
+  basis: 'basmala calligraphy, the only text on the page'
+- page: 6
+  find: 'واس الكر'
+  replace: ''
+  basis: 'OCR noise'
+- page: 490
+  find: 'بال'
+  replace: ''
+  basis: 'OCR noise from the back-cover logo; no text printed'
+- page: 490
+  find: '^\s*(?:0\s*)?ا(?:\s*ب)?\s*$'
+  regex: true
+  replace: ''
+  basis: 'OCR noise from the back-cover logo'
+- page: 490
+  find: '^\s*شرح نظام الإثبات بروڤة.*$'
+  regex: true
+  replace: ''
+  basis: 'hidden printer''s proof slug (names another book); not visible on the page'
+checked_pages:
+- page: 3
+  basis: 'compared word for word with the page image: Half-title page: only ''شرح / نظام المعاملات المدنية'' in calligraphy. All OCR spans wrong.'
+- page: 5
+  basis: 'compared word for word with the page image: Title page. All 8 OCR spans wrong. Logo at bottom treated as decoration. Printed text carries decorative harakat; replacements unvocalized.'
+- page: 6
+  basis: 'compared word for word with the page image: Basmala page.'
+- page: 27
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 55
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 101
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 119
+  basis: 'compared word for word with the page image: Divider page; ''1- التعبير عن الإرادة'' matches.'
+- page: 229
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 249
+  basis: 'compared word for word with the page image: Divider page; ''ثالثًا آثار إبطال العقد وبطلانه'' matches.'
+- page: 351
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 391
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 397
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 411
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 471
+  basis: 'compared word for word with the page image: Divider page; heading matches.'
+- page: 481
+  basis: 'compared word for word with the page image: Source table of contents (فهرس المحتويات, printed p. 479); page text is empty because the converter drops the source TOC on purpose (normalizations: ''source table of contents''). Nothing to correct.'
+- page: 482
+  basis: 'compared word for word with the page image: Source TOC page (printed 480); empty by design.'
+- page: 483
+  basis: 'compared word for word with the page image: Source TOC page (printed 481); empty by design.'
+- page: 484
+  basis: 'compared word for word with the page image: Source TOC page (printed 482); empty by design.'
+- page: 485
+  basis: 'compared word for word with the page image: Source TOC page (printed 483); empty by design.'
+- page: 486
+  basis: 'compared word for word with the page image: Source TOC page (printed 484); empty by design.'
+- page: 487
+  basis: 'compared word for word with the page image: Source TOC page (printed 485); empty by design.'
+- page: 488
+  basis: 'compared word for word with the page image: Source TOC page (printed 486, last entry فهرس المحتويات 479); empty by design.'
+- page: 490
+  basis: 'compared word for word with the page image: Back cover: black page with the Ministry of Justice / Research Center seal only; after the deletions the page text is empty.'

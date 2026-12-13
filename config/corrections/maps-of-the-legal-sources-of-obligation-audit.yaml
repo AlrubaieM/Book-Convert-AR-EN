@@ -111,21 +111,11 @@ corrections:
   whole_word: true
   basis: '#52: final ن cut off; «أن يقتر الإيجاب بقبول», «تعبيرًا يقتر به». The p.8 image shows «يقترن». Pages 8,
     9. (audit 2026-12-03; 4 match(es) counted)'
-- find: مقتر
-  replace: مقترن
-  whole_word: true
-  basis: '#52: final ن cut off; «كما أنه مقتر بجزاء», in a heading and the TOC, p.2. (audit 2026-12-03; 2 match(es)
-    counted)'
 - find: اقتر
   replace: اقترن
   whole_word: true
   basis: '#52: final ن cut off; «ولو اقتر بما». The p.8 image shows «ولو اقترن بما». (audit 2026-12-03; 1 match(es)
     counted)'
-- find: قبو
-  replace: قبول
-  whole_word: true
-  basis: '#52: final ل cut off; «يصدر منه قبو الصفقة», «قبو الغير». The p.17 image shows «قبول الصفقة» and «قبول
-    الغير». (audit 2026-12-03; 2 match(es) counted)'
 - find: القبو
   replace: القبول
   whole_word: true
@@ -147,11 +137,6 @@ corrections:
   replace: المأذون
   whole_word: true
   basis: '#52: final ن cut off; «الحجر على الصبي المأذو», p.6. (audit 2026-12-03; 1 match(es) counted)'
-- find: الحصو
-  replace: الحصول
-  whole_word: true
-  basis: '#52: final ل cut off; «الحصو على مقابل», «طريق الحصو». The p.17 image shows «الحصول». (audit 2026-12-03;
-    2 match(es) counted)'
 - find: المشتر
   replace: المشتري
   whole_word: true
@@ -183,11 +168,6 @@ corrections:
   replace: ويتحقق
   whole_word: true
   basis: '#42: final ق cut off; «يتركب منه ويتحق به», p.6. (audit 2026-12-03; 1 match(es) counted)'
-- find: الأو
-  replace: الأول
-  whole_word: true
-  basis: '#42: final ل cut off; «يشترط الأو على الثاني». The p.17 image shows «يشترط الأول على الثاني». (audit 2026-12-03;
-    1 match(es) counted)'
 - find: طر
   replace: طرق
   whole_word: true

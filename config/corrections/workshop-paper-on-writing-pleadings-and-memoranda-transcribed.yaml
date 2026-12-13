@@ -1,0 +1,25 @@
+# «ورقة عمل: كتابة اللوائح والمذكرات»: pages typed word for word from the page images, where
+# the converted text could not be fixed by find/replace (scripts/transcribe-merge.py).
+
+source_sha256: 3d90ce0fdbd79b9373fbd3337cf096cb7674a8ae2a4e20bd252ae1c7384d9a78
+source_file: 'ورقة عمل_ كتابة اللوائح والمذكرات.pdf'
+supplied:
+- page: 1
+  replace_page: true
+  lines:
+  - 'ورقة عمل'
+  - 'كتابة اللوائح والمذكرات القانونية'
+  - 'إعداد'
+  - 'الاستاذ / يوسف بن عبدالله بن عمر السليم'
+  - 'محامٍ و قاض سابق بوزارة العدل'
+  - 'مقدمة'
+  - 'للملتقى السنوي للحقوقيين'
+  - 'المنعقد في جدة'
+  - 'في الفترة من 6/30 – 4/7 / 1436هـ'
+  basis: 'typed word for word from the page image: Cover page. Left out as logo/frame/footer: the forum logo and banner ''الملتقى السنوي للحقوقيين 2015 / Annual Jurists Forum 2015'', the vertical side banner, the ''2015'' tab, and the footer ''جدة – طريق الملك عبد الله – هاتف: 0126577868 – فاكس: 0126532933 / www.ajfsaudia.com''. Date: digits written as they appear left to right in each group (٦/٣٠ and ٤/٧); the print is inconsistent (30 Jumada II to 4 Rajab 1436 is the likely meaning, i.e. 30/6 – 4/7). The existing ⟦TRANSCRIBED⟧ span had ''6/30 – 7/4'', whose second group is reversed against the print.'
+headings:
+- page: 1
+  text: 'كتابة اللوائح والمذكرات القانونية'
+  role: heading
+  level: 2
+  basis: 'a heading on the page image'

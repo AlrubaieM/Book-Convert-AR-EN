@@ -1,0 +1,22 @@
+# «الإعذار في نظام المعاملات المدنية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 604e1a3a3779feaf6d6dd2fc33c6b5f993181ec9fd543194421cc1e8c1882853
+source_file: 'الإعذار في نظام المعاملات المدنية.pdf'
+corrections:
+- page: 1
+  find: 'شركة البابطين للمحاماة'
+  replace: 'شركة البابطين للمُحَاماة'
+  basis: 'Logo prints damma and fatha on ''للمُحَاماة''.'
+- page: 1
+  find: '26/06/1445هـ - 08/01/2024م'
+  replace: '26/06/1445هـ - 08/01/2024م
++966 11 217 7000
+@albabtain_law
+info@albabtainlaw.sa
+www.albabtainlaw.sa'
+  basis: 'Cover footer prints phone, X handle, e-mail and website; missing from the text.'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: All 5 TRANSCRIBED spans (company name Arabic/English, title ''الإعذار'' / ''في نظام المعاملات المدنية'', date ''26/06/1445هـ - 08/01/2024م'') read correctly. The logo may also carry a kasra on ''والإِستشارات'' (stylised font, too small to be sure); left as is. The footer correction is optional if cover contact lines are not wanted in the vault.'

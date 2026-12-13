@@ -67,5 +67,17 @@ class GlyphReadings(unittest.TestCase):
                 textfix.load_book_data(folder, "abc")
 
 
+class CheckedPages(unittest.TestCase):
+    def test_checked_pages_are_loaded_and_validated(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "book.yaml").write_text(
+                "source_sha256: abc\nchecked_pages:\n- page: 7\n  basis: compared with the page image\n", encoding="utf-8")
+            self.assertEqual([c["page"] for c in textfix.load_book_data(folder, "abc")["checked_pages"]], [7])
+            (folder / "book.yaml").write_text("source_sha256: abc\nchecked_pages:\n- page: 7\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                textfix.load_book_data(folder, "abc")
+
+
 if __name__ == "__main__":
     unittest.main()

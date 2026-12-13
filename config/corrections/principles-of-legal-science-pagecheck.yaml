@@ -1,0 +1,196 @@
+# «مبادئ علم القانون»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: acff193519d92d6cb2efc5e0207f7c89f0cc86fdf2007e54dc2008629431fd8a
+source_file: 'مبادئ-علم-القانون.pdf'
+corrections:
+- page: 1
+  find: 'أحاديمية التعلهم'
+  replace: 'أكاديمية التعلم'
+  basis: 'cover logo text reads أكاديمية التعلم'
+- page: 21
+  find: 'يقسم القانون القواعد'
+  replace: 'يُقسم القانون القواعد'
+  basis: 'printed with damma on ي'
+- page: 21
+  find: '- قت دم هيم دمن ع ض'
+  replace: 'القانون العام الخارجي (الدولي العام) القانون العام الداخلي القانون الدستوري القانون المدني القانون التجاري القانون البحري و الجوي'
+  basis: 'diagram labels; OCR span was garbage'
+- page: 21
+  find: 'القانون الإداري 9 قانون العمل 4'
+  replace: 'القانون الإداري قانون العمل القانون المالي قانون المرافعات المدنيه ولتجاريه'
+  basis: 'diagram labels; digits are noise; ''المدنيه ولتجاريه'' spelled so in the image'
+- page: 21
+  find: 'لو ول لاص'
+  replace: 'القانون الجنائي القانون الدولي الخاص'
+  basis: 'diagram labels'
+- page: 22
+  find: 'قانون عام نو'
+  replace: 'القانون قانون عام قانون خاص'
+  basis: 'diagram boxes: القانون / قانون عام / قانون خاص'
+- page: 23
+  find: 'العام - فانون عام خارجي'
+  replace: 'القانون العام قانون عام خارجي القانون الدولي العام قانون عام داخلي القانون الدستوري'
+  basis: 'diagram labels'
+- page: 23
+  find: '6'
+  replace: 'القانون المالي'
+  basis: 'OCR span ''6'' stands for box القانون المالي'
+- page: 23
+  find: 'والحر ب'
+  replace: 'والحرب'
+  basis: 'printed as one word'
+- page: 23
+  find: 'ويتفرع إلى'
+  replace: 'ويتفرَّع إلى'
+  basis: 'printed with shadda+fatha'
+- page: 32
+  find: 'إ لأمرة المفسرة'
+  replace: 'الأمرة المفسرة'
+  basis: 'diagram boxes: القاعدة القانونية الأمرة / القاعدة القانونية المفسرة'
+- page: 34
+  find: 'نجع'
+  replace: ''
+  basis: 'OCR noise from scales/gavel photo'
+- page: 36
+  find: '0'
+  replace: 'مصادر القانون'
+  basis: 'diagram root box (vertical) reads مصادر القانون'
+- page: 36
+  find: '.9'
+  replace: 'مصادر غير رسمية الفقه القضاء مصادر أصلية مصادر احتياطية'
+  basis: 'diagram boxes'
+- page: 36
+  find: 'ا ا اي 7'
+  replace: 'مصادر طبيعية مصادر اجتماعية وسياسية مصادر تاريخية'
+  basis: 'diagram boxes'
+- page: 36
+  find: '7'
+  replace: ''
+  basis: 'remaining OCR noise span (apply after the previous correction)'
+- page: 36
+  find: 'مصادر اقتصادية 3'
+  replace: 'مصادر مادية مصادر اقتصادية'
+  basis: 'diagram boxes; 3 is noise'
+- page: 38
+  find: 'التشريعات و الانظمة 1 در الاحتياطية'
+  replace: 'المصادر الرسمية المصادر الاحتياطية المصادر الأصلية التشريعات و الأنظمة'
+  basis: 'diagram boxes'
+- page: 38
+  find: 'الإجماع 5'
+  replace: 'السنة النبوية الإجماع'
+  basis: 'diagram box lists السنة النبوية before الإجماع; 5 is noise'
+- page: 38
+  find: 'القياس 1'
+  replace: 'القياس'
+  basis: '1 is noise'
+- page: 43
+  find: ': - ا ق ا ا '' ا'
+  replace: ''
+  basis: 'OCR noise from the Quran photo (its calligraphy reads القرآن الكريم, decorative)'
+- page: 57
+  find: 'الغير رسمية'
+  replace: 'الغير رسمية القضاء الفقه'
+  basis: 'diagram child boxes القضاء / الفقه missing'
+- page: 57
+  find: 'لحالا ت'
+  replace: 'لحالات'
+  basis: 'printed as one word'
+- page: 61
+  find: 'أنواع'
+  replace: 'التفسير التشريعي أنواع التفسير'
+  basis: 'diagram: center أنواع التفسير, top التفسير التشريعي'
+- page: 61
+  find: 'القضائي لفق'
+  replace: 'التفسير الفقهي التفسير القضائي'
+  basis: 'diagram boxes'
+- page: 63
+  find: 'اج'
+  replace: ''
+  basis: 'OCR noise from scales/gavel photo'
+- page: 63
+  find: 'ب ”'
+  replace: ''
+  basis: 'OCR noise'
+- page: 64
+  find: '0. 0'
+  replace: 'نطاق تطبيق القانون من حيث'
+  basis: 'diagram root box نطاق تطبيق القانون + من حيث (الزمان)'
+- page: 64
+  find: 'ض "0'
+  replace: 'من حيث المكان'
+  basis: 'diagram box'
+- page: 72
+  find: 'ض بحه1'
+  replace: ''
+  basis: 'OCR noise from scales/gavel photo'
+- page: 82
+  find: 'نجع'
+  replace: ''
+  basis: 'OCR noise from scales/gavel photo'
+- page: 83
+  find: 'المالية .> الحقوق'
+  replace: 'الحقوق المالية الحقوق الخاصة'
+  basis: 'diagram boxes الحقوق المالية / الحقوق الخاصة'
+- page: 96
+  find: 'كل اكتشاف أو ابتكار'
+  replace: 'براءات الاختراع كل اكتشاف أو ابتكار'
+  basis: 'row 1 middle cell (empty <th></th> in the text) prints براءات الاختراع; better fix: put it in that empty cell'
+- page: 96
+  find: 'وقاب ل'
+  replace: 'وقابل'
+  basis: 'one word'
+- page: 96
+  find: 'التخطيطية للدارا ت'
+  replace: 'التصميمات التخطيطية للدارات'
+  basis: 'row 2 middle cell reads التصميمات التخطيطية للدارات المتكاملة'
+- page: 96
+  find: 'و يمكن ه'
+  replace: 'و يمكنه'
+  basis: 'one word'
+- page: 96
+  find: 'بيع ه'
+  replace: 'بيعه'
+  basis: 'one word'
+- page: 96
+  find: 'الصناعية'
+  replace: 'الرسوم و النماذج الصناعية'
+  basis: 'row 3 middle cell reads الرسوم و النماذج الصناعية'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: Cover. Title OCR correct. Logo also carries English ''Academy Of Learning'' (not in text; logo wordmark).'
+- page: 21
+  basis: 'compared word for word with the page image: Diagram ''تقسيمات القانون'' (image). OCR spans 1-2 correct (تقسيمات القانون / القانون العام القانون الخاص); others garbage, replaced with the box labels.'
+- page: 22
+  basis: 'compared word for word with the page image'
+- page: 23
+  basis: 'compared word for word with the page image: OCR spans ''القانون الإداري'' and ''القانون الجنائي'' correct. Trailing ''\~'' line is a stray markup char, not printed.'
+- page: 32
+  basis: 'compared word for word with the page image: Other OCR spans correct.'
+- page: 34
+  basis: 'compared word for word with the page image'
+- page: 36
+  basis: 'compared word for word with the page image: Diagram ''مصادر القانون'' is an image. OCR spans ''العوامل الدينية''/''والاخلاقية'' and ''مصادر رسمية'' correct. Corrections must be applied in listed order (the bare ''7'' is unique only after ''ا ا اي 7'' is fixed).'
+- page: 38
+  basis: 'compared word for word with the page image: OCR spans ''أحكام الشريعة الإسلامية الغراء'', ''المصادرالأحكام الشرعية:'' (printed run-together), ''القرآن الكريم'' correct.'
+- page: 43
+  basis: 'compared word for word with the page image'
+- page: 57
+  basis: 'compared word for word with the page image: OCR spans ''المصادر'' / ''الغير رسمية'' correct.'
+- page: 61
+  basis: 'compared word for word with the page image'
+- page: 63
+  basis: 'compared word for word with the page image: Red heading ''القانون السلطة المختصة بتطبيق القانون'' is merged onto the end of the bullet line (layout only).'
+- page: 64
+  basis: 'compared word for word with the page image: OCR span ''الزمان'' correct.'
+- page: 72
+  basis: 'compared word for word with the page image: Bullet list text matches (bullets merged on one line).'
+- page: 82
+  basis: 'compared word for word with the page image'
+- page: 83
+  basis: 'compared word for word with the page image: OCR span ''حقوق الأسرة'' correct.'
+- page: 96
+  basis: 'compared word for word with the page image: No OCR spans; table text layer lost the start of the middle cells. Row numbers printed ''1-'', ''2-'', ''3''.'
+- page: 110
+  basis: 'compared word for word with the page image: No OCR spans; all 8 bullet items match.'

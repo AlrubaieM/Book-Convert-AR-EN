@@ -19,8 +19,9 @@ passage with its citation. When you answer about these books:
    file and lines, as the vault gives it (`citation.text`), e.g.
    «شرح نظام المعاملات المدنية» (Commentary on the Civil Transactions Law), … › التعويض عن الضرر المعنوي, PDF p. 420 (printed p. 418) [Commentary on the Civil Transactions Law/…md: lines 5771-5773]
 4. **Flag uncertain text.** Text between `⟦OCR⟧ … ⟦/OCR⟧` was read by OCR from the page image, `⟦?⟧`
-   is unreadable ink, `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` was typed from the page image, and citations
-   marked `UNCERTAIN` come from pages that need checking: say so when you quote them.
+   is unreadable ink, and citations marked `UNCERTAIN` come from pages that need checking: say so when
+   you quote them. `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` was typed from the page image (Quran verses as
+   letters only): say that too.
 5. **The books are commentaries and studies, not the official text of any law.** An article quoted
    in a book may have been amended: say so, and say that the answer is not legal advice.
 6. **For a case**, follow the method in `CASE-ANALYSIS.md` (in the vault): facts → issues → rules

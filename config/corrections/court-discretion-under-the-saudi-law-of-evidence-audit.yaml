@@ -70,18 +70,6 @@ glyphs:
   basis: 'Same ligature fault: the glyph draws «ضي» but the text layer gives «ي» (يقي، يقتي). Crops on p. 9 (يقضي),
     p. 30 (يقضي), p. 48 and p. 51 (يقتضي) all show «ضي».'
 corrections:
-- find: التقديريت
-  replace: التقديرية
-  whole_word: true
-  basis: '#20: Fanan heading glyphs 202+207 are mapped correctly to «ية» in the text layer. The converter''s OCR
-    vote then learned «ية→يت» from bad OCR («التقديرينّ»), as listed in structure.json repairs.learned_glyphs. Crops
-    on pp. 9-12 show «التقديرية» with ة. A glyph entry cannot fix this (see not_fixed). No real word «التقديريت»
-    exists. (audit 2026-12-03; 74 match(es) counted)'
-- find: الحاديت
-  replace: الحادية
-  whole_word: true
-  basis: '#25: the same wrong vote on Fanan glyphs 202+207 in article headings («المادة الحادية عشرة …»), confirmed
-    on p. 11 and also in the TOC. «الحاديت» is not a word. (audit 2026-12-03; 22 match(es) counted)'
 - find: لِها
   replace: لها
   basis: '#26: mylotus gid 52 is the «له» ligature. Its text layer is «لِه», with a kasra the glyph does not draw.

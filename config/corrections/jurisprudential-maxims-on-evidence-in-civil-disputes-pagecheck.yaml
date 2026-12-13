@@ -1,0 +1,63 @@
+# «القواعد الفقهية المتعلقة بالإثبات في النزاعات الحقوقية»: pages checked word for word against the page images
+# (scripts/pagecheck.py). corrections: the printed text where the converted text was wrong;
+# checked_pages: pages whose text then matches the image (their OCR words are confirmed).
+
+source_sha256: 305441439043340ff1c1a1ff85c84bfa5a3827ac6b26e4623cc1c323c724af7d
+source_file: 'القواعد الفقهية المتعلقة بالإثبات في النزاعات الحقوقية، د. منصور الصرايرة.pdf'
+corrections:
+- page: 1
+  find: '© وار م'
+  replace: 'المملكة العربية السعودية
+وزارة التعليم
+جامعة الإمام محمد بن سعود الإسلامية
+الجمعية العلمية القضائية السعودية'
+  basis: 'OCR span 1 is garbage read from the calligraphic header block, which prints these four lines.'
+- page: 1
+  find: '5 ل ع5'
+  replace: ''
+  basis: 'OCR garbage from the same calligraphic header / logos; no such text on the page.'
+- page: 1
+  find: '| كتالضع تنام !'
+  replace: ''
+  basis: 'OCR garbage from the same calligraphic header / logos; no such text on the page.'
+- page: 1
+  find: '9 2'
+  replace: ''
+  basis: 'OCR garbage from the logos; no such text on the page.'
+- page: 1
+  find: '1 2 با باهر |'
+  replace: ''
+  basis: 'OCR garbage from the logos (IMSIU / قضاء marks); no such text on the page.'
+- page: 1
+  find: '(7 2 )'
+  replace: '(27)'
+  basis: 'Hashtag line prints ''#سلسلة_الأبحاث_القضائية_المحكمة (27)''; digits split and spaced in text.'
+- page: 2
+  find: 'د.منصوربنعبدالسلامالصرايرة'
+  replace: 'د. منصور بن عبدالسلام الصرايرة'
+  basis: 'Spaces between words lost in extraction; print shows separate words.'
+- page: 2
+  find: 'الأستاذالمشاركبالمعهدالعاليللقضاء'
+  replace: 'الأستاذ المشارك بالمعهد العالي للقضاء'
+  basis: 'Spaces between words lost in extraction; print shows separate words.'
+- page: 81
+  find: 'وقوله :: »إذا شك'
+  replace: 'وقوله ﷺ: «إذا شك'
+  basis: 'Print has the ﷺ glyph after وقوله and an opening «; text has ''::'' and a reversed ». (Other books write ﷺ out as ''صلى الله عليه وسلم''; use that form if the vault prefers it.)'
+- page: 81
+  find: 'على اليقين«'
+  replace: 'على اليقين»'
+  basis: 'Closing guillemet reversed; print closes with ».'
+checked_pages:
+- page: 1
+  basis: 'compared word for word with the page image: All 5 OCR spans are wrong (noise from calligraphy and logos); first one replaced by the header''s four printed lines, the rest removed (the 4 OCR lines may leave empty lines behind). Logo words (قضاء, الإمام, IMSIU) not added. Title, author, ''بحث علمي محكم منشور'', ''في العدد السابع من مجلة قضاء'', ''اضغط هنا'', ''لتصفح العدد كاملا'' match.'
+- page: 2
+  basis: 'compared word for word with the page image: Title heading and ''إعداد'' match.'
+- page: 20
+  basis: 'compared word for word with the page image: Headings, body, 3 footnotes and the TRANSCRIBED verse (Baqara 127: وإذ يرفع إبراهيم القواعد من البيت وإسماعيل) match.'
+- page: 80
+  basis: 'compared word for word with the page image: Body, 3 footnotes and the start of the TRANSCRIBED verse (Yunus 36, continues on p81) match.'
+- page: 81
+  basis: 'compared word for word with the page image: Verses (end of Yunus 36; Najm 23; Najm 28) and 8 footnotes match. Markup only: footnotes 6-8 have ids [^6], [^7], [^8] instead of [^81-6..8], and ref (3) is plain text; words match.'
+- page: 106
+  basis: 'compared word for word with the page image: Body, list, 5 footnotes and the TRANSCRIBED verse (Ma''ida 89: لا يؤاخذكم الله باللغو في أيمانكم ولكن يؤاخذكم بما عقدتم الأيمان) match.'
