@@ -628,7 +628,3 @@ corrections:
 - find: '01-16'
   replace: '16-01'
   basis: 'Algerian law numbers are year-number («الأمر رقم 75-58 المؤرخ في 25 سبتمبر 1975»): the text layer is in physical order and the rise «01-16» was not flipped; the date in the same reference gives the year 2016. Image-checked on p. 19. (dates audit 2026-12-13)'
-- page: 74
-  find: '521-520'
-  replace: '520-521'
-  basis: 'a page range printed ascending came out descending (dates audit 2026-12-13)'

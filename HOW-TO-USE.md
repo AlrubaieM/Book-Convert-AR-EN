@@ -240,6 +240,21 @@ Examples: `config/corrections/types-of-administrative-decisions.yaml`,
 A `glyphs` entry fixes every use of that glyph in the book. Use it when the same wrong word
 appears many times (for example «الرر» for «الضرر»), and check the glyph on page crops first.
 
+**A PDF whose whole text layer is a cipher** (old Arabic DTP fonts: step 3 shows nearly every page
+`ocr`, and the PDF's own text reads like «@LôìÇ†Ûbi»): decode its fonts instead of relying on OCR, with
+`scripts/fontmap.py`. Keep its inputs in `config/fontmaps/<book>/` (see the two books there):
+
+1. `uv run --script scripts/fontmap.py learn "input\<book>.pdf" learned-map.json --fonts "<cipher fonts>"` —
+   aligns every glyph with Tesseract words on the page images.
+2. `uv run --script scripts/fontmap.py sheet "input\<book>.pdf" <font> <gid,gid,…> sheet.png` — check by eye the
+   digits, punctuation, marks, ligatures and every reading with low agreement; write them in
+   `checked-readings.json` (`{"skip": true}` for a font whose own text is right).
+3. `uv run --script scripts/fontmap.py write "input\<book>.pdf" learned-map.json checked-readings.json
+   config/corrections/<book>-fontmap.yaml [corrections.yaml]` — the glyph readings, plus text corrections
+   (e.g. Quran verses typed from the page images).
+4. Convert the book (step 6), then `fontmap.py splits <book>.md <earlier OCR>.md corrections.yaml` lists
+   words split before their last letters («تعا لى»); add them and convert again.
+
 ## 7. When something goes wrong
 
 | Problem | What to do |
@@ -261,6 +276,7 @@ The steps only run the project's tools, each with `uv run --script`:
 - `scripts/correct.py`: `init`, `suggest`, `headings`, `paragraphs`, `check` and `rebuild`;
 - `scripts/fix-pdf.py`: converts one PDF and writes its drafts in one command;
 - `scripts/vault-guide.py`: renders `vault/VAULT-GUIDE.md` to `VAULT-GUIDE.pdf`;
+- `scripts/fontmap.py`: decodes a cipher-font PDF (`learn`, `sheet`, `write`, `splits`; section 6);
 - `output/vault.py`: `chunks`, `db`, `layout` and `check` (step 7 runs them; each also runs on its own).
 
 The vault files are kept in `vault/` (`vault.py`, `vault_mcp.py`, `AGENTS.md`, `CLAUDE.md`,
