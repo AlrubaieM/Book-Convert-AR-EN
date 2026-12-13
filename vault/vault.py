@@ -34,8 +34,9 @@ markup. Several words must all appear in one passage (--any: at least one); "quo
 appear together as a phrase. Passages are paragraphs, footnotes, tables, verses and headings.
 
 Every result carries its citation: book, section path, PDF page (and the page number printed on
-it), and the Markdown file and lines. Text marked ⟦OCR⟧, ⟦?⟧ or ⟦TRANSCRIBED⟧, and text on pages
-whose status is review, ocr or transcribed, is flagged "uncertain": check it before quoting.
+it), and the Markdown file and lines. Text marked ⟦OCR⟧ or ⟦?⟧, and text on pages whose status is
+review or ocr, is flagged "uncertain": check it before quoting. Text marked ⟦TRANSCRIBED⟧ was typed from
+the page image (Quran verses as letters only) and is noted as such in the citation.
 """
 
 from __future__ import annotations
@@ -53,7 +54,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AGENTS.md", "CLAUDE.md",
                "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
-UNCERTAIN_STATUS = ("review", "ocr", "transcribed")
+UNCERTAIN_STATUS = ("review", "ocr")
+UNCERTAIN_MARKERS = ("⟦OCR⟧", "⟦?⟧")  # ⟦TRANSCRIBED⟧ text was typed from the page image: noted, not uncertain
 STATUS_RANK = {"blank": 0, "verified": 1, "unchecked": 2, "review": 3, "ocr": 4, "transcribed": 5}
 MARKER = re.compile(r"⟦/?(?:OCR|TRANSCRIBED)⟧|⟦\?⟧")
 ANCHOR = re.compile(r'<a id="[^"]*"(?: [^>]*)?></a>')
@@ -234,7 +236,7 @@ class Book:
             "printed_pages": [printed[0], printed[-1]] if printed else None,
             "markdown_file": self.markdown_file, "markdown_lines": [first, last],
             "page_status": statuses, "markers": markers,
-            "uncertain": bool(markers) or any(s in UNCERTAIN_STATUS for s in statuses),
+            "uncertain": any(m in UNCERTAIN_MARKERS for m in markers) or any(s in UNCERTAIN_STATUS for s in statuses),
         }
         cite["text"] = cite_text(cite)
         return cite
@@ -256,8 +258,11 @@ def cite_text(c: dict) -> str:
     parts.append(f"[{c['markdown_file']}: line {a}]" if a == b else f"[{c['markdown_file']}: lines {a}-{b}]")
     text = ", ".join(parts)
     if c["uncertain"]:
-        why = [f"page status {s}" for s in c["page_status"] if s in UNCERTAIN_STATUS] + c["markers"]
+        why = [f"page status {s}" for s in c["page_status"] if s in UNCERTAIN_STATUS] + [
+            m for m in c["markers"] if m in UNCERTAIN_MARKERS]
         text += f" — UNCERTAIN ({', '.join(why)}): check the page image before quoting"
+    elif "⟦TRANSCRIBED⟧" in c["markers"]:
+        text += " — TRANSCRIBED: typed from the page image (Quran verses letters only, without harakat)"
     return text
 
 

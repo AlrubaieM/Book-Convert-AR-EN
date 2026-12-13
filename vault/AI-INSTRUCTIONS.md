@@ -38,10 +38,11 @@ together: the Markdown has the words, `structure.json` says where each word is p
    `text` of the citation that `vault.py` gives, or build the same from `structure.json`:
    `«Arabic title» (English title), Section › Subsection, PDF p. 21 (printed p. 19) [<Title>/<Title>.md: lines 519-523]`
 4. **Flag uncertain text.** Text between `⟦OCR⟧ … ⟦/OCR⟧` was read by OCR from the page image;
-   `⟦?⟧` is ink that could not be read; `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` was typed from the page
-   image. Pages whose status is `review`, `ocr` or `transcribed` may contain reading errors. When
-   you quote such text, say that it is uncertain and should be checked against the page image.
-   `vault.py` marks these citations `UNCERTAIN`.
+   `⟦?⟧` is ink that could not be read. Pages whose status is `review` or `ocr` may contain reading
+   errors. When you quote such text, say that it is uncertain and should be checked against the page
+   image. `vault.py` marks these citations `UNCERTAIN`. Text between `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧`
+   was typed from the page image (Quran verses as letters only, without harakat); say so when you
+   quote it — it is not uncertain.
 5. **Footnotes** are `[^id]` in the text; their wording is the line `[^id]: …`, printed after the
    paragraphs of the page where the note is printed. Cite a footnote with its own page.
 6. **Numbers** are Western digits. Groups joined by `/ . :` (dates, article numbers such as
