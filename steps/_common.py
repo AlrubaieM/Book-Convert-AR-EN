@@ -395,6 +395,27 @@ def convert_books(inputs: list[Path], output: Path, *, everything: bool = False,
     return results
 
 
+def page_order_errors(folder: Path) -> list[str]:
+    """Text filed under the wrong pages: most page anchors come back to back with no text between them
+    while one page holds most of the book (the reading order put a late page's lines first). Page
+    citations of such a book are wrong although the schema, hashes and line ranges are valid."""
+    try:
+        structure = json.loads((folder / "structure.json").read_text(encoding="utf-8"))
+        spans = [p["markdown_lines"] for p in structure["pages"] if p.get("markdown_lines")]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    if len(spans) < 10:
+        return []
+    total = max(1, spans[-1][1] - spans[0][0])
+    widest = max(spans, key=lambda s: s[1] - s[0])
+    empty = sum(1 for a, b in spans if b - a < 2)
+    if empty > len(spans) * 0.5 and (widest[1] - widest[0]) > total * 0.4:
+        page = structure["pages"][spans.index(widest)]["pdf_page"]
+        return [f"page order: {empty} of {len(spans)} pages hold no text and PDF page {page} holds "
+                f"{(widest[1] - widest[0]) * 100 // total}% of the lines (page citations would be wrong)"]
+    return []
+
+
 def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
     """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others);
     with `only`, just the bundles with these folder names."""
@@ -417,6 +438,8 @@ def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
                     "source_file": "?", "markdown": "?", "pages": None, "status": None, "ocr_word_agreement": None,
                     "sections": None, "footnotes": None, "markers": dict.fromkeys(MARKERS, 0), "to_check": [],
                     "corrections": []}
+        info["errors"] += page_order_errors(folder)
+        info["ok"] = info["ok"] and not info["errors"]
         results.append(info)
         marks = info["markers"]
         print(f"  {'OK ' if info['ok'] else 'BAD'} {folder.name}")

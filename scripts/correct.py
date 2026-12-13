@@ -312,6 +312,9 @@ def check(path: Path, pdf: Path) -> list[str]:
         if (not isinstance(item, dict) or not item.get("font") or not isinstance(item.get("gid"), int)
                 or not isinstance(item.get("text"), str) or not item.get("basis")):
             problems.append(f"glyph {n}: needs font, gid (a number), text (empty drops the glyph) and basis")
+    for n, item in enumerate(data.get("checked_pages") or [], 1):
+        if not isinstance(item, dict) or not isinstance(item.get("page"), int) or not item.get("basis"):
+            problems.append(f"checked page {n}: needs page (a number) and basis")
     return problems
 
 

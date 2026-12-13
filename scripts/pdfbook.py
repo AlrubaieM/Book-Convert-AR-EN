@@ -946,7 +946,8 @@ def printed_labels(doc: pymupdf.Document, detected: dict[int, str]) -> tuple[lis
 def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader: str = "auto",
                 title_ar: str | None = None, corrections: list[dict] | None = None,
                 supplied: list[dict] | None = None, headings: list[dict] | None = None,
-                paragraphs: list[dict] | None = None, glyphs: list[dict] | None = None) -> dict:
+                paragraphs: list[dict] | None = None, glyphs: list[dict] | None = None,
+                checked_pages: list[dict] | None = None) -> dict:
     """``corrections``: book-specific final text fixes (textfix.load_corrections), applied last."""
     started = time.time()
     tools = booktools.ocr_ready() if ocr_mode != "none" else None
@@ -1182,6 +1183,16 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
             page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
         # final, book-specific corrections: after every automatic repair and every step that rebuilds a
         # line's text from its glyphs (layout column splits, run-in heading splits)
+        checked = {item["page"] for item in checked_pages or []}
+        for page in enriched["pages"]:  # a person compared these pages with the image: OCR words are confirmed
+            if page["number"] not in checked:
+                continue
+            page["checked"] = True
+            for i, line in enumerate(page["lines"]):
+                if line.get("source") == "ocr" or line.get("partial_ocr") or OCR_OPEN in line["text"]:
+                    page["lines"][i] = {**line, "text": line["text"].replace(OCR_OPEN, "").replace(OCR_CLOSE, ""),
+                                        "source": "checked" if line.get("source") == "ocr" else line.get("source"),
+                                        "partial_ocr": False}
         correction_report = textfix.apply_corrections(enriched["pages"], corrections or [])
         if correction_report:
             for page in enriched["pages"]:  # gaps that a correction resolved no longer count

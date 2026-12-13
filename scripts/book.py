@@ -197,7 +197,7 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
             model = pdfbook.convert_pdf(source, work_dir=Path(temp), ocr_mode=ocr, reader=reader, title_ar=title_ar,
                                         corrections=book_data["corrections"], supplied=book_data["supplied"],
                                         headings=book_data["headings"], paragraphs=book_data["paragraphs"],
-                                        glyphs=book_data["glyphs"])
+                                        glyphs=book_data["glyphs"], checked_pages=book_data["checked_pages"])
         model["title_from_corrections"] = bool(book_data["title_ar"]) and title_ar == book_data["title_ar"]
         model["title_given"] = given_title
         markdown, index = render.render_pdf(model, title_en=title_en, source=info, converter=converter,

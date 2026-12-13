@@ -102,11 +102,12 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
     Keys: corrections (find/replace), supplied (transcriptions of text that is only drawn, e.g. a
     calligraphic title page), headings, paragraphs (break|join at a line), glyphs (the reading of one
     font glyph that has no Unicode mapping, checked on the page images: {font, gid, text, basis}; given
-    to the PDF reader, so a mark is attached to its letter), title_ar, authors. Files whose
+    to the PDF reader, so a mark is attached to its letter), checked_pages (pages whose text a person
+    compared with the page image: {page, basis}), title_ar, authors. Files whose
     source_sha256 differs are ignored.
     """
     result = {"corrections": [], "supplied": [], "headings": [], "paragraphs": [], "glyphs": [], "title_ar": None,
-              "authors": []}
+              "authors": [], "checked_pages": []}
     for path in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
         if only and path.name != only:
             continue
@@ -130,6 +131,10 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
             if not item.get("font") or not isinstance(item.get("gid"), int) or not isinstance(item.get("text"), str) or not item.get("basis"):
                 raise ValueError(f"{path.name}: each glyphs entry needs font, gid (a number), text and basis")
             result["glyphs"].append({**item, "file": path.name})
+        for item in data.get("checked_pages", []):
+            if not isinstance(item.get("page"), int) or not item.get("basis"):
+                raise ValueError(f"{path.name}: each checked_pages entry needs page (a number) and basis")
+            result["checked_pages"].append({**item, "file": path.name})
         result["title_ar"] = data.get("title_ar") or result["title_ar"]
         result["authors"] += [a for a in data.get("authors", []) if a not in result["authors"]]
     return result
