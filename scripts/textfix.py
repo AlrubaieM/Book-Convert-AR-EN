@@ -127,7 +127,7 @@ def load_book_data(folder: Path, source_sha256: str, only: str | None = None) ->
                 raise ValueError(f"{path.name}: each paragraphs entry needs page, text and action break|join")
             result["paragraphs"].append({**item, "file": path.name})
         for item in data.get("glyphs", []):
-            if not item.get("font") or not isinstance(item.get("gid"), int) or not item.get("text") or not item.get("basis"):
+            if not item.get("font") or not isinstance(item.get("gid"), int) or not isinstance(item.get("text"), str) or not item.get("basis"):
                 raise ValueError(f"{path.name}: each glyphs entry needs font, gid (a number), text and basis")
             result["glyphs"].append({**item, "file": path.name})
         result["title_ar"] = data.get("title_ar") or result["title_ar"]
@@ -272,11 +272,14 @@ def fix_layout_text(text: str) -> str:
       Western digits), so a range printed «ص٦٠-٦٢» is laid out «٦٢-٦٠» and the text layer, read left to
       right, gives «62-60». A hyphen-joined sequence that runs strictly downward is a range or list laid
       out right to left: it is put back in reading order («60-62», «39-40-41»). Rising sequences and
-      sequences joined by / . : (which do display left to right) are left as they are.
+      sequences joined by / . : (which do display left to right) are left as they are. This holds for a
+    line of Arabic text and for a line of numbers alone; a line with Latin letters is left as it is.
     """
     if "￯" in text:
         text = text.replace("￯", "ى")
-    if re.search("[ء-ي]", text) and ("-" in text or "–" in text):
+    # a line of numbers alone (the wrapped end of an Arabic footnote «.139-138», a table cell) is laid out
+    # the same way; a line with Latin letters is left-to-right text and is left alone
+    if ("-" in text or "–" in text) and (re.search("[ء-ي]", text) or not re.search("[A-Za-z]", text)):
         text = HYPHEN_NUMBERS.sub(_reading_order, text)
     return text
 

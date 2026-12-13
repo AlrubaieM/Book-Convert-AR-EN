@@ -90,7 +90,7 @@ def deduplicate(glyphs,audit):
                 dx=abs(g.get('origin_x',g['x0'])-p.get('origin_x',p['x0']))
                 dy=abs(g['baseline']-p['baseline'])
                 advance=min(g.get('advance',0),p.get('advance',0))
-                if (advance>0 and dy<.1 and dx<advance*.25) or (advance==0 and dx<.05 and dy<.05):
+                if (advance>0 and dy<max(.1,g['size']*.03) and dx<advance*.25) or (advance==0 and dx<.05 and dy<.05):
                     duplicate=p
                     if {p.get('span_type'),g.get('span_type')}=={0,1} and abs(p.get('seqno',0)-g.get('seqno',0))==1:
                         p['bold_cue']='fill-and-stroke'

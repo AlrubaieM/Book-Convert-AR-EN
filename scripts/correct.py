@@ -310,8 +310,8 @@ def check(path: Path, pdf: Path) -> list[str]:
             problems.append(f"supplied {n}: needs page, lines (a list) and basis")
     for n, item in enumerate(data.get("glyphs") or [], 1):
         if (not isinstance(item, dict) or not item.get("font") or not isinstance(item.get("gid"), int)
-                or not item.get("text") or not item.get("basis")):
-            problems.append(f"glyph {n}: needs font, gid (a number), text and basis")
+                or not isinstance(item.get("text"), str) or not item.get("basis")):
+            problems.append(f"glyph {n}: needs font, gid (a number), text (empty drops the glyph) and basis")
     return problems
 
 
