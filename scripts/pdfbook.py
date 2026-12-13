@@ -803,6 +803,48 @@ def line_matcher(item: dict):
     return lambda text: text.replace("ـ", "").strip().startswith(wanted)
 
 
+def fix_table_cells(assembled: dict, corrections: list[dict]) -> list[int]:
+    """Table cells are rebuilt from their glyphs when the structure is assembled, after the line
+    corrections ran: give each cell the same layout fix (number ranges) and the book's corrections.
+    Returns, per correction, how often it applied inside tables."""
+    rules = [(item, textfix.correction_pattern(item)) for item in corrections]
+    counts = [0] * len(rules)
+
+    def fixed(text: str, page: int | None, count: bool = True) -> str:
+        text = "\n".join(textfix.fix_layout_text(part) for part in text.split("\n"))
+        for i, (item, pattern) in enumerate(rules):
+            if pattern is None or (item.get("page") and item["page"] != page):
+                continue
+            replacement = item["replace"]
+            if item.get("transcribed"):
+                replacement = f"⟦TRANSCRIBED⟧{replacement}⟦/TRANSCRIBED⟧"
+            if item.get("regex"):
+                text, n = pattern.subn(lambda m, r=replacement: m.expand(r), text)
+            else:
+                text, n = pattern.subn(lambda _m, r=replacement: r, text)
+            if count:
+                counts[i] += n
+        return text
+
+    for unit in assembled.get("units", []):
+        for block in unit.get("blocks", []):
+            if block.get("kind") != "table":
+                continue
+            page = block.get("page")
+            cells = block.get("cells") or []
+            for r, row in enumerate(block.get("rows") or []):
+                for c, text in enumerate(row):
+                    if text:
+                        row[c] = fixed(text, page)
+                    cell = cells[r][c] if r < len(cells) and c < len(cells[r]) else None
+                    if isinstance(cell, dict):
+                        if cell.get("text"):
+                            cell["text"] = row[c] if text else fixed(cell["text"], page)
+                        if cell.get("markup_text"):
+                            cell["markup_text"] = fixed(cell["markup_text"], page, count=False)
+    return counts
+
+
 def heading_overrides(pages: list[dict], overrides: list[dict]) -> tuple[dict, list[dict]]:
     """Book-specific heading decisions from a correction file, as structure.assemble decisions (text = line start).
 
@@ -1141,9 +1183,6 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
         # final, book-specific corrections: after every automatic repair and every step that rebuilds a
         # line's text from its glyphs (layout column splits, run-in heading splits)
         correction_report = textfix.apply_corrections(enriched["pages"], corrections or [])
-        for item in correction_report:
-            if not item["applied"]:
-                log(f"  correction not applied (text not found): {item['find']!r} in {item['file']}")
         if correction_report:
             for page in enriched["pages"]:  # gaps that a correction resolved no longer count
                 page["gaps"] = sum(l["text"].count(GAP) for l in visible(page))
@@ -1168,6 +1207,12 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
                   "footnote_size_ratio": cues["footnote_size_ratio"], "heading_font_cue": True,
                   "list_continuation": True, "sentence_continuation": True, "paragraph_gap_ratio": cues["paragraph_gap_ratio"]}
         assembled = assemble(config, enriched["pages"], decisions)
+        for item, cells in zip(correction_report, fix_table_cells(assembled, corrections or [])):
+            item["applied"] += cells
+            item["applied_in_tables"] = cells
+        for item in correction_report:
+            if not item["applied"]:
+                log(f"  correction not applied (text not found): {item['find']!r} in {item['file']}")
         for unit in assembled["units"]:  # levels fixed by a correction file
             first = (unit.get("heading_lines") or [None])[0]
             line = enriched["pages"][unit["page"] - 1]["lines"][first] if first is not None else {}

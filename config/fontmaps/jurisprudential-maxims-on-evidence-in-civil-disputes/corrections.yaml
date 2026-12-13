@@ -1,0 +1,93 @@
+- find: '^((?:\d{1,2} ?)?-|[أبجدهوزحطي] ?[-.]|•)([ء-ي])\2(?=[ء-ي])'
+  replace: '\1\2'
+  regex: true
+  basis: 'After a list marker («-», «•», «أ-», «1 -») the first letter of the item is read twice («-ققرار», «-ننوصي», «-االأصل»,
+    «-للو ادعى»); the page images show it once («قرار», «نوصي», «الأصل», «لو ادعى», «ما ثبت بيقين», «من ادعى»). Checked on
+    pp. 11, 64, 84, 95, 102, 105, 124.'
+- find: 'ـ ـ'
+  replace: ''
+  regex: true
+  basis: 'A word split around a kashida filler («مستحيلـ ـة», «العامـ ـة»): one word on the page.'
+- find: '(?<![ء-ي])هـ ي(?![ء-ي])'
+  replace: 'هي'
+  regex: true
+  basis: '«هي» split after the kashida filler («هـ ي», «وهـ ي»).'
+- find: '([ء-ي]{2,})ـ? ([يعةلرنضجبىخثطزقكما])(?=[\s.,،:؛"()\[\]]|$)'
+  replace: '\1\2'
+  regex: true
+  basis: 'A word split before its last letter («الثان ي», «المدن ي», «تشري ع», «قاعد ة», «المسائ ل»): the page shows one word.
+    None of these letters stands alone as a word in this book (the abbreviations here are «ت», «ه», «ص», «ج», «ط», «د»).'
+- find: '([ء-ي]{2,}) ت(?=[\s.,،:؛"()\[\]]|$)(?! ?\d)'
+  replace: '\1ت'
+  regex: true
+  basis: 'A word split before its final «ت» («الدراسا ت», «النزاعا ت»); «ت» before a year («ت 795هـ», died) is left alone.'
+- page: 20
+  find: '(?<=وهي في قوله تعالى:)$'
+  replace: ' ﴿وإذ يرفع إبراهيم القواعد من البيت وإسماعيل﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Baqara 2:127 (footnote 1), printed in a KFGQPC Quran page font with no text. Typed from the page-20 image (2026-12-13);
+    letters only, without harakat, as in the other books.'
+- page: 56
+  find: 'تعالى: ?\(? ?(?=\(1\))'
+  replace: 'تعالى: ﴿وأن احكم بينهم بما أنزل الله﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:49 (footnote 1), Quran page font; typed from the page-56 image.'
+- page: 56
+  find: '(?<=\(1\)، وقوله تعالى:)$'
+  replace: ' ﴿إنا أنزلنا إليك الكتاب بالحق لتحكم بين الناس بما أراك الله﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Nisa 4:105 (footnote 2), Quran page font; typed from the page-56 image.'
+- page: 56
+  find: '(?<=^\(2\)، وقوله تعالى:)$'
+  replace: ' ﴿ومن لم يحكم بما أنزل الله فأولئك هم الظالمون﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:45 (footnote 3), Quran page font; typed from the page-56 image.'
+- page: 80
+  find: '(?<=من الكتاب الكريم قوله تعالى:)$'
+  replace: ' ﴿وما يتبع أكثرهم إلا ظنا إن الظن لا'
+  regex: true
+  transcribed: true
+  basis: 'Yunus 10:36 (footnote 1 on p. 81), first part, at the foot of p. 80; Quran page font; typed from the page image.'
+- page: 81
+  find: '(?<=^\(1\)، وقوله:)$'
+  replace: ' ﴿إن يتبعون إلا الظن وما تهوى الأنفس ولقد جاءهم من ربهم الهدى﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Najm 53:23 (footnote 2), Quran page font; typed from the page-81 image.'
+- page: 81
+  find: '^(?=\(1\)، وقوله:)'
+  replace: 'يغني من الحق شيئا إن الله عليم بما يفعلون﴾'
+  regex: true
+  transcribed: true
+  basis: 'Yunus 10:36, end of the verse at the top of p. 81; Quran page font; typed from the page image.'
+- page: 81
+  find: '(?<=^\(2\)، وقوله:)$'
+  replace: ' ﴿وما لهم به من علم إن يتبعون إلا الظن وإن الظن لا يغني من الحق شيئا﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Najm 53:28 (footnote 3), Quran page font; typed from the page-81 image.'
+- page: 106
+  find: '^تعالى:$'
+  replace: 'تعالى: ﴿لا يؤاخذكم الله باللغو في أيمانكم ولكن يؤاخذكم بما عقدتم الأيمان﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:89 (footnote 4), Quran page font; typed from the page-106 image.'
+- find: '(?<!\dه)(?<![\s(]ه)(?<!^ه)ـ (?=[ء-ي])'
+  replace: ''
+  regex: true
+  basis: 'A word split after a kashida filler («بالشـ ك», «تحقيـ ق», «بأنـ ه», «ومنهـ ا»): one word on the page. The Hijri
+    «هـ» after a year is left alone.'
+- find: '(\dه)ـ?(?=[ء-ي]{2})'
+  replace: '\1ـ '
+  regex: true
+  basis: 'The Hijri «هـ» after a year glued to the next word («1293هعندما»): the page has «١٢٩٣هـ عندما».'
+- page: 54
+  find: '(النظام(?:\(1\))?)ا(?=السعودي)'
+  replace: '\1 '
+  regex: true
+  basis: 'Heading «منهج النظام السعودي في الإثبات بالقواعد الفقهية» (page-54 image): the heading font has no space glyph
+    between the words.'

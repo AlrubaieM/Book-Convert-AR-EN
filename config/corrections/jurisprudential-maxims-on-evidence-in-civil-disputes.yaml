@@ -1,0 +1,1937 @@
+# «القواعد الفقهية المتعلقة بالإثبات في النزاعات الحقوقية، د. منصور الصرايرة.pdf»: the text layer is a legacy cipher, so the book was read by OCR. These glyph readings
+# decode it (scripts/fontmap.py): learned by aligning the glyphs with Tesseract words on the page images,
+# and the digits, punctuation, marks, ligatures and rare glyphs checked on page-crop contact sheets.
+# An empty reading drops the glyph (kashida filler, running header, ornament, Quran-page font).
+
+source_sha256: 305441439043340ff1c1a1ff85c84bfa5a3827ac6b26e4623cc1c323c724af7d
+source_file: 'القواعد الفقهية المتعلقة بالإثبات في النزاعات الحقوقية، د. منصور الصرايرة.pdf'
+glyphs:
+- font: 'AGAArabesque'
+  gid: 37
+  text: ''
+  basis: 'every glyph of AGAArabesque: an ornament font (decorative frames)'
+- font: 'AGAArabesque'
+  gid: 72
+  text: ''
+  basis: 'every glyph of AGAArabesque: an ornament font (decorative frames)'
+- font: 'AGAArabesque'
+  gid: 87
+  text: ''
+  basis: 'every glyph of AGAArabesque: an ornament font (decorative frames)'
+- font: 'AL-Mateen'
+  gid: 32
+  text: ' '
+  basis: 'read on a contact sheet of page crops (59 uses)'
+- font: 'AL-Mateen'
+  gid: 34
+  text: '"'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 44
+  text: '،'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 65
+  text: 'ا'
+  basis: 'read on a contact sheet of page crops (41 uses)'
+- font: 'AL-Mateen'
+  gid: 66
+  text: 'ا'
+  basis: 'read on a contact sheet of page crops (18 uses)'
+- font: 'AL-Mateen'
+  gid: 73
+  text: 'ب'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 74
+  text: 'ب'
+  basis: 'read on a contact sheet of page crops (9 uses)'
+- font: 'AL-Mateen'
+  gid: 78
+  text: 'ت'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 80
+  text: 'ت'
+  basis: 'read on a contact sheet of page crops (7 uses)'
+- font: 'AL-Mateen'
+  gid: 81
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 82
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 83
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 87
+  text: 'ج'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 90
+  text: 'ح'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-Mateen'
+  gid: 101
+  text: 'د'
+  basis: 'read on a contact sheet of page crops (6 uses)'
+- font: 'AL-Mateen'
+  gid: 102
+  text: 'د'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-Mateen'
+  gid: 105
+  text: 'ر'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-Mateen'
+  gid: 108
+  text: 'ز'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 109
+  text: 'س'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 110
+  text: 'س'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 118
+  text: 'ص'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 121
+  text: 'ض'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 132
+  text: 'تح'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 135
+  text: 'لح'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 157
+  text: 'لم'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 159
+  text: 'في'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-Mateen'
+  gid: 160
+  text: 'ط'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 163
+  text: 'ظ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 166
+  text: 'ع'
+  basis: 'read on a contact sheet of page crops (7 uses)'
+- font: 'AL-Mateen'
+  gid: 167
+  text: 'ع'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-Mateen'
+  gid: 175
+  text: 'ف'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 178
+  text: 'ق'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 179
+  text: 'ق'
+  basis: 'read on a contact sheet of page crops (15 uses)'
+- font: 'AL-Mateen'
+  gid: 186
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (22 uses)'
+- font: 'AL-Mateen'
+  gid: 187
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 189
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 190
+  text: 'م'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-Mateen'
+  gid: 191
+  text: 'م'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 193
+  text: 'م'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 194
+  text: 'ن'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-Mateen'
+  gid: 195
+  text: 'ن'
+  basis: 'read on a contact sheet of page crops (7 uses)'
+- font: 'AL-Mateen'
+  gid: 197
+  text: 'ن'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'AL-Mateen'
+  gid: 199
+  text: 'ه'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-Mateen'
+  gid: 202
+  text: 'و'
+  basis: 'read on a contact sheet of page crops (3 uses)'
+- font: 'AL-Mateen'
+  gid: 203
+  text: 'و'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-Mateen'
+  gid: 204
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 205
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-Mateen'
+  gid: 206
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (3 uses)'
+- font: 'AL-Mateen'
+  gid: 207
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (3 uses)'
+- font: 'AL-Mateen'
+  gid: 209
+  text: 'ة'
+  basis: 'read on a contact sheet of page crops (9 uses)'
+- font: 'AL-Mateen'
+  gid: 210
+  text: 'ى'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'AL-Mateen'
+  gid: 221
+  text: 'لأ'
+  basis: 'read on a contact sheet of page crops (3 uses)'
+- font: 'AL-Mateen'
+  gid: 225
+  text: 'لإ'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'AL-MohanadBold'
+  gid: 32
+  text: ' '
+  basis: 'read on a contact sheet of page crops (236 uses)'
+- font: 'AL-MohanadBold'
+  gid: 58
+  text: ':'
+  basis: 'read on a contact sheet of page crops (100 uses)'
+- font: 'AL-MohanadBold'
+  gid: 65
+  text: 'ا'
+  basis: 'read on a contact sheet of page crops (140 uses)'
+- font: 'AL-MohanadBold'
+  gid: 66
+  text: 'ا'
+  basis: 'read on a contact sheet of page crops (104 uses)'
+- font: 'AL-MohanadBold'
+  gid: 67
+  text: 'أ'
+  basis: 'read on a contact sheet of page crops (20 uses)'
+- font: 'AL-MohanadBold'
+  gid: 73
+  text: 'ب'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-MohanadBold'
+  gid: 75
+  text: 'ب'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 77
+  text: 'ت'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 78
+  text: 'ت'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-MohanadBold'
+  gid: 80
+  text: 'ت'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 81
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-MohanadBold'
+  gid: 82
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 84
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 85
+  text: 'ج'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 87
+  text: 'ج'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 97
+  text: 'خ'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 101
+  text: 'د'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 102
+  text: 'د'
+  basis: 'read on a contact sheet of page crops (36 uses)'
+- font: 'AL-MohanadBold'
+  gid: 105
+  text: 'ر'
+  basis: 'read on a contact sheet of page crops (44 uses)'
+- font: 'AL-MohanadBold'
+  gid: 106
+  text: 'ر'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 109
+  text: 'س'
+  basis: 'read on a contact sheet of page crops (56 uses)'
+- font: 'AL-MohanadBold'
+  gid: 110
+  text: 'س'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-MohanadBold'
+  gid: 114
+  text: 'ش'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 117
+  text: 'ص'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 118
+  text: 'ص'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 121
+  text: 'ض'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 129
+  text: 'بح'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 148
+  text: 'ين'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 163
+  text: 'ظ'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 167
+  text: 'ع'
+  basis: 'read on a contact sheet of page crops (20 uses)'
+- font: 'AL-MohanadBold'
+  gid: 168
+  text: 'ع'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 169
+  text: 'ع'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 171
+  text: 'غ'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 174
+  text: 'ف'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 177
+  text: 'ف'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 179
+  text: 'ق'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 181
+  text: 'ق'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 183
+  text: 'ك'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 186
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (80 uses)'
+- font: 'AL-MohanadBold'
+  gid: 187
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 188
+  text: 'ل'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 190
+  text: 'م'
+  basis: 'read on a contact sheet of page crops (32 uses)'
+- font: 'AL-MohanadBold'
+  gid: 191
+  text: 'م'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 194
+  text: 'ن'
+  basis: 'read on a contact sheet of page crops (32 uses)'
+- font: 'AL-MohanadBold'
+  gid: 195
+  text: 'ن'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 198
+  text: 'ه'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 199
+  text: 'ه'
+  basis: 'read on a contact sheet of page crops (16 uses)'
+- font: 'AL-MohanadBold'
+  gid: 202
+  text: 'و'
+  basis: 'read on a contact sheet of page crops (28 uses)'
+- font: 'AL-MohanadBold'
+  gid: 203
+  text: 'و'
+  basis: 'read on a contact sheet of page crops (24 uses)'
+- font: 'AL-MohanadBold'
+  gid: 204
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 205
+  text: 'ي'
+  basis: 'read on a contact sheet of page crops (32 uses)'
+- font: 'AL-MohanadBold'
+  gid: 209
+  text: 'ة'
+  basis: 'read on a contact sheet of page crops (80 uses)'
+- font: 'AL-MohanadBold'
+  gid: 213
+  text: 'ئ'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 214
+  text: 'ئ'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 219
+  text: 'لا'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 220
+  text: 'لا'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 221
+  text: 'لأ'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'AL-MohanadBold'
+  gid: 225
+  text: 'لإ'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'AL-MohanadBold'
+  gid: 240
+  text: 'ط'
+  basis: 'read on a contact sheet of page crops (8 uses)'
+- font: 'AL-MohanadBold'
+  gid: 244
+  text: 'ً'
+  basis: 'read on a contact sheet of page crops (36 uses)'
+- font: 'JFFlat'
+  gid: 3
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 109
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 112
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 168
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 170
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 171
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 172
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 175
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 177
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 184
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 188
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 191
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 211
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 212
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 217
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 218
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 220
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 221
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 226
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 227
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 230
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 233
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 236
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 237
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 239
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 241
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'JFFlat'
+  gid: 246
+  text: ''
+  basis: 'every glyph of JFFlat: the running header «القواعد الفقهية المتعلقة بالإثبات…» at the top of every page (page furniture)'
+- font: 'QCF_BSML'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_BSML: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_BSML'
+  gid: 387
+  text: ''
+  basis: 'every glyph of QCF_BSML: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_BSML'
+  gid: 388
+  text: ''
+  basis: 'every glyph of QCF_BSML: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 344
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 345
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 346
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 347
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 348
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 349
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P020'
+  gid: 350
+  text: ''
+  basis: 'every glyph of QCF_P020: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 460
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 461
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 462
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 463
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 464
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 465
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 466
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 467
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 468
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P095'
+  gid: 469
+  text: ''
+  basis: 'every glyph of QCF_P095: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 461
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 462
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 463
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 464
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 465
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 466
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 467
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 468
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P115'
+  gid: 469
+  text: ''
+  basis: 'every glyph of QCF_P115: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 448
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 449
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 450
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 451
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 452
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P116'
+  gid: 453
+  text: ''
+  basis: 'every glyph of QCF_P116: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 441
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 442
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 443
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 444
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 445
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 446
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 447
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 448
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 449
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 450
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 451
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P122'
+  gid: 452
+  text: ''
+  basis: 'every glyph of QCF_P122: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 397
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 398
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 399
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 400
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 401
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 402
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 403
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 404
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 405
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 406
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 407
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 408
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 409
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 410
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 411
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 412
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 413
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 414
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P213'
+  gid: 415
+  text: ''
+  basis: 'every glyph of QCF_P213: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 467
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 468
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 469
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 470
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 471
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 472
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 473
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 474
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 475
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 476
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 477
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 478
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 479
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P526'
+  gid: 480
+  text: ''
+  basis: 'every glyph of QCF_P526: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 343
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 354
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 355
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 356
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 357
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 358
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 359
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 360
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 361
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 362
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 363
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 364
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 365
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 366
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 367
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 368
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 369
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 370
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'QCF_P527'
+  gid: 371
+  text: ''
+  basis: 'every glyph of QCF_P527: a KFGQPC Quran page font: each glyph is a whole Quran word with no text; the verse is typed under corrections'
+- font: 'Rateblotusb22'
+  gid: 4
+  text: 'لله'
+  basis: 'read on a contact sheet of page crops (54 uses)'
+- font: 'Rateblotusb22'
+  gid: 6
+  text: 'تم'
+  basis: 'read on a contact sheet of page crops (7 uses)'
+- font: 'Rateblotusb22'
+  gid: 7
+  text: 'ثم'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'Rateblotusb22'
+  gid: 8
+  text: 'لم'
+  basis: 'read on a contact sheet of page crops (102 uses)'
+- font: 'Rateblotusb22'
+  gid: 10
+  text: 'ـ'
+  basis: 'read on a contact sheet of page crops (7648 uses)'
+- font: 'Rateblotusb22'
+  gid: 14
+  text: 'لمح'
+  basis: 'read on a contact sheet of page crops (83 uses)'
+- font: 'Rateblotusb22'
+  gid: 15
+  text: 'لمج'
+  basis: 'read on a contact sheet of page crops (35 uses)'
+- font: 'Rateblotusb22'
+  gid: 17
+  text: 'لح'
+  basis: 'aligned with Tesseract words: 9 observations, 100% agree (11 uses)'
+- font: 'Rateblotusb22'
+  gid: 19
+  text: 'بر'
+  basis: 'aligned with Tesseract words: 86 observations, 100% agree (94 uses)'
+- font: 'Rateblotusb22'
+  gid: 20
+  text: 'تر'
+  basis: 'aligned with Tesseract words: 61 observations, 100% agree (73 uses)'
+- font: 'Rateblotusb22'
+  gid: 21
+  text: 'ير'
+  basis: 'aligned with Tesseract words: 128 observations, 57% agree (162 uses)'
+- font: 'Rateblotusb22'
+  gid: 22
+  text: 'سم'
+  basis: 'aligned with Tesseract words: 18 observations, 83% agree (20 uses)'
+- font: 'Rateblotusb22'
+  gid: 23
+  text: 'شم'
+  basis: 'read on a contact sheet of page crops (3 uses)'
+- font: 'Rateblotusb22'
+  gid: 24
+  text: 'له'
+  basis: 'read on a contact sheet of page crops (65 uses)'
+- font: 'Rateblotusb22'
+  gid: 26
+  text: 'بي'
+  basis: 'read on a contact sheet of page crops (28 uses)'
+- font: 'Rateblotusb22'
+  gid: 27
+  text: 'تي'
+  basis: 'aligned with Tesseract words: 87 observations, 75% agree (102 uses)'
+- font: 'Rateblotusb22'
+  gid: 28
+  text: 'ني'
+  basis: 'read on a contact sheet of page crops (12 uses)'
+- font: 'Rateblotusb22'
+  gid: 29
+  text: ' '
+  basis: 'word space between the OCR words (27817 of 28513 uses)'
+- font: 'Rateblotusb22'
+  gid: 37
+  text: ')'
+  basis: 'read on a contact sheet of page crops (751 uses)'
+- font: 'Rateblotusb22'
+  gid: 38
+  text: '('
+  basis: 'read on a contact sheet of page crops (751 uses)'
+- font: 'Rateblotusb22'
+  gid: 41
+  text: '،'
+  basis: 'read on a contact sheet of page crops (2407 uses)'
+- font: 'Rateblotusb22'
+  gid: 42
+  text: '-'
+  basis: 'read on a contact sheet of page crops (176 uses)'
+- font: 'Rateblotusb22'
+  gid: 43
+  text: '.'
+  basis: 'read on a contact sheet of page crops (921 uses)'
+- font: 'Rateblotusb22'
+  gid: 44
+  text: '/'
+  basis: 'read on a contact sheet of page crops (170 uses)'
+- font: 'Rateblotusb22'
+  gid: 45
+  text: '0'
+  basis: 'read on a contact sheet of page crops (255 uses)'
+- font: 'Rateblotusb22'
+  gid: 46
+  text: '1'
+  basis: 'read on a contact sheet of page crops (766 uses)'
+- font: 'Rateblotusb22'
+  gid: 47
+  text: '2'
+  basis: 'read on a contact sheet of page crops (532 uses)'
+- font: 'Rateblotusb22'
+  gid: 48
+  text: '3'
+  basis: 'read on a contact sheet of page crops (306 uses)'
+- font: 'Rateblotusb22'
+  gid: 49
+  text: '4'
+  basis: 'read on a contact sheet of page crops (319 uses)'
+- font: 'Rateblotusb22'
+  gid: 50
+  text: '5'
+  basis: 'read on a contact sheet of page crops (219 uses)'
+- font: 'Rateblotusb22'
+  gid: 51
+  text: '6'
+  basis: 'read on a contact sheet of page crops (116 uses)'
+- font: 'Rateblotusb22'
+  gid: 52
+  text: '7'
+  basis: 'read on a contact sheet of page crops (179 uses)'
+- font: 'Rateblotusb22'
+  gid: 53
+  text: '8'
+  basis: 'read on a contact sheet of page crops (177 uses)'
+- font: 'Rateblotusb22'
+  gid: 54
+  text: '9'
+  basis: 'read on a contact sheet of page crops (170 uses)'
+- font: 'Rateblotusb22'
+  gid: 55
+  text: ':'
+  basis: 'read on a contact sheet of page crops (634 uses)'
+- font: 'Rateblotusb22'
+  gid: 56
+  text: '؛'
+  basis: 'read on a contact sheet of page crops (71 uses)'
+- font: 'Rateblotusb22'
+  gid: 60
+  text: '؟'
+  basis: 'aligned with Tesseract words: 19 observations, 100% agree (19 uses)'
+- font: 'Rateblotusb22'
+  gid: 62
+  text: 'ا'
+  basis: 'aligned with Tesseract words: 8633 observations, 86% agree (9584 uses)'
+- font: 'Rateblotusb22'
+  gid: 63
+  text: 'ا'
+  basis: 'aligned with Tesseract words: 5806 observations, 90% agree (6395 uses)'
+- font: 'Rateblotusb22'
+  gid: 64
+  text: 'أ'
+  basis: 'aligned with Tesseract words: 1045 observations, 95% agree (1119 uses)'
+- font: 'Rateblotusb22'
+  gid: 65
+  text: 'أ'
+  basis: 'aligned with Tesseract words: 239 observations, 92% agree (263 uses)'
+- font: 'Rateblotusb22'
+  gid: 66
+  text: 'آ'
+  basis: 'aligned with Tesseract words: 40 observations, 100% agree (45 uses)'
+- font: 'Rateblotusb22'
+  gid: 67
+  text: 'آ'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'Rateblotusb22'
+  gid: 68
+  text: 'إ'
+  basis: 'aligned with Tesseract words: 480 observations, 95% agree (503 uses)'
+- font: 'Rateblotusb22'
+  gid: 69
+  text: 'إ'
+  basis: 'aligned with Tesseract words: 122 observations, 100% agree (125 uses)'
+- font: 'Rateblotusb22'
+  gid: 70
+  text: 'ب'
+  basis: 'aligned with Tesseract words: 1508 observations, 94% agree (1691 uses)'
+- font: 'Rateblotusb22'
+  gid: 71
+  text: 'ب'
+  basis: 'aligned with Tesseract words: 1105 observations, 92% agree (1228 uses)'
+- font: 'Rateblotusb22'
+  gid: 72
+  text: 'ب'
+  basis: 'aligned with Tesseract words: 212 observations, 90% agree (230 uses)'
+- font: 'Rateblotusb22'
+  gid: 73
+  text: 'ب'
+  basis: 'aligned with Tesseract words: 133 observations, 98% agree (146 uses)'
+- font: 'Rateblotusb22'
+  gid: 74
+  text: 'ت'
+  basis: 'aligned with Tesseract words: 806 observations, 92% agree (875 uses)'
+- font: 'Rateblotusb22'
+  gid: 75
+  text: 'ت'
+  basis: 'aligned with Tesseract words: 1226 observations, 93% agree (1363 uses)'
+- font: 'Rateblotusb22'
+  gid: 76
+  text: 'ت'
+  basis: 'aligned with Tesseract words: 236 observations, 100% agree (247 uses)'
+- font: 'Rateblotusb22'
+  gid: 77
+  text: 'ت'
+  basis: 'aligned with Tesseract words: 680 observations, 91% agree (746 uses)'
+- font: 'Rateblotusb22'
+  gid: 78
+  text: 'ث'
+  basis: 'aligned with Tesseract words: 464 observations, 85% agree (497 uses)'
+- font: 'Rateblotusb22'
+  gid: 79
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (229 uses)'
+- font: 'Rateblotusb22'
+  gid: 80
+  text: 'ث'
+  basis: 'read on a contact sheet of page crops (133 uses)'
+- font: 'Rateblotusb22'
+  gid: 81
+  text: 'ث'
+  basis: 'aligned with Tesseract words: 30 observations, 100% agree (32 uses)'
+- font: 'Rateblotusb22'
+  gid: 82
+  text: 'ج'
+  basis: 'aligned with Tesseract words: 418 observations, 97% agree (475 uses)'
+- font: 'Rateblotusb22'
+  gid: 83
+  text: 'ج'
+  basis: 'aligned with Tesseract words: 174 observations, 97% agree (182 uses)'
+- font: 'Rateblotusb22'
+  gid: 84
+  text: 'ج'
+  basis: 'read on a contact sheet of page crops (55 uses)'
+- font: 'Rateblotusb22'
+  gid: 85
+  text: 'ج'
+  basis: 'aligned with Tesseract words: 59 observations, 81% agree (100 uses)'
+- font: 'Rateblotusb22'
+  gid: 86
+  text: 'ح'
+  basis: 'aligned with Tesseract words: 581 observations, 94% agree (636 uses)'
+- font: 'Rateblotusb22'
+  gid: 87
+  text: 'ح'
+  basis: 'aligned with Tesseract words: 176 observations, 88% agree (211 uses)'
+- font: 'Rateblotusb22'
+  gid: 89
+  text: 'ح'
+  basis: 'aligned with Tesseract words: 70 observations, 96% agree (82 uses)'
+- font: 'Rateblotusb22'
+  gid: 92
+  text: 'ح'
+  basis: 'aligned with Tesseract words: 119 observations, 60% agree (127 uses)'
+- font: 'Rateblotusb22'
+  gid: 93
+  text: 'خ'
+  basis: 'aligned with Tesseract words: 194 observations, 96% agree (223 uses)'
+- font: 'Rateblotusb22'
+  gid: 94
+  text: 'خ'
+  basis: 'aligned with Tesseract words: 56 observations, 88% agree (64 uses)'
+- font: 'Rateblotusb22'
+  gid: 95
+  text: 'خ'
+  basis: 'aligned with Tesseract words: 67 observations, 100% agree (70 uses)'
+- font: 'Rateblotusb22'
+  gid: 97
+  text: 'د'
+  basis: 'aligned with Tesseract words: 1266 observations, 96% agree (1389 uses)'
+- font: 'Rateblotusb22'
+  gid: 98
+  text: 'د'
+  basis: 'aligned with Tesseract words: 2327 observations, 91% agree (2541 uses)'
+- font: 'Rateblotusb22'
+  gid: 99
+  text: 'ذ'
+  basis: 'aligned with Tesseract words: 244 observations, 100% agree (257 uses)'
+- font: 'Rateblotusb22'
+  gid: 100
+  text: 'ذ'
+  basis: 'aligned with Tesseract words: 526 observations, 98% agree (557 uses)'
+- font: 'Rateblotusb22'
+  gid: 101
+  text: 'ر'
+  basis: 'aligned with Tesseract words: 1350 observations, 96% agree (1465 uses)'
+- font: 'Rateblotusb22'
+  gid: 102
+  text: 'ر'
+  basis: 'aligned with Tesseract words: 1686 observations, 90% agree (1895 uses)'
+- font: 'Rateblotusb22'
+  gid: 103
+  text: 'ز'
+  basis: 'aligned with Tesseract words: 111 observations, 100% agree (137 uses)'
+- font: 'Rateblotusb22'
+  gid: 104
+  text: 'ز'
+  basis: 'aligned with Tesseract words: 322 observations, 92% agree (381 uses)'
+- font: 'Rateblotusb22'
+  gid: 105
+  text: 'س'
+  basis: 'aligned with Tesseract words: 647 observations, 93% agree (784 uses)'
+- font: 'Rateblotusb22'
+  gid: 106
+  text: 'س'
+  basis: 'aligned with Tesseract words: 514 observations, 92% agree (597 uses)'
+- font: 'Rateblotusb22'
+  gid: 107
+  text: 'س'
+  basis: 'aligned with Tesseract words: 60 observations, 95% agree (65 uses)'
+- font: 'Rateblotusb22'
+  gid: 108
+  text: 'س'
+  basis: 'aligned with Tesseract words: 51 observations, 100% agree (59 uses)'
+- font: 'Rateblotusb22'
+  gid: 109
+  text: 'ش'
+  basis: 'aligned with Tesseract words: 248 observations, 80% agree (268 uses)'
+- font: 'Rateblotusb22'
+  gid: 110
+  text: 'ش'
+  basis: 'aligned with Tesseract words: 457 observations, 88% agree (520 uses)'
+- font: 'Rateblotusb22'
+  gid: 111
+  text: 'ش'
+  basis: 'aligned with Tesseract words: 1 observations, 100% agree (1 uses)'
+- font: 'Rateblotusb22'
+  gid: 112
+  text: 'ش'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'Rateblotusb22'
+  gid: 113
+  text: 'ص'
+  basis: 'aligned with Tesseract words: 361 observations, 96% agree (404 uses)'
+- font: 'Rateblotusb22'
+  gid: 114
+  text: 'ص'
+  basis: 'aligned with Tesseract words: 451 observations, 92% agree (508 uses)'
+- font: 'Rateblotusb22'
+  gid: 115
+  text: 'ص'
+  basis: 'aligned with Tesseract words: 145 observations, 88% agree (152 uses)'
+- font: 'Rateblotusb22'
+  gid: 116
+  text: 'ص'
+  basis: 'aligned with Tesseract words: 112 observations, 99% agree (232 uses)'
+- font: 'Rateblotusb22'
+  gid: 117
+  text: 'ض'
+  basis: 'aligned with Tesseract words: 249 observations, 96% agree (266 uses)'
+- font: 'Rateblotusb22'
+  gid: 118
+  text: 'ض'
+  basis: 'aligned with Tesseract words: 404 observations, 86% agree (438 uses)'
+- font: 'Rateblotusb22'
+  gid: 120
+  text: 'ض'
+  basis: 'aligned with Tesseract words: 34 observations, 100% agree (39 uses)'
+- font: 'Rateblotusb22'
+  gid: 122
+  text: 'ض'
+  basis: 'aligned with Tesseract words: 96 observations, 100% agree (108 uses)'
+- font: 'Rateblotusb22'
+  gid: 123
+  text: 'ط'
+  basis: 'aligned with Tesseract words: 87 observations, 99% agree (105 uses)'
+- font: 'Rateblotusb22'
+  gid: 124
+  text: 'جم'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'Rateblotusb22'
+  gid: 125
+  text: 'بح'
+  basis: 'aligned with Tesseract words: 35 observations, 91% agree (39 uses)'
+- font: 'Rateblotusb22'
+  gid: 126
+  text: 'بخ'
+  basis: 'aligned with Tesseract words: 8 observations, 100% agree (8 uses)'
+- font: 'Rateblotusb22'
+  gid: 127
+  text: 'تج'
+  basis: 'aligned with Tesseract words: 16 observations, 100% agree (17 uses)'
+- font: 'Rateblotusb22'
+  gid: 128
+  text: 'تح'
+  basis: 'aligned with Tesseract words: 55 observations, 98% agree (58 uses)'
+- font: 'Rateblotusb22'
+  gid: 129
+  text: 'تخ'
+  basis: 'read on a contact sheet of page crops (17 uses)'
+- font: 'Rateblotusb22'
+  gid: 130
+  text: 'لج'
+  basis: 'aligned with Tesseract words: 49 observations, 82% agree (61 uses)'
+- font: 'Rateblotusb22'
+  gid: 131
+  text: 'لح'
+  basis: 'aligned with Tesseract words: 268 observations, 93% agree (304 uses)'
+- font: 'Rateblotusb22'
+  gid: 132
+  text: 'لخ'
+  basis: 'aligned with Tesseract words: 92 observations, 93% agree (112 uses)'
+- font: 'Rateblotusb22'
+  gid: 133
+  text: 'مج'
+  basis: 'aligned with Tesseract words: 84 observations, 79% agree (90 uses)'
+- font: 'Rateblotusb22'
+  gid: 134
+  text: 'مح'
+  basis: 'aligned with Tesseract words: 137 observations, 95% agree (155 uses)'
+- font: 'Rateblotusb22'
+  gid: 135
+  text: 'مخ'
+  basis: 'aligned with Tesseract words: 31 observations, 65% agree (33 uses)'
+- font: 'Rateblotusb22'
+  gid: 136
+  text: 'نج'
+  basis: 'aligned with Tesseract words: 16 observations, 100% agree (21 uses)'
+- font: 'Rateblotusb22'
+  gid: 137
+  text: 'نح'
+  basis: 'aligned with Tesseract words: 5 observations, 100% agree (6 uses)'
+- font: 'Rateblotusb22'
+  gid: 138
+  text: 'نخ'
+  basis: 'aligned with Tesseract words: 2 observations, 100% agree (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 139
+  text: 'يج'
+  basis: 'read on a contact sheet of page crops (39 uses)'
+- font: 'Rateblotusb22'
+  gid: 140
+  text: 'يح'
+  basis: 'read on a contact sheet of page crops (43 uses)'
+- font: 'Rateblotusb22'
+  gid: 141
+  text: 'يخ'
+  basis: 'read on a contact sheet of page crops (11 uses)'
+- font: 'Rateblotusb22'
+  gid: 142
+  text: 'بن'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 143
+  text: 'تن'
+  basis: 'aligned with Tesseract words: 2 observations, 100% agree (6 uses)'
+- font: 'Rateblotusb22'
+  gid: 144
+  text: 'ين'
+  basis: 'aligned with Tesseract words: 244 observations, 98% agree (282 uses)'
+- font: 'Rateblotusb22'
+  gid: 145
+  text: 'لى'
+  basis: 'aligned with Tesseract words: 156 observations, 94% agree (160 uses)'
+- font: 'Rateblotusb22'
+  gid: 146
+  text: 'بم'
+  basis: 'aligned with Tesseract words: 64 observations, 95% agree (68 uses)'
+- font: 'Rateblotusb22'
+  gid: 147
+  text: 'تم'
+  basis: 'read on a contact sheet of page crops (55 uses)'
+- font: 'Rateblotusb22'
+  gid: 148
+  text: 'نم'
+  basis: 'aligned with Tesseract words: 18 observations, 100% agree (18 uses)'
+- font: 'Rateblotusb22'
+  gid: 149
+  text: 'يم'
+  basis: 'aligned with Tesseract words: 35 observations, 89% agree (37 uses)'
+- font: 'Rateblotusb22'
+  gid: 150
+  text: 'جم'
+  basis: 'read on a contact sheet of page crops (47 uses)'
+- font: 'Rateblotusb22'
+  gid: 151
+  text: 'حم'
+  basis: 'aligned with Tesseract words: 63 observations, 90% agree (67 uses)'
+- font: 'Rateblotusb22'
+  gid: 152
+  text: 'خم'
+  basis: 'aligned with Tesseract words: 7 observations, 100% agree (13 uses)'
+- font: 'Rateblotusb22'
+  gid: 153
+  text: 'لم'
+  basis: 'aligned with Tesseract words: 1295 observations, 87% agree (1436 uses)'
+- font: 'Rateblotusb22'
+  gid: 154
+  text: 'مم'
+  basis: 'read on a contact sheet of page crops (17 uses)'
+- font: 'Rateblotusb22'
+  gid: 155
+  text: 'في'
+  basis: 'aligned with Tesseract words: 727 observations, 89% agree (797 uses)'
+- font: 'Rateblotusb22'
+  gid: 157
+  text: 'ط'
+  basis: 'aligned with Tesseract words: 73 observations, 75% agree (79 uses)'
+- font: 'Rateblotusb22'
+  gid: 158
+  text: 'ط'
+  basis: 'aligned with Tesseract words: 59 observations, 95% agree (118 uses)'
+- font: 'Rateblotusb22'
+  gid: 159
+  text: 'ظ'
+  basis: 'aligned with Tesseract words: 16 observations, 100% agree (18 uses)'
+- font: 'Rateblotusb22'
+  gid: 160
+  text: 'ظ'
+  basis: 'aligned with Tesseract words: 259 observations, 85% agree (277 uses)'
+- font: 'Rateblotusb22'
+  gid: 161
+  text: 'ظ'
+  basis: 'read on a contact sheet of page crops (28 uses)'
+- font: 'Rateblotusb22'
+  gid: 163
+  text: 'ع'
+  basis: 'aligned with Tesseract words: 2128 observations, 90% agree (2284 uses)'
+- font: 'Rateblotusb22'
+  gid: 164
+  text: 'ع'
+  basis: 'aligned with Tesseract words: 1295 observations, 92% agree (1448 uses)'
+- font: 'Rateblotusb22'
+  gid: 165
+  text: 'ع'
+  basis: 'aligned with Tesseract words: 372 observations, 94% agree (419 uses)'
+- font: 'Rateblotusb22'
+  gid: 166
+  text: 'ع'
+  basis: 'aligned with Tesseract words: 144 observations, 81% agree (175 uses)'
+- font: 'Rateblotusb22'
+  gid: 167
+  text: 'غ'
+  basis: 'read on a contact sheet of page crops (81 uses)'
+- font: 'Rateblotusb22'
+  gid: 168
+  text: 'غ'
+  basis: 'aligned with Tesseract words: 73 observations, 96% agree (94 uses)'
+- font: 'Rateblotusb22'
+  gid: 169
+  text: 'غ'
+  basis: 'aligned with Tesseract words: 11 observations, 100% agree (11 uses)'
+- font: 'Rateblotusb22'
+  gid: 170
+  text: 'غ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 171
+  text: 'ف'
+  basis: 'aligned with Tesseract words: 617 observations, 96% agree (669 uses)'
+- font: 'Rateblotusb22'
+  gid: 172
+  text: 'ف'
+  basis: 'aligned with Tesseract words: 763 observations, 85% agree (874 uses)'
+- font: 'Rateblotusb22'
+  gid: 173
+  text: 'ف'
+  basis: 'aligned with Tesseract words: 106 observations, 82% agree (113 uses)'
+- font: 'Rateblotusb22'
+  gid: 174
+  text: 'ف'
+  basis: 'aligned with Tesseract words: 97 observations, 100% agree (113 uses)'
+- font: 'Rateblotusb22'
+  gid: 175
+  text: 'ق'
+  basis: 'aligned with Tesseract words: 728 observations, 96% agree (791 uses)'
+- font: 'Rateblotusb22'
+  gid: 176
+  text: 'ق'
+  basis: 'aligned with Tesseract words: 2298 observations, 86% agree (2550 uses)'
+- font: 'Rateblotusb22'
+  gid: 177
+  text: 'ق'
+  basis: 'aligned with Tesseract words: 251 observations, 96% agree (346 uses)'
+- font: 'Rateblotusb22'
+  gid: 178
+  text: 'ق'
+  basis: 'aligned with Tesseract words: 122 observations, 89% agree (130 uses)'
+- font: 'Rateblotusb22'
+  gid: 179
+  text: 'ك'
+  basis: 'aligned with Tesseract words: 540 observations, 98% agree (588 uses)'
+- font: 'Rateblotusb22'
+  gid: 180
+  text: 'ك'
+  basis: 'aligned with Tesseract words: 781 observations, 87% agree (852 uses)'
+- font: 'Rateblotusb22'
+  gid: 181
+  text: 'ك'
+  basis: 'aligned with Tesseract words: 221 observations, 98% agree (244 uses)'
+- font: 'Rateblotusb22'
+  gid: 182
+  text: 'ك'
+  basis: 'aligned with Tesseract words: 25 observations, 100% agree (29 uses)'
+- font: 'Rateblotusb22'
+  gid: 183
+  text: 'ل'
+  basis: 'aligned with Tesseract words: 5095 observations, 88% agree (5697 uses)'
+- font: 'Rateblotusb22'
+  gid: 184
+  text: 'ل'
+  basis: 'aligned with Tesseract words: 1509 observations, 94% agree (1672 uses)'
+- font: 'Rateblotusb22'
+  gid: 185
+  text: 'ل'
+  basis: 'aligned with Tesseract words: 458 observations, 95% agree (494 uses)'
+- font: 'Rateblotusb22'
+  gid: 186
+  text: 'ل'
+  basis: 'aligned with Tesseract words: 376 observations, 89% agree (399 uses)'
+- font: 'Rateblotusb22'
+  gid: 187
+  text: 'م'
+  basis: 'aligned with Tesseract words: 2034 observations, 95% agree (2252 uses)'
+- font: 'Rateblotusb22'
+  gid: 188
+  text: 'م'
+  basis: 'aligned with Tesseract words: 880 observations, 92% agree (950 uses)'
+- font: 'Rateblotusb22'
+  gid: 189
+  text: 'م'
+  basis: 'aligned with Tesseract words: 410 observations, 94% agree (452 uses)'
+- font: 'Rateblotusb22'
+  gid: 190
+  text: 'م'
+  basis: 'aligned with Tesseract words: 459 observations, 88% agree (569 uses)'
+- font: 'Rateblotusb22'
+  gid: 191
+  text: 'ن'
+  basis: 'aligned with Tesseract words: 1361 observations, 90% agree (1506 uses)'
+- font: 'Rateblotusb22'
+  gid: 192
+  text: 'ن'
+  basis: 'aligned with Tesseract words: 1131 observations, 91% agree (1295 uses)'
+- font: 'Rateblotusb22'
+  gid: 193
+  text: 'ن'
+  basis: 'aligned with Tesseract words: 910 observations, 97% agree (956 uses)'
+- font: 'Rateblotusb22'
+  gid: 194
+  text: 'ن'
+  basis: 'aligned with Tesseract words: 1052 observations, 95% agree (1110 uses)'
+- font: 'Rateblotusb22'
+  gid: 195
+  text: 'ه'
+  basis: 'aligned with Tesseract words: 706 observations, 96% agree (855 uses)'
+- font: 'Rateblotusb22'
+  gid: 196
+  text: 'ه'
+  basis: 'aligned with Tesseract words: 1137 observations, 90% agree (1272 uses)'
+- font: 'Rateblotusb22'
+  gid: 197
+  text: 'ه'
+  basis: 'aligned with Tesseract words: 760 observations, 97% agree (870 uses)'
+- font: 'Rateblotusb22'
+  gid: 198
+  text: 'ه'
+  basis: 'aligned with Tesseract words: 273 observations, 98% agree (293 uses)'
+- font: 'Rateblotusb22'
+  gid: 199
+  text: 'و'
+  basis: 'aligned with Tesseract words: 2075 observations, 93% agree (2283 uses)'
+- font: 'Rateblotusb22'
+  gid: 200
+  text: 'و'
+  basis: 'aligned with Tesseract words: 2425 observations, 91% agree (2659 uses)'
+- font: 'Rateblotusb22'
+  gid: 201
+  text: 'ي'
+  basis: 'aligned with Tesseract words: 1240 observations, 95% agree (1358 uses)'
+- font: 'Rateblotusb22'
+  gid: 202
+  text: 'ي'
+  basis: 'aligned with Tesseract words: 2411 observations, 89% agree (2747 uses)'
+- font: 'Rateblotusb22'
+  gid: 203
+  text: 'ي'
+  basis: 'aligned with Tesseract words: 934 observations, 86% agree (1051 uses)'
+- font: 'Rateblotusb22'
+  gid: 204
+  text: 'ي'
+  basis: 'aligned with Tesseract words: 214 observations, 97% agree (246 uses)'
+- font: 'Rateblotusb22'
+  gid: 205
+  text: 'ة'
+  basis: 'aligned with Tesseract words: 741 observations, 91% agree (775 uses)'
+- font: 'Rateblotusb22'
+  gid: 206
+  text: 'ة'
+  basis: 'aligned with Tesseract words: 2408 observations, 88% agree (2716 uses)'
+- font: 'Rateblotusb22'
+  gid: 207
+  text: 'ى'
+  basis: 'aligned with Tesseract words: 519 observations, 97% agree (554 uses)'
+- font: 'Rateblotusb22'
+  gid: 208
+  text: 'ى'
+  basis: 'aligned with Tesseract words: 146 observations, 96% agree (163 uses)'
+- font: 'Rateblotusb22'
+  gid: 209
+  text: 'ء'
+  basis: 'aligned with Tesseract words: 337 observations, 93% agree (373 uses)'
+- font: 'Rateblotusb22'
+  gid: 210
+  text: 'ئ'
+  basis: 'aligned with Tesseract words: 237 observations, 86% agree (275 uses)'
+- font: 'Rateblotusb22'
+  gid: 211
+  text: 'ئ'
+  basis: 'aligned with Tesseract words: 34 observations, 88% agree (42 uses)'
+- font: 'Rateblotusb22'
+  gid: 212
+  text: 'ئ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 213
+  text: 'ئ'
+  basis: 'aligned with Tesseract words: 14 observations, 79% agree (14 uses)'
+- font: 'Rateblotusb22'
+  gid: 214
+  text: 'ؤ'
+  basis: 'aligned with Tesseract words: 8 observations, 88% agree (9 uses)'
+- font: 'Rateblotusb22'
+  gid: 215
+  text: 'ؤ'
+  basis: 'aligned with Tesseract words: 49 observations, 100% agree (56 uses)'
+- font: 'Rateblotusb22'
+  gid: 216
+  text: 'لا'
+  basis: 'aligned with Tesseract words: 430 observations, 91% agree (479 uses)'
+- font: 'Rateblotusb22'
+  gid: 217
+  text: 'لا'
+  basis: 'aligned with Tesseract words: 345 observations, 91% agree (388 uses)'
+- font: 'Rateblotusb22'
+  gid: 218
+  text: 'لأ'
+  basis: 'aligned with Tesseract words: 669 observations, 90% agree (736 uses)'
+- font: 'Rateblotusb22'
+  gid: 219
+  text: 'لأ'
+  basis: 'aligned with Tesseract words: 9 observations, 100% agree (14 uses)'
+- font: 'Rateblotusb22'
+  gid: 220
+  text: 'لآ'
+  basis: 'aligned with Tesseract words: 50 observations, 82% agree (52 uses)'
+- font: 'Rateblotusb22'
+  gid: 222
+  text: 'لإ'
+  basis: 'aligned with Tesseract words: 390 observations, 87% agree (431 uses)'
+- font: 'Rateblotusb22'
+  gid: 223
+  text: 'لإ'
+  basis: 'aligned with Tesseract words: 11 observations, 100% agree (13 uses)'
+- font: 'Rateblotusb22'
+  gid: 224
+  text: 'َ'
+  basis: 'aligned with Tesseract words: 8 observations, 100% agree (20 uses)'
+- font: 'Rateblotusb22'
+  gid: 225
+  text: 'ُ'
+  basis: 'read on a contact sheet of page crops (77 uses)'
+- font: 'Rateblotusb22'
+  gid: 226
+  text: 'ْ'
+  basis: 'read on a contact sheet of page crops (22 uses)'
+- font: 'Rateblotusb22'
+  gid: 227
+  text: 'ً'
+  basis: 'aligned with Tesseract words: 9 observations, 89% agree (14 uses)'
+- font: 'Rateblotusb22'
+  gid: 228
+  text: ''
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 229
+  text: 'ّ'
+  basis: 'read on a contact sheet of page crops (53 uses)'
+- font: 'Rateblotusb22'
+  gid: 230
+  text: 'ِ'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'Rateblotusb22'
+  gid: 231
+  text: 'ٍ'
+  basis: 'aligned with Tesseract words: 1 observations, 100% agree (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 232
+  text: 'ّ'
+  basis: 'aligned with Tesseract words: 6 observations, 100% agree (13 uses)'
+- font: 'Rateblotusb22'
+  gid: 233
+  text: 'ُّ'
+  basis: 'read on a contact sheet of page crops (5 uses)'
+- font: 'Rateblotusb22'
+  gid: 236
+  text: 'ِّ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 237
+  text: 'ط'
+  basis: 'aligned with Tesseract words: 331 observations, 90% agree (368 uses)'
+- font: 'Rateblotusb22'
+  gid: 238
+  text: 'َ'
+  basis: 'read on a contact sheet of page crops (1 uses)'
+- font: 'Rateblotusb22'
+  gid: 239
+  text: 'ُ'
+  basis: 'read on a contact sheet of page crops (6 uses)'
+- font: 'Rateblotusb22'
+  gid: 240
+  text: 'ْ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+- font: 'Rateblotusb22'
+  gid: 241
+  text: 'ً'
+  basis: 'read on a contact sheet of page crops (493 uses)'
+- font: 'Rateblotusb22'
+  gid: 243
+  text: 'َّ'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'Rateblotusb22'
+  gid: 244
+  text: 'ِ'
+  basis: 'read on a contact sheet of page crops (4 uses)'
+- font: 'Rateblotusb22'
+  gid: 245
+  text: 'ٍ'
+  basis: 'read on a contact sheet of page crops (2 uses)'
+headings: []
+paragraphs: []
+supplied: []
+corrections:
+- find: '^((?:\d{1,2} ?)?-|[أبجدهوزحطي] ?[-.]|•)([ء-ي])\2(?=[ء-ي])'
+  replace: '\1\2'
+  regex: true
+  basis: 'After a list marker («-», «•», «أ-», «1 -») the first letter of the item is read twice («-ققرار», «-ننوصي», «-االأصل»,
+    «-للو ادعى»); the page images show it once («قرار», «نوصي», «الأصل», «لو ادعى», «ما ثبت بيقين», «من ادعى»). Checked on
+    pp. 11, 64, 84, 95, 102, 105, 124.'
+- find: 'ـ ـ'
+  replace: ''
+  regex: true
+  basis: 'A word split around a kashida filler («مستحيلـ ـة», «العامـ ـة»): one word on the page.'
+- find: '(?<![ء-ي])هـ ي(?![ء-ي])'
+  replace: 'هي'
+  regex: true
+  basis: '«هي» split after the kashida filler («هـ ي», «وهـ ي»).'
+- find: '([ء-ي]{2,})ـ? ([يعةلرنضجبىخثطزقكما])(?=[\s.,،:؛"()\[\]]|$)'
+  replace: '\1\2'
+  regex: true
+  basis: 'A word split before its last letter («الثان ي», «المدن ي», «تشري ع», «قاعد ة», «المسائ ل»): the page shows one word.
+    None of these letters stands alone as a word in this book (the abbreviations here are «ت», «ه», «ص», «ج», «ط», «د»).'
+- find: '([ء-ي]{2,}) ت(?=[\s.,،:؛"()\[\]]|$)(?! ?\d)'
+  replace: '\1ت'
+  regex: true
+  basis: 'A word split before its final «ت» («الدراسا ت», «النزاعا ت»); «ت» before a year («ت 795هـ», died) is left alone.'
+- page: 20
+  find: '(?<=وهي في قوله تعالى:)$'
+  replace: ' ﴿وإذ يرفع إبراهيم القواعد من البيت وإسماعيل﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Baqara 2:127 (footnote 1), printed in a KFGQPC Quran page font with no text. Typed from the page-20 image (2026-12-13);
+    letters only, without harakat, as in the other books.'
+- page: 56
+  find: 'تعالى: ?\(? ?(?=\(1\))'
+  replace: 'تعالى: ﴿وأن احكم بينهم بما أنزل الله﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:49 (footnote 1), Quran page font; typed from the page-56 image.'
+- page: 56
+  find: '(?<=\(1\)، وقوله تعالى:)$'
+  replace: ' ﴿إنا أنزلنا إليك الكتاب بالحق لتحكم بين الناس بما أراك الله﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Nisa 4:105 (footnote 2), Quran page font; typed from the page-56 image.'
+- page: 56
+  find: '(?<=^\(2\)، وقوله تعالى:)$'
+  replace: ' ﴿ومن لم يحكم بما أنزل الله فأولئك هم الظالمون﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:45 (footnote 3), Quran page font; typed from the page-56 image.'
+- page: 80
+  find: '(?<=من الكتاب الكريم قوله تعالى:)$'
+  replace: ' ﴿وما يتبع أكثرهم إلا ظنا إن الظن لا'
+  regex: true
+  transcribed: true
+  basis: 'Yunus 10:36 (footnote 1 on p. 81), first part, at the foot of p. 80; Quran page font; typed from the page image.'
+- page: 81
+  find: '(?<=^\(1\)، وقوله:)$'
+  replace: ' ﴿إن يتبعون إلا الظن وما تهوى الأنفس ولقد جاءهم من ربهم الهدى﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Najm 53:23 (footnote 2), Quran page font; typed from the page-81 image.'
+- page: 81
+  find: '^(?=\(1\)، وقوله:)'
+  replace: 'يغني من الحق شيئا إن الله عليم بما يفعلون﴾'
+  regex: true
+  transcribed: true
+  basis: 'Yunus 10:36, end of the verse at the top of p. 81; Quran page font; typed from the page image.'
+- page: 81
+  find: '(?<=^\(2\)، وقوله:)$'
+  replace: ' ﴿وما لهم به من علم إن يتبعون إلا الظن وإن الظن لا يغني من الحق شيئا﴾'
+  regex: true
+  transcribed: true
+  basis: 'An-Najm 53:28 (footnote 3), Quran page font; typed from the page-81 image.'
+- page: 106
+  find: '^تعالى:$'
+  replace: 'تعالى: ﴿لا يؤاخذكم الله باللغو في أيمانكم ولكن يؤاخذكم بما عقدتم الأيمان﴾'
+  regex: true
+  transcribed: true
+  basis: 'Al-Maida 5:89 (footnote 4), Quran page font; typed from the page-106 image.'
+- find: '(?<!\dه)(?<![\s(]ه)(?<!^ه)ـ (?=[ء-ي])'
+  replace: ''
+  regex: true
+  basis: 'A word split after a kashida filler («بالشـ ك», «تحقيـ ق», «بأنـ ه», «ومنهـ ا»): one word on the page. The Hijri
+    «هـ» after a year is left alone.'
+- find: '(\dه)ـ?(?=[ء-ي]{2})'
+  replace: '\1ـ '
+  regex: true
+  basis: 'The Hijri «هـ» after a year glued to the next word («1293هعندما»): the page has «١٢٩٣هـ عندما».'
+- page: 54
+  find: '(النظام(?:\(1\))?)ا(?=السعودي)'
+  replace: '\1 '
+  regex: true
+  basis: 'Heading «منهج النظام السعودي في الإثبات بالقواعد الفقهية» (page-54 image): the heading font has no space glyph
+    between the words.'

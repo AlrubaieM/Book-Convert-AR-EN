@@ -77,12 +77,6 @@ corrections:
     vote then learned «ية→يت» from bad OCR («التقديرينّ»), as listed in structure.json repairs.learned_glyphs. Crops
     on pp. 9-12 show «التقديرية» with ة. A glyph entry cannot fix this (see not_fixed). No real word «التقديريت»
     exists. (audit 2026-12-03; 74 match(es) counted)'
-- find: المحكمت
-  replace: المحكمة
-  whole_word: true
-  basis: '#21: the same wrong OCR vote on Fanan glyphs 189+207 («مة→مت»). The page shows «المحكمة»: «سلطة المحكمة
-    التقديرية في هذه المادة», cropped on pp. 9 and 10. «المحكمت» is not a word. (audit 2026-12-03; 72 match(es)
-    counted)'
 - find: الحاديت
   replace: الحادية
   whole_word: true

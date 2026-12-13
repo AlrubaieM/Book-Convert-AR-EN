@@ -2,9 +2,8 @@
 # The Traditional Arabic text layer is mis-mapped; the converter's OCR vote learned the right letters
 # (e.g. glyph 347 «تُ→ين», «تَ→ير», «تً→تر»), but the haraka of the wrong reading stayed on the word
 # («اليمينُ», «غيرَ», «يشترًط»). The page images (pp. 2, 4, 16) show the words without these marks.
-# Each entry removes only the leftover mark after the repaired letter pair. It fixes body lines only:
-# text inside tables is built from the glyphs before corrections run, so table cells keep these marks
-# until the converter applies corrections to tables too (open item, 2026-12-13).
+# Each entry removes only the leftover mark after the repaired letter pair (in body lines and, since the
+# converter applies corrections to table cells too, in the tables that hold most of this book).
 
 source_sha256: 0bc32646adb7b252c6a0358cbfd29b21be698a602663d3dd92e8baa6865d5d17
 source_file: التسبيب من نظام الإثبات.pdf
@@ -23,6 +22,11 @@ corrections:
   regex: true
   basis: 'Leftover fatha of the learned reading «تَ→ير»: «غيرَ», «الخبيرَ», «الصغيرَ», «السيرَ»; the image of p. 4 shows
     «غير متعلق» and p. 2 «الصغير».'
+- find: 'ترً'
+  replace: 'تر'
+  regex: true
+  basis: 'Leftover tanween of the learned reading «تً→تر»: «يشترًط», «اشترًط», «مشترًكاً», «الاعترًاض»; the image
+    of p. 2 shows «يشترط».'
 - find: 'نىٌ'
   replace: 'نى'
   regex: true

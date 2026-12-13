@@ -214,6 +214,10 @@ def font_maps(document,skip_pages=()):
                     cid_names={int(name[3:]):gid for gid,name in enumerate(order) if re.fullmatch(r'cid[0-9]+',name)}
                     if cid_names: entry.setdefault('cid_to_gid',cid_names)
                     for table in font['cmap'].tables if 'cmap' in font else []:
+                        if not references and table.platformID==3 and table.platEncID==0:
+                            # a symbolic simple font: character code c is drawn by the glyph at U+F000+c (or c)
+                            for cp,glyphname in table.cmap.items():
+                                entry.setdefault('code_to_gid',{})[cp-0xF000 if cp>=0xF000 else cp]=order.index(glyphname)
                         if not table.isUnicode(): continue
                         for cp,glyphname in table.cmap.items():
                             values=entry['cmap'].setdefault(order.index(glyphname),[])
@@ -281,6 +285,10 @@ def _read_pdf(path: Path, decisions=None):
                             for span,char in trace_index.get((font_token(font),x+dx,y+dy),[]):
                                 if abs(char[2][0]-origin.x)<.05 and abs(char[2][1]-origin.y)<.1: matches.append((span,char))
                     textual=[pair for pair in matches if chr(pair[1][0])==raw[:1] or fold(raw).startswith(fold(chr(pair[1][0])))]
+                    if not textual and not raw.isprintable():
+                        # a glyph the text layer gives as a control code (a kashida filler drawn at the next
+                        # letter's origin) is the trace glyph without a Unicode value, not that next letter
+                        textual=[pair for pair in matches if pair[1][0]==0xFFFD]
                     candidates=textual or matches
                     if len({pair[1][1] for pair in candidates})==1: return candidates[0]
                     same_advance=[pair for pair in candidates if (abs(pair[1][3][2]-pair[1][3][0])<=.05)==(abs(advance)<=.05)]
@@ -307,6 +315,7 @@ def _read_pdf(path: Path, decisions=None):
                     box=pymupdf.Rect(c['x0'],c['y0'],c['x1'],c['y1'])*transform
                     trace_match=match_trace(info.get('render_font_name',font_identity),origin,raw,float(c['adv'])*math.hypot(c['matrix'][0],c['matrix'][1]))
                     if trace_match is not None: gid=trace_match[1][1]
+                    elif gid in info.get('code_to_gid',{}): gid=info['code_to_gid'][gid]
                     elif gid in info.get('cid_to_gid',{}): gid=info['cid_to_gid'][gid]
                     elif lt.book_identity and not info.get('cid_identity'):
                         raise ValueError(f'Unresolved font glyph identity on page {pn}, font {c["fontname"]}, CID {gid}; inspect its font resource or explicitly force OCR for this page')
@@ -390,11 +399,16 @@ def _read_pdf(path: Path, decisions=None):
                     # A fake-bold line is drawn twice; on long lines the second strike comes 80+ glyphs later,
                     # so the search has no window (an overprint at the same baseline and x is never real text).
                     strike_key=(font,gid,text,round(g['size'],2))
-                    duplicate=None if not (text.strip() or g.get('font_reading')) else next((h for h in strikes.get(strike_key,()) if abs(h['size']-g['size'])<0.01 and abs(h['baseline']-g['baseline'])<0.1 and abs(h['x0']-g['x0']) < (abs(g['advance'])*.25 if abs(g['advance'])>.05 else .05)),None)
+                    duplicate=None if not (text.strip() or g.get('font_reading')) else next((h for h in strikes.get(strike_key,()) if abs(h['size']-g['size'])<0.01 and abs(h['baseline']-g['baseline'])<max(0.1,g['size']*0.03) and abs(h['x0']-g['x0']) < (abs(g['advance'])*.25 if abs(g['advance'])>.05 else .05)),None)
                     if duplicate is not None:
                         duplicate['bold']=True;duplicate['bold_cue']='double-strike'
                         audit['duplicate_glyphs'] += 1
                         audit.setdefault('duplicate_locations',[]).append({'page':pn,'font':font,'gid':gid,'glyph':index,'text':text,'bbox':list(box),'size':g['size']})
+                        continue
+                    if key in decisions and not text:
+                        # a recorded reading of '' drops the glyph (kashida filler, running header, ornament,
+                        # Quran-font word whose verse is typed in the correction file): no gap is left for OCR
+                        audit['glyphs_dropped_by_decision']=audit.get('glyphs_dropped_by_decision',0)+1
                         continue
                     gs.append(g)
                     strikes.setdefault(strike_key,[]).append(g)

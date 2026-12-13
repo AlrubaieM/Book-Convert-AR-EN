@@ -44,7 +44,3 @@ corrections:
   find: '1919-1851'
   replace: '1851-1919'
   basis: 'Liszt (1851-1919): the Latin-line range came out reversed (dates audit 2026-12-13)'
-- page: 180
-  find: '1919 - 1851'
-  replace: '1851 - 1919'
-  basis: 'Liszt (1851-1919): the Latin-line range came out reversed (dates audit 2026-12-13)'
