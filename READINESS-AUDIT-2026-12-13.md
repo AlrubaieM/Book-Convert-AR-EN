@@ -65,3 +65,10 @@ Question: is `output/` ready to be ingested and plugged in (plug-in is done by t
   Criminal -216 (its contents page), Court Discretion (Civil) -2 (stray «ال»); Guide lines merged into fewer passages.
 - Remaining "missing" typed lines are only Markdown escaping (\*, \_) and verse numbers inside Quran quotes.
 - Checks: 27 valid; vault OK 27 books; 15,101 passages, 0 uncertain; hit@5 1.00; MCP OK; 228 tests OK.
+
+## 2026-12-15: issue 3 fixed
+- `vault.py` builds passages only from blocks with at least 3 letters or digits (`has_words`; markers, footnote
+  marks and comments left out). 203 passages dropped (95 «•», stray letters and digits, 7 `<!-- -->`, a few lone
+  «(1)»); they stay in each book's Markdown. Headings are untouched. DB schema 3 → 4, so every book was rewritten.
+- vault.db 15,101 → 14,898 passages, 0 uncertain, 0 word-less; packs rebuilt; hit@5 1.00; MCP OK; tests OK.
+- Still open by choice: 5 (contact data, kept as printed), 6, 7, 8, 9.

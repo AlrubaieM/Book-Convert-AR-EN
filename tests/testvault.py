@@ -248,5 +248,15 @@ class VaultTests(unittest.TestCase):
         self.assertTrue(any("part-001.md differs" in p for p in vault.layout_problems(self.vault)))
 
 
+class WordlessPassages(unittest.TestCase):
+    """2026-12-15: lone bullets, stray letters and empty comments are not passages."""
+
+    def test_text_without_words_is_not_a_passage(self):
+        for text in ("•", "ه", "1", "0.", "<!-- -->", "(1)", "[^3-1]", "⟦OCR⟧ه⟦/OCR⟧"):
+            self.assertFalse(vault.has_words(text), text)
+        for text in ("على", "2023", "المادة 5", "⟦TRANSCRIBED⟧نص محفوظ⟦/TRANSCRIBED⟧"):
+            self.assertTrue(vault.has_words(text), text)
+
+
 if __name__ == "__main__":
     unittest.main()
