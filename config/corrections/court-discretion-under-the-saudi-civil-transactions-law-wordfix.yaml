@@ -1,0 +1,11 @@
+# «سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي»: broken words fixed after checking the page images
+# (scripts/wordfix.py). Each entry names what the page image shows.
+
+source_sha256: 2a5e9467ac1058ea85345ab589e9aa794d5accb7b109980b7f9647331acfaaeb
+source_file: 'سلطة المحكمة التقديرية في نظام المعاملات المدنية السعودي.pdf'
+corrections:
+- page: 1
+  find: '^\s*ال\s*$'
+  replace: ''
+  regex: true
+  basis: 'Cover page: the image has no word «ال»; it is a fragment of the calligraphic title read as a separate line.'
