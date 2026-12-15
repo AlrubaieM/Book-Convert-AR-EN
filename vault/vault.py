@@ -298,8 +298,20 @@ class Vault:
 
 # ---------------------------------------------------------------- passages (search units and chunks)
 
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+WORD_CHAR = re.compile(r"[^\W_]")
+
+
+def has_words(text: str) -> bool:
+    """At least 3 letters or digits once markers, footnote marks and comments are left out: a lone bullet
+    «•», a stray letter «ه» or digit «1» left by the page layout is not a passage worth searching or citing
+    (it stays in the book's Markdown)."""
+    return len(WORD_CHAR.findall(COMMENT.sub("", FOOTNOTE_REF.sub("", MARKER.sub("", text))))) >= 3
+
+
 def passages(book: Book):
-    """(kind, first line, last line, section, text) for every heading and block, in book order."""
+    """(kind, first line, last line, section, text) for every heading and block, in book order; blocks
+    without words (has_words) are left out."""
     data = book.data
     items = []
     for s in data.get("sections", []):
@@ -310,6 +322,8 @@ def passages(book: Book):
             continue
         a, z = b["markdown_lines"]
         text = clean("\n".join(book.lines[a - 1:z])).strip()
+        if not has_words(text):
+            continue
         section = book.sections.get(b.get("section_id")) or book.section_at(a)
         items.append((b["kind"], a, z, section, text, b["id"]))
     items.sort(key=lambda x: (x[1], x[0] != "heading"))
@@ -411,7 +425,7 @@ def build_chunks(vault: Vault, max_chars: int = 2500):
 # ---------------------------------------------------------------- database (vault.db)
 
 DB_NAME = "vault.db"
-DB_SCHEMA = 3  # raise when the tables or what goes in them change: every book is written again
+DB_SCHEMA = 4  # raise when the tables or what goes in them change: every book is written again
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
