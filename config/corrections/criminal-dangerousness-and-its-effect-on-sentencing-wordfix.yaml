@@ -1,0 +1,10 @@
+# «الخطورة الإجرامية وأثرها في تقدير العقوبة»: broken words fixed after checking the page images
+# (scripts/wordfix.py). Each entry names what the page image shows.
+
+source_sha256: 8a6b53d237d7f90b99f45a110be04a8db9119dd440fd3d140e70c6ac084cbddb
+source_file: 'الخطورة الإجرامية وأثرها في تقدير العقوبة.pdf'
+corrections:
+- page: 44
+  find: 'الجريمة إل>ى'
+  replace: 'الجريمة إلى'
+  basis: 'Footnote 1 on p.44 ends «بتعدي الجريمة إلى =» on the page image; «>» is not printed.'

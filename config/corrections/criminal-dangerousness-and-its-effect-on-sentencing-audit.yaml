@@ -11,7 +11,7 @@ glyphs:
   text: '6'
   basis: Text layer maps mylotus gid 193 to a space (135 uses). Crops show the Arabic-Indic digit ٦ on p.11 («٦ـ
     القدرة»), p.13 («٦ـ استعمل»), and on p.25 twice («ص٦١» and «٢٠١٦م»). The same gid in mylotus-Bold is already
-    mapped to '6' (41 uses, pp. 6, 16, 26, 36). Crops are in C:/Users/rubaie/AppData/Local/Temp/claude/s/132560168485/scratchpad/drafts/crim6/
+    mapped to '6' (41 uses, pp. 6, 16, 26, 36).
 corrections:
 - find: 'سورة الشمس: ﴿'
   replace: 'سورة الشمس: ﴿وَنَفْسٍ وَمَا سَوَّاهَا فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا قَدْ أَفْلَحَ مَن زَكَّاهَا

@@ -1,0 +1,18 @@
+# «سلطة المحكمة التقديرية في نظام الإثبات السعودي»: broken words fixed after checking the page images
+# (scripts/wordfix.py). Each entry names what the page image shows.
+
+source_sha256: 13c9b64a5d0c1cc6847af444cbd8bc70d32c167a57b20023fbf1016bf70e18e7
+source_file: 'سلطة المحكمة التقديرية في نظام الإثبات السعودي.pdf'
+corrections:
+- find: 'عى'
+  replace: 'على'
+  whole_word: true
+  basis: 'The font draws «لى» as one ligature glyph (in the Good Faith PDF: mylotus gids 143 and 68) that the text layer maps to «ى» alone; the page images show «على» (checked on p.2 of Good Faith and p.12 of Evidence).'
+- find: 'وعى'
+  replace: 'وعلى'
+  whole_word: true
+  basis: 'The font draws «لى» as one ligature glyph (in the Good Faith PDF: mylotus gids 143 and 68) that the text layer maps to «ى» alone; the page images show «على» (checked on p.2 of Good Faith and p.12 of Evidence). Every «وعى» in this book reads «وعلى» in context.'
+- find: 'فعى'
+  replace: 'فعلى'
+  whole_word: true
+  basis: 'The font draws «لى» as one ligature glyph (in the Good Faith PDF: mylotus gids 143 and 68) that the text layer maps to «ى» alone; the page images show «على» (checked on p.2 of Good Faith and p.12 of Evidence). Every «فعى» reads «فعلى» (e.g. p.12 «فعلى المحكمة أن تستخلف»).'

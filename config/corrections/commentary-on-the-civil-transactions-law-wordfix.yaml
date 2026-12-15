@@ -1,0 +1,10 @@
+# «شرح نظام المعاملات المدنية»: broken words fixed after checking the page images
+# (scripts/wordfix.py). Each entry names what the page image shows.
+
+source_sha256: 6699199d25ee6afc9e0f074b960571b1eed5cb327a2ae2942dbcedd3af461271
+source_file: 'شرح نظام المعاملات المدنية.pdf'
+corrections:
+- page: 431
+  find: 'دعوى ال ت عويض'
+  replace: 'دعوى التعويض'
+  basis: 'Page image p.431 (printed 429) reads «فإن دعوى التعويض لا يمتنع سماعها»; the text layer split the word.'
