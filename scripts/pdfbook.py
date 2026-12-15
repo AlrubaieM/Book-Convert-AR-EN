@@ -905,6 +905,11 @@ def hide_contents_pages(pages: list[dict]) -> list[int]:
         source = [l for l in page.get("unsplit_lines") or page["lines"]
                   if not l.get("hidden") and l["text"].strip() and band(l, page)]
         entries = [l for l in source if re.search("[ء-ي].*\\s\\d{1,4}\\s*$", l["text"])]
+        # lines a person typed from the page image are kept unless the page says it is the contents (a
+        # transcribed statistics table also ends its rows in numbers)
+        typed = source and all(l.get("source") == "supplied" for l in source)
+        if typed and not any(re.search("فهرس|المحتويات", l["text"]) for l in source):
+            continue
         if len(entries) >= 6 and len(entries) >= 0.5 * len(source):
             for line in visible(page):
                 if band(line, page):

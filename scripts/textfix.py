@@ -165,6 +165,9 @@ def apply_supplied(pages: list[dict], supplied: list[dict], body_size: float) ->
             for line in page["lines"]:
                 line.update(hidden=True, replaced_by_transcription=True, text="")
             top = page["height"] * 0.15
+            # many lines (a table of contents) must still fit between the header and footer bands, or the
+            # last ones land below the page and are read as footnotes or furniture
+            step = min(step, page["height"] * 0.72 / max(len(item["lines"]), 1))
         elif item.get("before"):
             anchor_at = next((n for n, l in enumerate(page["lines"]) if item["before"] in l["text"]), None)
             if anchor_at is None:

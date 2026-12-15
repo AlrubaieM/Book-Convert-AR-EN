@@ -359,7 +359,10 @@ def assemble(config: dict, pages: list[dict], decisions: dict | None=None) -> di
     title_rows=[]
     for r in rows:
         value=key(r['text']).replace(' ','')
-        if title_key and value and value in title_key and r['size']>body_size*1.15:
+        # a real piece of the title (not a lone decorative letter such as «ا»), on one of the front pages:
+        # a stray match deep in the book would pull every earlier page into the cover
+        if (title_key and len(value)>=4 and value in title_key and r['size']>body_size*1.15
+                and r['page']<=max(10,len(pages)//10)):
             title_rows.append(r)
     if title_rows:
         first_page=min(r['page'] for r in title_rows)

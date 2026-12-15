@@ -79,5 +79,38 @@ class CheckedPages(unittest.TestCase):
                 textfix.load_book_data(folder, "abc")
 
 
+class TranscribedPages(unittest.TestCase):
+    """2026-12-15: lines typed from a page image were lost (placed below the page, hidden as contents) and a
+    lone decorative «ا» on p.22 was taken for the book title, which filed pp.3-21 under p.22."""
+
+    def test_long_transcription_stays_inside_the_page(self):
+        page = {"number": 1, "width": 600, "height": 800, "lines": [{"text": "x", "top": 100, "bottom": 112}]}
+        lines = [f"المطلب {n} | {n}" for n in range(1, 21)]
+        textfix.apply_supplied([page], [{"page": 1, "replace_page": True, "lines": lines, "basis": "image", "file": "t.yaml"}], 14)
+        typed = [l for l in page["lines"] if l.get("source") == "supplied"]
+        self.assertEqual(len(typed), 20)
+        self.assertTrue(all(page["height"] * 0.1 < l["top"] and l["bottom"] < page["height"] * 0.9 for l in typed))
+
+    def test_typed_table_without_contents_header_is_kept(self):
+        import pdfbook
+        def page(first):
+            lines = [{"text": t, "top": 150 + 30 * n, "bottom": 162 + 30 * n, "source": "supplied"}
+                     for n, t in enumerate([first] + [f"وثائق الباب {n} | {n + 10}" for n in range(8)])]
+            return {"number": 1, "width": 600, "height": 800, "lines": lines}
+        table, contents = page("عدد الوثائق"), page("فهرس الموضوعات")
+        self.assertEqual(pdfbook.hide_contents_pages([table]), [])
+        self.assertEqual(pdfbook.hide_contents_pages([contents]), [1])
+
+    def test_lone_letter_is_not_a_title_line(self):
+        from structure import assemble
+        def line(text, y, size=16):
+            return dict(text=text, top=y, bottom=y + size, baseline=y + size * .8, size=size, bold=False,
+                        font="Test", x0=50, x1=550, glyphs=[])
+        pages = [dict(number=n, width=600, height=800, lines=[line(f"نص الصفحة {n} محفوظ.", 200)]) for n in range(1, 30)]
+        pages[21]["lines"].append(line("ا", 100, 40))
+        result = assemble(dict(title_ar="مبادئ علم القانون"), pages)
+        self.assertEqual(result["title_pages"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

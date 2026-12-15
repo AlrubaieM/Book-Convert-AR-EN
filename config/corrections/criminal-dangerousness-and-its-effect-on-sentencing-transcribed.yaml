@@ -34,9 +34,4 @@ supplied:
   - 'المطلب الأول: مفهوم الخطورة الإجرامية | 68'
   - 'المطلب الثاني: تمييز الخطورة الإجرامية | 92'
   basis: 'typed word for word from the page image: Table of contents: one entry per printed entry, ''title | page'' (dot leaders dropped). The ''المطلب الأول ... والحضارات القديمة'' entry wraps onto two printed lines and is joined. مقدمة الجمعية, المقدمة and the two المبحث entries are printed in red (top level); the others are indented. Decorative flourish under the title left out.'
-headings:
-- page: 181
-  text: 'فهرس الموضوعات'
-  role: heading
-  level: 2
-  basis: 'a heading on the page image'
+headings: []
