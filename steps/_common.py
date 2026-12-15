@@ -416,6 +416,58 @@ def page_order_errors(folder: Path) -> list[str]:
     return []
 
 
+LOCAL_PATH = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]|AppData[\\/]|[\\/]Temp[\\/]claude", re.IGNORECASE)
+
+
+def local_path_errors(folder: Path) -> list[str]:
+    """A local folder path (C:/Users/..., AppData, a temp folder) inside a bundle file: it would reach the
+    vault and the AI that reads it. It usually comes from a correction's basis; describe the page instead."""
+    errors = []
+    for path in sorted(folder.iterdir()):
+        if path.is_file() and path.suffix.lower() in {".md", ".json"}:
+            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if LOCAL_PATH.search(line):
+                    errors.append(f"local path in {path.name} line {n}: «{LOCAL_PATH.search(line).group(0)}…»")
+                    break
+    return errors
+
+
+def block_page_errors(folder: Path) -> list[str]:
+    """Text filed under the wrong page anchor: a block (not a footnote: footnotes may sit after the next
+    page's anchor) whose PDF page is not the page whose anchor it follows in the Markdown, or a page typed
+    from its image that holds no text. Page citations of that text would be wrong."""
+    import bisect
+    try:
+        structure = json.loads((folder / "structure.json").read_text(encoding="utf-8"))
+        md = (folder / f"{folder.name}.md").read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError):
+        return []
+    starts = sorted((p["markdown_lines"][0], p["pdf_page"]) for p in structure.get("pages", []) if p.get("markdown_lines"))
+    keys = [a for a, _ in starts]
+    wrong = []
+    for b in structure.get("blocks", []):
+        if b.get("kind") == "footnote" or not b.get("markdown_lines") or not b.get("pdf_pages"):
+            continue
+        i = bisect.bisect_right(keys, b["markdown_lines"][0]) - 1
+        if i < 0 or not (b["pdf_pages"][0] <= starts[i][1] <= b["pdf_pages"][1]):
+            wrong.append(b["pdf_pages"][0])
+    errors = []
+    if wrong:
+        errors.append(f"page anchors: {len(wrong)} blocks sit under another page's anchor "
+                      f"(PDF pages {', '.join(map(str, sorted(set(wrong))[:10]))}); their citations would be wrong")
+    empty = []
+    contents = set(structure.get("quality", {}).get("summary", {}).get("typography", {}).get("contents_pages") or [])
+    for p in structure.get("pages", []):
+        a, b = p.get("markdown_lines") or (0, 0)
+        if p["pdf_page"] in contents:  # the printed table of contents: the vault's own index replaces it
+            continue
+        if p.get("status") == "transcribed" and not any(l.strip() and not l.startswith("<a id=") for l in md[max(a - 1, 0):b]):
+            empty.append(p["pdf_page"])
+    if empty:
+        errors.append(f"typed pages without text: PDF pages {', '.join(map(str, empty))}")
+    return errors
+
+
 def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
     """Step 3: validate every bundle (one at a time, so one broken bundle cannot hide the others);
     with `only`, just the bundles with these folder names."""
@@ -439,6 +491,8 @@ def validate_books(output: Path, only: list[str] | None = None) -> list[dict]:
                     "sections": None, "footnotes": None, "markers": dict.fromkeys(MARKERS, 0), "to_check": [],
                     "corrections": []}
         info["errors"] += page_order_errors(folder)
+        info["errors"] += local_path_errors(folder)
+        info["errors"] += block_page_errors(folder)
         info["ok"] = info["ok"] and not info["errors"]
         results.append(info)
         marks = info["markers"]
@@ -498,6 +552,23 @@ def draft_fixes(folders: list[Path], *, create: bool = False) -> list[dict]:
     return results
 
 
+LIST_KEYS = ("corrections", "glyphs", "supplied", "headings", "paragraphs", "checked_pages")
+
+
+def empty_list_keys(path: Path) -> list[str]:
+    """Top-level list keys left with no value («corrections:» and nothing under it): YAML reads them as
+    null and the converter stops on the book. Write «corrections: []» or delete the key."""
+    lines = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    empty = []
+    for i, line in enumerate(lines):
+        key = line.split(":", 1)[0]
+        if key in LIST_KEYS and line.rstrip() == key + ":":
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if not nxt.startswith(("-", " ")):
+                empty.append(f"«{key}:» has no entries (write «{key}: []» or delete it)")
+    return empty
+
+
 def check_corrections(inputs: list[Path], *, quiet_skips: bool = False) -> list[dict]:
     """Step 5: correct.py check for every correction file whose PDF is in the input folders
     (quiet_skips: do not list the files whose book is not among the inputs)."""
@@ -520,10 +591,12 @@ def check_corrections(inputs: list[Path], *, quiet_skips: bool = False) -> list[
         problems = [l[8:] for l in out.stdout.splitlines() if l.startswith("PROBLEM ")]
         if out.returncode and not problems:
             problems = [last_error(out)]
-        print(f"  {'OK ' if out.returncode == 0 else 'BAD'} {path.name} ({source.name})")
+        problems += empty_list_keys(path)
+        ok = out.returncode == 0 and not problems
+        print(f"  {'OK ' if ok else 'BAD'} {path.name} ({source.name})")
         for problem in problems:
             print("      " + problem)
-        results.append({"file": path.name, "ok": out.returncode == 0, "problems": problems})
+        results.append({"file": path.name, "ok": ok, "problems": problems})
     if not results:
         print("  no correction file for this book" if quiet_skips else "  no correction files in config/corrections/")
     return results
