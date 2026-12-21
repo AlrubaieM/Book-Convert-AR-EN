@@ -327,7 +327,39 @@ def passages(book: Book):
         section = book.sections.get(b.get("section_id")) or book.section_at(a)
         items.append((b["kind"], a, z, section, text, b["id"]))
     items.sort(key=lambda x: (x[1], x[0] != "heading"))
-    return items
+    return join_labels(book, items)
+
+
+LABEL_WORDS = {"التعليق", "الشرح", "النص", "نص المادة", "المصدر", "الحكم", "التحليل", "الخلاصة"}
+JOINABLE = {"paragraph", "list", "quote", "table"}
+
+
+def is_label(text: str) -> bool:
+    """A short line that only announces the paragraph after it: «الشرح:», «سلطة المحكمة التقديرية في
+    هذه المادة:», «التعليق»."""
+    body = re.sub(r"[*_\\]", "", text).strip()
+    if "\n" in body or len(body) > 60:
+        return False
+    return body.endswith((":", "：")) or body.rstrip(" .:") in LABEL_WORDS
+
+
+def join_labels(book: Book, items: list) -> list:
+    """A label paragraph and the block after it in the same section become one passage (lines of the
+    label through the end of that block, word for word), so a search result carries its content."""
+    out, i = [], 0
+    while i < len(items):
+        item = items[i]
+        nxt = items[i + 1] if i + 1 < len(items) else None
+        if (item[0] == "paragraph" and nxt and nxt[0] in JOINABLE and is_label(item[4])
+                and (item[3] or {}).get("id") == (nxt[3] or {}).get("id")):
+            a, z = item[1], nxt[2]
+            text = clean("\n".join(book.lines[a - 1:z])).strip()
+            out.append((nxt[0], a, z, item[3], text, item[5]))
+            i += 2
+            continue
+        out.append(item)
+        i += 1
+    return out
 
 
 def snippet(text: str, needles: list[str], width: int = 110) -> str:
