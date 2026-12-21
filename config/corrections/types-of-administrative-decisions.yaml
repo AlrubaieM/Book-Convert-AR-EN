@@ -15,7 +15,7 @@ corrections:
   - {find: "أولً:", replace: "أولاً:", basis: "printed «أولاً:» (9 run-in labels, pp. 14-35)"}
   - {page: 12, find: "العتراف", replace: "الاعتراف", basis: "printed «الاعتراف»"}
   - {page: 12, find: "تصرف الدارة", replace: "تصرف الادارة", basis: "printed «الادارة» (no hamza in this word)"}
-  - {page: 16, find: "ألن المادة", replace: "لأن المادة", basis: "printed «لأن المادة ١٣»"}
+  - {page: 16, find: "ألن المادة", replace: "لأن المادة", basis: "printed «لأن المادة 13»"}
   - {find: "إلغاؤوه", replace: "إلغاؤه", basis: "printed «إلغاؤه» (pp. 27, 36)"}
   - {page: 36, find: "إل أنه", replace: "إلا أنه", basis: "printed «إلا أنه نظراً»"}
   # Words both OCR readings (page and word crop) did not agree on; checked on the page image (2026-11-24).

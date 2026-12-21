@@ -1,0 +1,74 @@
+# «دليل الاستدعاء والتحقيق في نظام العمل»: glyphs whose text layer gives another digit or a space
+# (scripts/glyphfix.py: what each embedded font program draws).
+
+source_sha256: ae502e174c904f03b6ceaed78a90514398740e5f852454412eaef09fc72a527f
+source_file: 'دليل الاستدعاء والتحقيق في نظام العمل.pdf'
+glyphs:
+- font: 'Dubai#type0'
+  gid: 147
+  text: 'آ'
+  basis: 'ToUnicode gives «space», the embedded font draws «آ» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 168
+  text: 'ت'
+  basis: 'ToUnicode gives «space», the embedded font draws «ت» (first use p. 3)'
+- font: 'Dubai#type0'
+  gid: 172
+  text: 'ث'
+  basis: 'ToUnicode gives «space», the embedded font draws «ث» (first use p. 3)'
+- font: 'Dubai#type0'
+  gid: 173
+  text: 'ث'
+  basis: 'ToUnicode gives «space», the embedded font draws «ث» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 197
+  text: 'د'
+  basis: 'ToUnicode gives «space», the embedded font draws «د» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 221
+  text: 'ش'
+  basis: 'ToUnicode gives «space», the embedded font draws «ش» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 222
+  text: 'ش'
+  basis: 'ToUnicode gives «space», the embedded font draws «ش» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 227
+  text: 'ض'
+  basis: 'ToUnicode gives «space», the embedded font draws «ض» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 264
+  text: 'ق'
+  basis: 'ToUnicode gives «space», the embedded font draws «ق» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 265
+  text: 'ق'
+  basis: 'ToUnicode gives «space», the embedded font draws «ق» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 270
+  text: 'ك'
+  basis: 'ToUnicode gives «space», the embedded font draws «ك» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 272
+  text: 'ك'
+  basis: 'ToUnicode gives «space», the embedded font draws «ك» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 299
+  text: 'ه'
+  basis: 'ToUnicode gives «space», the embedded font draws «ه» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 312
+  text: 'ة'
+  basis: 'ToUnicode gives «space», the embedded font draws «ة» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 317
+  text: 'و'
+  basis: 'ToUnicode gives «space», the embedded font draws «و» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 323
+  text: 'ي'
+  basis: 'ToUnicode gives «space», the embedded font draws «ي» (first use p. 2)'
+- font: 'Dubai#type0'
+  gid: 344
+  text: 'لا'
+  basis: 'ToUnicode gives «space», the embedded font draws «لا» (first use p. 2)'

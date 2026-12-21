@@ -255,6 +255,26 @@ appears many times (for example «الرر» for «الضرر»), and check the 
 4. Convert the book (step 6), then `fontmap.py splits <book>.md <earlier OCR>.md corrections.yaml` lists
    words split before their last letters («تعا لى»); add them and convert again.
 
+**A Word-made PDF whose words or numbers look right to the page check but are not** (pages show
+`verified`, yet the text has «القارر» for «القرار», «المادة74» for «المادة 47», or years like «2212»):
+the page check compares letters only. Cross-check against the page images:
+
+1. `uv run --script scripts/glyphfix.py scan "output\<Title>"` — lists glyphs whose text layer is wrong
+   where the embedded font program says otherwise: digits read as other digits («2212» for «2018»),
+   and letters read as a space, so they vanish («لنجا» for «لنجاح»). Where two fonts share one name
+   (a Type0 and a simple «Times New Roman»), the converter calls the Type0 one «Times New Roman#type0»,
+   so each reading touches one font only. `write` saves `config/corrections/<book>-glyphs.yaml`.
+   After converting again, compare the text: a glyph that is only the dots of a letter drawn apart
+   from its body («فهي» turning «فهيي») is not a letter; delete its entry and convert again.
+2. `uv run --script scripts/ocrcheck.py scan "output\<Title>"` — compares each page with OCR of its
+   image: words whose «را» came out «ار» (Word overlaps the two letters), reversed numbers, a lost final
+   «ج», «ح» or «خ», and digit glyphs. `write` saves `config/corrections/<book>-ocrcheck.yaml`. Look at a
+   few of its fixes on the page images. A justification kashida that the text layer gives as a letter
+   («بشةكل», «النتتتائج») is fixed by hand: a glyph reading with `text: ''` (see the
+   «الضوابط القضائية» audit file).
+3. Convert the book again (`steps/8-add-book.py "<file>" --again`). Write the fix files from a
+   conversion that does not yet use them (delete the old file first), or the scan sees fixed text.
+
 ## 7. When something goes wrong
 
 | Problem | What to do |
@@ -277,6 +297,8 @@ The steps only run the project's tools, each with `uv run --script`:
 - `scripts/fix-pdf.py`: converts one PDF and writes its drafts in one command;
 - `scripts/vault-guide.py`: renders `vault/VAULT-GUIDE.md` to `VAULT-GUIDE.pdf`;
 - `scripts/fontmap.py`: decodes a cipher-font PDF (`learn`, `sheet`, `write`, `splits`; section 6);
+- `scripts/glyphfix.py`, `scripts/ocrcheck.py`: find wrong digits, vanished letters, swapped letters and lost final letters in Word-made PDFs (section 6);
+- `scripts/pagecheck.py`, `scripts/wordfix.py`: check uncertain pages and broken words against the page images;
 - `output/vault.py`: `chunks`, `db`, `layout` and `check` (step 7 runs them; each also runs on its own).
 
 The vault files are kept in `vault/` (`vault.py`, `vault_mcp.py`, `AGENTS.md`, `CLAUDE.md`,

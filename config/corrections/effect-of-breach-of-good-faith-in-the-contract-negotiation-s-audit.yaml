@@ -9,25 +9,25 @@ glyphs:
 - font: mylotus
   gid: 188
   text: '1'
-  basis: '#54: Arabic-Indic one (١) stored as «(». Crops at 400 dpi on pp. 8 «(١)», 9 «١/», 10 «(١)» all show ١.
+  basis: '#54: Arabic-Indic one (1) stored as «(». Crops at 400 dpi on pp. 8 «(1)», 9 «1/», 10 «(1)» all show 1.
     The mylotus-Bold subset maps its gid 188 to «1» on p. 60.'
 - font: mylotus
   gid: 189
   text: '2'
-  basis: '#54: Arabic-Indic two (٢) stored as «(». Crops on pp. 8 «١٩٦٢م», 9 «٢/», 10 «٢٥» all show ٢.'
+  basis: '#54: Arabic-Indic two (2) stored as «(». Crops on pp. 8 «1962م», 9 «2/», 10 «25» all show 2.'
 - font: mylotus
   gid: 190
   text: '3'
-  basis: '#54: Arabic-Indic three (٣) stored as «(». Crops on pp. 8 «(٣)», 9 «١٩٣», 10 «٣/» all show ٣. The mylotus-Bold
+  basis: '#54: Arabic-Indic three (3) stored as «(». Crops on pp. 8 «(3)», 9 «193», 10 «3/» all show 3. The mylotus-Bold
     subset maps its gid 190 to «3» on p. 60.'
 - font: mylotus
   gid: 191
   text: '4'
-  basis: '#54: Arabic-Indic four (٤) stored as «(». Crops on pp. 8 «٢٤٠», 11 «١٤», 13 «٢٠١٤» all show ٤.'
+  basis: '#54: Arabic-Indic four (4) stored as «(». Crops on pp. 8 «240», 11 «14», 13 «2014» all show 4.'
 - font: mylotus
   gid: 7
   text: )
-  basis: '#54: the closing bracket, stored as «(» 194x and as «)» 37x. On the crops of pp. 8, 9, 10 «(١)» it is
+  basis: '#54: the closing bracket, stored as «(» 194x and as «)» 37x. On the crops of pp. 8, 9, 10 «(1)» it is
     always the visually left bracket, which is the logical close in RTL. gid 8, the visually right one, is the logical
     «(» and stays as it is. Pairing check over all 209 mylotus rows: gid 7 is always left of its gid 8, and the
     only 4 unpaired rows (pp. 28, 31) are brackets that wrap across lines. Totals match: 231 gid 7 against 231 gid

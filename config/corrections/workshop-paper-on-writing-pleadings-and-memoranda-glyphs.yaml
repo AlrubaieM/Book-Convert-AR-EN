@@ -1,0 +1,24 @@
+# «ورقة عمل: كتابة اللوائح والمذكرات»: glyphs whose text layer gives another digit or a space
+# (scripts/glyphfix.py: what each embedded font program draws).
+
+source_sha256: 3d90ce0fdbd79b9373fbd3337cf096cb7674a8ae2a4e20bd252ae1c7384d9a78
+source_file: 'ورقة عمل_ كتابة اللوائح والمذكرات.pdf'
+glyphs:
+# Arabic Typesetting gid 826 left out: it is the dots of a final «ي» drawn apart from its body
+# («فهي» would read «فهيي»); the text layer's space for it is right to drop.
+- font: 'Arial,Bold#type0'
+  gid: 761
+  text: '0'
+  basis: 'ToUnicode gives «3», the embedded font draws «0» (first use p. 1)'
+- font: 'Arial,Bold#type0'
+  gid: 762
+  text: '1'
+  basis: 'ToUnicode gives «6», the embedded font draws «1» (first use p. 1)'
+- font: 'Arial,Bold#type0'
+  gid: 764
+  text: '3'
+  basis: 'ToUnicode gives «0», the embedded font draws «3» (first use p. 1)'
+- font: 'Simplified Arabic,Bold#type0'
+  gid: 205
+  text: '0'
+  basis: 'ToUnicode gives «1», the embedded font draws «0» (first use p. 3)'

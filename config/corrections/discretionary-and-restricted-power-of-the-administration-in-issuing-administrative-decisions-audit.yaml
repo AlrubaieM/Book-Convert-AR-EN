@@ -1,0 +1,60 @@
+# «السلطة التقديرية والسلطة المقيدة للإدارة العامة في إصدار القرار الإداري» — 2026-12-20 audit.
+# The PDF (Investintech converter) embeds fonts whose own cmap maps the space glyph (gid 3) to a
+# private-use code (U+F001, U+F004, U+F007), so the reader dropped every word space. The ToUnicode map
+# and the page images both show a space: gid 3 is kept as a space in each font.
+
+source_sha256: b7dc837b00d97f5812bb51b5a152cbc8983f9ce2774f83ff67d2528f2104e5bc
+source_file: السلطة التقديرية والسلطة المقيدة.pdf
+glyphs:
+- {font: TraditionalArabic, gid: 3, text: " ", basis: "ToUnicode space; font cmap gives private-use U+F001; page images show word spaces (pp. 1-3)"}
+- {font: Arial, gid: 3, text: " ", basis: "ToUnicode space; font cmap gives private-use U+F004; running header shows word spaces"}
+- {font: PTBoldHeading, gid: 3, text: " ", basis: "ToUnicode space; font cmap gives private-use U+F007; headings show word spaces"}
+- {font: AGAArabesque, gid: 72, text: "ﷺ", basis: "p. 12: the salutation symbol after «رسول الله», seen on the page image; font cmap gives U+F002"}
+- {font: AGAArabesque, gid: 3, text: " ", basis: "ToUnicode space; font cmap gives private-use U+F001"}
+corrections:
+- find: االله
+  replace: الله
+  basis: 'The PDF writes «الله» as alef + the ligature U+FDF2, which also decomposes to «الله», so every «بالله / الله» read
+    with one alef too many (pp. 1, 12: «باالله», «يهده االله», «إلا االله», «رسول االله»). Page images show «بالله», «الله».'
+- page: 2
+  find: النصوصالقانونية؟
+  replace: النصوص القانونية؟
+  basis: 'two words: the text layer ends «النصوص » with a space, the next text object starts «القانونية؟»; the join lost the space.'
+supplied:
+- page: 1
+  replace_page: true
+  lines:
+  - 'السلطة التقديرية والسلطة المقيدة'
+  - 'للإدارة العامة في إصدار القرار الإداري'
+  - 'إعداد:'
+  - 'د/ عبد الرحمن بن علي الريس'
+  - 'الأستاذ المساعد بقسم السياسة الشرعية بالمعهد'
+  - 'العالي للقضاء'
+  - 'جامعة الإمام محمد بن سعود بالمملكة العربية'
+  - 'السعودية'
+  - 'المقدمة'
+  - 'إن الحمد لله نحمده ونستعينه ونستغفره، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من يهده الله فلا مضل له، ومن يضلل فلا هادي له، وأشهد أن لا إله إلا الله وحده لا شريك له وأشهد أن محمداً عبده ورسوله.'
+  - '{يا أيها الذين آمنوا اتقوا الله حق تقاته ولا تموتن إلا وأنتم'
+  - '{ يا أيها الناس اتقوا ربكم الذي خلقكم من نفس واحدة وخلق منها وبث منهما رجالا كثيرا ونساء واتقوا الله الذي تساءلون به والأرحام إن الله عليكم رقيبا }(2).'
+  - '{ يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا، يصلح لكم أعمالكم لكم ذنوبكم ومن يطع الله ورسوله فقد فاز فوزا عظيما }(3).'
+  - 'أما بعد(4):'
+  - 'فإن الإدارة العامة عند مباشرة وظيفتها تجنح إلى استخدام عدد من وسائل'
+  - '(1) سورة آل عمران، الآية : 102.'
+  - '(2) سورة النساء، الآية: 1.'
+  - '(3) سورة الأحزاب، الآيات : 70-71.'
+  - '(4) خطبة الحاجة أخرجه : أحمد في المسند ، (4116)؛ وأبو داود في السنن، (2118).'
+  basis: 'typed word for word from the page image (first page of the article). The issue line «العدد الثامن عشر – الجزء
+    الأول», the page number 9 and the sun ornament with «1» are left out. The three Quran verses are in a Quran font
+    whose glyphs the text layer does not give; they are typed as letters only (no harakat). As printed, the first
+    verse ends at «وأنتم» (no «مسلمون» and no note mark) and the third lacks «ويغفر»: the PDF text layer has neither.'
+headings:
+- page: 1
+  text: 'السلطة التقديرية والسلطة المقيدة'
+  role: heading
+  level: 2
+  basis: 'the article title on the page image'
+- page: 1
+  text: 'المقدمة'
+  role: heading
+  level: 3
+  basis: 'a heading on the page image'

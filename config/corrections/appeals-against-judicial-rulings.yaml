@@ -11,17 +11,17 @@ glyphs:
   gid: 188
   text: '1'
   basis: 'ToUnicode of GCRHWM+mylotus maps gid 188 to «(» (757 uses); mylotus-Bold gid 188 = 1. Page images show
-    the digit ١: p. 13 «المادتين (١٧٤، ١٧٥)», p. 10 «١٣/ ٢٦٦», p. 34 «١٩/ ٩/ ١٤٢٨هـ», p. 69 «المادة (١٧٦)».'
+    the digit 1: p. 13 «المادتين (174، 175)», p. 10 «13/ 266», p. 34 «19/ 9/ 1428هـ», p. 69 «المادة (176)».'
 - font: mylotus
   gid: 189
   text: '2'
-  basis: 'ToUnicode maps gid 189 to «(» (531 uses); mylotus-Bold gid 189 = 2. Page images show ٢: p. 10 «٢/ ٥٥٨»,
-    p. 34 «٢ - محاكم الاستئناف», p. 10 «٣/ ٤١٢».'
+  basis: 'ToUnicode maps gid 189 to «(» (531 uses); mylotus-Bold gid 189 = 2. Page images show 2: p. 10 «2/ 558»,
+    p. 34 «2 - محاكم الاستئناف», p. 10 «3/ 412».'
 - font: mylotus
   gid: 190
   text: '3'
-  basis: 'ToUnicode maps gid 190 to «(» (439 uses); mylotus-Bold gid 190 = 3. Page images show ٣: p. 10 «٣/ ٤١٢»,
-    p. 13 «٣. في نظام الإجراءات الجزائية».'
+  basis: 'ToUnicode maps gid 190 to «(» (439 uses); mylotus-Bold gid 190 = 3. Page images show 3: p. 10 «3/ 412»,
+    p. 13 «3. في نظام الإجراءات الجزائية».'
 headings:
 - page: 2
   text: 'للنشر والتوزيع وطلبات النسخ'

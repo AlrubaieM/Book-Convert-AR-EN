@@ -45,10 +45,11 @@ together: the Markdown has the words, `structure.json` says where each word is p
    quote it — it is not uncertain.
 5. **Footnotes** are `[^id]` in the text; their wording is the line `[^id]: …`, printed after the
    paragraphs of the page where the note is printed. Cite a footnote with its own page.
-6. **Numbers** are Western digits. Groups joined by `/ . :` (dates, article numbers such as
+6. **Numbers** are always Western digits (0-9), also where the book prints Arabic-Indic digits; quote
+   them as they are in the vault, never convert them back. Groups joined by `/ . :` (dates, article numbers such as
    «14/30») are written as printed, left to right. A range or list joined by a hyphen is in reading
    order: «ص 74-77» is pages 74 to 77, «المواد (39-40-41)». A footnote's volume/page reference
-   keeps its printed left-to-right form: «(198/2)» is printed «(٢/ ١٩٨)», volume 2, page 198. When
+   keeps its printed left-to-right form: «(198/2)» is volume 2, page 198 (printed right to left as «2/ 198»). When
    the order matters, read the page (`vault.py read --page N`) and say how you read it.
 7. **Never edit the vault.** Each Markdown file's SHA-256 is in its `structure.json`; an edited
    file no longer matches its index (`vault.py check` finds it).
@@ -81,7 +82,9 @@ uv run vault.py sql "SELECT book, section FROM v_sections WHERE section LIKE '%�
 والأربعون بعد المائة»), lists and sub-articles («13/ب»). When the text says «هذا النظام», «منه» or
 names no law, the law is taken from the nearest section heading or the book's title, and the result
 says so («(from the book title)»): check it before relying on it. The books quote laws; they are not
-the official text of a law, which may have been amended since.
+the official text of a law, which may have been amended since. Not every book is about Saudi law: some
+study another country's law (Algerian, Egyptian…) or compare several, so «law 12-07» or «المادة 47» may
+belong to a foreign law. Check the book's introduction before applying its articles, and name the country.
 
 **With an MCP client.** `vault_mcp.py` gives the same tools (`vault_search`, `vault_read`,
 `vault_cite`, `vault_articles`, `vault_topics`, `vault_related`, `vault_toc`, `vault_sql`,

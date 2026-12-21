@@ -13,7 +13,7 @@ supplied:
   - 'أعمال إدارية | %51.23 | 3253'
   - 'أعمال تشريعية | %48.77 | 3097'
   - 'الإجمالي الكلي | %100.00 | 6350'
-  basis: 'typed word for word from the page image: Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪٦,٩٩); written here as %6.99 to match the book''s existing table convention.'
+  basis: 'typed word for word from the page image: Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪6,99); written here as %6.99 to match the book''s existing table convention.'
 - page: 58
   replace_page: true
   lines:
@@ -24,7 +24,7 @@ supplied:
   - '7 | وثائق التقاعد والتأمينات الاجتماعية | %2.14 | 30 | وثائق الدفاع المدني وشروط السلامة | %0.98'
   - '8 | وثائق البيئة والزراعة | %2.09 | 31 | وثائق المرور | %0.98'
   - '9 | وثائق التعليم والابتعاث والتدريب | %2.06 | 32 | وثائق الشؤون الدينية والأوقاف | %0.85'
-  basis: 'typed word for word from the page image: Continuation of table (4) from p57; no header row printed on this page. Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪٦,٩٩); written here as %6.99 to match the book''s existing table convention.'
+  basis: 'typed word for word from the page image: Continuation of table (4) from p57; no header row printed on this page. Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪6,99); written here as %6.99 to match the book''s existing table convention.'
 - page: 59
   replace_page: true
   lines:
@@ -36,7 +36,7 @@ supplied:
   - '15 | وثائق الزكاة والضريبة | %1.70 | 38 | وثائق الرقابة المالية والإدارية | %0.54'
   - '16 | وثائق الصناعة والطاقة | %1.53 | 39 | التخصيص والمشاركة مع القطاع الخاص | %0.50'
   - '17 | وثائق الرعاية الصحية | %1.45 | 40 | وثائق التأمين | %0.44'
-  basis: 'typed word for word from the page image: Continuation of table (4); no header row on this page. Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪٦,٩٩); written here as %6.99 to match the book''s existing table convention.'
+  basis: 'typed word for word from the page image: Continuation of table (4); no header row on this page. Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪6,99); written here as %6.99 to match the book''s existing table convention.'
 - page: 62
   replace_page: true
   lines:
@@ -129,7 +129,7 @@ supplied:
   - 'تشريع عادي | 148 | %14.03'
   - 'تشريع فرعي | 907 | %85.97'
   - 'نظام | 705 | %22.76'
-  basis: 'typed word for word from the page image: Continuation of a table from p88; no header row on this page. Converted text was missing the whole count column (701, 633, 1055, 148, 907, 705). Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪٦,٩٩); written here as %6.99 to match the book''s existing table convention.'
+  basis: 'typed word for word from the page image: Continuation of a table from p88; no header row on this page. Converted text was missing the whole count column (701, 633, 1055, 148, 907, 705). Percentages printed with an Arabic decimal comma and the percent sign on the left (e.g. ٪6,99); written here as %6.99 to match the book''s existing table convention.'
 headings:
 - page: 56
   text: 'الجدول رقم (3)'

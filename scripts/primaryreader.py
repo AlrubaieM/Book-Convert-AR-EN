@@ -12,6 +12,7 @@ from fontTools.ttLib import TTFont, TTLibError
 import pdfplumber
 import pdfplumber.page
 from pdfminer.layout import LTChar
+from pdfminer.pdffont import PDFCIDFont
 import pymupdf
 
 try:
@@ -113,6 +114,7 @@ class GlyphAggregator(pdfplumber.page.PDFPageAggregatorWithMarkedContent):
         obj = self.cur_item._objs[-1]
         obj.book_cid = cid
         obj.book_identity = bool(getattr(font, 'cidcoding', '') == 'Adobe-Identity')
+        obj.book_type0 = isinstance(font, PDFCIDFont)
         obj.book_run = self.book_run
         obj.book_group = getattr(self, 'book_group', 0)
         obj.book_size = abs(fontsize)*math.hypot(matrix[0],matrix[1])
@@ -189,45 +191,64 @@ def font_maps(document,skip_pages=()):
             short = name.split('+')[-1]
             page_key=(page.number+1,name)
             if page_key in maps:
-                if maps[page_key]['xref']!=xref: maps[page_key]['ambiguous_resource']=True
+                first=maps[page_key]
+                if first['xref']!=xref and xref not in {a['xref'] for a in first.get('alternates',[])}:
+                    # two font resources share one name on this page (e.g. a Type0 and a simple
+                    # «Times New Roman»): keep both and pick per glyph by font type
+                    other=dict(cache[xref]) if xref in cache else _font_entry(document,xref,kind,name)
+                    cache[xref]=dict(other)
+                    alternates=first.get('alternates') or [dict(first)]
+                    first['alternates']=alternates+[other]
+                    first['ambiguous_resource']=True
                 continue
-            if xref in cache:
-                maps[page_key]=dict(cache[xref])
-                continue
-            data = document.extract_font(xref)[3]
-            entry = {'xref': xref, 'kind': kind, 'font_name':name,'cmap': {}, 'names': {}, 'gsub': {}}
-            descendants=document.xref_get_key(xref,'DescendantFonts')
-            references=re.findall(r'(\d+)\s+\d+\s+R',descendants[1]) if descendants[0]=='array' else []
-            if references:
-                render_name=document.xref_get_key(int(references[0]),'BaseFont')
-                if render_name[0]=='name': entry['render_font_name']=render_name[1].lstrip('/')
-                mapping=document.xref_get_key(int(references[0]),'CIDToGIDMap')
-                if mapping==('name','/Identity') or (mapping[0]=='null' and data and document.xref_get_key(int(references[0]),'Subtype')==('name','/CIDFontType2')): entry['cid_identity']=True
-                elif mapping[0]=='xref':
-                    blob=document.xref_stream(int(mapping[1].split()[0]))
-                    if len(blob)%2==0: entry['cid_to_gid']={cid:int.from_bytes(blob[cid*2:cid*2+2],'big') for cid in range(len(blob)//2)}
-            if data:
-                try:
-                    font = TTFont(BytesIO(data))
-                    order = font.getGlyphOrder()
-                    entry['names'] = dict(enumerate(order))
-                    cid_names={int(name[3:]):gid for gid,name in enumerate(order) if re.fullmatch(r'cid[0-9]+',name)}
-                    if cid_names: entry.setdefault('cid_to_gid',cid_names)
-                    for table in font['cmap'].tables if 'cmap' in font else []:
-                        if not references and table.platformID==3 and table.platEncID==0:
-                            # a symbolic simple font: character code c is drawn by the glyph at U+F000+c (or c)
-                            for cp,glyphname in table.cmap.items():
-                                entry.setdefault('code_to_gid',{})[cp-0xF000 if cp>=0xF000 else cp]=order.index(glyphname)
-                        if not table.isUnicode(): continue
-                        for cp,glyphname in table.cmap.items():
-                            values=entry['cmap'].setdefault(order.index(glyphname),[])
-                            if chr(cp) not in values: values.append(chr(cp))
-                    entry['gsub']=gsub_origins(font,entry['cmap'])
-                    font.close()
-                except (ValueError, KeyError, AssertionError, TTLibError):
-                    entry['error'] = 'Embedded font cmap could not be interpreted'
-            maps[page_key] = entry;cache[xref]=dict(entry)
+            if xref not in cache: cache[xref]=_font_entry(document,xref,kind,name)
+            maps[page_key]=dict(cache[xref])
+    # a name used by both a Type0 and a simple font anywhere in the book: the Type0 one is «<name>#type0»
+    # on every page, so its glyph readings never touch the other font
+    kinds={}
+    for entry in maps.values():
+        for item in entry.get('alternates') or [entry]: kinds.setdefault(item['font_name'],set()).add(item['type0'])
+    for entry in maps.values():
+        for item in [entry]+list(entry.get('alternates') or []):
+            if item['type0'] and len(kinds[item['font_name']])>1: item['identity']=item['font_name']+'#type0'
     return maps
+
+
+def _font_entry(document,xref,kind,name):
+    data = document.extract_font(xref)[3]
+    entry = {'xref': xref, 'kind': kind, 'font_name':name,'cmap': {}, 'names': {}, 'gsub': {}}
+    descendants=document.xref_get_key(xref,'DescendantFonts')
+    references=re.findall(r'(\d+)\s+\d+\s+R',descendants[1]) if descendants[0]=='array' else []
+    entry['type0']=kind=='Type0' or bool(references)
+    if references:
+        render_name=document.xref_get_key(int(references[0]),'BaseFont')
+        if render_name[0]=='name': entry['render_font_name']=render_name[1].lstrip('/')
+        mapping=document.xref_get_key(int(references[0]),'CIDToGIDMap')
+        if mapping==('name','/Identity') or (mapping[0]=='null' and data and document.xref_get_key(int(references[0]),'Subtype')==('name','/CIDFontType2')): entry['cid_identity']=True
+        elif mapping[0]=='xref':
+            blob=document.xref_stream(int(mapping[1].split()[0]))
+            if len(blob)%2==0: entry['cid_to_gid']={cid:int.from_bytes(blob[cid*2:cid*2+2],'big') for cid in range(len(blob)//2)}
+    if data:
+        try:
+            font = TTFont(BytesIO(data))
+            order = font.getGlyphOrder()
+            entry['names'] = dict(enumerate(order))
+            cid_names={int(name[3:]):gid for gid,name in enumerate(order) if re.fullmatch(r'cid[0-9]+',name)}
+            if cid_names: entry.setdefault('cid_to_gid',cid_names)
+            for table in font['cmap'].tables if 'cmap' in font else []:
+                if not references and table.platformID==3 and table.platEncID==0:
+                    # a symbolic simple font: character code c is drawn by the glyph at U+F000+c (or c)
+                    for cp,glyphname in table.cmap.items():
+                        entry.setdefault('code_to_gid',{})[cp-0xF000 if cp>=0xF000 else cp]=order.index(glyphname)
+                if not table.isUnicode(): continue
+                for cp,glyphname in table.cmap.items():
+                    values=entry['cmap'].setdefault(order.index(glyphname),[])
+                    if chr(cp) not in values: values.append(chr(cp))
+            entry['gsub']=gsub_origins(font,entry['cmap'])
+            font.close()
+        except (ValueError, KeyError, AssertionError, TTLibError):
+            entry['error'] = 'Embedded font cmap could not be interpreted'
+    return entry
 
 
 def read_pdf(path: Path, decisions=None):
@@ -306,14 +327,18 @@ def _read_pdf(path: Path, decisions=None):
                     if not info:
                         aliases=[value for (number,name),value in maps.items() if number==pn and font_token(name)==font_token(c['fontname'])]
                         if len(aliases)==1: info=aliases[0]
-                    font_identity=info.get('font_name',c['fontname'])
-                    font=font_identity.split('+')[-1]
+                    font=info.get('font_name',c['fontname']).split('+')[-1]
+                    if info.get('alternates'):
+                        matching=[alt for alt in info['alternates'] if alt.get('type0')==getattr(lt,'book_type0',None)]
+                        if len(matching)>1 and all((alt['cmap'],alt['names'],alt.get('cid_to_gid'))==(matching[0]['cmap'],matching[0]['names'],matching[0].get('cid_to_gid')) for alt in matching): matching=matching[:1]
+                        if len(matching)==1: info=matching[0]  # same-name resources told apart by font type
+                    font_identity=info.get('identity',info.get('font_name',c['fontname']))
                     if info.get('ambiguous_resource') and not any(i.get('kind')=='font-resource-ambiguity' and i.get('page')==pn and i.get('font')==font for i in issues):
                         issues.append({'kind':'font-resource-ambiguity','page':pn,'font':font,'text':'Different font resources share the same name on one page; explicit resource disambiguation is required'})
                     raw = c['text']
                     origin=pymupdf.Point(c['matrix'][4],c['matrix'][5])*transform
                     box=pymupdf.Rect(c['x0'],c['y0'],c['x1'],c['y1'])*transform
-                    trace_match=match_trace(info.get('render_font_name',font_identity),origin,raw,float(c['adv'])*math.hypot(c['matrix'][0],c['matrix'][1]))
+                    trace_match=match_trace(info.get('render_font_name',info.get('font_name',c['fontname'])),origin,raw,float(c['adv'])*math.hypot(c['matrix'][0],c['matrix'][1]))
                     if trace_match is not None: gid=trace_match[1][1]
                     elif gid in info.get('code_to_gid',{}): gid=info['code_to_gid'][gid]
                     elif gid in info.get('cid_to_gid',{}): gid=info['cid_to_gid'][gid]

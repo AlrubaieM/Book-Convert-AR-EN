@@ -9,8 +9,8 @@ glyphs:
 - font: mylotus
   gid: 193
   text: '6'
-  basis: Text layer maps mylotus gid 193 to a space (135 uses). Crops show the Arabic-Indic digit ٦ on p.11 («٦ـ
-    القدرة»), p.13 («٦ـ استعمل»), and on p.25 twice («ص٦١» and «٢٠١٦م»). The same gid in mylotus-Bold is already
+  basis: Text layer maps mylotus gid 193 to a space (135 uses). Crops show the Arabic-Indic digit 6 on p.11 («6ـ
+    القدرة»), p.13 («6ـ استعمل»), and on p.25 twice («ص61» and «2016م»). The same gid in mylotus-Bold is already
     mapped to '6' (41 uses, pp. 6, 16, 26, 36).
 corrections:
 - find: 'سورة الشمس: ﴿'
@@ -18,7 +18,7 @@ corrections:
     وَقَدْ خَابَ مَن دَسَّاهَا'
   transcribed: true
   basis: 'Typed from the page image of p.169 (crop v0.png at 260 dpi), Ash-Shams 91:7-10. The verse is printed in
-    Quran font AQS595/AQS049, which the text layer leaves empty. The verse-end numbers ٧-١٠ are left out so they
+    Quran font AQS595/AQS049, which the text layer leaves empty. The verse-end numbers 7-10 are left out so they
     cannot be read as footnote markers. (audit 2026-12-03; 1 match(es) counted) Inserted after «﴿»: on the PDF lines
     the closing «﴾» is on another line.'
 - find: 'سورة البقرة: ﴿'
@@ -26,7 +26,7 @@ corrections:
     ...'
   transcribed: true
   basis: 'Typed from the page image of p.169 (crop v0.png), Al-Baqarah 2:286 up to «ما اكتسبت». The page itself
-    prints «...» after it. Verse-end number ٢٨٦ left out. (audit 2026-12-03; 1 match(es) counted) Inserted after
+    prints «...» after it. Verse-end number 286 left out. (audit 2026-12-03; 1 match(es) counted) Inserted after
     «﴿»: on the PDF lines the closing «﴾» is on another line.'
 - find: 'سورة الكهف: ﴿'
   replace: 'سورة الكهف: ﴿وَقُلِ الْحَقُّ مِن رَّبِّكُمْ فَمَن شَاءَ فَلْيُؤْمِن وَمَن شَاءَ فَلْيَكْفُرْ إِنَّا
@@ -34,12 +34,12 @@ corrections:
     يَشْوِي الْوُجُوهَ بِئْسَ الشَّرَابُ وَسَاءَتْ مُرْتَفَقًا'
   transcribed: true
   basis: 'Typed from the page image of p.169 (crop v1.png), Al-Kahf 18:29, the full verse as printed. The verse
-    is in Quran font AQS297, which the text layer leaves empty. Verse-end number ٢٩ left out. (audit 2026-12-03;
+    is in Quran font AQS297, which the text layer leaves empty. Verse-end number 29 left out. (audit 2026-12-03;
     1 match(es) counted) Inserted after «﴿»: on the PDF lines the closing «﴾» is on another line.'
 - find: '(?<!\d)1 (4\d\d/\d\d/\d\dهـ)'
   replace: '1\1'
   regex: true
-  basis: 'a space was put inside the Hijri year («1 439/09/16هـ», «1 428/12/26هـ»; 6 places on pp. 146, 150, 161, 173, 174); the text layer and the p. 146 image have one run «١٤٣٩/٠٩/١٦» (dates audit 2026-12-13)'
+  basis: 'a space was put inside the Hijri year («1 439/09/16هـ», «1 428/12/26هـ»; 6 places on pp. 146, 150, 161, 173, 174); the text layer and the p. 146 image have one run «1439/09/16» (dates audit 2026-12-13)'
 - page: 53
   find: '1919-1851'
   replace: '1851-1919'

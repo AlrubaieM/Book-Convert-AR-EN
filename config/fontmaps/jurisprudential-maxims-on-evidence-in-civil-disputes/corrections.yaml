@@ -84,7 +84,7 @@
 - find: '(\dه)ـ?(?=[ء-ي]{2})'
   replace: '\1ـ '
   regex: true
-  basis: 'The Hijri «هـ» after a year glued to the next word («1293هعندما»): the page has «١٢٩٣هـ عندما».'
+  basis: 'The Hijri «هـ» after a year glued to the next word («1293هعندما»): the page has «1293هـ عندما».'
 - page: 54
   find: '(النظام(?:\(1\))?)ا(?=السعودي)'
   replace: '\1 '

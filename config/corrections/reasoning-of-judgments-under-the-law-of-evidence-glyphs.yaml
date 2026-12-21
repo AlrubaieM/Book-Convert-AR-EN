@@ -1,0 +1,14 @@
+# «التسبيب من نظام الإثبات»: glyphs whose text layer gives another digit or a space
+# (scripts/glyphfix.py: what each embedded font program draws).
+
+source_sha256: 0bc32646adb7b252c6a0358cbfd29b21be698a602663d3dd92e8baa6865d5d17
+source_file: 'التسبيب من نظام الإثبات.pdf'
+glyphs:
+- font: 'Arial'
+  gid: 761
+  text: '0'
+  basis: 'ToUnicode gives «1», the embedded font draws «0» (first use p. 10)'
+- font: 'Traditional Arabic#type0'
+  gid: 498
+  text: 'ل'
+  basis: 'ToUnicode gives «space», the embedded font draws «ل» (first use p. 1)'

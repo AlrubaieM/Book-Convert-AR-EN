@@ -95,3 +95,31 @@ class PrimaryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SameNameFonts(unittest.TestCase):
+    """Two font resources with one name (a Word export's Type0 and simple «Times New Roman»)."""
+
+    def test_type0_twin_gets_its_own_identity_on_every_page(self):
+        import primaryreader
+        class Page:
+            def __init__(self, number, fonts): self.number, self.fonts = number, fonts
+            def get_fonts(self, full=True): return self.fonts
+        pages = [Page(0, [(5, 'ttf', 'Type0', 'Times New Roman', 'F1', 'Identity-H', 0),
+                          (13, 'n/a', 'TrueType', 'Times New Roman', 'F2', 'WinAnsiEncoding', 0)]),
+                 Page(1, [(5, 'ttf', 'Type0', 'Times New Roman', 'F1', 'Identity-H', 0)]),
+                 Page(2, [(7, 'ttf', 'Type0', 'Arial', 'F3', 'Identity-H', 0)])]
+        fake = lambda document, xref, kind, name: {'xref': xref, 'kind': kind, 'font_name': name, 'type0': kind == 'Type0',
+                                                    'cmap': {}, 'names': {}, 'gsub': {}}
+        original = primaryreader._font_entry
+        primaryreader._font_entry = fake
+        try:
+            maps = primaryreader.font_maps(pages)
+        finally:
+            primaryreader._font_entry = original
+        both = maps[(1, 'Times New Roman')]
+        self.assertTrue(both['ambiguous_resource'])
+        self.assertEqual(sorted((a['xref'], a.get('identity')) for a in both['alternates']),
+                         [(5, 'Times New Roman#type0'), (13, None)])
+        self.assertEqual(maps[(2, 'Times New Roman')]['identity'], 'Times New Roman#type0')  # alone on its page
+        self.assertNotIn('identity', maps[(3, 'Arial')])  # a Type0 font without a twin keeps its name
