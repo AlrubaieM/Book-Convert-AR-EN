@@ -6,7 +6,8 @@ source_file: خرائط مصادر الالتزام القانونية.pdf
 # title_ar: 
 # authors: []
 
-corrections: []   # {page, find, replace, basis}      draft: correct.py suggest
+corrections:   # {page, find, replace, basis}      draft: correct.py suggest
+  - {find: "^\\s*ز\\s*$", replace: "", regex: true, drop_line: true, basis: "a lone Calibri-Bold «ز» (zero or 5-7 pt wide) beside page titles on pp. 2, 3, 12, 13, 21, 26, 30, 31, 33; nothing is printed there (page images pp. 3, 21); it made one-letter headings"}
 headings: []      # {page, text, role: body|heading, level?, basis}   draft: correct.py headings
 paragraphs: []    # {page, text: line start, action: break|join, basis}   draft: correct.py paragraphs
 supplied: []      # {page, lines: [...], replace_page: true | before: <text>, basis}  drawn-only text

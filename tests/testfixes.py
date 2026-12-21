@@ -112,5 +112,14 @@ class TranscribedPages(unittest.TestCase):
         self.assertEqual(result["title_pages"], [])
 
 
+    def test_correction_that_empties_a_line_hides_it(self):
+        pages = [dict(number=3, lines=[dict(text="ز"), dict(text="تعدد مصادر الالتزام")])]
+        report = textfix.apply_corrections(pages, [dict(find=r"^\s*ز\s*$", replace="", regex=True, drop_line=True, file="t")])
+        self.assertEqual(report[0]["applied"], 1)
+        self.assertTrue(pages[0]["lines"][0]["hidden"])
+        self.assertEqual(pages[0]["lines"][1]["text"], "تعدد مصادر الالتزام")
+        self.assertNotIn("hidden", pages[0]["lines"][1])
+
+
 if __name__ == "__main__":
     unittest.main()
