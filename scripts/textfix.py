@@ -237,6 +237,9 @@ def apply_corrections(pages: list[dict], corrections: list[dict]) -> list[dict]:
                 else:
                     text, n = pattern.subn(lambda _m, r=replacement: r, line["text"])
                 count += n
+                if n and not text.strip() and item.get("drop_line"):  # `drop_line: true`: the emptied line goes
+                    page["lines"][i] = {**line, "text": "", "hidden": True, "repaired": True, "corrected": True}
+                    continue
                 page["lines"][i] = {**line, "text": text, "repaired": True, "corrected": True,
                                     "partial_transcribed": bool(item.get("transcribed")) or line.get("partial_transcribed", False),
                                     "gap": "⟦?⟧" in text}

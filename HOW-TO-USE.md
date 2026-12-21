@@ -1,6 +1,6 @@
 # How to use
 
-This project turns Arabic books (PDF, Word `.docx`, Markdown, plain text `.txt`) into one Markdown file plus a
+This project turns Arabic books (PDF, Word `.docx`, Markdown, plain text `.txt`, or an OCR scan in hOCR `.html`) into one Markdown file plus a
 `structure.json` index per book, so an AI can read the book and quote it word for word with
 page citations.
 
@@ -48,6 +48,14 @@ Step 1 tells you when only the fast models are installed.
 
    A plain-text book `X.txt` is renamed to `X.md` by the steps (same text, word for word); its line
    may use either name.
+
+   A book that exists only as an OCR scan in hOCR form (the Internet Archive's `<name>_hocr.html`):
+   put the `.html` in `input\` with the `<name>_page_numbers.json` beside it, renamed to the same name
+   with `.json`. `scripts/hocrbook.py` turns it into the book: paragraphs, headings (الباب/الفصل/المبحث/
+   المطلب/الفرع), footnotes and the printed page numbers, with a few certain fixes (the comma «،» read as
+   «؛», «»», «,» or a glued «ء»; Arabic-Indic digits). Every page has status `ocr`, so every citation
+   says UNCERTAIN. Preview a page first: `uv run scripts/hocrbook.py preview "input\<name>.html" --page 21`
+   (`stats` prints the fix counts and word confidence). Large `.html`/`.json` scans are not kept in git.
 
 3. Optional: if the Arabic title the converter reads from the book is wrong (a garbled cover, a
    content heading), add the right one to `config/titles-ar.yaml` in the same form:
@@ -220,6 +228,7 @@ What a correction file can hold. Each entry also takes `basis:`, a note saying w
 ```yaml
 corrections:   # exact text fixes; kashida does not matter when matching
   - {page: 11, find: "فاعتب", replace: "فاعتبر", basis: "printed «فاعتبر»"}
+  - {find: "^\\s*ز\\s*$", replace: "", regex: true, drop_line: true, basis: "…"}   # drop_line: remove the emptied line (no empty heading)
 headings:      # text = the start of the line
   - {page: 5, text: "الفصل الأول", role: body}            # not a heading
   - {page: 17, text: "التمهيد", role: heading, level: 2}   # force a heading
@@ -297,6 +306,7 @@ The steps only run the project's tools, each with `uv run --script`:
 - `scripts/fix-pdf.py`: converts one PDF and writes its drafts in one command;
 - `scripts/vault-guide.py`: renders `vault/VAULT-GUIDE.md` to `VAULT-GUIDE.pdf`;
 - `scripts/fontmap.py`: decodes a cipher-font PDF (`learn`, `sheet`, `write`, `splits`; section 6);
+- `scripts/hocrbook.py`: an OCR scan in hOCR `.html` → the book's Markdown (`preview`, `stats`);
 - `scripts/glyphfix.py`, `scripts/ocrcheck.py`: find wrong digits, vanished letters, swapped letters and lost final letters in Word-made PDFs (section 6);
 - `scripts/pagecheck.py`, `scripts/wordfix.py`: check uncertain pages and broken words against the page images;
 - `output/vault.py`: `chunks`, `db`, `layout` and `check` (step 7 runs them; each also runs on its own).

@@ -33,7 +33,7 @@ import booktools  # noqa: E402
 import bundle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-KINDS = {".pdf": "pdf", ".docx": "docx", ".md": "md"}
+KINDS = {".pdf": "pdf", ".docx": "docx", ".md": "md", ".html": "hocr"}
 WINDOWS_RESERVED = re.compile(r"CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]", re.I)
 
 
@@ -213,6 +213,35 @@ def convert(source: Path, out_dir: Path, *, title_en: str, title_ar: str | None 
                 for number in sorted(wanted):
                     pix = doc[number - 1].get_pixmap(dpi=150, alpha=False)
                     support[f"pages/page-{number:04d}.png"] = pix.tobytes("png")
+    elif kind == "hocr":  # an OCR scan in hOCR form (Internet Archive): see scripts/hocrbook.py
+        import hocrbook
+        import textfix
+
+        book_data = textfix.load_book_data(ROOT / "config" / "corrections", info["sha256"])
+        title_ar = title_ar or book_data["title_ar"]
+        authors = list(authors) or book_data["authors"]
+        markdown, index = hocrbook.render_hocr(source, title_ar=title_ar, title_en=title_en,
+                                               corrections=book_data["corrections"])
+        info["page_count"] = len(index["pages"])
+        metadata = {}
+        statuses = Counter(p["status"] for p in index["pages"])
+        footnotes = [o for o in index["objects"] if o["kind"] == "footnote"]
+        extra = {"repairs": {"learned_glyphs": [], "profile_glyphs": [], "diacritics": {},
+                             "ocr_lines": sum(p["ocr_lines"] for p in index["pages"]),
+                             "gaps": sum(p["gaps"] for p in index["pages"]), "hocr_fixes": index["hocr_fixes"],
+                             "corrections": book_data["corrections"]},
+                 "furniture": {"lines_removed": index["hocr_fixes"].get("page_numbers_removed", 0),
+                               "by_rule": {"page number": index["hocr_fixes"].get("page_numbers_removed", 0)}},
+                 "outline": [],
+                 "quality": {"summary": {"pages": len(index["pages"]), "status": dict(statuses),
+                                         "text_source": dict(Counter(p["text_source"] for p in index["pages"])),
+                                         "sections": len(index["sections"]), "footnotes": len(footnotes),
+                                         "ocr_word_confidence": index["word_confidence"],
+                                         "heading_source": index["heading_source"]},
+                             "how_to_read": {
+                                 "ocr": "the whole text is OCR of the page images (hOCR); check the page before quoting",
+                                 "blank": "no text on the page",
+                                 "citation": "cite the PDF page and printed page of the nearest page anchor above"}}}
     else:
         import textbook
 

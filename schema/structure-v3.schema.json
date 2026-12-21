@@ -40,7 +40,7 @@
           "required": ["file_name", "sha256", "bytes", "kind"],
           "properties": {
             "file_name": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"},
-            "bytes": {"type": "integer", "minimum": 1}, "kind": {"enum": ["pdf", "docx", "md"]},
+            "bytes": {"type": "integer", "minimum": 1}, "kind": {"enum": ["pdf", "docx", "md", "hocr"]},
             "page_count": {"type": ["integer", "null"], "minimum": 1}
           }
         }

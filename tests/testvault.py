@@ -130,6 +130,19 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(chunks[2]["citation"]["section_id"], "s1-1")
         self.assertTrue(chunks[0]["context"].startswith("«كتاب التجربة» (Test Book)"))
 
+    def test_label_paragraph_joins_the_block_after_it(self):
+        class Fake:
+            lines = ["الشرح:", "", "نص الشرح كاملًا هنا.", "", "فقرة أخرى."]
+        sec = {"id": "s1"}
+        items = [("paragraph", 1, 1, sec, "الشرح:", "b1"), ("paragraph", 3, 3, sec, "نص الشرح كاملًا هنا.", "b2"),
+                 ("paragraph", 5, 5, sec, "فقرة أخرى.", "b3")]
+        out = vault.join_labels(Fake(), items)
+        self.assertEqual([(o[1], o[2]) for o in out], [(1, 3), (5, 5)])
+        self.assertEqual(out[0][4], "الشرح:\n\nنص الشرح كاملًا هنا.")
+        self.assertTrue(vault.is_label("سلطة المحكمة التقديرية في هذه المادة:"))
+        self.assertTrue(vault.is_label("التعليق"))
+        self.assertFalse(vault.is_label("هذه فقرة طويلة تنتهي بنقطتين لكنها تشرح أمرًا كاملًا ولا تعلن ما بعدها فقط وتستمر:"))
+
     def test_check_flags_extra_files_and_edits(self):
         self.assertIn("chunks.jsonl: missing from the vault", vault.check(self.vault))
         for name in ("chunks.jsonl", "vault_mcp.py", "START-HERE.md", "AGENTS.md", "CLAUDE.md", "AI-INSTRUCTIONS.md",

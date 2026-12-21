@@ -21,3 +21,5 @@ work/support/
 /exports/
 !plug-in/PLUG-IN-GUIDE.pdf
 work/hold/
+input/*.html
+input/*.json
