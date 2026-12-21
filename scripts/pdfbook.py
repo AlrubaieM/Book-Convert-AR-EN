@@ -40,6 +40,7 @@ from structure import assemble, key as structure_key
 from mdtext import OCR_CLOSE, OCR_OPEN
 
 ROOT = Path(__file__).resolve().parents[1]
+EASTERN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 FONT_ERROR = re.compile(r"Unresolved font glyph identity on page (\d+), font (\S+?), CID")
 GAP = "⟦?⟧"
 
@@ -961,7 +962,8 @@ def convert_pdf(source: Path, *, work_dir: Path, ocr_mode: str = "auto", reader:
     with pymupdf.open(source) as doc:
         if not doc.is_pdf or doc.needs_pass or not len(doc):
             raise ValueError("Expected a readable, unencrypted, non-empty PDF")
-        metadata = dict(doc.metadata or {})
+        # Western digits only, also in the PDF's own dates («D:٢٠٢٤…» in some Word exports)
+        metadata = {k: v.translate(EASTERN_DIGITS) if isinstance(v, str) else v for k, v in (doc.metadata or {}).items()}
         outline = doc.get_toc()
         log(f"Reading {len(doc)} pages with the native readers…")
         pages, reader_issues, provenance = read_native(source, doc, reader, glyph_decisions(glyphs))

@@ -175,6 +175,9 @@ def validate_bundle(path: Path) -> list[str]:
     eastern = re.findall("[٠-٩۰-۹]", raw.decode("utf-8"))
     if eastern:
         errors.append(f"Markdown has {len(eastern)} Arabic-Indic digits (bundles use Western digits only)")
+    eastern = re.findall("[٠-٩۰-۹]", json.dumps(data, ensure_ascii=False))
+    if eastern:
+        errors.append(f"structure.json has {len(eastern)} Arabic-Indic digits (bundles use Western digits only)")
     for block in data.get("blocks", []):
         a, b = block["markdown_lines"]
         text = "\n".join(lines[a - 1:b])
