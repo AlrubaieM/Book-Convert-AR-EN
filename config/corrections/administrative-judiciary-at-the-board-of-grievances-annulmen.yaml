@@ -1,0 +1,8 @@
+# Corrections for «القضاء الإداري: ديوان المظالم…» (hOCR scan from the Internet Archive). Applied by
+# scripts/book.py to the final text, only to the file with this SHA-256. Check every entry against the page image.
+
+source_sha256: 23cf106276a8f09724235fa17c8c01c2e397046db3b78b7b3f8da73fc6203ce4
+source_file: القضاء الإداري ديوان المظالم في المملكة العربية السعودية قضاء الإلغاء، قضاء التعويض (دراسة مقارنة) للمؤلف خالد خليل الظاهر.html
+authors: ["خالد خليل الظاهر"]
+
+corrections: []   # {page, find, replace, regex?, basis}
