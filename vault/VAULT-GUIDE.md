@@ -62,6 +62,8 @@ Ask the AI to quote word for word and to cite the book, section and page. A good
 - Page status (in `structure.json` → `pages`): `verified` (OCR agrees with the text layer),
   `unchecked` (text layer, not compared), `review` (low agreement or unreadable ink), `ocr` (no
   usable text layer), `transcribed`, `blank`. Treat `review`, `ocr` and `transcribed` with care.
+  A book converted from an OCR scan (an hOCR file) has only `ocr` pages: every citation from it says
+  `UNCERTAIN`.
 - Numbers are always Western digits (0-9), also where the book prints Arabic-Indic digits. Dates
   and article numbers joined by / . : are written left to right as printed; ranges joined by a hyphen are in reading order («ص 74-77»: pages 74 to 77). Law numbers keep
   their printed form (Algerian law «12-07»: the year 2012 first).

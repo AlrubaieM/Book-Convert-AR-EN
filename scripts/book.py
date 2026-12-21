@@ -6,12 +6,12 @@
 #   "mdit-py-plugins>=0.4", "jsonschema>=4.20", "pypandoc-binary==1.17",
 # ]
 # ///
-"""Convert Arabic books (PDF, DOCX, Markdown) into one cited-ready Markdown file plus structure.json.
+"""Convert Arabic books (PDF, DOCX, Markdown, an hOCR .html scan) into one cited-ready Markdown file plus structure.json.
 
 Commands:
   doctor                      report Python packages, Poppler, Tesseract models and Pandoc
   convert INPUT               convert one book into OUTPUT/<English title>/
-  convert-all INPUT_DIR       convert every PDF, DOCX and MD file, then write catalog.json
+  convert-all INPUT_DIR       convert every PDF, DOCX, MD and hOCR .html file, then write catalog.json
   validate BUNDLE...          check structure.json against the schema, hashes and line ranges
   catalog OUTPUT_DIR          rebuild catalog.json and flag stale bundles
 """
@@ -356,7 +356,7 @@ def main(argv=None) -> int:
                         "(see scripts/correct.py); config/corrections/*.yaml are applied automatically")
     common(c)
     c.set_defaults(func=cmd_convert)
-    a = sub.add_parser("convert-all", help="convert every PDF/DOCX/MD in a folder")
+    a = sub.add_parser("convert-all", help="convert every PDF/DOCX/MD/hOCR HTML in a folder")
     a.add_argument("input_dir", type=Path)
     common(a)
     a.set_defaults(func=cmd_convert_all)

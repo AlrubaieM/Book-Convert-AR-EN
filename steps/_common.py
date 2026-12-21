@@ -94,7 +94,7 @@ def text_as_markdown(path: Path) -> Path:
 
 
 def source_files(paths: list[Path], *, quiet: bool = False) -> list[Path]:
-    """Books to convert: the given files, plus every PDF/DOCX/MD directly inside the given folders.
+    """Books to convert: the given files, plus every PDF/DOCX/MD/hOCR HTML directly inside the given folders.
     Plain-text books (.txt) are renamed to .md first (see text_as_markdown)."""
     found = []
     for path in paths:
@@ -104,7 +104,7 @@ def source_files(paths: list[Path], *, quiet: bool = False) -> list[Path]:
         elif path.is_file() and text_as_markdown(path).suffix.lower() in KINDS:
             found.append(path.with_suffix(".md") if path.suffix.lower() in TEXT_KINDS else path)
         elif not quiet and path.suffix.lower() not in TEXT_KINDS:  # a skipped .txt was already reported
-            print(f"  skipped (not a PDF, DOCX, MD or TXT file or folder): {path}")
+            print(f"  skipped (not a PDF, DOCX, MD, HTML (hOCR) or TXT file or folder): {path}")
     return found
 
 
