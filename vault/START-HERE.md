@@ -1,36 +1,45 @@
 # START HERE: how to use this law-books vault
 
-This folder is a complete, read-only library of 30+ Arabic law books (studies and commentaries, not
-official law texts), converted word for word. Every passage comes with a ready-made citation (book,
-section, PDF page, printed page, Markdown lines). Nothing here needs the conversion project, the
-source PDFs or an internet connection.
+Start here. This folder is a complete, read-only library of Arabic law books (studies and
+commentaries, not official law texts), converted word for word. Every passage comes with a ready-made
+citation (book, section, PDF page, printed page, Markdown lines). It does not depend on where it is
+kept: it needs no conversion project, no source PDFs and no internet connection.
 
-## 1. Copy it to a new workspace
+## 1. What to copy: everything below, together
 
-Copy this whole folder, with everything in it, and nothing else:
+The vault is this folder and all of its contents. Copy it as one folder, with nothing left out and
+nothing added; any missing, extra or edited file makes `check` fail.
 
-```powershell
-Copy-Item -Recurse "<this folder>" "<new workspace>\law-books-vault"
+```
+<vault folder>\
+├── START-HERE.md        this file: what to copy, how to check and use the vault
+├── AGENTS.md            the guide an AI reads first (rules, ways in)
+├── CLAUDE.md            the same guide for Claude (points to AGENTS.md)
+├── AI-INSTRUCTIONS.md   the full rules: quote word for word, cite, flag uncertain text
+├── CASE-ANALYSIS.md     the method for analysing a legal case with the books
+├── INDEX.md             every book with its status (for people and AI)
+├── llms.txt             short map of the vault for AI tools
+├── index.json           books, sections, pages and the article index
+├── catalog.json         the books: titles, sources, hashes
+├── vault.db             SQLite database with full-text search (no embeddings)
+├── chunks.jsonl         every passage with its citation, one per line
+├── vault.py             command tool: list, search, read, cite, articles, check
+├── vault_mcp.py         read-only MCP server (only if you plug the vault in yourself)
+├── VAULT-GUIDE.pdf      the guide for people
+└── <Book>\              one folder per book (see INDEX.md for the list)
+    ├── <Book>.md        the book's full text, word for word
+    ├── structure.json   its sections, pages, paragraphs, footnotes and citations
+    ├── README.md        the book's card: titles, source, parts, contents
+    └── parts\           the text in smaller files, for AIs that read files only
 ```
 
-What the folder holds (all of it is needed):
+Copy it with your own folder names:
 
-| Item | What it is |
-|---|---|
-| `START-HERE.md` | this file: how to use the vault |
-| `AGENTS.md`, `CLAUDE.md` | the guide an AI reads first (rules, ways in) |
-| `AI-INSTRUCTIONS.md` | the full rules: quote word for word, cite, flag uncertain text |
-| `CASE-ANALYSIS.md` | the method for analysing a legal case with the books |
-| `INDEX.md`, `llms.txt` | list of the books, for people and AI |
-| `index.json`, `catalog.json` | the same as JSON: books, sections, article index, hashes |
-| `vault.db` | SQLite database with full-text search (no embeddings) |
-| `chunks.jsonl` | every passage with its citation, one per line |
-| `vault.py` | command tool: search, read, cite, check |
-| `vault_mcp.py` | read-only MCP server, only for when you plug the vault in yourself |
-| `VAULT-GUIDE.pdf` | the guide for people |
-| `<Book>\` (one folder per book) | `<Book>.md` (full text), `structure.json`, `README.md`, `parts\` |
+```powershell
+Copy-Item -Recurse "<vault folder>" "<new workspace>\<vault folder name>"
+```
 
-Never edit, add or remove anything inside the folder: `check` would fail.
+Never edit, add or remove anything inside the folder.
 
 ## 2. Check the copy
 

@@ -5,15 +5,15 @@
 """MCP server for the Arabic law-books vault: search, read, cite and find articles from any MCP client
 (Claude Desktop, Claude Code, Cursor, VS Code, …). Read-only; it never changes the vault.
 
-    uv run vault_mcp.py                      # stdio server for the vault folder this file is in
-    uv run vault_mcp.py --vault "D:/Vault"   # another vault folder
+    uv run vault_mcp.py                          # stdio server for the vault folder this file is in
+    uv run vault_mcp.py --vault "<vault folder>" # another vault folder
 
 Claude Desktop (claude_desktop_config.json) or any client that takes the same JSON:
 
     {"mcpServers": {"law-vault": {"command": "uv",
-        "args": ["run", "--script", "C:/path/to/vault/vault_mcp.py"]}}}
+        "args": ["run", "--script", "<vault folder>/vault_mcp.py"]}}}
 
-Claude Code:  claude mcp add law-vault -- uv run --script "C:/path/to/vault/vault_mcp.py"
+Claude Code:  claude mcp add law-vault -- uv run --script "<vault folder>/vault_mcp.py"
 
 The tools are the same as `vault.py`'s commands (it is imported from this folder); every passage
 they return carries its citation, and uncertain text (OCR, unreadable, transcribed) is flagged.
