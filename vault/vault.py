@@ -52,7 +52,7 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "AGENTS.md", "CLAUDE.md",
+VAULT_FILES = ("catalog.json", "chunks.jsonl", "vault.db", "vault.py", "vault_mcp.py", "START-HERE.md", "AGENTS.md", "CLAUDE.md",
                "AI-INSTRUCTIONS.md", "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf")
 UNCERTAIN_STATUS = ("review", "ocr")
 UNCERTAIN_MARKERS = ("⟦OCR⟧", "⟦?⟧")  # ⟦TRANSCRIBED⟧ text was typed from the page image: noted, not uncertain
@@ -1172,6 +1172,7 @@ def build_layout(vault: Vault) -> dict:
             "footnotes, for exact quotation with citations (book, section, PDF and printed page, Markdown lines).",
             "", "Rules: quote word for word, cite every quote, flag text marked ⟦OCR⟧, ⟦?⟧ or ⟦TRANSCRIBED⟧.", "",
             "## Start here", "",
+            "- [START-HERE.md](START-HERE.md): for people: what to copy, how to check and use the vault",
             "- [AGENTS.md](AGENTS.md): the agent guide: rules, ways in (MCP, commands, SQL, files), SQL recipes",
             "- [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md): how to search, quote and cite",
             "- [CASE-ANALYSIS.md](CASE-ANALYSIS.md): method for analysing a legal case with the vault",
