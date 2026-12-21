@@ -17,6 +17,8 @@ start at [START-HERE.md](START-HERE.md): it lists everything that must be copied
 4. **Flag uncertain text**: `⟦OCR⟧…⟦/OCR⟧` (read by OCR), `⟦?⟧` (unreadable), and pages with status
    `review` or `ocr`. Citations of such text say `UNCERTAIN`; tell the user to check the page image.
    `⟦TRANSCRIBED⟧…` text was typed from the page image (Quran verses as letters only): say so.
+   A whole book can be OCR of a scan (its `README.md` lists only `ocr` pages): every quote from it is
+   uncertain; prefer another book for the same point, and say so when you must quote it.
 5. **The books are studies and commentaries, not the official text of any law.** An article quoted in
    a book may have been amended since; say so, and say the analysis is not legal advice.
    **Check each book's country**: most treat Saudi law, but some study another country's law (Algerian,

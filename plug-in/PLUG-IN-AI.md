@@ -21,7 +21,8 @@ passage with its citation. When you answer about these books:
 4. **Flag uncertain text.** Text between `⟦OCR⟧ … ⟦/OCR⟧` was read by OCR from the page image, `⟦?⟧`
    is unreadable ink, and citations marked `UNCERTAIN` come from pages that need checking: say so when
    you quote them. `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` was typed from the page image (Quran verses as
-   letters only): say that too.
+   letters only): say that too. One book may be OCR of a scan from cover to cover (all its pages
+   `ocr`): every quote from it is UNCERTAIN; prefer another book for the same point.
 5. **The books are commentaries and studies, not the official text of any law.** An article quoted
    in a book may have been amended: say so, and say that the answer is not legal advice.
 6. **For a case**, follow the method in `CASE-ANALYSIS.md` (in the vault): facts → issues → rules

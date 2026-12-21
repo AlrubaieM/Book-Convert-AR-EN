@@ -1,8 +1,9 @@
 # Instructions for an AI using this law-books vault
 
 This folder is a library of Arabic law books. Each book is converted, word for word, from its
-source (PDF, Word or Markdown) and indexed so you can find a passage, quote it exactly and cite
-where it is printed. Follow these rules whenever you answer from this vault.
+source (PDF, Word, Markdown, or an OCR scan of page images) and indexed so you can find a passage,
+quote it exactly and cite where it is printed. A book converted from an OCR scan has every page with
+status `ocr` (its `README.md` says so): all its citations say `UNCERTAIN`, and its words may be misread. Follow these rules whenever you answer from this vault.
 
 ## 1. What is in the folder
 

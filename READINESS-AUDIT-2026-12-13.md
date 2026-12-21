@@ -72,3 +72,9 @@ Question: is `output/` ready to be ingested and plugged in (plug-in is done by t
   «(1)»); they stay in each book's Markdown. Headings are untouched. DB schema 3 → 4, so every book was rewritten.
 - vault.db 15,101 → 14,898 passages, 0 uncertain, 0 word-less; packs rebuilt; hit@5 1.00; MCP OK; tests OK.
 - Still open by choice: 5 (contact data, kept as printed), 6, 7, 8, 9.
+
+## 2026-12-22: status
+
+Every item above is closed or settled by the user: «ز» headings removed; the held book added from its
+hOCR scan (all its pages `ocr`, so its citations are UNCERTAIN); label passages joined; unnamed-law
+article references left as they are. 31 books, vault OK.

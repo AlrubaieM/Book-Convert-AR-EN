@@ -81,6 +81,8 @@ its tools are read-only (`vault_search`, `vault_read`, `vault_cite`, `vault_arti
   may have been amended. Check the official text before relying on it. This is not legal advice.
 - Most books treat Saudi law; some study another country's law. Check a book's `README.md` first.
 - Numbers are always Western digits (0-9).
+- A book whose `README.md` lists only `ocr` pages was converted from an OCR scan: all its citations say
+  `UNCERTAIN`.
 - Text marked `⟦OCR⟧`, `⟦?⟧` or `UNCERTAIN` must be checked against the page; `⟦TRANSCRIBED⟧` text
   was typed from the page image.
 

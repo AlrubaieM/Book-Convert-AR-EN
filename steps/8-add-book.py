@@ -8,7 +8,7 @@
     uv run steps/8-add-book.py "input/كتاب.docx"                 # title from config/titles.yaml
     uv run steps/8-add-book.py "input/كتاب.pdf" --again          # convert it again even if up to date
 
-Takes exactly one book file (PDF, DOCX, Markdown, or plain text .txt, which is renamed to .md) and runs, for that book only:
+Takes exactly one book file (PDF, DOCX, Markdown, an OCR scan in hOCR .html, or plain text .txt, which is renamed to .md) and runs, for that book only:
     1 check tools → 5 check its correction file → 2 convert → 3 validate → 4 draft fixes
     → 7 rebuild the vault files (catalog, chunks, database, indexes, book pages)
 The other books are not converted again. A folder or an empty argument is refused: to convert
