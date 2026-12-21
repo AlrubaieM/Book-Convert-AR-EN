@@ -56,12 +56,12 @@ corrections:
 - page: 44
   find: '8/26/ 1383هـ'
   replace: '26/8/ 1383هـ'
-  basis: 'day and month swapped: the image shows «٢٦/٨/ ١٣٨٣هـ» (dates audit 2026-12-13)'
+  basis: 'day and month swapped: the image shows «26/8/ 1383هـ» (dates audit 2026-12-13)'
 - page: 34
   find: '19 /1439/11هـ'
   replace: '19 /11/1439هـ'
-  basis: 'month and year swapped: the image shows «١٩ /١١/١٤٣٩هـ» (dates audit 2026-12-13)'
+  basis: 'month and year swapped: the image shows «19 /11/1439هـ» (dates audit 2026-12-13)'
 - page: 49
   find: '11/ 1402/10هـ'
   replace: '11/ 10/1402هـ'
-  basis: 'month and year swapped: the image shows «١١/ ١٠/١٤٠٢هـ» (dates audit 2026-12-13)'
+  basis: 'month and year swapped: the image shows «11/ 10/1402هـ» (dates audit 2026-12-13)'

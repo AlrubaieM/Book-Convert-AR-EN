@@ -9,14 +9,14 @@ glyphs:
 - font: mylotus
   gid: 189
   text: '2'
-  basis: 'Footnote-reference and list digit ٢ mapped to «(» (37 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 13,
-    14 all show ٢: superscript refs «(٢)» on pp. 8-10 and list numbers «٢.» on pp. 12 and 14. mylotus-Bold gid 189
+  basis: 'Footnote-reference and list digit 2 mapped to «(» (37 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 13,
+    14 all show 2: superscript refs «(2)» on pp. 8-10 and list numbers «2.» on pp. 12 and 14. mylotus-Bold gid 189
     is already mapped to 2, and the true «(» is a different glyph (gid 8). Bound to this PDF''s subset.'
 - font: mylotus
   gid: 190
   text: '3'
-  basis: 'Footnote-reference and list digit ٣ mapped to «(» (19 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 14,
-    15 all show ٣: superscript refs «(٣)» on pp. 8-10 and list numbers «٣.» on pp. 12 and 15. mylotus-Bold gid 190
+  basis: 'Footnote-reference and list digit 3 mapped to «(» (19 uses). Crops at 220 dpi on pp. 8, 9, 10, 12, 14,
+    15 all show 3: superscript refs «(3)» on pp. 8-10 and list numbers «3.» on pp. 12 and 15. mylotus-Bold gid 190
     is already mapped to 3, and the true «(» is gid 8. Bound to this PDF''s subset.'
 corrections:
 - page: 9
@@ -26,7 +26,7 @@ corrections:
   transcribed: true
   basis: Al-Qadr 97:1 is printed in the AQS Quran font, which has no usable text layer, so the line holds only an
     empty «﴿ ﴾(1)». The verse was read from the page-9 image at 300 dpi. Following the judicial-protection precedent,
-    only the letters are kept (no harakat). The verse-end marker ١ is left out so it is not taken for the footnote
+    only the letters are kept (no harakat). The verse-end marker 1 is left out so it is not taken for the footnote
     ref (1) that follows. The insertion goes before the closing ﴾, which starts the second printed line «﴾(1)، والقدر…».
     (audit 2026-12-03; 1 match(es) counted)
 - page: 9

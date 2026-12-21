@@ -13,7 +13,7 @@ corrections:
 - page: 1
   find: '79'
   replace: 'الدراسات القضائية (79)'
-  basis: 'series line printed ''الدراسات القضائية (٧٩)'''
+  basis: 'series line printed ''الدراسات القضائية (79)'''
 - page: 1
   find: '97 صر "د 1“ ) صلا'
   replace: 'سلطة المحكمة التقديرية'

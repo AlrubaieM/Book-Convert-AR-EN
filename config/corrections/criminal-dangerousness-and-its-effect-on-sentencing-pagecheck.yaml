@@ -10,7 +10,7 @@ corrections:
   replace: 'قضاء
 الجمعية العلمية القضائية السعودية
 الدراسات القضائية (120)'
-  basis: 'logo caption, society name and series line printed ''الدراسات القضائية (١٢٠)'''
+  basis: 'logo caption, society name and series line printed ''الدراسات القضائية (120)'''
 - page: 1
   find: 'إ 11 فحلا 1'
   replace: 'الخطورة الإجرامية'

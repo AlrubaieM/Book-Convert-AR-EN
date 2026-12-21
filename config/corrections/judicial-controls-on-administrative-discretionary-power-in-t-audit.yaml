@@ -1,0 +1,16 @@
+# «الضوابط القضائية للسلطة التقديرية للجهات الإدارية في النظام السعودي» — entries from the 2026-12-20 audit.
+# Glyph 1127 («glyph01127», advance 256) of the embedded Times New Roman programs is the kashida that Word
+# draws to justify lines; the ToUnicode map gives it «ة» (regular) or «ت» (bold), so justified words came
+# out «بشةكل», «ثالثةاً», «النتتتائج». It is not a letter of the text: it reads as nothing.
+
+source_sha256: 94c2dc49f4f156cb435638650b0b3aa12578a74d361397186d7b11c5b8fd2ecc
+source_file: 'الضوابط القضائية للسلطة التقديرية للجهات الإدارية في النظام السعودي.pdf'
+glyphs:
+- font: 'Times New Roman#type0'
+  gid: 1127
+  text: ''
+  basis: 'Word justification kashida (glyph01127, advance 256, no cmap entry); ToUnicode gives «ة». Page 12 prints «ثالثاً», «النتـائج», page 3 «بشـكل».'
+- font: 'Times New Roman,Bold#type0'
+  gid: 1127
+  text: ''
+  basis: 'Word justification kashida (glyph01127, advance 256, no cmap entry); ToUnicode gives «ت». Page 12 heading prints «النتـائج والآثـار».'

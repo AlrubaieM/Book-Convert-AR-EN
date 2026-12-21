@@ -9,22 +9,22 @@ glyphs:
 - font: mylotus
   gid: 188
   text: '1'
-  basis: 'Arabic-Indic digit ١ that the text layer maps to «(» (459 uses on 56 pages). The 220 dpi crops on pp.
-    6, 25, 44 and 53 all show ١ (footnote markers ⁽١⁾), and on p. 34 it is the ١ of «(م/١٥)» and «١٤٢٤». It also
+  basis: 'Arabic-Indic digit 1 that the text layer maps to «(» (459 uses on 56 pages). The 220 dpi crops on pp.
+    6, 25, 44 and 53 all show 1 (footnote markers ⁽1⁾), and on p. 34 it is the 1 of «(م/15)» and «1424». It also
     fits the font''s own digit run: gid 187=''0'', 190=''3'' ... 196=''9''. PyMuPDF get_text reads it as ''1'' on
     p. 34.'
 - font: mylotus
   gid: 189
   text: '2'
-  basis: Arabic-Indic digit ٢ that the text layer maps to «(» (309 uses on 54 pages). Crops on pp. 6, 26 and 46
-    show the footnote marker ⁽٢⁾, and p. 55 shows the ٢ of the date ٢٠١٨/١٢/٢١م. It sits between gid 188='1' and
-    gid 190='3' in the digit run, and get_text reads it as '2' on p. 34 (١٤٢٤).
+  basis: Arabic-Indic digit 2 that the text layer maps to «(» (309 uses on 54 pages). Crops on pp. 6, 26 and 46
+    show the footnote marker ⁽2⁾, and p. 55 shows the 2 of the date 2018/12/21م. It sits between gid 188='1' and
+    gid 190='3' in the digit run, and get_text reads it as '2' on p. 34 (1424).
 - font: mylotus
   gid: 7
   text: )
   basis: 'The closing bracket glyph: the left, logically last glyph of every bracket pair in this RTL text. The
-    same gid is mapped '')'' 153 times and ''('' 158 times, the wrong 158 being the footnote markers, so «(١)» comes
-    out «(((». Crops on pp. 6, 15 and 52 show it closing the markers ⁽١⁾/⁽٢⁾, and on p. 34 it closes «(م/١٥)», where
+    same gid is mapped '')'' 153 times and ''('' 158 times, the wrong 158 being the footnote markers, so «(1)» comes
+    out «(((». Crops on pp. 6, 15 and 52 show it closing the markers ⁽1⁾/⁽2⁾, and on p. 34 it closes «(م/15)», where
     get_text reads it as '')''. The mylotus-Bold subset maps the same gid 7 to '')'' and gid 8 to ''(''. Gid 8 (the
     opening bracket) is already always ''('' and needs no entry. Together with gids 188/189 this turns «(((» into
     (1)/(2) and «(م/5()» into (م/15).'
@@ -45,8 +45,8 @@ corrections:
 - page: 43
   find: '8/22/ 2020م'
   replace: '22/ 8/ 2020م'
-  basis: 'day and month swapped: the image shows «٢٢/ ٨/ ٢٠٢٠م» (dates audit 2026-12-13)'
+  basis: 'day and month swapped: the image shows «22/ 8/ 2020م» (dates audit 2026-12-13)'
 - page: 54
   find: '4/26/ 1960م'
   replace: '26/4/ 1960م'
-  basis: 'day and month swapped: the image shows «٢٦/٤/ ١٩٦٠م» (dates audit 2026-12-13)'
+  basis: 'day and month swapped: the image shows «26/4/ 1960م» (dates audit 2026-12-13)'

@@ -328,4 +328,4 @@ corrections:
 - page: 23
   find: '10-1689 فبراير'
   replace: '1689 - 10 فبراير'
-  basis: 'footnote range printed «(١٨ يناير ١٦٨٩ - ١٠ فبراير ١٧٥٥م)» came out as «18 يناير 10-1689 فبراير» (dates audit 2026-12-13)'
+  basis: 'footnote range printed «(18 يناير 1689 - 10 فبراير 1755م)» came out as «18 يناير 10-1689 فبراير» (dates audit 2026-12-13)'

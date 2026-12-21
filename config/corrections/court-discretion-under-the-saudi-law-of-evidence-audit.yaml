@@ -9,18 +9,18 @@ glyphs:
 - font: mylotus
   gid: 188
   text: '1'
-  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ١ on pp. 8, 9, 10 (footnote marks)
-    and p. 11 (list number «١-»). The same gid in mylotus-Bold is already mapped to ''1''.'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit 1 on pp. 8, 9, 10 (footnote marks)
+    and p. 11 (list number «1-»). The same gid in mylotus-Bold is already mapped to ''1''.'
 - font: mylotus
   gid: 189
   text: '2'
-  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ٢ on pp. 8, 9, 10 (footnote marks,
-    and «(١٢/ ٢٣٥)» on p. 8) and p. 11 (list number «٢-»). mylotus-Bold gid 189 = ''2''.'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit 2 on pp. 8, 9, 10 (footnote marks,
+    and «(12/ 235)» on p. 8) and p. 11 (list number «2-»). mylotus-Bold gid 189 = ''2''.'
 - font: mylotus
   gid: 190
   text: '3'
-  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit ٣ on pp. 8, 9, 10 (footnote marks)
-    and p. 14 (list number «٣-»). mylotus-Bold gid 190 = ''3''.'
+  basis: '#19/#27: the text layer maps it to «(». Crops show the Arabic digit 3 on pp. 8, 9, 10 (footnote marks)
+    and p. 14 (list number «3-»). mylotus-Bold gid 190 = ''3''.'
 - font: mylotus
   gid: 53
   text: ما

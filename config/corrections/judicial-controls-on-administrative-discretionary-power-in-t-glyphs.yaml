@@ -1,0 +1,110 @@
+# «الضوابط القضائية للسلطة التقديرية للجهات الإدارية في النظام السعودي»: glyphs whose text layer gives another digit or a space
+# (scripts/glyphfix.py: what each embedded font program draws).
+
+source_sha256: 94c2dc49f4f156cb435638650b0b3aa12578a74d361397186d7b11c5b8fd2ecc
+source_file: 'الضوابط القضائية للسلطة التقديرية للجهات الإدارية في النظام السعودي.pdf'
+glyphs:
+- font: 'Times New Roman#type0'
+  gid: 19
+  text: '0'
+  basis: 'ToUnicode gives «2», the embedded font draws «0» (first use p. 5)'
+- font: 'Times New Roman#type0'
+  gid: 26
+  text: '7'
+  basis: 'ToUnicode gives «1», the embedded font draws «7» (first use p. 5)'
+- font: 'Times New Roman#type0'
+  gid: 27
+  text: '8'
+  basis: 'ToUnicode gives «2», the embedded font draws «8» (first use p. 5)'
+- font: 'Times New Roman#type0'
+  gid: 28
+  text: '9'
+  basis: 'ToUnicode gives «4», the embedded font draws «9» (first use p. 5)'
+- font: 'Times New Roman#type0'
+  gid: 761
+  text: '0'
+  basis: 'ToUnicode gives «9», the embedded font draws «0» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 762
+  text: '1'
+  basis: 'ToUnicode gives «8», the embedded font draws «1» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 763
+  text: '2'
+  basis: 'ToUnicode gives «3», the embedded font draws «2» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 764
+  text: '3'
+  basis: 'ToUnicode gives «2», the embedded font draws «3» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 765
+  text: '4'
+  basis: 'ToUnicode gives «3», the embedded font draws «4» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 766
+  text: '5'
+  basis: 'ToUnicode gives «9», the embedded font draws «5» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 767
+  text: '6'
+  basis: 'ToUnicode gives «1», the embedded font draws «6» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 769
+  text: '8'
+  basis: 'ToUnicode gives «1», the embedded font draws «8» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 770
+  text: '9'
+  basis: 'ToUnicode gives «0», the embedded font draws «9» (first use p. 21)'
+- font: 'Times New Roman#type0'
+  gid: 925
+  text: 'ج'
+  basis: 'ToUnicode gives «space», the embedded font draws «ج» (first use p. 3)'
+- font: 'Times New Roman#type0'
+  gid: 929
+  text: 'ح'
+  basis: 'ToUnicode gives «space», the embedded font draws «ح» (first use p. 3)'
+- font: 'Times New Roman#type0'
+  gid: 1016
+  text: 'لأ'
+  basis: 'ToUnicode gives «space», the embedded font draws «لأ» (first use p. 10)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 22
+  text: '3'
+  basis: 'ToUnicode gives «1», the embedded font draws «3» (first use p. 4)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 28
+  text: '9'
+  basis: 'ToUnicode gives «2», the embedded font draws «9» (first use p. 5)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 761
+  text: '0'
+  basis: 'ToUnicode gives «2», the embedded font draws «0» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 762
+  text: '1'
+  basis: 'ToUnicode gives «3», the embedded font draws «1» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 763
+  text: '2'
+  basis: 'ToUnicode gives «0», the embedded font draws «2» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 764
+  text: '3'
+  basis: 'ToUnicode gives «1», the embedded font draws «3» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 765
+  text: '4'
+  basis: 'ToUnicode gives «1», the embedded font draws «4» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 766
+  text: '5'
+  basis: 'ToUnicode gives «3», the embedded font draws «5» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 770
+  text: '9'
+  basis: 'ToUnicode gives «1», the embedded font draws «9» (first use p. 23)'
+- font: 'Times New Roman,Bold#type0'
+  gid: 956
+  text: 'ص'
+  basis: 'ToUnicode gives «space», the embedded font draws «ص» (first use p. 12)'

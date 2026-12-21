@@ -1,0 +1,771 @@
+# «السلطة المقيدة للإدارة في القرار الإداري»: words fixed by cross-checking OCR of the page images
+# (scripts/ocrcheck.py): the book's word is not on the page, its repaired form is.
+
+source_sha256: 9010a43c09bd1744f971b53aca07e738b89b93619d530d1d3b8a297afbce9717
+source_file: 'السلطة-المقيدة-للإدارة-في-القرار-الإداري.-the-restricted-power-of-the-administration-in-the-administrative-decision.pdf'
+glyphs:
+- font: 'Calibri,Bold'
+  gid: 1004
+  text: '0'
+  basis: 'ToUnicode gives ««7» ×72», the font cmap gives «0» (first use p. 1)'
+- font: 'Calibri,Bold'
+  gid: 1005
+  text: '1'
+  basis: 'ToUnicode gives ««8» ×48», the font cmap gives «1» (first use p. 1)'
+- font: 'Calibri,Bold'
+  gid: 1006
+  text: '2'
+  basis: 'ToUnicode gives ««2» ×24, «8» ×24», the font cmap gives «2» (first use p. 1)'
+- font: 'Calibri,Bold'
+  gid: 1010
+  text: '6'
+  basis: 'ToUnicode gives ««0» ×24», the font cmap gives «6» (first use p. 1)'
+- font: 'Calibri,Bold'
+  gid: 1011
+  text: '7'
+  basis: 'ToUnicode gives ««0» ×24», the font cmap gives «7» (first use p. 1)'
+- font: 'Calibri,Bold'
+  gid: 1012
+  text: '8'
+  basis: 'ToUnicode gives ««1» ×48», the font cmap gives «8» (first use p. 1)'
+- font: 'Calibri,Italic'
+  gid: 1004
+  text: '0'
+  basis: 'ToUnicode gives ««3» ×24», the font cmap gives «0» (first use p. 1)'
+- font: 'Calibri,Italic'
+  gid: 1005
+  text: '1'
+  basis: 'ToUnicode gives ««9» ×24», the font cmap gives «1» (first use p. 1)'
+- font: 'Calibri,Italic'
+  gid: 1009
+  text: '5'
+  basis: 'ToUnicode gives ««3» ×24», the font cmap gives «5» (first use p. 1)'
+- font: 'Calibri,Italic'
+  gid: 1013
+  text: '9'
+  basis: 'ToUnicode gives ««1» ×24», the font cmap gives «9» (first use p. 1)'
+- font: 'Simplified Arabic'
+  gid: 19
+  text: '0'
+  basis: 'ToUnicode gives ««2» ×185, «0» ×11», the font cmap gives «0» (first use p. 1)'
+- font: 'Simplified Arabic'
+  gid: 21
+  text: '2'
+  basis: 'ToUnicode gives ««0» ×93, «2» ×33», the font cmap gives «2» (first use p. 1)'
+- font: 'Simplified Arabic'
+  gid: 23
+  text: '4'
+  basis: 'ToUnicode gives ««7» ×43, «4» ×30», the font cmap gives «4» (first use p. 3)'
+- font: 'Simplified Arabic'
+  gid: 25
+  text: '6'
+  basis: 'ToUnicode gives ««1» ×65, «6» ×10», the font cmap gives «6» (first use p. 4)'
+- font: 'Simplified Arabic'
+  gid: 26
+  text: '7'
+  basis: 'ToUnicode gives ««4» ×44, «7» ×10», the font cmap gives «7» (first use p. 4)'
+- font: 'Simplified Arabic'
+  gid: 28
+  text: '9'
+  basis: 'ToUnicode gives ««2» ×79, «9» ×11», the font cmap gives «9» (first use p. 4)'
+- font: 'Simplified Arabic,Bold'
+  gid: 19
+  text: '0'
+  basis: 'ToUnicode gives ««9» ×4», the font cmap gives «0» (first use p. 1)'
+- font: 'Simplified Arabic,Bold'
+  gid: 21
+  text: '2'
+  basis: 'ToUnicode gives ««7» ×4», the font cmap gives «2» (first use p. 1)'
+- font: 'Simplified Arabic,Bold'
+  gid: 26
+  text: '7'
+  basis: 'ToUnicode gives ««2» ×1», the font cmap gives «7» (first use p. 1)'
+- font: 'Simplified Arabic,Bold'
+  gid: 27
+  text: '8'
+  basis: 'ToUnicode gives ««2» ×2», the font cmap gives «8» (first use p. 1)'
+- font: 'Simplified Arabic,Bold'
+  gid: 28
+  text: '9'
+  basis: 'ToUnicode gives ««0» ×1», the font cmap gives «9» (first use p. 1)'
+corrections:
+- page: 1
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 1
+  find: 'إاردتها'
+  replace: 'إرادتها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادتها» and not «إاردتها»'
+- page: 1
+  find: 'استقارر'
+  replace: 'استقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «استقرار» and not «استقارر»'
+- page: 1
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 1
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 1
+  find: 'لاستماررها'
+  replace: 'لاستمرارها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «لاستمرارها» and not «لاستماررها»'
+- page: 1
+  find: 'لانحارفها'
+  replace: 'لانحرافها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «لانحرافها» and not «لانحارفها»'
+- page: 2
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 2
+  find: 'استقارر'
+  replace: 'استقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «استقرار» and not «استقارر»'
+- page: 2
+  find: 'الانحارف'
+  replace: 'الانحراف'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الانحراف» and not «الانحارف»'
+- page: 2
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 2
+  find: 'قارره'
+  replace: 'قراره'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قراره» and not «قارره»'
+- page: 2
+  find: 'للقارر'
+  replace: 'للقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرار» and not «للقارر»'
+- page: 2
+  find: 'وإجارءات'
+  replace: 'وإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «وإجراءات» and not «وإجارءات»'
+- page: 2
+  find: 'والإجارءات'
+  replace: 'والإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «والإجراءات» and not «والإجارءات»'
+- page: 3
+  find: 'إجارءاته'
+  replace: 'إجراءاته'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراءاته» and not «إجارءاته»'
+- page: 3
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 3
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 3
+  find: 'قارارت'
+  replace: 'قرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرارات» and not «قارارت»'
+- page: 3
+  find: 'للقارر'
+  replace: 'للقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرار» and not «للقارر»'
+- page: 3
+  find: 'مارحل'
+  replace: 'مراحل'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «مراحل» and not «مارحل»'
+- page: 4
+  find: 'الأوارق'
+  replace: 'الأوراق'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الأوراق» and not «الأوارق»'
+- page: 5
+  find: 'استمارر'
+  replace: 'استمرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «استمرار» and not «استمارر»'
+- page: 5
+  find: 'بمارعاتها'
+  replace: 'بمراعاتها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بمراعاتها» and not «بمارعاتها»'
+- page: 5
+  find: 'للقارارت'
+  replace: 'للقرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرارات» and not «للقارارت»'
+- page: 6
+  find: 'اربعا'
+  replace: 'رابعا'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «رابعا» and not «اربعا»'
+- page: 6
+  find: 'الإجارءات'
+  replace: 'الإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراءات» and not «الإجارءات»'
+- page: 6
+  find: 'التارب'
+  replace: 'التراب'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «التراب» and not «التارب»'
+- page: 6
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 6
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 6
+  find: 'الوزارء'
+  replace: 'الوزراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الوزراء» and not «الوزارء»'
+- page: 6
+  find: 'للقارارت'
+  replace: 'للقرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرارات» and not «للقارارت»'
+- page: 6
+  find: 'مارعاة'
+  replace: 'مراعاة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «مراعاة» and not «مارعاة»'
+- page: 6
+  find: 'مارعاته'
+  replace: 'مراعاته'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «مراعاته» and not «مارعاته»'
+- page: 7
+  find: 'احتارمها'
+  replace: 'احترامها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «احترامها» and not «احتارمها»'
+- page: 7
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 7
+  find: 'بقارر'
+  replace: 'بقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بقرار» and not «بقارر»'
+- page: 7
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 8
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 8
+  find: 'إجارء'
+  replace: 'إجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراء» and not «إجارء»'
+- page: 8
+  find: 'احتارمها'
+  replace: 'احترامها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «احترامها» and not «احتارمها»'
+- page: 8
+  find: 'الإاردة'
+  replace: 'الإرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإرادة» and not «الإاردة»'
+- page: 8
+  find: 'الإجارءات'
+  replace: 'الإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراءات» and not «الإجارءات»'
+- page: 8
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 8
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 8
+  find: 'وإجارءات'
+  replace: 'وإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «وإجراءات» and not «وإجارءات»'
+- page: 8
+  find: 'والإجارءات'
+  replace: 'والإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «والإجراءات» and not «والإجارءات»'
+- page: 9
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 9
+  find: 'إجارء'
+  replace: 'إجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراء» and not «إجارء»'
+- page: 9
+  find: 'إجارءات'
+  replace: 'إجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراءات» and not «إجارءات»'
+- page: 9
+  find: 'الإجارء'
+  replace: 'الإجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراء» and not «الإجارء»'
+- page: 9
+  find: 'الإجارءات'
+  replace: 'الإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراءات» and not «الإجارءات»'
+- page: 9
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 9
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 9
+  find: 'بإجارء'
+  replace: 'بإجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بإجراء» and not «بإجارء»'
+- page: 9
+  find: 'للقارارت'
+  replace: 'للقرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرارات» and not «للقارارت»'
+- page: 9
+  find: 'للقارر'
+  replace: 'للقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرار» and not «للقارر»'
+- page: 9
+  find: 'نظار'
+  replace: 'نظرا'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «نظرا» and not «نظار»'
+- page: 9
+  find: 'وإاردتها'
+  replace: 'وإرادتها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «وإرادتها» and not «وإاردتها»'
+- page: 9
+  find: 'واحتارم'
+  replace: 'واحترام'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «واحترام» and not «واحتارم»'
+- page: 9
+  find: 'والإجارءات'
+  replace: 'والإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «والإجراءات» and not «والإجارءات»'
+- page: 10
+  find: 'إجارءات'
+  replace: 'إجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراءات» and not «إجارءات»'
+- page: 10
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 10
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 11
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 11
+  find: 'إاردتها'
+  replace: 'إرادتها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادتها» and not «إاردتها»'
+- page: 11
+  find: 'اختياارت'
+  replace: 'اختيارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «اختيارات» and not «اختياارت»'
+- page: 11
+  find: 'الإجارءات'
+  replace: 'الإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراءات» and not «الإجارءات»'
+- page: 11
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 11
+  find: 'بإاردة'
+  replace: 'بإرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بإرادة» and not «بإاردة»'
+- page: 11
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 11
+  find: 'قارره'
+  replace: 'قراره'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قراره» and not «قارره»'
+- page: 11
+  find: 'قاررها'
+  replace: 'قرارها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرارها» and not «قاررها»'
+- page: 11
+  find: 'للقارارت'
+  replace: 'للقرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرارات» and not «للقارارت»'
+- page: 12
+  find: 'احتارم'
+  replace: 'احترام'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «احترام» and not «احتارم»'
+- page: 12
+  find: 'الثارث'
+  replace: 'الثراث'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الثراث» and not «الثارث»'
+- page: 12
+  find: 'الجدارن'
+  replace: 'الجدران'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الجدران» and not «الجدارن»'
+- page: 12
+  find: 'العماارت'
+  replace: 'العمارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «العمارات» and not «العماارت»'
+- page: 12
+  find: 'فوار'
+  replace: 'فورا'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «فورا» and not «فوار»'
+- page: 12
+  find: 'للقارر'
+  replace: 'للقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرار» and not «للقارر»'
+- page: 13
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 13
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 13
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 13
+  find: 'المارفق'
+  replace: 'المرافق'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «المرافق» and not «المارفق»'
+- page: 13
+  find: 'قارره'
+  replace: 'قراره'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قراره» and not «قارره»'
+- page: 13
+  find: 'قاررها'
+  replace: 'قرارها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرارها» and not «قاررها»'
+- page: 13
+  find: 'لقارارت'
+  replace: 'لقرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «لقرارات» and not «لقارارت»'
+- page: 13
+  find: 'للقارر'
+  replace: 'للقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للقرار» and not «للقارر»'
+- page: 13
+  find: 'وارء'
+  replace: 'وراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «وراء» and not «وارء»'
+- page: 13
+  find: 'واطارد'
+  replace: 'واطراد'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «واطراد» and not «واطارد»'
+- page: 14
+  find: 'إاردة'
+  replace: 'إرادة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادة» and not «إاردة»'
+- page: 14
+  find: 'ارفع'
+  replace: 'رافع'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «رافع» and not «ارفع»'
+- page: 14
+  find: 'الانحارف'
+  replace: 'الانحراف'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الانحراف» and not «الانحارف»'
+- page: 14
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 14
+  find: 'قارارت'
+  replace: 'قرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرارات» and not «قارارت»'
+- page: 14
+  find: 'وأغارض'
+  replace: 'وأغراض'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «وأغراض» and not «وأغارض»'
+- page: 15
+  find: 'إاردتها'
+  replace: 'إرادتها'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادتها» and not «إاردتها»'
+- page: 15
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 15
+  find: 'انحارف'
+  replace: 'انحراف'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «انحراف» and not «انحارف»'
+- page: 15
+  find: 'لاستمارر'
+  replace: 'لاستمرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «لاستمرار» and not «لاستمارر»'
+- page: 15
+  find: 'ونادار'
+  replace: 'ونادرا'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «ونادرا» and not «ونادار»'
+- page: 15
+  find: 'يسهارن'
+  replace: 'يسهران'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «يسهران» and not «يسهارن»'
+- page: 16
+  find: 'استقارر'
+  replace: 'استقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «استقرار» and not «استقارر»'
+- page: 16
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 16
+  find: 'باستمارر'
+  replace: 'باستمرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «باستمرار» and not «باستمارر»'
+- page: 16
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 16
+  find: 'والمارجع'
+  replace: 'والمراجع'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «والمراجع» and not «والمارجع»'
+- page: 16
+  find: 'يسهارن'
+  replace: 'يسهران'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «يسهران» and not «يسهارن»'
+- page: 17
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 17
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 18
+  find: 'الدارسات'
+  replace: 'الدراسات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الدراسات» and not «الدارسات»'
+- page: 18
+  find: 'محاضارت'
+  replace: 'محاضرات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «محاضرات» and not «محاضارت»'
+- page: 19
+  find: 'إجارءات'
+  replace: 'إجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراءات» and not «إجارءات»'
+- page: 19
+  find: 'الإجارءات'
+  replace: 'الإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الإجراءات» and not «الإجارءات»'
+- page: 19
+  find: 'القارارت'
+  replace: 'القرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرارات» and not «القارارت»'
+- page: 19
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 20
+  find: 'قارارت'
+  replace: 'قرارات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرارات» and not «قارارت»'
+- page: 20
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 21
+  find: 'إجارء'
+  replace: 'إجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراء» and not «إجارء»'
+- page: 21
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 21
+  find: 'بالقارر'
+  replace: 'بالقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بالقرار» and not «بالقارر»'
+- page: 21
+  find: 'بقارر'
+  replace: 'بقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بقرار» and not «بقارر»'
+- page: 21
+  find: 'قارر'
+  replace: 'قرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «قرار» and not «قارر»'
+- page: 21
+  find: 'محاضارت'
+  replace: 'محاضرات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «محاضرات» and not «محاضارت»'
+- page: 21
+  find: 'والاربعة'
+  replace: 'والرابعة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «والرابعة» and not «والاربعة»'
+- page: 22
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 22
+  find: 'المارد'
+  replace: 'المراد'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «المراد» and not «المارد»'
+- page: 22
+  find: 'للإجارءات'
+  replace: 'للإجراءات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «للإجراءات» and not «للإجارءات»'
+- page: 23
+  find: 'إجارء'
+  replace: 'إجراء'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إجراء» and not «إجارء»'
+- page: 23
+  find: 'الاربعة'
+  replace: 'الرابعة'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «الرابعة» and not «الاربعة»'
+- page: 23
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 23
+  find: 'بقارر'
+  replace: 'بقرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «بقرار» and not «بقارر»'
+- page: 24
+  find: 'إاردته'
+  replace: 'إرادته'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إرادته» and not «إاردته»'
+- page: 24
+  find: 'إشارف'
+  replace: 'إشراف'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «إشراف» and not «إشارف»'
+- page: 24
+  find: 'القارر'
+  replace: 'القرار'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «القرار» and not «القارر»'
+- page: 24
+  find: 'محاضارت'
+  replace: 'محاضرات'
+  whole_word: true
+  basis: 'Word drew «ر» and «ا» overlapped, so the text read «ار»; OCR of the page image reads «محاضرات» and not «محاضارت»'
