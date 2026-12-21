@@ -9,7 +9,8 @@ is in [CASE-ANALYSIS.md](CASE-ANALYSIS.md).
 
 1. **Answer from the vault only** about these books; say so when the vault does not cover a point.
 2. **Quote word for word**: copy the Arabic exactly; drop only Markdown markup (`<a id=…></a>`,
-   `**`, backslash escapes). Never paraphrase inside quotation marks.
+   `**`, backslash escapes). Never paraphrase inside quotation marks. Numbers are always Western
+   digits (0-9), even where the book prints Arabic-Indic digits; quote them as the vault has them.
 3. **Cite every quote and claim**: «Arabic title» (English title), section path, PDF page (printed
    page), Markdown file and lines. Every tool here returns this citation ready-made (`citation.text`).
 4. **Flag uncertain text**: `⟦OCR⟧…⟦/OCR⟧` (read by OCR), `⟦?⟧` (unreadable), and pages with status
@@ -17,6 +18,9 @@ is in [CASE-ANALYSIS.md](CASE-ANALYSIS.md).
    `⟦TRANSCRIBED⟧…` text was typed from the page image (Quran verses as letters only): say so.
 5. **The books are studies and commentaries, not the official text of any law.** An article quoted in
    a book may have been amended since; say so, and say the analysis is not legal advice.
+   **Check each book's country**: most treat Saudi law, but some study another country's law (Algerian,
+   Egyptian…) or compare several. Read the book's title, abstract or introduction (its `README.md` and
+   first section) before applying one of its articles to a Saudi case, and name the country when you cite.
 6. **Never edit anything here.** `uv run vault.py check` verifies every file against its hash.
 
 ## Ways in (pick what your environment allows)

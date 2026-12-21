@@ -62,8 +62,11 @@ Ask the AI to quote word for word and to cite the book, section and page. A good
 - Page status (in `structure.json` → `pages`): `verified` (OCR agrees with the text layer),
   `unchecked` (text layer, not compared), `review` (low agreement or unreadable ink), `ocr` (no
   usable text layer), `transcribed`, `blank`. Treat `review`, `ocr` and `transcribed` with care.
-- Numbers are Western digits; dates and article numbers joined by / . : are written left to right as
-  printed; ranges joined by a hyphen are in reading order («ص 74-77»: pages 74 to 77).
+- Numbers are always Western digits (0-9), also where the book prints Arabic-Indic digits. Dates
+  and article numbers joined by / . : are written left to right as printed; ranges joined by a hyphen are in reading order («ص 74-77»: pages 74 to 77). Law numbers keep
+  their printed form (Algerian law «12-07»: the year 2012 first).
+- Most books treat Saudi law; some study another country's law (Algerian, Egyptian…) or compare
+  several. A book's introduction says which.
 
 ## 4. Without embeddings: find and cite by hand
 

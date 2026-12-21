@@ -10,6 +10,9 @@ apply to every quote: word for word, cited, uncertain text flagged.
   them quote articles of laws (أنظمة) and regulations (لوائح), but the vault is **not** the official
   text of any law. When an answer rests on an article, say that its wording should be checked
   against the official published text, which may have been amended since the book was written.
+- Not every book is about Saudi law: some study another country's law or compare several. Before an
+  article from a book supports a Saudi case, check the book's introduction for its country, and do not
+  apply a foreign law's article as if it were Saudi.
 - The analysis is research support for a lawyer or student, **not legal advice**. Say so once, at
   the end.
 - Answer from the vault. If the vault does not cover a point, say «the vault does not address
