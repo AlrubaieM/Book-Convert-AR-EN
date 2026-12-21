@@ -132,7 +132,7 @@ class VaultTests(unittest.TestCase):
 
     def test_check_flags_extra_files_and_edits(self):
         self.assertIn("chunks.jsonl: missing from the vault", vault.check(self.vault))
-        for name in ("chunks.jsonl", "vault_mcp.py", "AGENTS.md", "CLAUDE.md", "AI-INSTRUCTIONS.md",
+        for name in ("chunks.jsonl", "vault_mcp.py", "START-HERE.md", "AGENTS.md", "CLAUDE.md", "AI-INSTRUCTIONS.md",
                      "CASE-ANALYSIS.md", "VAULT-GUIDE.pdf"):
             (self.root / name).write_text("", encoding="utf-8")
         vault.build_db(self.vault)

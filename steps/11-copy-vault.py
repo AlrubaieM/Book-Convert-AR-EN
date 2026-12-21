@@ -8,7 +8,7 @@
     uv run steps/11-copy-vault.py "D:/Law/law-vault" --dry-run
 
 The vault is the project's output/ folder: the books (<Title>/<Title>.md + structure.json, README.md,
-parts/), catalog.json, index.json, chunks.jsonl, vault.db, vault.py, vault_mcp.py, AGENTS.md,
+parts/), catalog.json, index.json, chunks.jsonl, vault.db, vault.py, vault_mcp.py, START-HERE.md, AGENTS.md,
 CLAUDE.md, AI-INSTRUCTIONS.md, CASE-ANALYSIS.md, INDEX.md, llms.txt and VAULT-GUIDE.pdf. This step
 copies it to TARGET so that TARGET holds exactly the vault and nothing else (files the vault no
 longer has are removed), then runs the vault's own check there and prints the settings to plug it
