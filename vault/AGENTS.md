@@ -3,7 +3,8 @@
 This folder is a read-only library of Arabic law books, converted word for word from their sources,
 for AI agents that read, quote, cite and apply them (legal research and case analysis). This file is
 the agent guide. The full rules are in [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) and the case method
-is in [CASE-ANALYSIS.md](CASE-ANALYSIS.md).
+is in [CASE-ANALYSIS.md](CASE-ANALYSIS.md). People, and anyone moving the vault to another workspace,
+start at [START-HERE.md](START-HERE.md): it lists everything that must be copied together.
 
 ## Rules (always)
 

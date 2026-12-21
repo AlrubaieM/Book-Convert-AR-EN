@@ -1069,6 +1069,8 @@ def _book_card(book: Book, spans: list[tuple[int, int]], laws: list[tuple]) -> s
     if q.get("status"):
         out.append("- Pages by reading status: " + ", ".join(f"{k} {v}" for k, v in q["status"].items())
                    + " (review, ocr and transcribed pages may hold reading errors: say so when quoting them)")
+    out.append("- Part of the law-books vault: start at [START-HERE.md](../START-HERE.md); this folder "
+               "works only together with the rest of the vault")
     out += ["", "## How to read this book with file tools", "",
             "The text is also cut into parts of about 10-15 thousand tokens, at headings or page breaks. "
             "Every part starts with a line saying which lines of the book it holds. Inside the text, "
@@ -1152,7 +1154,8 @@ def build_layout(vault: Vault) -> dict:
         rows.append((book, len(spans), q))
     index = ["# Arabic law-books vault: index", "",
              "Every book here is converted word for word from its source, with an index of its sections, "
-             "pages, paragraphs and footnotes. Agents: read [AGENTS.md](AGENTS.md) first. "
+             "pages, paragraphs and footnotes. People: start at [START-HERE.md](START-HERE.md) (what must be copied "
+             "together, how to check and use it). Agents: read [AGENTS.md](AGENTS.md) first. "
              "[AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) has the full rules: how to "
              "quote and cite, and how to flag uncertain text. [CASE-ANALYSIS.md](CASE-ANALYSIS.md) is the "
              "method for analysing a legal case with these books.", "",

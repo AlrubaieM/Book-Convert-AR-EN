@@ -137,11 +137,11 @@ topic, keyword search finds every place a term is used.
 fetches its one package the first time. Use the full path of the file in your vault folder.
 
 - **Claude Desktop:** Settings → Developer → Edit Config, and add to `claude_desktop_config.json`:
-  `{"mcpServers": {"law-vault": {"command": "uv", "args": ["run", "--script", "C:/path/to/vault/vault_mcp.py"]}}}`
+  `{"mcpServers": {"law-vault": {"command": "uv", "args": ["run", "--script", "<vault folder>/vault_mcp.py"]}}}`
   then restart Claude Desktop.
-- **Claude Code:** `claude mcp add law-vault -- uv run --script "C:/path/to/vault/vault_mcp.py"`
+- **Claude Code:** `claude mcp add law-vault -- uv run --script "<vault folder>/vault_mcp.py"`
 - **Other apps** (Cursor, VS Code, Windsurf …): add a stdio server with command `uv` and
-  arguments `run --script C:/path/to/vault/vault_mcp.py`.
+  arguments `run --script <vault folder>/vault_mcp.py`.
 - **Files only:** any Filesystem MCP server pointed at the vault folder also works; the AI then
   reads `INDEX.md`, the books' `README.md` and `parts/`.
 
@@ -161,7 +161,7 @@ limits are in `config/export-packs.json`; change them there if an app changes th
 
 - Convert or correct books in the project, never in the vault. The project's steps rebuild the
   vault files (`uv run steps/7-build-vault.py`, also run by steps 0 and 6).
-- To add one new book, run in the project: `uv run steps/8-add-book.py "C:/Books/book.pdf" --title-en "English Title"`.
+- To add one new book, run in the project: `uv run steps/8-add-book.py "<book file>" --title-en "English Title"`.
   It converts that book only, checks it and rebuilds the vault files (database and indexes included).
 - `uv run steps/9-check-search.py --mcp` asks the test questions in `config/search-eval.json`
   and calls the MCP server; add a question for each new book.
