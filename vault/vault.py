@@ -922,6 +922,48 @@ def db_search(vault: Vault, query: str, books: list[Book], *, any_word: bool = F
                               spans=by_folder)][:limit or None]
 
 
+RETRIEVALS = ("exact", "keyword")
+
+
+def keyword_search(vault: Vault, query: str, books: list[Book], *, limit: int = 20,
+                   kinds: set[str] | None = None) -> list[dict]:
+    """Fast keyword retrieval, no models: SQLite FTS5 over vault.db, ranked by BM25. A passage needs
+    any of the words (whole words first; parts of words if nothing matches); "quoted" or «…» text
+    must appear as a phrase. Hits have the same shape as search(); score is the BM25 rank (higher is
+    better). Use it to find candidates quickly, then read each passage before quoting it."""
+    phrases, words = parse_query(query)
+    if not phrases and not words:
+        raise VaultError("empty query")
+    quote = lambda t: '"' + t.replace('"', '""') + '"'  # noqa: E731
+    con = open_db(vault)
+    try:
+        folders = sorted({b.folder for b in books})
+        where, params = "", []
+        if len(folders) != len(vault.books):
+            where += f" AND b.folder IN ({','.join('?' * len(folders))})"
+            params += folders
+        if kinds:
+            where += f" AND p.kind IN ({','.join('?' * len(kinds))})"
+            params += sorted(kinds)
+        rows = []
+        for table, terms in (("passages_fts", [w for w in words]), ("passages_tri", [w for w in words if len(w) >= 3])):
+            parts = [quote(t) for t in phrases if table == "passages_fts" or len(t) >= 3]
+            match = " AND ".join(parts + (["(" + " OR ".join(quote(t) for t in terms) + ")"] if terms else []))
+            if not match:
+                continue
+            rows = con.execute(
+                f"SELECT bm25({table}) AS rank, p.kind, p.block_id, p.text, {CITATION_COLUMNS} FROM {table}"
+                f" JOIN passages p ON p.passage_id = {table}.rowid JOIN books b USING (book_id)"
+                f" WHERE {table} MATCH ?{where} ORDER BY rank LIMIT ?",
+                [match, *params, limit or -1]).fetchall()
+            if rows:
+                break
+    finally:
+        con.close()
+    return [{"score": round(-r[0], 3), "kind": r[1], "block_id": r[2], "snippet": snippet(r[3], phrases + words),
+             "citation": row_citation(r[4:]), "retrieval": "keyword"} for r in rows]
+
+
 def query_sql(vault: Vault, sql: str, limit: int = 200) -> dict:
     """Run one read-only SELECT on vault.db."""
     if not re.match(r"\s*(?:SELECT|WITH|PRAGMA\s+table_info|EXPLAIN)\b", sql, re.I):
@@ -1431,6 +1473,9 @@ def main(argv=None) -> int:
     p.add_argument("--kind", action="append", help="only these passage kinds: heading, paragraph, footnote, table …")
     p.add_argument("--limit", type=int, default=20, help="most hits to show (0: all; default 20)")
     p.add_argument("--scan", action="store_true", help="read the books instead of vault.db (same results, slower)")
+    p.add_argument("--retrieval", choices=RETRIEVALS, default="exact",
+                   help="exact (default): every word must appear, best first; keyword: fast BM25 ranking in "
+                        "vault.db, any of the words, no models")
     p = command("read", "a section, page, line range or block, with its citation and footnotes")
     p.add_argument("book")
     g = p.add_mutually_exclusive_group(required=True)
@@ -1511,9 +1556,13 @@ def main(argv=None) -> int:
                                        + (f", p. {r['pdf_pages'][0]}" if r["pdf_pages"] else "")
                                        + f", lines {r['markdown_lines'][0]}-{r['markdown_lines'][1]}]" for r in rows))
         elif args.command == "search":
-            finder = search if args.scan or not db_fresh(vault) else db_search
-            hits = finder(vault, " ".join(args.query), vault.select(args.book), any_word=args.any,
-                          limit=args.limit, kinds=set(args.kind) if args.kind else None)
+            if args.retrieval == "keyword":
+                hits = keyword_search(vault, " ".join(args.query), vault.select(args.book), limit=args.limit,
+                                      kinds=set(args.kind) if args.kind else None)
+            else:
+                finder = search if args.scan or not db_fresh(vault) else db_search
+                hits = finder(vault, " ".join(args.query), vault.select(args.book), any_word=args.any,
+                              limit=args.limit, kinds=set(args.kind) if args.kind else None)
             emit(args, hits, "\n\n".join(f"{i}. [{h['kind']}] {h['snippet']}\n   {h['citation']['text']}"
                                          for i, h in enumerate(hits, 1)) or "no passage found")
         elif args.command == "read":
