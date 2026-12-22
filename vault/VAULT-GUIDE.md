@@ -84,6 +84,7 @@ You need Python 3.10+ or [uv](https://docs.astral.sh/uv/). Open a terminal in th
 | search all books | `uv run vault.py search "الضرر المعنوي"` |
 | search one book | `uv run vault.py search "حسن النية" --book "Good Faith"` |
 | search a phrase | `uv run vault.py search '"عقد البيع"'` |
+| fast keyword search, no models | `uv run vault.py search التعويض الضرر --retrieval keyword` |
 | read a section | `uv run vault.py read "Principles" --section h1-h3` |
 | read a PDF page | `uv run vault.py read "Principles" --page 21` |
 | read lines | `uv run vault.py read "Principles" --lines 279-288` |

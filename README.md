@@ -20,7 +20,7 @@ and `output/VAULT-GUIDE.pdf` (sources in `vault/`).
 | 8 | `steps/8-add-book.py "<file>"` | add one book: convert, validate, drafts, vault update |
 | 9 | `steps/9-check-search.py` | test questions for search (hit@1, hit@5, MRR); `--mcp` checks the MCP server |
 | 10 | `steps/10-export-packs.py` | upload packs (Claude Projects, ChatGPT, NotebookLM, Gemini Gems) in `exports/` |
-| 11 | `steps/11-copy-vault.py "D:/Law/law-vault"` | copy the vault into your law project as a clean mirror, check it, print the MCP settings |
+| 11 | `steps/11-copy-vault.py "<vault folder>"` | copy the vault into your law project as a clean mirror, check it, print the MCP settings |
 
 OCR: scanned and text-less PDF pages are read by ABBYY FineReader when it is installed (else Tesseract);
 every page with a text layer is checked against Tesseract.

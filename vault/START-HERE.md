@@ -1,81 +1,76 @@
-# START HERE: how to use this law-books vault
+# START HERE: the law-books memory vault
 
-Start here. This folder is a complete, read-only library of Arabic law books (studies and
-commentaries, not official law texts), converted word for word. Every passage comes with a ready-made
-citation (book, section, PDF page, printed page, Markdown lines). It does not depend on where it is
-kept: it needs no conversion project, no source PDFs and no internet connection.
+Start here. This folder is the memory vault: a complete, read-only library of Arabic law books
+(studies and commentaries, not official law texts), converted word for word, with every passage
+ready to cite (book, section, PDF page, printed page, Markdown lines). It works wherever it is kept:
+it needs no conversion project, no source PDFs, no embeddings and no internet connection.
 
-## 1. What to copy: everything below, together
+## 1. The memory vault: copy this whole folder, all together
 
-The vault is this folder and all of its contents. Copy it as one folder, with nothing left out and
-nothing added; any missing, extra or edited file makes `check` fail.
+The vault is this folder and everything in it. Copy it as one folder into the workspace or law
+project where you will use it, with nothing left out, nothing added and nothing edited. A missing,
+extra or changed file makes the vault's check fail.
 
-```
-<vault folder>\
-├── START-HERE.md        this file: what to copy, how to check and use the vault
-├── AGENTS.md            the guide an AI reads first (rules, ways in)
-├── CLAUDE.md            the same guide for Claude (points to AGENTS.md)
-├── AI-INSTRUCTIONS.md   the full rules: quote word for word, cite, flag uncertain text
-├── CASE-ANALYSIS.md     the method for analysing a legal case with the books
-├── INDEX.md             every book with its status (for people and AI)
-├── llms.txt             short map of the vault for AI tools
-├── index.json           books, sections, pages and the article index
-├── catalog.json         the books: titles, sources, hashes
-├── vault.db             SQLite database with full-text search (no embeddings)
-├── chunks.jsonl         every passage with its citation, one per line
-├── vault.py             command tool: list, search, read, cite, articles, check
-├── vault_mcp.py         read-only MCP server (only if you plug the vault in yourself)
-├── VAULT-GUIDE.pdf      the guide for people
-└── <Book>\              one folder per book (see INDEX.md for the list)
-    ├── <Book>.md        the book's full text, word for word
-    ├── structure.json   its sections, pages, paragraphs, footnotes and citations
-    ├── README.md        the book's card: titles, source, parts, contents
-    └── parts\           the text in smaller files, for AIs that read files only
-```
+**Files at the top of the folder**
 
-Copy it with your own folder names:
+| File | What it is | Who reads it |
+|---|---|---|
+| `START-HERE.md` | this page: what the vault is, what to copy, where to start | people |
+| `AGENTS.md` | the guide an AI reads first: rules, ways in, workflow | AI |
+| `CLAUDE.md` | the same guide for Claude (points to `AGENTS.md`) | AI |
+| `AI-INSTRUCTIONS.md` | the full rules: quote word for word, cite, flag uncertain text | AI |
+| `CASE-ANALYSIS.md` | the method for analysing a legal case with the books | AI |
+| `INDEX.md` | every book with its status | people and AI |
+| `llms.txt` | a short map of the vault | AI |
+| `index.json` | books, sections, pages and the article index in one file | AI and tools |
+| `catalog.json` | the books: titles, sources, hashes | AI and tools |
+| `vault.db` | the search database: every passage with its citation and keyword indexes (no models) | AI and tools |
+| `chunks.jsonl` | every passage with its citation, one per line, for your own retrieval tool | tools |
+| `vault.py` | the vault's search, read, cite and check tool | AI and tools |
+| `vault_mcp.py` | the vault's read-only MCP server, used only if you plug the vault in yourself | AI apps |
+| `VAULT-GUIDE.pdf` | the guide for people | people |
 
-```powershell
-Copy-Item -Recurse "<vault folder>" "<new workspace>\<vault folder name>"
-```
+**One folder per book** (the list is in `INDEX.md`), each holding:
 
-Never edit, add or remove anything inside the folder.
+| Item | What it is |
+|---|---|
+| `<Book>.md` | the book's full text, word for word |
+| `structure.json` | its sections, pages, paragraphs, footnotes and citations |
+| `README.md` | the book's card: titles, source, pages, contents |
+| `parts` folder | the same text in smaller files, for AIs that read files only |
 
-## 2. Check the copy
+## 2. Where to start
 
-It needs [uv](https://docs.astral.sh/uv/) (or Python 3.12). In the new place:
+- **An AI** starts at `AGENTS.md` (Claude reads it through `CLAUDE.md`), then `INDEX.md`.
+- **A person** starts here, then `VAULT-GUIDE.pdf`.
+- **To search fast with no models**, the vault uses keyword retrieval over `vault.db` (`AGENTS.md`
+  says how; the search option is called `--retrieval keyword`).
 
-```powershell
-uv run --script vault.py check
-```
+## 3. Supporting files: outside the vault, not copied with it
 
-It must print `OK: <N> books, hashes match, vault is clean`.
+These help a person set things up. The AI does not need them, and they are never put inside the vault:
 
-## 3. Use it
+| Supporting file | What it is for |
+|---|---|
+| `PLUG-IN-GUIDE.pdf` | step-by-step guide, by hand: copy the vault, plug it into an AI app (MCP), with or without embeddings |
+| `PLUG-IN-GUIDE.md` | the same guide as text |
+| `PLUG-IN-AI.md` | instructions to paste into an AI app's project settings |
+| `claude_desktop_config-snippet.json` | the MCP entry for Claude Desktop, with a placeholder for the vault's place |
 
-**Yourself, from a terminal** (inside the folder):
+They sit in a `guides` folder next to the vault. The conversion project that builds the vault, its
+source books and its scripts also stay outside.
 
-```powershell
-uv run --script vault.py list
-uv run --script vault.py search "التعويض عن الضرر الأدبي"
-uv run --script vault.py articles 176 --law "نظام المعاملات المدنية"
-uv run --script vault.py read "<Book>" --lines 120-160
-uv run --script vault.py cite "<Book>" 120-160
-uv run --script vault.py --help
-```
+## 4. Plugging in
 
-**With an AI that reads files** (Claude Code, Codex, Cursor and the like): open the AI in this folder
-and tell it: «Read AGENTS.md and answer only from this vault, quoting word for word with citations.»
-It finds `AGENTS.md` / `CLAUDE.md` on its own and uses `vault.py`.
+Nothing here plugs the vault into any app. Plugging in (MCP or file access) is always done by you, by
+hand, with `PLUG-IN-GUIDE.pdf`.
 
-**With an AI chat app that takes instructions**: paste the rules from `AI-INSTRUCTIONS.md` into the
-project instructions and give it the files it needs (`INDEX.md`, then the books' `parts\`).
+## 5. Embeddings
 
-**Plugging in (MCP)** is optional and always done by you, by hand: the vault never plugs itself into
-any app. The server is `vault_mcp.py`, started with `uv run --script <full path to vault_mcp.py>`;
-its tools are read-only (`vault_search`, `vault_read`, `vault_cite`, `vault_articles`, …).
+The vault has no embeddings and needs none: keyword retrieval and the database cover search. If you
+want meaning search, `chunks.jsonl` is ready for your own embedding tool; `PLUG-IN-GUIDE.pdf` says how.
 
-## 4. Keep in mind
+## 6. Keep in mind
 
 - The books are studies and commentaries, not the official text of any law; an article quoted in them
   may have been amended. Check the official text before relying on it. This is not legal advice.
@@ -86,7 +81,7 @@ its tools are read-only (`vault_search`, `vault_read`, `vault_cite`, `vault_arti
 - Text marked `⟦OCR⟧`, `⟦?⟧` or `UNCERTAIN` must be checked against the page; `⟦TRANSCRIBED⟧` text
   was typed from the page image.
 
-## 5. Updating
+## 7. Updating
 
-The vault is built by the conversion project, never by hand here. To add or fix a book, use that
-project's steps, then copy the vault again (its step 11 mirrors it) and run `check`.
+The vault is rebuilt by the conversion project, never edited here. After an update, copy the whole
+folder again, replacing the old copy.

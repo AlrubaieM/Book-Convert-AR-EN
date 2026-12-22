@@ -7,7 +7,7 @@ GPTs, NotebookLM, Gemini Gems), written to exports/<pack>/, outside the vault.
 
     uv run steps/10-export-packs.py                         # every pack in config/export-packs.json
     uv run steps/10-export-packs.py --pack notebooklm       # one pack
-    uv run steps/10-export-packs.py -o "D:/Vault" --out "D:/Packs"
+    uv run steps/10-export-packs.py -o "<vault folder>" --out "<packs folder>"
 
 A pack holds the books' text, word for word, with a citation tag before every passage:
     [PDF p. 21 · printed p. 19 · lines 519-523]               (lines of the book's Markdown in the vault)
