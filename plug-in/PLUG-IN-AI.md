@@ -39,6 +39,10 @@ The vault folder's own guide is `AGENTS.md` (read it first). Ways in, best first
   `vault_instructions`.
 - **Commands** in the vault folder: `uv run vault.py search "…"`, `read`, `cite`, `articles`, `topics`,
   `related`, `sql`, `check` (add `--json`).
+- **Fast keyword retrieval, no models**: `vault_search(query, retrieval="keyword")` or
+  `uv run vault.py search … --retrieval keyword` ranks passages by keyword (BM25) in `vault.db` and
+  needs only one of the words; the default `exact` needs all of them. Use keyword to gather candidates
+  fast, then read each one before quoting.
 - **SQL**: `vault.db` (read-only): `v_passages`, `v_articles`, `v_sections`; full text in `passages_tri`.
 - **Files only**: `INDEX.md` → the book's `README.md` → its `parts/part-NNN.md`; `index.json` holds all
   sections and the article index.
@@ -46,9 +50,9 @@ The vault folder's own guide is `AGENTS.md` (read it first). Ways in, best first
 How to answer: find (search / articles / topics) → read the passage and its context → quote it word
 for word with its citation → flag uncertain text → for a case, follow `CASE-ANALYSIS.md`.
 
-## C. With embeddings (a vector store you set up yourself)
+## C. With embeddings (only if you set up a vector store yourself)
 
-The vault builds no embeddings. If your app or tool embeds files, load `chunks.jsonl` from the vault:
+The vault includes no embeddings and builds none. If your app or tool embeds files, load `chunks.jsonl` from the vault:
 one passage per line, each with `context` (book and section path), `text` (word for word) and
 `citation` (book, section, pages, lines, `uncertain`).
 

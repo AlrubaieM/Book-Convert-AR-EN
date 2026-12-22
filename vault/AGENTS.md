@@ -32,6 +32,7 @@ start at [START-HERE.md](START-HERE.md): it lists everything that must be copied
 |---|---|
 | call MCP tools | `vault_mcp.py` (read-only): `vault_search`, `vault_read`, `vault_cite`, `vault_articles`, `vault_topics`, `vault_related`, `vault_toc`, `vault_sql`, `vault_list_books`, `vault_book_info`, `vault_instructions` |
 | run commands | `uv run vault.py --help` (or `python vault.py`): `list`, `search`, `read`, `cite`, `toc`, `articles`, `topics`, `related`, `sql`, `check`; add `--json` |
+| search fast, no models | `search … --retrieval keyword` (MCP: `vault_search(retrieval="keyword")`): BM25 keyword ranking in `vault.db`, any of the words; the default `exact` needs all of them |
 | run SQL | `vault.db` (SQLite, open read-only); recipes below |
 | read files only | `index.json` (books, sections, parts, article index), `INDEX.md`, each book's `README.md`, then `parts/part-NNN.md` |
 | load passages into your own retrieval | `chunks.jsonl` (one passage per line, with its citation) |

@@ -90,7 +90,7 @@ or `--all` to convert every book again.
 | 8 | `uv run steps/8-add-book.py "<file>"` | adds ONE book start to finish: steps 1 and 5 for it, 2, 3, 4 for that book only, then 7 (`--title-en`, `--again`, `--ocr`); refuses a folder or an empty argument |
 | 9 | `uv run steps/9-check-search.py` | asks the test questions in `config/search-eval.json` (one or more per book) and reports hit@1, hit@5 and MRR; `--mcp` also starts `vault_mcp.py` and calls each tool |
 | 10 | `uv run steps/10-export-packs.py` | upload packs for Claude Projects, ChatGPT Projects/GPTs, NotebookLM and Gemini Gems in `exports/<app>/` (outside the vault): every passage with a citation tag, cut or grouped to each app's limits (`config/export-packs.json`), with instructions and upload notes; `--pack <name>` for one |
-| 11 | `uv run steps/11-copy-vault.py "D:/Law/law-vault"` | copies the vault (`output/`) into your law project as an exact, clean mirror (old files removed; refuses any folder that is not empty or an earlier copy), runs its check there and prints the MCP settings. Plugging it into AI apps: `plug-in/PLUG-IN-GUIDE.pdf` and `plug-in/PLUG-IN-AI.md` |
+| 11 | `uv run steps/11-copy-vault.py "<vault folder>"` | copies the vault (`output/`) into your law project as an exact, clean mirror (old files removed; refuses any folder that is not empty or an earlier copy), runs its check there, refreshes the supporting guides in a `guides` folder next to it (outside the vault; `--no-guides` skips) and prints the MCP settings. Nothing is plugged in: plugging it into AI apps is by hand, with `PLUG-IN-GUIDE.pdf` and `PLUG-IN-AI.md` |
 
 Each script prints its own help with `--help`. Common options:
 - `-o <folder>` (steps 0, 2, 3, 4, 6, 7, 8, 9, 10): the output folder. The default is `output/`. For another
@@ -126,10 +126,13 @@ or delete them.
 
 ## 5. The vault: read the output
 
-`output/` is the vault. It holds only:
+`output/` is the memory vault: the only folder copied into your law project and plugged into an AI,
+always as a whole. Everything else here (scripts, `input/`, `work/`, `exports/`, `plug-in/`) is
+supporting material that stays outside it. The vault holds only:
 
 | File | What it is |
 |---|---|
+| `START-HERE.md` | where people start: what the vault is, what to copy together, what is supporting (no paths, no code) |
 | `<title>/<title>.md` + `<title>/structure.json` | each book: its text and its index (below) |
 | `catalog.json` | the list of all books |
 | `<title>/README.md` + `<title>/parts/part-NNN.md` | each book's card (source, status, contents, laws cited) and its text in parts of about 10-15 thousand tokens, for AIs that only read files (e.g. a Filesystem MCP) |
@@ -152,17 +155,15 @@ Quick use:
 
 ```powershell
 uv run output/vault.py search "التعويض عن الضرر المعنوي"
+uv run output/vault.py search التعويض الضرر المعنوي --retrieval keyword   # fast BM25 keyword ranking, no models
 uv run output/vault.py read "Principles of Legal Science" --page 21
 uv run output/vault.py articles 120 --law "المعاملات المدنية"
 uv run output/vault.py topics "الضرر المعنوي"
 ```
 
-To use the vault from Claude Desktop, Claude Code, Cursor or another MCP app, add the server
-`uv run --script "<full path>/output/vault_mcp.py"` (examples in `VAULT-GUIDE.pdf`, section 6):
-
-```powershell
-claude mcp add law-vault -- uv run --script "C:/path/to/project/output/vault_mcp.py"
-```
+Plugging the vault into Claude Desktop, Claude Code, Cursor or another MCP app is done by hand, never
+by the steps: follow `plug-in/PLUG-IN-GUIDE.pdf` (MCP path, without and with embeddings; the project
+makes no embeddings) and give the AI `plug-in/PLUG-IN-AI.md`.
 
 Each book gets a folder `output/<English title>/`:
 

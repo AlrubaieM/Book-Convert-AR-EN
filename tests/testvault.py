@@ -204,6 +204,16 @@ class VaultTests(unittest.TestCase):
                           "نظام ونصها": "نظام", "القانون 10 90 المورخ": "القانون 10 90"}.items():
             self.assertEqual(vault.law_name(raw), name, raw)
 
+    def test_keyword_retrieval_ranks_any_word_from_the_database(self):
+        vault.build_db(self.vault)
+        hits = vault.keyword_search(self.vault, "التعويض كلمةغيرموجودة", self.vault.books, limit=5)
+        self.assertTrue(hits)
+        self.assertTrue(all("تعويض" in vault.normalize(h["snippet"]) for h in hits))
+        self.assertEqual([h["score"] for h in hits], sorted((h["score"] for h in hits), reverse=True))
+        scan = {tuple(h["citation"]["markdown_lines"]) for h in vault.search(self.vault, "التعويض", self.vault.books, limit=0)}
+        self.assertTrue({tuple(h["citation"]["markdown_lines"]) for h in hits} <= scan)
+        self.assertEqual(vault.keyword_search(self.vault, "كلمةغيرموجودة", self.vault.books), [])
+
     def test_database_matches_scan_search_and_indexes_articles(self):
         result = vault.build_db(self.vault)
         self.assertEqual((result["books"], result["written"]), (1, ["Test Book"]))

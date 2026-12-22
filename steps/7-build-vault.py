@@ -5,7 +5,7 @@
 """Step 7: make the output folder a clean vault that any AI can search, read and cite.
 
     uv run steps/7-build-vault.py                  # output/
-    uv run steps/7-build-vault.py -o "D:/Vault"    # another output folder
+    uv run steps/7-build-vault.py -o "<vault folder>"    # another output folder
 
 The vault holds only:
     <Title>/<Title>.md, <Title>/structure.json   each book: the text and its index

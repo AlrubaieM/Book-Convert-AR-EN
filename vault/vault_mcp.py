@@ -126,13 +126,19 @@ def vault_search(
         kinds: Annotated[list[str] | None, Field(description="Only these passage kinds: heading, paragraph, "
                                                              "footnote, table, verse, list …")] = None,
         limit: Annotated[int, Field(ge=1, le=100)] = 20,
-        offset: Annotated[int, Field(ge=0)] = 0) -> dict:
+        offset: Annotated[int, Field(ge=0)] = 0,
+        retrieval: Annotated[str, Field(description='"exact" (default): every word must appear; "keyword": fast '
+                                                    'BM25 ranking in vault.db, any of the words, no models',
+                                        pattern="^(exact|keyword)$")] = "exact") -> dict:
     """Find passages, best first. Each hit has a snippet and its full citation; read the passage with
     vault_read(book, lines=…) before quoting it."""
     v = vault()
     chosen = _call(v.select, books)
-    finder = V.db_search if V.db_fresh(v) else V.search
-    hits = _call(finder, v, query, chosen, any_word=any_word, limit=0, kinds=set(kinds) if kinds else None)
+    if retrieval == "keyword":
+        hits = _call(V.keyword_search, v, query, chosen, limit=offset + limit, kinds=set(kinds) if kinds else None)
+    else:
+        finder = V.db_search if V.db_fresh(v) else V.search
+        hits = _call(finder, v, query, chosen, any_word=any_word, limit=0, kinds=set(kinds) if kinds else None)
     page = hits[offset:offset + limit]
     return {"total": len(hits), "offset": offset, "returned": len(page),
             "has_more": offset + len(page) < len(hits), "hits": page}

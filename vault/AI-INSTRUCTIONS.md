@@ -67,6 +67,7 @@ Use this when you can run commands or read files. It needs nothing but the folde
 uv run vault.py list                                    # the books (numbers, titles)
 uv run vault.py search "التعويض عن الضرر المعنوي"          # passages, best first, each with its citation
 uv run vault.py search '"حسن النية" التفاوض' --book "Good Faith" --limit 10
+uv run vault.py search التعويض الضرر المعنوي --retrieval keyword   # fast BM25 keyword ranking, no models, any word
 uv run vault.py toc  "Principles of Legal Science" --depth 2
 uv run vault.py read "Principles of Legal Science" --section h1-h3
 uv run vault.py read "Principles of Legal Science" --page 21
@@ -125,7 +126,8 @@ from what you read.
 
 ## 4. With embeddings: semantic search over `chunks.jsonl`
 
-Use this when the books are loaded into a vector store or retrieval system.
+The vault includes no embeddings and builds none. Use this only when someone has loaded the books into
+a vector store or retrieval system of their own.
 
 Each line of `chunks.jsonl` is one passage:
 
