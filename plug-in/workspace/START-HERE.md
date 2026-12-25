@@ -93,8 +93,8 @@ tools there:
 
 `vault_mcp.py` gives the AI 11 read-only tools: `vault_search`, `vault_read`, `vault_cite`, `vault_articles`,
 `vault_topics`, `vault_related`, `vault_toc`, `vault_sql`, `vault_list_books`, `vault_book_info` and
-`vault_instructions`. None of them can change a file. Its first start downloads one Python package (internet
-needed once).
+`vault_instructions`. None of them can change a file. Its first start downloads the Python packages it needs
+(internet needed once); later starts work offline.
 
 The same entry works in every app below. If the file already has an `"mcpServers"` part, add only the
 `"{{SERVER}}"` entry to it.

@@ -55,14 +55,14 @@ It must say `OK: {{BOOKS}} books, hashes match, vault is clean`. If it does not,
 
 - **Claude Code:** in PowerShell, in the case project's folder, run the `claude mcp add …` line of 4B. Then
   `claude mcp list` shows the server and whether it is connected.
-- **Cursor:** put block 4B in `.cursor\mcp.json` in the case project (or in your user folder), then turn the
-  server on in Cursor's settings, under MCP.
+- **Cursor:** put block 4B in `.cursor\mcp.json` in the case project (or in your user folder), then check in
+  Cursor that the server is listed and turned on.
 - **VS Code:** put block 4B in `.mcp.json` at the case project's root, then start the server from the list of
   MCP servers.
 - **Codex:** add block 4C to `config.toml` in the `.codex` folder of your user folder.
 
-The first start downloads one Python package for the server (internet needed once); after that it starts
-offline.
+The first start downloads the Python packages the server needs (internet needed once); after that it
+starts offline.
 
 ## Step 3D. A chat project
 
