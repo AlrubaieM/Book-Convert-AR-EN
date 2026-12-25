@@ -100,6 +100,25 @@ class PdfCode(unittest.TestCase):
         self.assertIn("short line", lines)
         self.assertEqual("".join(line.strip() for line in lines if "x" in line), "x" * 130)
 
+    def test_shaded_boxes_leave_no_strips_on_later_pages(self):
+        # MuPDF paints the vertical padding of code boxes and table headers from earlier pages again
+        # on later pages, as thin gray strips (over text, or at the top of the page)
+        import pymupdf
+        shaded = {(0.95, 0.96, 0.97), (0.9, 0.93, 0.95)}  # code box, table header
+        part = "| Problem | What to do |\n|---|---|\n| a | b |\n\n```text\ncode line\n```\n\n" + "Text.\n\n" * 6
+        with TemporaryDirectory() as temp:
+            pdf = Path(temp) / "guide.pdf"
+            self.assertGreater(self.guide.render(part * 12, pdf), 2)
+            strips = []
+            with pymupdf.open(pdf) as doc:
+                for page in doc:
+                    for drawing in page.get_drawings():
+                        rect, fill = drawing["rect"], drawing.get("fill")
+                        colour = fill and tuple(round(c, 2) for c in fill)
+                        if (colour in shaded and 0.2 < rect.height < 12 and rect.width > 60) or rect.y1 <= 50.5:
+                            strips.append((page.number + 1, tuple(round(v) for v in rect)))
+        self.assertEqual(strips, [])
+
 
 class Safety(unittest.TestCase):
     def test_only_an_empty_folder_or_an_earlier_workspace_is_used(self):

@@ -29,6 +29,9 @@ FONT_CANDIDATES = (
 MONO_CANDIDATES = ("C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/cour.ttf",
                    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "/System/Library/Fonts/Menlo.ttc")
 
+# Shaded boxes (code, table headers) have no padding above or below: MuPDF's Story paints that padding
+# of boxes from earlier pages again on every later page, as thin gray strips. The code box gets its
+# space from the <code> block inside it instead, the header row from its line height.
 CSS = """
 @font-face {font-family: body; src: url(body.ttf);}
 @font-face {font-family: mono; src: url(mono.ttf);}
@@ -39,10 +42,11 @@ h2 {font-size: 14pt; color: #1f3a5f; margin-top: 14pt; border-bottom: 1px solid 
 h3 {font-size: 11.5pt; color: #2c4a70; margin-top: 10pt;}
 p, li {margin-top: 2pt; margin-bottom: 3pt;}
 code, pre {font-family: mono; font-size: 9pt;}
-pre {background-color: #f2f4f7; padding: 5pt; border: 1px solid #d9dee5;}
+pre {background-color: #f2f4f7; padding: 0 5pt; border: 1px solid #d9dee5;}
+pre code {display: block; padding-top: 5pt; padding-bottom: 5pt;}
 table {border-collapse: collapse; margin-top: 4pt; margin-bottom: 6pt;}
 th, td {border: 1px solid #b9c3cf; padding: 3pt; font-size: 9.5pt; vertical-align: top;}
-th {background-color: #e6ecf3;}
+th {background-color: #e6ecf3; padding: 0 3pt; line-height: 1.7;}
 blockquote {margin-left: 10pt; padding-left: 6pt; border-left: 3px solid #9fb3c8; color: #333333;}
 """
 
