@@ -50,8 +50,8 @@ Ask the AI to quote word for word and to cite the book, section and page. A good
 
 > «... the quoted Arabic sentence ...»
 >
-> «مبادئ علم القانون» (Principles of Legal Science), الوحدة الأولى › القانون, PDF p. 7
-> [Principles of Legal Science/Principles of Legal Science.md: lines 279-288]
+> «مبادئ علم القانون» (Principles of Legal Science), النظرية العامة للقانون › القانون وتطوره › القانون,
+> PDF p. 7, [Principles of Legal Science/Principles of Legal Science.md: lines 279-288]
 
 ## 3. Reading the text
 
