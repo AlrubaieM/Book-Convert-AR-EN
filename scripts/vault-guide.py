@@ -8,7 +8,8 @@
 
 Headings, paragraphs, lists, tables and code blocks are kept. Arabic words are shaped and set
 right to left with a system font that has Arabic letters (Arial, Tahoma or Segoe UI on Windows;
-DejaVu Sans or Noto Sans Arabic elsewhere).
+DejaVu Sans or Noto Sans Arabic elsewhere). Code lines too long for the page are broken onto the
+next line (indented), never cut off.
 """
 
 from __future__ import annotations
@@ -53,8 +54,32 @@ def first_font(candidates) -> Path:
     sys.exit("no suitable font found for the PDF (see FONT_CANDIDATES in scripts/vault-guide.py)")
 
 
+CODE_WIDTH = 88  # characters of the 9 pt code font that fit in a code box on A4 (about 97), with room for lists
+
+
+def wrap_code(text: str, width: int = CODE_WIDTH) -> str:
+    """Break code lines longer than WIDTH, which the PDF would cut off at the page's edge: after a space,
+    slash, backslash or comma when one is in the line's second half, else at WIDTH. The rest goes on
+    the next line, indented two spaces more."""
+    lines = []
+    for line in text.split("\n"):
+        indent = " " * min(len(line) - len(line.lstrip(" ")) + 2, width // 4)
+        while len(line) > width:
+            cut = max(line.rfind(mark, width // 2, width) for mark in " /\\,")
+            cut = cut + 1 if cut > 0 else width
+            lines.append(line[:cut].rstrip(" "))
+            line = indent + line[cut:].lstrip(" ")
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def render(markdown: str, out: Path) -> int:
-    html = MarkdownIt("commonmark").enable("table").render(markdown)
+    parser = MarkdownIt("commonmark").enable("table")
+    tokens = parser.parse(markdown)
+    for token in tokens:
+        if token.type in ("fence", "code_block"):
+            token.content = wrap_code(token.content)
+    html = parser.renderer.render(tokens, parser.options, {})
     archive = pymupdf.Archive()
     archive.add(first_font(FONT_CANDIDATES).read_bytes(), "body.ttf")
     archive.add(first_font(MONO_CANDIDATES).read_bytes(), "mono.ttf")
