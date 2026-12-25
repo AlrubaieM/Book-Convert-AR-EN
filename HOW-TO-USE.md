@@ -91,6 +91,7 @@ or `--all` to convert every book again.
 | 9 | `uv run steps/9-check-search.py` | asks the test questions in `config/search-eval.json` (one or more per book) and reports hit@1, hit@5 and MRR; `--mcp` also starts `vault_mcp.py` and calls each tool |
 | 10 | `uv run steps/10-export-packs.py` | upload packs for Claude Projects, ChatGPT Projects/GPTs, NotebookLM and Gemini Gems in `exports/<app>/` (outside the vault): every passage with a citation tag, cut or grouped to each app's limits (`config/export-packs.json`), with instructions and upload notes; `--pack <name>` for one |
 | 11 | `uv run steps/11-copy-vault.py "<vault folder>"` | copies the vault (`output/`) into your law project as an exact, clean mirror (old files removed; refuses any folder that is not empty or an earlier copy), runs its check there, refreshes the supporting guides in a `guides` folder next to it (outside the vault; `--no-guides` skips) and prints the MCP settings. Nothing is plugged in: plugging it into AI apps is by hand, with `PLUG-IN-GUIDE.pdf` and `PLUG-IN-AI.md` |
+| 12 | `uv run steps/12-make-workspace.py "<workspace folder>"` | makes or refreshes a ready workspace for the AI that works on a case: `law-books-vault/` (step 11, checked), `Upload-packs/` (step 10), and `START-HERE.md` + `.pdf` (strength of the source, how to quote it, what is there, the path to connect, the settings to add on the AI side) and `HOWTOUSE/` (AI instructions and manual steps, without and with embeddings), with that folder's real paths filled into every setting. The guides come from `plug-in/workspace/`; every JSON and TOML setting is parsed before it is written. Refuses any folder that is not empty or an earlier workspace; `--mcp` also starts the workspace's MCP server once; `--dry-run`. Run it again after the vault changes or after moving the workspace. Nothing is plugged in |
 
 Each script prints its own help with `--help`. Common options:
 - `-o <folder>` (steps 0, 2, 3, 4, 6, 7, 8, 9, 10): the output folder. The default is `output/`. For another
@@ -163,7 +164,9 @@ uv run output/vault.py topics "الضرر المعنوي"
 
 Plugging the vault into Claude Desktop, Claude Code, Cursor or another MCP app is done by hand, never
 by the steps: follow `plug-in/PLUG-IN-GUIDE.pdf` (MCP path, without and with embeddings; the project
-makes no embeddings) and give the AI `plug-in/PLUG-IN-AI.md`.
+makes no embeddings) and give the AI `plug-in/PLUG-IN-AI.md`. For a workspace where the case work
+happens, step 12 writes the same guidance with that folder's real paths in every setting:
+`START-HERE.md`/`.pdf` and `HOWTOUSE/` next to the vault copy.
 
 Each book gets a folder `output/<English title>/`:
 
