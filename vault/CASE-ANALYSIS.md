@@ -54,8 +54,10 @@ refers to.
 Quote the rule word for word, then its citation exactly as the tool gives it, for example:
 
 > «…نص الفقرة كما ورد…»
-> — «شرح نظام المعاملات المدنية» (Commentary on the Civil Transactions Law), … › التعويض عن الضرر
-> المعنوي, PDF p. 420 (printed p. 418) [Commentary on the Civil Transactions Law/…md: lines 5771-5773]
+> — «شرح نظام المعاملات المدنية» (Commentary on the Civil Transactions Law), القسم الأول الالتزامات (الحقوق
+> الشخصية) › الباب الأول مصادر الالتزام › (الفصل الثالث) الفعل الضار › الفرع الرابع التعويض عن الضرر › المادة
+> السابعة والثلاثون بعد المائة, PDF p. 415 (printed p. 413), [Commentary on the Civil Transactions Law/Commentary
+> on the Civil Transactions Law.md: lines 5771-5773]
 
 If the citation says `UNCERTAIN`, write after the quote: «(this text was read by OCR or from an
 image and may hold errors; check it against page N of the source)».

@@ -8,7 +8,8 @@
 
 Headings, paragraphs, lists, tables and code blocks are kept. Arabic words are shaped and set
 right to left with a system font that has Arabic letters (Arial, Tahoma or Segoe UI on Windows;
-DejaVu Sans or Noto Sans Arabic elsewhere).
+DejaVu Sans or Noto Sans Arabic elsewhere). Code lines too long for the page are broken onto the
+next line (indented), never cut off.
 """
 
 from __future__ import annotations
@@ -28,6 +29,9 @@ FONT_CANDIDATES = (
 MONO_CANDIDATES = ("C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/cour.ttf",
                    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "/System/Library/Fonts/Menlo.ttc")
 
+# Shaded boxes (code, table headers) have no padding above or below: MuPDF's Story paints that padding
+# of boxes from earlier pages again on every later page, as thin gray strips. The code box gets its
+# space from the <code> block inside it instead, the header row from its line height.
 CSS = """
 @font-face {font-family: body; src: url(body.ttf);}
 @font-face {font-family: mono; src: url(mono.ttf);}
@@ -38,10 +42,11 @@ h2 {font-size: 14pt; color: #1f3a5f; margin-top: 14pt; border-bottom: 1px solid 
 h3 {font-size: 11.5pt; color: #2c4a70; margin-top: 10pt;}
 p, li {margin-top: 2pt; margin-bottom: 3pt;}
 code, pre {font-family: mono; font-size: 9pt;}
-pre {background-color: #f2f4f7; padding: 5pt; border: 1px solid #d9dee5;}
+pre {background-color: #f2f4f7; padding: 0 5pt; border: 1px solid #d9dee5;}
+pre code {display: block; padding-top: 5pt; padding-bottom: 5pt;}
 table {border-collapse: collapse; margin-top: 4pt; margin-bottom: 6pt;}
 th, td {border: 1px solid #b9c3cf; padding: 3pt; font-size: 9.5pt; vertical-align: top;}
-th {background-color: #e6ecf3;}
+th {background-color: #e6ecf3; padding: 0 3pt; line-height: 1.7;}
 blockquote {margin-left: 10pt; padding-left: 6pt; border-left: 3px solid #9fb3c8; color: #333333;}
 """
 
@@ -53,8 +58,32 @@ def first_font(candidates) -> Path:
     sys.exit("no suitable font found for the PDF (see FONT_CANDIDATES in scripts/vault-guide.py)")
 
 
+CODE_WIDTH = 88  # characters of the 9 pt code font that fit in a code box on A4 (about 97), with room for lists
+
+
+def wrap_code(text: str, width: int = CODE_WIDTH) -> str:
+    """Break code lines longer than WIDTH, which the PDF would cut off at the page's edge: after a space,
+    slash, backslash or comma when one is in the line's second half, else at WIDTH. The rest goes on
+    the next line, indented two spaces more."""
+    lines = []
+    for line in text.split("\n"):
+        indent = " " * min(len(line) - len(line.lstrip(" ")) + 2, width // 4)
+        while len(line) > width:
+            cut = max(line.rfind(mark, width // 2, width) for mark in " /\\,")
+            cut = cut + 1 if cut > 0 else width
+            lines.append(line[:cut].rstrip(" "))
+            line = indent + line[cut:].lstrip(" ")
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def render(markdown: str, out: Path) -> int:
-    html = MarkdownIt("commonmark").enable("table").render(markdown)
+    parser = MarkdownIt("commonmark").enable("table")
+    tokens = parser.parse(markdown)
+    for token in tokens:
+        if token.type in ("fence", "code_block"):
+            token.content = wrap_code(token.content)
+    html = parser.renderer.render(tokens, parser.options, {})
     archive = pymupdf.Archive()
     archive.add(first_font(FONT_CANDIDATES).read_bytes(), "body.ttf")
     archive.add(first_font(MONO_CANDIDATES).read_bytes(), "mono.ttf")

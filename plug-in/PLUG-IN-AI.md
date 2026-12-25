@@ -17,7 +17,7 @@ passage with its citation. When you answer about these books:
    out only Markdown markup (`<a id=…></a>`, `**`, backslashes).
 3. **Cite every quote and claim**: «Arabic title» (English title), section, PDF page (printed page),
    file and lines, as the vault gives it (`citation.text`), e.g.
-   «شرح نظام المعاملات المدنية» (Commentary on the Civil Transactions Law), … › التعويض عن الضرر المعنوي, PDF p. 420 (printed p. 418) [Commentary on the Civil Transactions Law/…md: lines 5771-5773]
+   «شرح نظام المعاملات المدنية» (Commentary on the Civil Transactions Law), القسم الأول الالتزامات (الحقوق الشخصية) › الباب الأول مصادر الالتزام › (الفصل الثالث) الفعل الضار › الفرع الرابع التعويض عن الضرر › المادة السابعة والثلاثون بعد المائة, PDF p. 415 (printed p. 413), [Commentary on the Civil Transactions Law/Commentary on the Civil Transactions Law.md: lines 5771-5773]
 4. **Flag uncertain text.** Text between `⟦OCR⟧ … ⟦/OCR⟧` was read by OCR from the page image, `⟦?⟧`
    is unreadable ink, and citations marked `UNCERTAIN` come from pages that need checking: say so when
    you quote them. `⟦TRANSCRIBED⟧ … ⟦/TRANSCRIBED⟧` was typed from the page image (Quran verses as
