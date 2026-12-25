@@ -30,6 +30,10 @@
     {"question": "What is the general framework of the study on Saudi legislation?", "tool": "search", "query": "الإطار العام للدراسة", "book": "The State of Legislation in Saudi Arabia", "expect": "الإطار العام للدراسة"},
     {"question": "What does the Law of Evidence say about reasoning judgments?", "tool": "search", "query": "تسبيب الأحكام", "book": "Reasoning of Judgments under the Law of Evidence", "expect": "تسبيب الأحكام"},
     {"question": "When is an administrative decision void for lack of cause?", "tool": "search", "query": "عيب فقدان السبب", "book": "Principles of the Administrative Judiciary", "expect": "فقدان السبب"},
-    {"question": "Which rule says a ruling follows its cause?", "tool": "search", "query": "الحكم يدور مع علته", "book": "Rules of Analogy in Law", "expect": "يدور مع علته"}
+    {"question": "Which rule says a ruling follows its cause?", "tool": "search", "query": "الحكم يدور مع علته", "book": "Rules of Analogy in Law", "expect": "يدور مع علته"},
+    {"question": "How was the Mazalim jurisdiction formed and its judges appointed?", "tool": "search", "query": "تشكيل ولاية المظالم وتعيين قضاتها", "book": "Administrative Judiciary at the Board of Grievances - Annulment and Compensation Jurisdiction", "expect": "ولاية المظالم"},
+    {"question": "What are discretionary power and restricted power?", "tool": "search", "query": "ماهية السلطة التقديرية والسلطة المقيدة", "book": "Discretionary and Restricted Power of the Administration in Issuing Administrative Decisions", "expect": "السلطة المقيدة"},
+    {"question": "What is the balancing theory (costs and benefits) in reviewing discretion?", "tool": "search", "query": "نظرية الموازنة التكاليف والمزايا", "book": "Judicial Controls on Administrative Discretionary Power in the Saudi System", "expect": "نظرية الموازنة"},
+    {"question": "How does restricted power apply to the element of competence?", "tool": "search", "query": "السلطة المقيدة وركن الاختصاص", "book": "The Restricted Power of the Administration in the Administrative Decision", "expect": "ركن الاختصاص"}
   ]
 }
